@@ -7,8 +7,11 @@ import { ForgotPassword } from "../validations"
 const RESET_PASSWORD_TOKEN_EXPIRATION_IN_HOURS = 4
 
 export default resolver.pipe(resolver.zod(ForgotPassword), async ({ email }) => {
+  console.log(`🔍 Processing forgot password for email: ${email}`)
+
   // 1. Get the user
   const user = await db.user.findFirst({ where: { email: email.toLowerCase() } })
+  console.log(`👤 User found:`, user ? `Yes - ${user.email}` : "No")
 
   // 2. Generate the token and expiration date.
   const token = generateToken()
@@ -18,6 +21,8 @@ export default resolver.pipe(resolver.zod(ForgotPassword), async ({ email }) => 
 
   // 3. If user with this email was found
   if (user) {
+    console.log(`📝 Creating reset token for user ${user.email}...`)
+
     // 4. Delete any existing password reset tokens
     await db.token.deleteMany({ where: { type: "RESET_PASSWORD", userId: user.id } })
     // 5. Save this new token in the database.
@@ -30,9 +35,13 @@ export default resolver.pipe(resolver.zod(ForgotPassword), async ({ email }) => 
         sentTo: user.email,
       },
     })
+
+    console.log(`📧 Sending reset email to ${user.email} with token ${token}...`)
     // 6. Send the email
     await forgotPasswordMailer({ to: user.email, token }).send()
+    console.log(`✅ Reset email process completed for ${user.email}`)
   } else {
+    console.log(`⏳ No user found, waiting to prevent timing attacks...`)
     // 7. If no user found wait the same time so attackers can't tell the difference
     await new Promise((resolve) => setTimeout(resolve, 750))
   }

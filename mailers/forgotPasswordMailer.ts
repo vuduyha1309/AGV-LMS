@@ -1,9 +1,4 @@
-/* TODO - You need to add a mailer integration in `integrations/` and import here.
- *
- * The integration file can be very simple. Instantiate the email client
- * and then export it. That way you can import here and anywhere else
- * and use it straight away.
- */
+import { getMailConfig, renderEmailTemplate, sendEmail } from "@/integrations/mail"
 
 type ResetPasswordMailer = {
   to: string
@@ -15,30 +10,42 @@ export function forgotPasswordMailer({ to, token }: ResetPasswordMailer) {
   const origin = process.env.APP_ORIGIN || process.env.BLITZ_DEV_SERVER_ORIGIN
   const resetUrl = `${origin}/reset-password?token=${token}`
 
+  const config = getMailConfig()
+
+  // Render email template từ file Pug thay vì inline HTML
+  const html = renderEmailTemplate("reset-password", {
+    resetUrl,
+    appName: config.fromName,
+    supportEmail: config.from,
+  })
+
   const msg = {
-    from: "TODO@example.com",
+    from: `"${config.fromName}" <${config.from}>`,
     to,
     subject: "Your Password Reset Instructions",
-    html: `
-      <h1>Reset Your Password</h1>
-      <h3>NOTE: You must set up a production email integration in mailers/forgotPasswordMailer.ts</h3>
-
-      <a href="${resetUrl}">
-        Click here to set a new password
-      </a>
-    `,
+    html,
   }
 
   return {
     async send() {
-      if (process.env.NODE_ENV === "production") {
-        // TODO - send the production email, like this:
-        // await postmark.sendEmail(msg)
-        throw new Error("No production email implementation in mailers/forgotPasswordMailer")
-      } else {
-        // Preview email in the browser
-        const previewEmail = (await import("preview-email")).default
-        await previewEmail(msg)
+      try {
+        console.log(`🚀 Attempting to send password reset email to ${to}...`)
+        console.log(`📧 Email config:`, {
+          from: msg.from,
+          to: msg.to,
+          subject: msg.subject,
+          htmlLength: msg.html?.length,
+        })
+
+        await sendEmail({
+          to: msg.to,
+          subject: msg.subject,
+          html: msg.html,
+        })
+        console.log(`✅ Password reset email sent successfully to ${to}`)
+      } catch (error) {
+        console.error("❌ Failed to send password reset email:", error)
+        throw error
       }
     },
   }
