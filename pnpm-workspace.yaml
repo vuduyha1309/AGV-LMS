@@ -1,0 +1,9 @@
+onlyBuiltDependencies:
+  - '@blitzjs/next'
+  - '@prisma/client'
+  - '@prisma/engines'
+  - '@swc/core'
+  - esbuild
+  - prisma
+  - sharp
+  - sodium-native
