@@ -10,7 +10,7 @@ generator client {
   provider = "prisma-client-js"
 }
 
-// --- ENUMS (Định nghĩa các loại trạng thái cố định) ---
+// --- ENUMS ---
 enum UserRole {
   STUDENT
   TEACHER
