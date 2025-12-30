@@ -12,17 +12,105 @@ generator client {
 
 // --------------------------------------
 
-model User {
-  id             Int      @id @default(autoincrement())
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
-  name           String?
-  email          String   @unique
-  hashedPassword String?
-  role           String   @default("USER")
+// --- ENUMS (Định nghĩa các loại trạng thái cố định) ---
+enum UserRole {
+  STUDENT
+  TEACHER
+  ADMIN
+}
 
-  tokens   Token[]
-  sessions Session[]
+enum CategoryType {
+  PROGRAMMING
+  DESIGN
+  BUSINESS
+  MARKETING
+  DATA_SCIENCE
+  OTHER
+}
+
+enum CourseStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum CourseLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum Language {
+  EN
+  VI
+}
+
+enum Timezone {
+  ASIA_HO_CHI_MINH
+  ASIA_SINGAPORE
+  EUROPE_LONDON
+}
+
+enum LessonType {
+  VIDEO
+  TEXT
+  QUIZ
+  ASSIGNMENT
+}
+
+enum AssignmentType {
+  ESSAY
+  MULTIPLE_CHOICE
+}
+
+enum SubmissionStatus {
+  PENDING
+  SUBMITTED
+  GRADED
+  LATE
+}
+
+enum EventType {
+  LECTURE
+  PRACTICE
+  EXAM_MIDTERM
+  EXAM_FINAL
+  DEFENSE
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+  EXCUSED
+}
+
+// --- GROUP 1: USER & AUTH ---
+model User {
+  id             String         @id @default(uuid())
+  name           String?
+  email          String         @unique
+  hashedPassword String?
+  image          String?
+  role           UserRole       @default(STUDENT)
+  // Profile Settings
+  bio            String?        @db.Text
+  timezone       Timezone       @default(ASIA_HO_CHI_MINH)
+  language       Language       @default(VI)
+  coursesOwned   Course[]       @relation("CourseTeacher")
+  enrollments    Enrollment[]
+  comments       Comment[]
+  commentLikes   CommentLike[]
+  submissions    Submission[]
+  attendances    Attendance[]
+  notifications  Notification[]
+  tokens         Token[]
+  sessions       Session[]
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  UserProgress   UserProgress[]
+
+  @@map("users")
 }
 
 model Session {
@@ -35,9 +123,8 @@ model Session {
   antiCSRFToken      String?
   publicData         String?
   privateData        String?
-
-  user   User? @relation(fields: [userId], references: [id])
-  userId Int?
+  user               User?     @relation(fields: [userId], references: [id])
+  userId             String?
 }
 
 model Token {
@@ -47,19 +134,269 @@ model Token {
   hashedToken String
   type        String
   // See note below about TokenType enum
-  // type        TokenType
+  // type        TokenType
   expiresAt   DateTime
   sentTo      String
-
-  user   User @relation(fields: [userId], references: [id])
-  userId Int
+  user        User     @relation(fields: [userId], references: [id])
+  userId      String
 
   @@unique([hashedToken, type])
 }
 
+// --- GROUP 2: COURSE & CONTENT ---
+model Course {
+  id             String          @id @default(uuid())
+  title          String          @db.Text
+  description    String?         @db.Text
+  imageUrl       String?         @db.Text
+  price          Float           @default(0)
+  duration       Int?            @default(0)
+  maxStudents    Int?            @default(100)
+  status         CourseStatus    @default(DRAFT)
+  categoryType   CategoryType    @default(OTHER)
+  level          CourseLevel     @default(BEGINNER)
+  isAutoEnroll   Boolean         @default(false)
+  hasCertificate Boolean         @default(false)
+  teacherId      String
+  teacher        User            @relation("CourseTeacher", fields: [teacherId], references: [id])
+  modules        Module[]
+  attachments    Attachment[]
+  enrollments    Enrollment[]
+  assignments    Assignment[]
+  schedules      ScheduleEvent[]
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  @@map("courses")
+}
+
+model Attachment {
+  id       String @id @default(uuid())
+  name     String
+  url      String
+  courseId String
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@index([courseId])
+  @@map("attachments")
+}
+
+model Module {
+  id          String   @id @default(uuid())
+  title       String
+  courseId    String
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  position    Int
+  isPublished Boolean  @default(false)
+  lessons     Lesson[]
+
+  @@index([courseId])
+  @@map("modules")
+}
+
+model Lesson {
+  id           String         @id @default(uuid())
+  title        String
+  description  String?
+  moduleId     String
+  module       Module         @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  position     Int
+  isPublished  Boolean        @default(false)
+  type         LessonType     @default(VIDEO)
+  videoUrl     String?
+  duration     Int?
+  muxData      MuxData?
+  content      String?        @db.Text
+  userProgress UserProgress[]
+  comments     Comment[]
+
+  @@index([moduleId])
+  @@map("lessons")
+}
+
+model MuxData {
+  id         String  @id @default(uuid())
+  assetId    String
+  playbackId String?
+  lessonId   String  @unique
+  lesson     Lesson  @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+}
+
+// --- GROUP 3: LEARNING & PROGRESS ---
+model Enrollment {
+  id             String    @id @default(uuid())
+  studentId      String
+  courseId       String
+  student        User      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  course         Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  enrollmentDate DateTime  @default(now())
+  progress       Float     @default(0)
+  completedAt    DateTime?
+  lastActiveAt   DateTime  @default(now())
+
+  @@unique([studentId, courseId])
+  @@index([courseId])
+  @@map("enrollments")
+}
+
+model UserProgress {
+  id          String    @id @default(uuid())
+  studentId   String
+  lessonId    String
+  student     User      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  lesson      Lesson    @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  isCompleted Boolean   @default(false)
+  completedAt DateTime?
+
+  @@unique([studentId, lessonId])
+  @@index([studentId])
+  @@map("user_progress")
+}
+
+// --- GROUP 4: ASSIGNMENTS & GRADING ---
+model Assignment {
+  id          String       @id @default(uuid())
+  title       String
+  description String?      @db.Text
+  courseId    String
+  course      Course       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  deadline    DateTime?
+  maxScore    Float        @default(100)
+  rubric      Json?
+  submissions Submission[]
+
+  @@index([courseId])
+  @@map("assignments")
+}
+
+model Submission {
+  id           String            @id @default(uuid())
+  assignmentId String
+  studentId    String
+  assignment   Assignment        @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  student      User              @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  content      String?           @db.Text
+  attachments  SubmissionFile[]
+  score        Float?
+  feedback     String?           @db.Text
+  status       SubmissionStatus  @default(SUBMITTED)
+  rubricGrades RubricItemGrade[]
+  submittedAt  DateTime          @default(now())
+  gradedAt     DateTime?
+
+  @@index([assignmentId])
+  @@index([studentId])
+  @@map("submissions")
+}
+
+model SubmissionFile {
+  id           String     @id @default(uuid())
+  submissionId String
+  submission   Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  fileName     String
+  fileUrl      String
+  fileSize     Int?
+  fileType     String?
+  createdAt    DateTime   @default(now())
+
+  @@index([submissionId])
+  @@map("submission_files")
+}
+
+model RubricItemGrade {
+  id           String     @id @default(uuid())
+  submissionId String
+  submission   Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  criteriaName String
+  criteriaId   String?
+  score        Float
+  maxScore     Float
+  feedback     String?
+
+  @@index([submissionId])
+  @@map("rubric_item_grades")
+}
+
+// --- GROUP 5: SCHEDULE & SYSTEM ---
+model ScheduleEvent {
+  id             String       @id @default(uuid())
+  title          String
+  courseId       String
+  course         Course       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  startTime      DateTime
+  endTime        DateTime
+  location       String?
+  type           EventType    @default(LECTURE)
+  instructorName String?
+  attendances    Attendance[]
+
+  @@index([startTime])
+  @@index([courseId])
+  @@map("schedule_events")
+}
+
+model Attendance {
+  id      String           @id @default(uuid())
+  eventId String
+  userId  String
+  event   ScheduleEvent    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user    User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status  AttendanceStatus @default(ABSENT)
+  note    String?
+
+  @@unique([eventId, userId])
+  @@map("attendances")
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String   @db.Text
+  isRead    Boolean  @default(false)
+  linkUrl   String?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@map("notifications")
+}
+
+model Comment {
+  id        String        @id @default(uuid())
+  content   String        @db.Text
+  userId    String
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lessonId  String
+  lesson    Lesson        @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  // Self-relation (Reply)
+  parentId  String?
+  parent    Comment?      @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies   Comment[]     @relation("CommentReplies")
+  likes     CommentLike[]
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([lessonId])
+  @@map("comments")
+}
+
+model CommentLike {
+  id        String   @id @default(uuid())
+  commentId String
+  comment   Comment  @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, commentId])
+  @@index([commentId])
+  @@map("comment_likes")
+}
+
 // NOTE: It's highly recommended to use an enum for the token type
-//       but enums only work in Postgres.
-//       See: https://blitzjs.com/docs/database-overview#switch-to-postgre-sql
+//       but enums only work in Postgres.
+//       See: https://blitzjs.com/docs/database-overview#switch-to-postgre-sql
 // enum TokenType {
-//   RESET_PASSWORD
+//   RESET_PASSWORD
 // }
