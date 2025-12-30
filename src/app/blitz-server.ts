@@ -1,9 +1,9 @@
-import { setupBlitzServer } from "@blitzjs/next"
 import { AuthServerPlugin, PrismaStorage, simpleRolesIsAuthorized } from "@blitzjs/auth"
-import db from "db"
-import { BlitzLogger } from "blitz"
+import { setupBlitzServer } from "@blitzjs/next"
 import { RpcServerPlugin } from "@blitzjs/rpc"
-import { authConfig } from "./blitz-auth-config"
+import { BlitzLogger } from "blitz"
+import db from "db"
+import { authConfig } from "src/app/blitz-auth-config"
 
 const { api, getBlitzContext, useAuthenticatedBlitzContext, invoke, withBlitzAuth } =
   setupBlitzServer({
@@ -18,4 +18,4 @@ const { api, getBlitzContext, useAuthenticatedBlitzContext, invoke, withBlitzAut
     logger: BlitzLogger({}),
   })
 
-export { api, getBlitzContext, useAuthenticatedBlitzContext, invoke, withBlitzAuth }
+export { api, getBlitzContext, invoke, useAuthenticatedBlitzContext, withBlitzAuth }

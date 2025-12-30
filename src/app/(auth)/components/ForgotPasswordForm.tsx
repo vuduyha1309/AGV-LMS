@@ -1,9 +1,9 @@
 "use client"
-import { LabeledTextField } from "src/app/components/LabeledTextField"
-import { Form, FORM_ERROR } from "src/app/components/Form"
-import { ForgotPassword } from "../validations"
-import forgotPassword from "../mutations/forgotPassword"
 import { useMutation } from "@blitzjs/rpc"
+import forgotPassword from "src/app/(auth)/mutations/forgotPassword"
+import { ForgotPassword } from "src/app/(auth)/validations"
+import { Form, FORM_ERROR } from "src/app/components/Form"
+import { LabeledTextField } from "src/app/components/LabeledTextField"
 
 export function ForgotPasswordForm() {
   const [forgotPasswordMutation, { isSuccess }] = useMutation(forgotPassword)
@@ -28,7 +28,7 @@ export function ForgotPasswordForm() {
             onSubmit={async (values) => {
               try {
                 await forgotPasswordMutation(values)
-              } catch (error: any) {
+              } catch (error: unknown) {
                 return {
                   [FORM_ERROR]: "Sorry, we had an unexpected error. Please try again.",
                 }

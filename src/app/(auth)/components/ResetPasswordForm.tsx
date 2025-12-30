@@ -1,11 +1,11 @@
 "use client"
-import { LabeledTextField } from "src/app/components/LabeledTextField"
-import { Form, FORM_ERROR } from "src/app/components/Form"
-import { ResetPassword } from "../validations"
-import resetPassword from "../mutations/resetPassword"
 import { useMutation } from "@blitzjs/rpc"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
+import resetPassword from "src/app/(auth)/mutations/resetPassword"
+import { ResetPassword } from "src/app/(auth)/validations"
+import { Form, FORM_ERROR } from "src/app/components/Form"
+import { LabeledTextField } from "src/app/components/LabeledTextField"
 
 export function ResetPasswordForm() {
   const searchParams = useSearchParams()
