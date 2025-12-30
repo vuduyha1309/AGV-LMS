@@ -1,14 +1,13 @@
 "use client"
-import { AuthenticationError, PromiseReturnType } from "blitz"
-import Link from "next/link"
-import { LabeledTextField } from "src/app/components/LabeledTextField"
-import { Form, FORM_ERROR } from "src/app/components/Form"
-import login from "../mutations/login"
-import { Login } from "../validations"
 import { useMutation } from "@blitzjs/rpc"
-import { useSearchParams } from "next/navigation"
-import { useRouter } from "next/navigation"
+import { AuthenticationError, PromiseReturnType } from "blitz"
 import type { Route } from "next"
+import Link from "next/link"
+import { useRouter, useSearchParams } from "next/navigation"
+import login from "src/app/(auth)/mutations/login"
+import { Login } from "src/app/(auth)/validations"
+import { Form, FORM_ERROR } from "src/app/components/Form"
+import { LabeledTextField } from "src/app/components/LabeledTextField"
 
 type LoginFormProps = {
   onSuccess?: (user: PromiseReturnType<typeof login>) => void

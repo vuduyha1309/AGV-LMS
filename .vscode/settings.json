@@ -170,6 +170,6 @@
 
   // Window Configuration
   "window.zoomLevel": 0,
-  "workbench.colorTheme": "Default Dark+",
+  "workbench.colorTheme": "Default Dark Modern",
   "workbench.iconTheme": "vs-seti"
 }
