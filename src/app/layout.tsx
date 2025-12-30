@@ -1,6 +1,6 @@
-import "./styles/globals.css"
-import { BlitzProvider } from "./blitz-client"
+import "@/app/globals.css"
 import { Inter } from "next/font/google"
+import { BlitzProvider } from "src/app/blitz-client"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -11,8 +11,8 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
+    <html lang="vi">
+      <body className={`${inter.className} antialiased`}>
         <BlitzProvider>
           <>{children}</>
         </BlitzProvider>
