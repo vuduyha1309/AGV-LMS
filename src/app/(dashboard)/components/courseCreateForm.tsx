@@ -10,7 +10,7 @@ import { toast } from "sonner"
 
 // UI Imports
 import { CategoryType, CourseLevel, CourseStatus } from "@prisma/client"
-import { FormHeader } from "src/app/(dashboard)/components/CourseFormHeader"
+import { FormHeader } from "src/app/(dashboard)/components/courseFormHeader"
 import CourseFormTabsList from "src/app/(dashboard)/components/courseFormTabsList"
 import createCourse from "src/app/(dashboard)/mutations/createCourse"
 import { CreateCourseInput, CreateCourseSchema } from "src/app/(dashboard)/validations"
