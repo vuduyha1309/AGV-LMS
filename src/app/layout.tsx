@@ -1,8 +1,12 @@
 import "@/app/globals.css"
-import { Inter } from "next/font/google"
+import { Nunito_Sans } from "next/font/google"
 import { BlitzProvider } from "src/app/blitz-client"
 
-const inter = Inter({ subsets: ["latin"] })
+const nunitoSans = Nunito_Sans({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-nunito-sans",
+})
 
 export const metadata = {
   title: { title: "New Blitz App", template: "%s – Blitz" },
@@ -12,7 +16,7 @@ export const metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="vi">
-      <body className={`${inter.className} antialiased`}>
+      <body className={`${nunitoSans.className} antialiased`}>
         <BlitzProvider>
           <>{children}</>
         </BlitzProvider>

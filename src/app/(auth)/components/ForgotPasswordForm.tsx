@@ -2,8 +2,8 @@
 import { useMutation } from "@blitzjs/rpc"
 import forgotPassword from "src/app/(auth)/mutations/forgotPassword"
 import { ForgotPassword } from "src/app/(auth)/validations"
-import { Form, FORM_ERROR } from "src/app/components/Form"
-import { LabeledTextField } from "src/app/components/LabeledTextField"
+import { Form, FORM_ERROR } from "@/components/Form"
+import { LabeledTextField } from "@/components/LabeledTextField"
 
 export function ForgotPasswordForm() {
   const [forgotPasswordMutation, { isSuccess }] = useMutation(forgotPassword)

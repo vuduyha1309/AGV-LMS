@@ -1,6 +1,5 @@
 import "@/app/globals.css"
 import Link from "next/link"
-import { LogoutButton } from "src/app/(auth)/components/LogoutButton"
 import { invoke } from "src/app/blitz-server"
 import styles from "src/app/styles/Home.module.css"
 import getCurrentUser from "src/app/users/queries/getCurrentUser"
