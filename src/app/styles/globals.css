@@ -35,6 +35,17 @@
   --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
   --sidebar-border: oklch(0.92 0.004 286.32);
   --sidebar-ring: oklch(0.708 0 0);
+  --auth-bg: linear-gradient(
+    to right bottom,
+    oklch(0.97 0.014 254.604) 0px,
+    oklch(0.93 0.034 272.788) 100%
+  );
+  --auth-foreground: oklch(0.145 0 0);
+  --input-bg-custom: oklab(0.922 0 0 / 0.3);
+  --input-border-custom: oklch(0.922 0 0);
+  --header-title: oklch(0.21 0.034 264.665);
+  --header-subtitle: oklch(0.446 0.03 256.802);
+  --btn-bg-custom: oklab(0.488 -0.0238138 -0.24183);
 }
 
 .dark {

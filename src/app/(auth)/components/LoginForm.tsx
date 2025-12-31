@@ -7,7 +7,6 @@ import { useMutation } from "@blitzjs/rpc"
 import { UserRole } from "@prisma/client"
 
 import login from "@/app/(auth)/mutations/login"
-import { AuthHeader } from "@/app/(auth)/components/common/AuthHeader"
 import { RoleSwitcher } from "@/app/(auth)/components/common/RoleSwitcher"
 import { InputField } from "@/app/(auth)/components/common/InputField"
 import { Button } from "@/app/(auth)/components/common/Button"
@@ -24,10 +23,8 @@ interface StringRouter {
 export const LoginForm = () => {
   const router = useRouter()
   const [loginMutation] = useMutation(login)
-
   const [isLoading, setIsLoading] = useState(false)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
-
   const [role, setRole] = useState<LoginRole>(UserRole.STUDENT)
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -40,14 +37,8 @@ export const LoginForm = () => {
     const password = formData.get("password") as string
 
     try {
-      await loginMutation({
-        email,
-        password,
-        role,
-      })
-
+      await loginMutation({ email, password, role })
       const safeRouter = router as unknown as StringRouter
-
       if (role === UserRole.TEACHER) {
         safeRouter.push("/dashboard/teacher")
       } else {
@@ -55,7 +46,6 @@ export const LoginForm = () => {
       }
     } catch (error: unknown) {
       console.error("Login failed", error)
-
       if (error instanceof Error) {
         setErrorMsg(error.message)
       } else {
@@ -67,20 +57,18 @@ export const LoginForm = () => {
 
   return (
     <>
-      <AuthHeader />
-
       <RoleSwitcher
         currentRole={role === UserRole.TEACHER ? "TEACHER" : "STUDENT"}
         onChange={(r) => setRole(r === "TEACHER" ? UserRole.TEACHER : UserRole.STUDENT)}
       />
 
       {errorMsg && (
-        <div className="mb-6 p-4 bg-red-50 text-red-600 text-sm font-medium rounded-xl border border-red-100 flex items-center">
+        <div className="mb-6 p-4 bg-destructive/10 text-destructive text-sm font-medium rounded-xl border border-destructive/20 flex items-center">
           ⚠️ {errorMsg}
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-5">
         <InputField
           name="email"
           label="Địa chỉ Email"
@@ -94,13 +82,17 @@ export const LoginForm = () => {
           type="password"
           placeholder="••••••••"
           rightLabel={
-            <Link href="/forgot-password" tabIndex={-1} className="hover:underline">
-              Quên mật khẩu?
+            <Link
+              href="/forgot-password"
+              tabIndex={-1}
+              className="hover:underline text-primary text-[11px] font-bold"
+            >
+              QUÊN MẬT KHẨU?
             </Link>
           }
           required
         />
-        <div className="pt-4">
+        <div className="pt-2">
           <Button type="submit" fullWidth disabled={isLoading}>
             {isLoading
               ? "Đang xử lý..."

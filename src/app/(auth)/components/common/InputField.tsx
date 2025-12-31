@@ -9,29 +9,36 @@ interface InputFieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
 export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(
   ({ label, rightLabel, error, className = "", ...props }, ref) => {
     return (
-      <div className="mb-5">
+      <div className="mb-4">
         <div className="flex justify-between items-center mb-2">
-          <label className="text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+          <label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
             {label}
           </label>
-          {rightLabel && (
-            <div className="text-[11px] font-bold text-blue-600 hover:text-blue-700 cursor-pointer uppercase tracking-wider">
-              {rightLabel}
-            </div>
-          )}
+          {rightLabel}
         </div>
+
         <input
           ref={ref}
           className={`
-            w-full bg-gray-50 border border-gray-200 text-gray-900 text-sm rounded-xl
-            focus:ring-blue-500 focus:border-blue-500 block p-3.5
-            placeholder-gray-400 transition-colors
-            ${error ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}
+            w-full block
+            bg-[var(--input-bg-custom)] 
+            border-[0.8px] border-[var(--input-border-custom)]
+            text-foreground 
+            rounded-[30px]
+            text-[14px] leading-[20px] 
+            px-[12px] py-[4px]       
+            
+            placeholder:text-muted-foreground/50 
+            focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary 
+            transition-all duration-200
+            
+            ${error ? "border-destructive focus:border-destructive focus:ring-destructive/20" : ""}
             ${className}
           `}
           {...props}
         />
-        {error && <p className="mt-1 text-xs text-red-500">{error}</p>}
+
+        {error && <p className="mt-1 text-xs text-destructive font-medium">{error}</p>}
       </div>
     )
   }
