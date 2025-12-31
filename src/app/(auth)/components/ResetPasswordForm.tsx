@@ -1,4 +1,4 @@
-"use client"
+"Use Client"
 import { useMutation } from "@blitzjs/rpc"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"

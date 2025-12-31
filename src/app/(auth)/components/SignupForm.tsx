@@ -1,4 +1,4 @@
-"use client"
+"Use Client"
 import { useMutation } from "@blitzjs/rpc"
 import { useRouter } from "next/navigation"
 import signup from "src/app/(auth)/mutations/signup"

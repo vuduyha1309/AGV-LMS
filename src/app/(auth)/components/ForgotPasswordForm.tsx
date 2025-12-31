@@ -1,4 +1,4 @@
-"use client"
+"Use Client"
 import { useMutation } from "@blitzjs/rpc"
 import forgotPassword from "src/app/(auth)/mutations/forgotPassword"
 import { ForgotPassword } from "src/app/(auth)/validations"
