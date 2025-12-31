@@ -1,8 +1,8 @@
-"Use Client"
+"use client"
+import signup from "@/app/(auth)/data/mutations/signup.mutation"
+import { Signup } from "@/app/(auth)/data/schema"
 import { useMutation } from "@blitzjs/rpc"
 import { useRouter } from "next/navigation"
-import signup from "src/app/(auth)/mutations/signup"
-import { Signup } from "src/app/(auth)/validations"
 import { Form, FORM_ERROR } from "src/app/components/Form"
 import { LabeledTextField } from "src/app/components/LabeledTextField"
 
