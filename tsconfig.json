@@ -23,7 +23,8 @@
     "paths": {
       "@/*": ["./src/*"],
       "db": ["./db"],
-      "types": ["./src/types"]
+      "types": ["./src/types"],
+      "mailers/*": ["./src/mailers/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
