@@ -1,4 +1,4 @@
-"use client"
+"Use Client"
 
 import { useMutation } from "@blitzjs/rpc"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -9,11 +9,11 @@ import { toast } from "sonner"
 // Domain Imports
 
 // UI Imports
+import { FormHeader } from "@/app/(dashboard)/components/courses/courseFormHeader"
+import CourseFormTabsList from "@/app/(dashboard)/components/courses/courseFormTabsList"
 import { CategoryType, CourseLevel, CourseStatus } from "@prisma/client"
-import { FormHeader } from "src/app/(dashboard)/components/courseFormHeader"
-import CourseFormTabsList from "src/app/(dashboard)/components/courseFormTabsList"
+
 import createCourse from "src/app/(dashboard)/mutations/createCourse"
-import { CreateCourseInput, CreateCourseSchema } from "src/app/(dashboard)/validations"
 import {
   Card,
   CardContent,
@@ -39,8 +39,8 @@ import {
 } from "src/app/components/ui/select"
 import { Tabs, TabsContent } from "src/app/components/ui/tabs"
 import { Textarea } from "src/app/components/ui/textarea"
+import { CreateCourseInput, CreateCourseSchema } from "src/data/course/course.schema"
 import { CATEGORY_OPTIONS, LEVEL_OPTIONS, STATUS_OPTIONS } from "src/lib/constants"
-
 // eslint-disable-next-line max-lines-per-function
 export function CourseCreateForm() {
   const router = useRouter()

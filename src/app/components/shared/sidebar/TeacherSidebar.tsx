@@ -1,4 +1,4 @@
-"use client"
+"Use Client"
 
 import {
   Collapsible,
@@ -18,40 +18,13 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/app/components/ui/sidebar"
-import {
-  Bell,
-  BookOpen,
-  Calendar,
-  ChevronRight,
-  FileText,
-  LayoutDashboard,
-  Settings,
-  Users,
-} from "lucide-react"
+import { ChevronRight } from "lucide-react"
+import { Route } from "next"
+import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { SidebarLogo } from "src/app/components/shared/sidebar/SidebarLogo"
 import { UserFooter } from "src/app/components/shared/sidebar/UserFooter"
-
-const items = {
-  platform: [
-    { title: "Bảng điều khiển", url: "/dashboard", icon: LayoutDashboard },
-    {
-      title: "Khóa học",
-      icon: BookOpen,
-      items: [
-        { title: "Tất cả khóa học", url: "/teacher/courses" },
-        { title: "Tạo mới", url: "/teacher/courses/create" },
-      ],
-    },
-    { title: "Sinh viên", url: "/dashboard/students", icon: Users, badge: "Mới" },
-    { title: "Bài tập", url: "/dashboard/assignments", icon: FileText, badge: "12" },
-    { title: "Lịch trình", url: "/dashboard/schedule", icon: Calendar },
-  ],
-  system: [
-    { title: "Thông báo", url: "/dashboard/notifications", icon: Bell, badge: "3" },
-    { title: "Cài đặt", url: "/dashboard/settings", icon: Settings },
-  ],
-}
+import { SIDEBAR_ITEMS } from "src/lib/constants"
 
 export function TeacherSidebar() {
   const pathname = usePathname()
@@ -66,7 +39,7 @@ export function TeacherSidebar() {
           <SidebarGroupLabel>Nền tảng</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {items.platform.map((item) => {
+              {SIDEBAR_ITEMS.platform.map((item) => {
                 const isGroupActive = item.items?.some((sub) => sub.url === pathname)
                 return item.items ? (
                   <Collapsible
@@ -88,9 +61,9 @@ export function TeacherSidebar() {
                           {item.items.map((subItem) => (
                             <SidebarMenuSubItem key={subItem.title}>
                               <SidebarMenuSubButton asChild isActive={pathname === subItem.url}>
-                                <a href={subItem.url}>
+                                <Link href={subItem.url as Route}>
                                   <span>{subItem.title}</span>
-                                </a>
+                                </Link>
                               </SidebarMenuSubButton>
                             </SidebarMenuSubItem>
                           ))}
@@ -105,7 +78,7 @@ export function TeacherSidebar() {
                       tooltip={item.title}
                       isActive={pathname === item.url}
                     >
-                      <a href={item.url}>
+                      <Link href={item.url as Route}>
                         {item.icon && <item.icon />}
                         <span>{item.title}</span>
                         {item.badge && (
@@ -113,7 +86,7 @@ export function TeacherSidebar() {
                             {item.badge}
                           </span>
                         )}
-                      </a>
+                      </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )
@@ -127,16 +100,16 @@ export function TeacherSidebar() {
           <SidebarGroupLabel>Hệ thống</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {items.system.map((item) => (
+              {SIDEBAR_ITEMS.system.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild tooltip={item.title} isActive={pathname === item.url}>
-                    <a href={item.url}>
+                    <Link href={item.url as Route}>
                       <item.icon />
                       <span>{item.title}</span>
                       {item.badge && (
                         <span className="ml-auto text-xs text-muted-foreground">{item.badge}</span>
                       )}
-                    </a>
+                    </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}

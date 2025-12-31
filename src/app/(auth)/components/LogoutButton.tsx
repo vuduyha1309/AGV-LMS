@@ -1,4 +1,4 @@
-"use client"
+"Use Client"
 import logout from "@/app/(auth)/mutations/logout"
 import styles from "@/app/styles/Home.module.css"
 import { useMutation } from "@blitzjs/rpc"

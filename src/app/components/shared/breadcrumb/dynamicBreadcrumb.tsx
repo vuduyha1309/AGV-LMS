@@ -1,4 +1,4 @@
-"use client"
+"Use Client"
 
 import {
   Breadcrumb,
