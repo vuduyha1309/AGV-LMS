@@ -1,6 +1,6 @@
 import { Metadata } from "next"
 import { LoginForm } from "@/app/(auth)/components/LoginForm"
-import { AuthHeader } from "@/app/(auth)/components/common/AuthHeader"
+import { AuthHeader } from "@/app/components/layout/auth/AuthHeader"
 
 export const metadata: Metadata = {
   title: "Đăng nhập | AGV Academy",

@@ -1,6 +1,8 @@
 import React from "react"
 
-export type Role = "STUDENT" | "TEACHER"
+import { ROLE_STUDENT, ROLE_TEACHER } from "@/app/constants"
+
+type Role = typeof ROLE_STUDENT | typeof ROLE_TEACHER
 
 interface RoleSwitcherProps {
   currentRole: Role

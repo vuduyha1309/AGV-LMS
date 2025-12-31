@@ -7,12 +7,13 @@ import { useMutation } from "@blitzjs/rpc"
 import { UserRole } from "@prisma/client"
 
 import login from "@/app/(auth)/mutations/login"
-import { RoleSwitcher } from "@/app/(auth)/components/common/RoleSwitcher"
-import { InputField } from "@/app/(auth)/components/common/InputField"
-import { Button } from "@/app/(auth)/components/common/Button"
+import { RoleSwitcher } from "@/app/components/layout/auth/RoleSwitcher"
+import { InputField } from "@/app/components/layout/auth/InputField"
+import { Button } from "@/app/components/layout/auth/Button"
 
 type LoginRole = typeof UserRole.STUDENT | typeof UserRole.TEACHER
 
+// Interface này giúp tránh lỗi TypeScript khi router push string
 interface StringRouter {
   push: (href: string) => void
   replace?: (href: string) => void
