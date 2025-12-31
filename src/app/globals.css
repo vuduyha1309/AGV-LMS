@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --radius: 0.65rem;
+  --radius: 0.875rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.141 0.005 285.823);
   --card: oklch(1 0 0);
@@ -29,7 +29,7 @@
   --chart-5: oklch(0.424 0.199 265.638);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-primary: oklch(0.546 0.245 262.881);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
   --sidebar-primary-foreground: oklch(0.97 0.014 254.604);
   --sidebar-accent: oklch(0.967 0.001 286.375);
   --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
@@ -69,4 +69,23 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.439 0 0);
+}
+.sidebar-gradient {
+  background: radial-gradient(circle at top, #fff9, #0000 40vw), linear-gradient(#fbfbfb, #1f75cb),
+    radial-gradient(farthest-side at 50% 0, #1f75cb, #0000 50vw),
+    radial-gradient(farthest-side at 50% 0, #fff, #0000 70vw),
+    linear-gradient(-10deg, #ebebeb, #0000 70%), #fff;
+}
+
+@layer utilities {
+  /* Ẩn thanh cuộn cho Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Ẩn thanh cuộn cho IE, Edge and Firefox */
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
 }
