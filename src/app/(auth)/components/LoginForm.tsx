@@ -39,6 +39,8 @@ export const LoginForm = () => {
     try {
       await loginMutation({ email, password, role })
       const safeRouter = router as unknown as StringRouter
+
+      // Chuyển hướng dựa trên vai trò
       if (role === UserRole.TEACHER) {
         safeRouter.push("/dashboard/teacher")
       } else {
