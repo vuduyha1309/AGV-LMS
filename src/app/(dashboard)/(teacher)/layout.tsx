@@ -1,7 +1,7 @@
+import { DynamicBreadcrumb } from "@/app/components/shared/breadcrumb/dynamicBreadcrumb"
 import { TeacherSidebar } from "@/app/components/shared/sidebar/TeacherSidebar"
 import { Separator } from "@/app/components/ui/separator"
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/app/components/ui/sidebar"
-import { DynamicBreadcrumb } from "@/app/components/shared/breadcrumb/dynamicBreadcrumb"
 
 export default function TeacherLayout({ children }: { children: React.ReactNode }) {
   return (

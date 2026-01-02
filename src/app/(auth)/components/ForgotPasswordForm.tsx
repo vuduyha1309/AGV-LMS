@@ -1,9 +1,9 @@
 "use client"
 import forgotPassword from "@/app/(auth)/data/mutations/forgot-password.mutation"
 import { ForgotPassword } from "@/app/(auth)/data/schema"
+import { Form, FORM_ERROR } from "@/app/components/Form"
+import { LabeledTextField } from "@/app/components/LabeledTextField"
 import { useMutation } from "@blitzjs/rpc"
-import { Form, FORM_ERROR } from "src/app/components/Form"
-import { LabeledTextField } from "src/app/components/LabeledTextField"
 
 export function ForgotPasswordForm() {
   const [forgotPasswordMutation, { isSuccess }] = useMutation(forgotPassword)

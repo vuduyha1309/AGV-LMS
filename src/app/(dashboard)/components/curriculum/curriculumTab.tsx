@@ -1,54 +1,82 @@
-"Use Client"
+"use client"
 
-import { BookOpen, Plus } from "lucide-react"
-import { useState } from "react"
 import { ModuleItem } from "@/app/(dashboard)/components/curriculum/moduleItem"
+import { ModuleData } from "@/app/(dashboard)/data/schema/create-course.schema"
 import { Button } from "@/app/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/app/components/ui/card"
+import { LayoutGrid, Plus } from "lucide-react"
 
-export function CurriculumTab() {
-  const [hasModules, setHasModules] = useState(false)
+interface CurriculumTabProps {
+  modules: ModuleData[]
+  onAddModule: () => void
+  onDeleteModule: (id: string) => void
+}
 
+export function CurriculumTab({ modules, onAddModule, onDeleteModule }: CurriculumTabProps) {
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      {/* Header Actions */}
-      <div className="flex items-center justify-between px-1">
+    <Card className="ring-foreground/10 bg-card text-card-foreground gap-6 py-6 text-sm flex flex-col border-border shadow-xl shadow-primary/20 rounded-3xl overflow-hidden">
+      {/* Curriculum Header */}
+      <CardHeader className="gap-2 rounded-t-xl bg-muted/30 border-b p-8 flex-row items-center justify-between space-y-0">
         <div>
-          <h3 className="text-2xl font-black tracking-tight text-foreground">Cấu Trúc Nội Dung</h3>
-          <p className="text-sm text-muted-foreground font-medium mt-1">
-            Tổ chức chương trình học bằng cách kéo thả.
-          </p>
+          <CardTitle className="font-medium text-xl">Cấu Trúc Nội Dung</CardTitle>
+          <CardDescription className="text-muted-foreground font-medium">
+            Tổ chức chương trình học bằng cách thêm mô-đun và bài học.
+          </CardDescription>
         </div>
-        <Button
-          variant="outline"
-          onClick={() => setHasModules(true)}
-          className="h-11 rounded-xl px-6 border-dashed border-primary text-primary font-black text-[10px] uppercase tracking-widest gap-2 hover:bg-primary/5 bg-transparent"
-        >
-          <Plus className="w-4 h-4" /> Mô-đun Mới
-        </Button>
-      </div>
+        {modules.length > 0 && (
+          <Button
+            variant="outline"
+            type="button"
+            onClick={onAddModule}
+            className="h-10 rounded-xl px-5 border-dashed border-primary text-primary font-black text-[10px] uppercase tracking-widest gap-2 hover:text-foreground hover:bg-background"
+          >
+            <Plus className="w-4 h-4" /> Mô-đun Mới
+          </Button>
+        )}
+      </CardHeader>
 
       {/* Content Area */}
-      <div className="space-y-6">
-        {hasModules ? (
-          <div className="grid gap-6">
-            <ModuleItem />
-            {/* Logic map module list ở đây */}
+      <CardContent className="p-8 space-y-8">
+        {modules.length > 0 ? (
+          <div className="grid gap-8 animate-in fade-in zoom-in-95 duration-300">
+            {modules.map((module) => (
+              <ModuleItem
+                key={module.id}
+                module={module}
+                onDelete={() => onDeleteModule(module.id)}
+              />
+            ))}
           </div>
         ) : (
-          /* Empty State - Chuẩn design token */
-          <div className="p-20 text-center border-2 border-dashed border-border rounded-3xl bg-muted/20 flex flex-col items-center justify-center gap-4">
-            <div className="h-16 w-16 rounded-2xl bg-background border border-border flex items-center justify-center shadow-sm">
-              <BookOpen className="w-8 h-8 text-muted-foreground/50" />
-            </div>
-            <div className="space-y-1">
-              <h4 className="font-bold text-foreground text-lg">Chưa có mô-đun nào</h4>
-              <p className="text-muted-foreground text-sm font-medium">
-                Bắt đầu xây dựng khóa học bằng cách nhấn Mo-đun Mới
+          /* Empty State  */
+          <div className="text-center py-12 border-2 border-dashed rounded-2xl border-border bg-popover">
+            {/* Icon Grid */}
+            <div className="space-y-4">
+              <div className="h-16 w-16 bg-sidebar-border rounded-full flex items-center justify-center mx-auto">
+                <LayoutGrid className="w-8 h-8 text-primary" />
+              </div>
+
+              {/* Text Content */}
+              <h3 className="font-bold text-xl text-foreground">
+                Bắt Đầu Xây Dựng Chương Trình Học
+              </h3>
+              <p className="text-muted-foreground text-sm max-w-md mx-auto">
+                Sau khi tạo khóa học, bạn sẽ có thể thêm mô-đun và bài học để cấu trúc nội dung của
+                mình.
               </p>
+
+              <Button
+                type="button"
+                variant="default"
+                className="rounded-full text-[13px]"
+                onClick={onAddModule}
+              >
+                Hoàn Thành Thông Tin Cơ Bản Trước
+              </Button>
             </div>
           </div>
         )}
-      </div>
-    </div>
+      </CardContent>
+    </Card>
   )
 }

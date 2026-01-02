@@ -1,15 +1,15 @@
+import logout from "@/app/(auth)/data/mutations/logout.mutation"
+import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar"
 import {
   SidebarFooter,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/app/components/ui/sidebar"
+import { useCurrentUser } from "@/app/users/hooks/useCurrentUser"
 import { useMutation } from "@blitzjs/rpc"
 import { ChevronsUpDown, LogOut } from "lucide-react"
 import { useRouter } from "next/navigation"
-import logout from "@/app/(auth)/data/mutations/logout.mutation"
-import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar"
-import { useCurrentUser } from "@/app/users/hooks/useCurrentUser"
 
 export function UserFooter() {
   const router = useRouter()
@@ -29,13 +29,16 @@ export function UserFooter() {
         .toUpperCase()
         .slice(0, 2)
     : "U"
+
   return (
     <SidebarFooter>
       <SidebarMenu>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <LogOut />
-            <div onClick={handleLogout}>Đăng xuất</div>
+            <div onClick={handleLogout} className="cursor-pointer">
+              Đăng xuất
+            </div>
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>

@@ -1,9 +1,9 @@
-import "@/app/globals.css"
-import Link from "next/link"
 import { LogoutButton } from "@/app/(auth)/components/LogoutButton"
 import { invoke } from "@/app/blitz-server"
+import "@/app/globals.css"
 import styles from "@/app/styles/Home.module.css"
 import getCurrentUser from "@/app/users/queries/getCurrentUser"
+import Link from "next/link"
 
 export default async function Home() {
   const currentUser = await invoke(getCurrentUser, null)

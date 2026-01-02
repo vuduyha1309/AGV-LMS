@@ -1,8 +1,8 @@
 import { SecurePassword } from "@blitzjs/auth/secure-password"
 import { resolver } from "@blitzjs/rpc"
+import { UserRole } from "@prisma/client"
 import db from "db"
 import { z } from "zod"
-import { UserRole } from "@prisma/client"
 
 const Login = z.object({
   email: z.string().email(),

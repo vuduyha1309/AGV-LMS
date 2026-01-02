@@ -1,5 +1,7 @@
 "use client"
 
+import { SidebarLogo } from "@/app/components/shared/sidebar/SidebarLogo"
+import { UserFooter } from "@/app/components/shared/sidebar/UserFooter"
 import {
   Collapsible,
   CollapsibleContent,
@@ -18,13 +20,11 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/app/components/ui/sidebar"
+import { SIDEBAR_ITEMS } from "@/lib/constants"
 import { ChevronRight } from "lucide-react"
 import { Route } from "next"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { SidebarLogo } from "@/app/components/shared/sidebar/SidebarLogo"
-import { UserFooter } from "@/app/components/shared/sidebar/UserFooter"
-import { SIDEBAR_ITEMS } from "@/lib/constants"
 
 export function TeacherSidebar() {
   const pathname = usePathname()
