@@ -24,7 +24,8 @@
       "@/*": ["./src/*"],
       "db": ["./db"],
       "types": ["./src/types"],
-      "mailers/*": ["./src/mailers/*"]
+      "mailers/*": ["./mailers/*"],
+      "integrations/*": ["./integrations/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

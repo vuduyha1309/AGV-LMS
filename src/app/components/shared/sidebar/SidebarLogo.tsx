@@ -4,7 +4,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-} from "src/app/components/ui/sidebar"
+} from "@/app/components/ui/sidebar"
 
 export function SidebarLogo() {
   return (

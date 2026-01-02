@@ -2,8 +2,8 @@
 
 import { BookOpen, Plus } from "lucide-react"
 import { useState } from "react"
-import { ModuleItem } from "src/app/(dashboard)/components/curriculum/moduleItem"
-import { Button } from "src/app/components/ui/button"
+import { ModuleItem } from "@/app/(dashboard)/components/curriculum/moduleItem"
+import { Button } from "@/app/components/ui/button"
 
 export function CurriculumTab() {
   const [hasModules, setHasModules] = useState(false)

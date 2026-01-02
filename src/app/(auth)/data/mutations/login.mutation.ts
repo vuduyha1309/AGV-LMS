@@ -10,7 +10,7 @@ const Login = z.object({
   role: z.nativeEnum(UserRole),
 })
 
-export default resolver.pipe(resolver.zod(Login), async ({ email, password, role }, ctx) => {
+export const authenticateUser = async (email: string, password: string) => {
   const user = await db.user.findFirst({
     where: { email: email.toLowerCase().trim() },
   })
@@ -23,23 +23,28 @@ export default resolver.pipe(resolver.zod(Login), async ({ email, password, role
   const passwordResult = await SecurePassword.verify(user.hashedPassword, password)
 
   if (passwordResult === SecurePassword.VALID) {
-    if (user.role !== UserRole.ADMIN && user.role !== role) {
-      throw new Error(
-        `Tài khoản này có vai trò là ${user.role}, vui lòng chọn đúng thẻ ${
-          user.role === "TEACHER" ? "Giảng viên" : "Sinh viên"
-        } để đăng nhập.`
-      )
-    }
-
-    await ctx.session.$create({
-      userId: user.id,
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      role: user.role as any,
-    })
-
     return user
   }
 
   await new Promise((resolve) => setTimeout(resolve, 750))
   throw new Error("Email hoặc mật khẩu không chính xác")
+}
+
+export default resolver.pipe(resolver.zod(Login), async ({ email, password, role }, ctx) => {
+  const user = await authenticateUser(email, password)
+
+  if (user.role !== UserRole.ADMIN && user.role !== role) {
+    throw new Error(
+      `Tài khoản này có vai trò là ${user.role}, vui lòng chọn đúng thẻ ${
+        user.role === "TEACHER" ? "Giảng viên" : "Sinh viên"
+      } để đăng nhập.`
+    )
+  }
+  await ctx.session.$create({
+    userId: user.id,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    role: user.role as any,
+  })
+
+  return user
 })

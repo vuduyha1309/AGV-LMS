@@ -7,9 +7,9 @@ import {
 import { useMutation } from "@blitzjs/rpc"
 import { ChevronsUpDown, LogOut } from "lucide-react"
 import { useRouter } from "next/navigation"
-import logout from "src/app/(auth)/mutations/logout"
-import { Avatar, AvatarFallback, AvatarImage } from "src/app/components/ui/avatar"
-import { useCurrentUser } from "src/app/users/hooks/useCurrentUser"
+import logout from "@/app/(auth)/data/mutations/logout.mutation"
+import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar"
+import { useCurrentUser } from "@/app/users/hooks/useCurrentUser"
 
 export function UserFooter() {
   const router = useRouter()
