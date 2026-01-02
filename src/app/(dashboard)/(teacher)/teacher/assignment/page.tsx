@@ -1,34 +1,23 @@
 "use client"
 
 import { useSession } from "@blitzjs/auth"
-import { useQuery } from "@blitzjs/rpc"
 import { useState } from "react"
 
 import { AssignmentTable } from "@/app/(dashboard)/components/assignment/AssignmentTable"
 import { SearchFilterBar } from "@/app/(dashboard)/components/assignment/SearchFilterBar"
 import { TabsBar } from "@/app/(dashboard)/components/assignment/TabsBar"
-import getTeacherAssignments from "@/app/(dashboard)/queries/assigment/assignment.query"
 import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
+import { useAssignment } from "@/app/hooks/useAssignment"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
-import { AssignmentType } from "@/lib/types/assignment"
+import { AssignmentStatusType } from "@/types"
 
 export default function TeacherAssignmentPage() {
   const session = useSession()
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [activeTab, setActiveTab] = useState<AssignmentType | "all">("all")
-  const [searchQuery, setSearchQuery] = useState("")
 
-  const [stats, { isLoading: loading }] = useQuery(
-    getTeacherAssignments,
-    { teacherId: session.userId || "", status: activeTab },
-    { enabled: !!session.userId }
-  )
-
-  const filteredAssignments = (stats?.assignments || []).filter(
-    (assignment) =>
-      assignment.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      assignment.courseName.toLowerCase().includes(searchQuery.toLowerCase())
-  )
+  const { setActiveTab, setSearchQuery, filteredAssignments, loading, tabs } = useAssignment({
+    teacherId: session.userId || "",
+  })
 
   const handleSubmit = async () => {
     setIsSubmitting(true)
@@ -38,12 +27,6 @@ export default function TeacherAssignmentPage() {
       setIsSubmitting(false)
     }
   }
-
-  const tabs = [
-    { id: "all", label: `Tất cả (${stats?.all || 0})` },
-    { id: "PENDING", label: `Đang chờ (${stats?.pending || 0})` },
-    { id: "UNDER_REVIEW", label: `Cần xem xét (${stats?.underReview || 0})` },
-  ]
 
   return (
     <div className="space-y-6">
@@ -69,7 +52,7 @@ export default function TeacherAssignmentPage() {
         <TabsBar
           tabs={tabs}
           defaultTab="all"
-          onTabChange={(tabId) => setActiveTab(tabId as AssignmentType | "all")}
+          onTabChange={(tabId) => setActiveTab(tabId as AssignmentStatusType | "all")}
         >
           <AssignmentTable assignments={filteredAssignments} loading={loading} />
         </TabsBar>

@@ -1,7 +1,6 @@
 "use server"
 
-import { AssignmentType } from "@/lib/types/assignment"
-import { Assignment, Course } from "@prisma/client"
+import { AssignmentStatusType } from "@/types"
 import db from "db"
 
 interface TeacherAssignmentResult {
@@ -10,7 +9,7 @@ interface TeacherAssignmentResult {
   courseName: string
   deadline: Date | null
   courseId: string
-  assignmentType: AssignmentType
+  assignmentStatus: AssignmentStatusType
 }
 
 interface AssignmentStats {
@@ -22,7 +21,7 @@ interface AssignmentStats {
 
 interface GetTeacherAssignmentsParams {
   teacherId: string
-  status?: AssignmentType | "all"
+  status?: AssignmentStatusType | "all"
 }
 
 export default async function getTeacherAssignments(
@@ -31,7 +30,7 @@ export default async function getTeacherAssignments(
   try {
     const { teacherId, status } = params
 
-    const allAssignments = (await db.assignment.findMany({
+    const allAssignments = await db.assignment.findMany({
       where: {
         course: {
           teacherId,
@@ -43,17 +42,17 @@ export default async function getTeacherAssignments(
       orderBy: {
         deadline: "desc",
       },
-    })) as unknown as (Assignment & { course: Course } & { assignmentType: AssignmentType })[]
+    })
 
     const stats = {
       all: allAssignments.length,
-      pending: allAssignments.filter((a) => a.assignmentType === "PENDING").length,
-      underReview: allAssignments.filter((a) => a.assignmentType === "UNDER_REVIEW").length,
+      pending: allAssignments.filter((a) => a.assignmentStatus === "PENDING").length,
+      underReview: allAssignments.filter((a) => a.assignmentStatus === "UNDER_REVIEW").length,
     }
 
     let filteredAssignments = allAssignments
     if (status && status !== "all") {
-      filteredAssignments = allAssignments.filter((a) => a.assignmentType === status)
+      filteredAssignments = allAssignments.filter((a) => a.assignmentStatus === status)
     }
 
     const assignmentResults = filteredAssignments.map((assignment) => ({
@@ -62,7 +61,7 @@ export default async function getTeacherAssignments(
       courseName: assignment.course.title,
       deadline: assignment.deadline,
       courseId: assignment.course.id,
-      assignmentType: assignment.assignmentType,
+      assignmentStatus: assignment.assignmentStatus,
     }))
 
     return {

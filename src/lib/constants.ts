@@ -9,8 +9,6 @@ import {
   HelpCircle,
   LayoutDashboard,
   LucideIcon,
-  PenTool,
-  PlayCircle,
   Plus,
   Search,
   Settings,

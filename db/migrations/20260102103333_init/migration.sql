@@ -20,7 +20,10 @@ CREATE TYPE "Timezone" AS ENUM ('ASIA_HO_CHI_MINH', 'ASIA_SINGAPORE', 'EUROPE_LO
 CREATE TYPE "LessonType" AS ENUM ('VIDEO', 'TEXT', 'QUIZ', 'ASSIGNMENT');
 
 -- CreateEnum
-CREATE TYPE "AssignmentType" AS ENUM ('PENDING', 'UNDER_REVIEW');
+CREATE TYPE "AssignmentType" AS ENUM ('ESSAY', 'MULTIPLE_CHOICE');
+
+-- CreateEnum
+CREATE TYPE "AssignmentStatus" AS ENUM ('PENDING', 'UNDER_REVIEW');
 
 -- CreateEnum
 CREATE TYPE "SubmissionStatus" AS ENUM ('PENDING', 'SUBMITTED', 'GRADED', 'LATE');
@@ -187,7 +190,8 @@ CREATE TABLE "assignments" (
     "courseId" TEXT NOT NULL,
     "deadline" TIMESTAMP(3),
     "maxScore" DOUBLE PRECISION NOT NULL DEFAULT 100,
-    "assignmentType" "AssignmentType" NOT NULL DEFAULT 'PENDING',
+    "assignmentStatus" "AssignmentStatus" NOT NULL DEFAULT 'PENDING',
+    "assignmentType" "AssignmentType" NOT NULL,
     "rubric" JSONB,
 
     CONSTRAINT "assignments_pkey" PRIMARY KEY ("id")
