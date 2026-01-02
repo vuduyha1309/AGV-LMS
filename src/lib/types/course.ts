@@ -1,8 +1,15 @@
+export enum LessonType {
+  VIDEO = "VIDEO",
+  TEXT = "TEXT",
+  QUIZ = "QUIZ",
+  ASSIGNMENT = "ASSIGNMENT",
+}
+
 export type Lesson = {
   id: string
   title: string
   description?: string
-  type: "VIDEO" | "TEXT" | "QUIZ" | "ASSIGNMENT"
+  type: LessonType
   position: number
   duration?: number
   content?: string
