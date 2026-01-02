@@ -1,6 +1,4 @@
-// src/app/(dashboard)/(teacher)/teacher/courses/create/page.tsx
-
-import { CourseCreateForm } from "@/app/(dashboard)/components/courses/courseCreateForm"
+import { CourseCreateForm } from "@/app/(dashboard)/components/courses/CourseCreateForm"
 
 export default function CreateCoursePage() {
   return <CourseCreateForm />

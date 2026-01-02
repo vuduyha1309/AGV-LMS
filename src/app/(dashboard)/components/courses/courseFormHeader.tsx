@@ -1,6 +1,6 @@
+import { Button } from "@/app/components/ui/button"
 import { ChevronLeft, Eye, Save } from "lucide-react"
 import { useRouter } from "next/navigation"
-import { Button } from "src/app/components/ui/button"
 
 interface FormHeaderProps {
   isSubmitting: boolean
@@ -21,14 +21,18 @@ export function FormHeader({ isSubmitting, onSubmit }: FormHeaderProps) {
           <ChevronLeft className="h-5 w-5" />
         </Button>
         <div>
-          <h1 className="text-3xl font-black tracking-tight">Tạo Khóa Học Mới</h1>
+          <h2 className="text-3xl font-black text-foreground tracking-tight">Tạo Khóa Học Mới</h2>
           <p className="text-sm text-muted-foreground font-medium">
             Thiết kế hành trình giáo dục của bạn từ đầu
           </p>
         </div>
       </div>
       <div className="flex items-center gap-2">
-        <Button variant="outline" className="gap-1 px-4 h-10 rounded-3xl font-bold" type="button">
+        <Button
+          variant="outline"
+          className="gap-1 px-4 h-10 rounded-3xl font-bold hover:bg-background hover:text-foreground"
+          type="button"
+        >
           <Eye className="h-4 w-4 mr-2" /> Xem trước
         </Button>
         <Button

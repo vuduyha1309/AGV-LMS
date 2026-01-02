@@ -113,7 +113,7 @@ export async function sendEmail(options: {
 /**
  * Render email template using Pug
  */
-export function renderEmailTemplate(templateName: string, data: Record<string, any>): string {
+export function renderEmailTemplate(templateName: string, data: Record<string, unknown>): string {
   try {
     const templatePath = path.join(process.cwd(), "mailers", "templates", `${templateName}.pug`)
     const html = pug.renderFile(templatePath, data)
