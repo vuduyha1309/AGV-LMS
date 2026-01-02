@@ -8,15 +8,15 @@ import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 
 // UI Imports
-import { BasicInfoTab } from "src/app/(dashboard)/components/courses/BasicInfoTab"
-import { FormHeader } from "src/app/(dashboard)/components/courses/CourseFormHeader"
-import CourseFormTabsList from "src/app/(dashboard)/components/courses/CourseFormTabsList"
-import { CurriculumTab } from "src/app/(dashboard)/components/curriculum/CurriculumTab"
-import { CreateCourseInput, CreateCourseSchema } from "src/app/(dashboard)/data/schema"
-import createCourse from "src/app/(dashboard)/mutations/createCourse"
-import { Form } from "src/app/components/ui/form"
-import { Tabs, TabsContent } from "src/app/components/ui/tabs"
-import { useCurriculum } from "src/app/hooks/useCurriculum"
+import { BasicInfoTab } from "@/app/(dashboard)/components/courses/BasicInfoTab"
+import { FormHeader } from "@/app/(dashboard)/components/courses/CourseFormHeader"
+import CourseFormTabsList from "@/app/(dashboard)/components/courses/CourseFormTabsList"
+import { CurriculumTab } from "@/app/(dashboard)/components/curriculum/CurriculumTab"
+import { CreateCourseInput, CreateCourseSchema } from "@/app/(dashboard)/data/schema"
+import createCourse from "@/app/(dashboard)/mutations/createCourse"
+import { Form } from "@/app/components/ui/form"
+import { Tabs, TabsContent } from "@/app/components/ui/tabs"
+import { useCurriculum } from "@/app/hooks/useCurriculum"
 
 export function CourseCreateForm() {
   const router = useRouter()

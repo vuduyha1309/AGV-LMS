@@ -1,8 +1,8 @@
 "use client"
 
+import { LESSON_TYPE_OPTIONS } from "@/lib/constants"
 import { cn } from "@/lib/utils"
 import { LessonType } from "@prisma/client"
-import { LESSON_TYPE_OPTIONS } from "src/lib/constants"
 
 interface LessonTypeSelectorProps {
   value: LessonType

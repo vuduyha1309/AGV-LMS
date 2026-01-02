@@ -1,8 +1,8 @@
 "use client"
 
+import { TabsList, TabsTrigger } from "@/app/components/ui/tabs"
 import { cn } from "@/lib/utils"
 import { LayoutGrid, LucideIcon, PanelsTopLeft, Settings } from "lucide-react"
-import { TabsList, TabsTrigger } from "src/app/components/ui/tabs"
 
 interface TabItemProps {
   value: string

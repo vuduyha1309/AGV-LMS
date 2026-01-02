@@ -1,5 +1,5 @@
+import { ModuleData } from "@/app/(dashboard)/data/schema/create-course.schema"
 import { useCallback, useState } from "react"
-import { ModuleData } from "src/app/(dashboard)/data/schema/create-course.schema"
 
 export function useCurriculum() {
   const [modules, setModules] = useState<ModuleData[]>([])

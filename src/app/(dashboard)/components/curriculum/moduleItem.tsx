@@ -1,19 +1,19 @@
 "use client"
 
-import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react"
-import { useState } from "react"
-import { LessonForm } from "src/app/(dashboard)/components/curriculum/LessonForm"
-import { LessonItem } from "src/app/(dashboard)/components/curriculum/LessonItem"
-import { ModuleData } from "src/app/(dashboard)/data/schema/create-course.schema"
-import { Button } from "src/app/components/ui/button"
+import { LessonForm } from "@/app/(dashboard)/components/curriculum/LessonForm"
+import { LessonItem } from "@/app/(dashboard)/components/curriculum/LessonItem"
+import { ModuleData } from "@/app/(dashboard)/data/schema/create-course.schema"
+import { Button } from "@/app/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "src/app/components/ui/dropdown-menu"
-import { Input } from "src/app/components/ui/input"
-import { LESSON_TYPE_OPTIONS } from "src/lib/constants"
+} from "@/app/components/ui/dropdown-menu"
+import { Input } from "@/app/components/ui/input"
+import { LESSON_TYPE_OPTIONS } from "@/lib/constants"
+import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react"
+import { useState } from "react"
 
 interface ModuleItemProps {
   module: ModuleData

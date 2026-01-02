@@ -1,10 +1,10 @@
-import { BookOpen } from "lucide-react"
 import {
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-} from "src/app/components/ui/sidebar"
+} from "@/app/components/ui/sidebar"
+import { BookOpen } from "lucide-react"
 
 export function SidebarLogo() {
   return (

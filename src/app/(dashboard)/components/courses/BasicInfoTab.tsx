@@ -1,33 +1,21 @@
 "use client"
 
-import { UseFormReturn } from "react-hook-form"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "src/app/components/ui/card"
-import {
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "src/app/components/ui/form"
-import { Input } from "src/app/components/ui/input"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/app/components/ui/card"
+import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/app/components/ui/form"
+import { Input } from "@/app/components/ui/input"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "src/app/components/ui/select"
-import { Textarea } from "src/app/components/ui/textarea"
+} from "@/app/components/ui/select"
+import { Textarea } from "@/app/components/ui/textarea"
+import { UseFormReturn } from "react-hook-form"
 
 // Import Type & Constants
-import { CreateCourseInput } from "src/app/(dashboard)/data/schema"
-import { CATEGORY_OPTIONS, LEVEL_OPTIONS, STATUS_OPTIONS } from "src/lib/constants"
+import { CreateCourseInput } from "@/app/(dashboard)/data/schema"
+import { CATEGORY_OPTIONS, LEVEL_OPTIONS, STATUS_OPTIONS } from "@/lib/constants"
 
 interface BasicInfoTabProps {
   form: UseFormReturn<CreateCourseInput>

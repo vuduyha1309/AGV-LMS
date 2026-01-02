@@ -1,6 +1,6 @@
+import { CreateCourseSchema } from "@/app/(dashboard)/data/schema"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
-import { CreateCourseSchema } from "src/app/(dashboard)/data/schema"
 
 export default resolver.pipe(
   resolver.zod(CreateCourseSchema),

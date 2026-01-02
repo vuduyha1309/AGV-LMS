@@ -1,16 +1,10 @@
 "use client"
 
+import { ModuleItem } from "@/app/(dashboard)/components/curriculum/ModuleItem"
+import { ModuleData } from "@/app/(dashboard)/data/schema/create-course.schema"
+import { Button } from "@/app/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/app/components/ui/card"
 import { LayoutGrid, Plus } from "lucide-react"
-import { ModuleItem } from "src/app/(dashboard)/components/curriculum/ModuleItem"
-import { ModuleData } from "src/app/(dashboard)/data/schema/create-course.schema"
-import { Button } from "src/app/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "src/app/components/ui/card"
 interface CurriculumTabProps {
   modules: ModuleData[]
   onAddModule: () => void
