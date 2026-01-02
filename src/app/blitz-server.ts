@@ -3,7 +3,7 @@ import { setupBlitzServer } from "@blitzjs/next"
 import { RpcServerPlugin } from "@blitzjs/rpc"
 import { BlitzLogger } from "blitz"
 import db from "db"
-import { authConfig } from "src/app/blitz-auth-config"
+import { authConfig } from "@/app/blitz-auth-config"
 
 const { api, getBlitzContext, useAuthenticatedBlitzContext, invoke, withBlitzAuth } =
   setupBlitzServer({

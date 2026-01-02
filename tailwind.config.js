@@ -16,7 +16,18 @@ module.exports = {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ["var(--font-nunito)", "sans-serif"],
+      },
+      backgroundImage: {
+        "auth-pattern": "var(--auth-bg)",
+      },
+
       colors: {
+        "header-title": "var(--header-title)",
+        "header-subtitle": "var(--header-subtitle)",
+        "auth-text": "var(--auth-foreground)",
+
         border: "var(--border)",
         input: "var(--input)",
         ring: "var(--ring)",
@@ -61,6 +72,7 @@ module.exports = {
           ring: "var(--sidebar-ring)",
         },
       },
+
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
@@ -87,6 +99,9 @@ module.exports = {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+      },
+      backgroundImage: {
+        "auth-pattern": "var(--auth-bg)",
       },
     },
   },
