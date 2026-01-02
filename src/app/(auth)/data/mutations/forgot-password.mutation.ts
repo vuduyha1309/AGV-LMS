@@ -2,13 +2,11 @@ import { generateToken, hash256 } from "@blitzjs/auth"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
 import { forgotPasswordMailer } from "mailers/forgotPasswordMailer"
-import { ForgotPassword } from "src/app/(auth)/validations"
+import { ForgotPassword } from "../schema"
 
 const RESET_PASSWORD_TOKEN_EXPIRATION_IN_HOURS = 4
 
 export default resolver.pipe(resolver.zod(ForgotPassword), async ({ email }) => {
-  console.log(`🔍 Processing forgot password for email: ${email}`)
-
   // 1. Get the user
   const user = await db.user.findFirst({ where: { email: email.toLowerCase() } })
   console.log(`👤 User found:`, user ? `Yes - ${user.email}` : "No")

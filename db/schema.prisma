@@ -68,11 +68,16 @@ enum SubmissionStatus {
   LATE
 }
 
-enum EventType {
+enum ClassType {
   LECTURE
   PRACTICE
-  EXAM_MIDTERM
-  EXAM_FINAL
+  TUTORIAL
+}
+
+enum ExamType {
+  QUIZ
+  MIDTERM
+  FINAL
   DEFENSE
 }
 
@@ -81,6 +86,27 @@ enum AttendanceStatus {
   ABSENT
   LATE
   EXCUSED
+}
+
+enum LogAction {
+  CREATE
+  UPDATE
+  DELETE
+  LOGIN
+  LOGOUT
+  SUBMIT
+  GRADE
+  EXPORT
+  VIEW_SENSITIVE
+}
+
+enum EntityType {
+  USER
+  COURSE
+  LESSON
+  EXAM
+  SUBMISSION
+  SYSTEM
 }
 
 // --- GROUP 1: USER & AUTH ---
@@ -111,9 +137,11 @@ model User {
   tokens   Token[]
   sessions Session[]
 
-  createdAt    DateTime       @default(now())
-  updatedAt    DateTime       @updatedAt
-  UserProgress UserProgress[]
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  UserProgress      UserProgress[]
+  ClassSession      ClassSession[]
+  SystemActivityLog SystemActivityLog[]
 
   @@map("users")
 }
@@ -169,11 +197,12 @@ model Course {
   teacherId String
   teacher   User   @relation("CourseTeacher", fields: [teacherId], references: [id])
 
-  modules     Module[]
-  attachments Attachment[]
-  enrollments Enrollment[]
-  assignments Assignment[]
-  schedules   ScheduleEvent[]
+  modules       Module[]
+  attachments   Attachment[]
+  enrollments   Enrollment[]
+  assignments   Assignment[]
+  classSessions ClassSession[]
+  examSessions  ExamSession[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -352,7 +381,34 @@ model RubricItemGrade {
 
 // --- GROUP 5: SCHEDULE & SYSTEM ---
 
-model ScheduleEvent {
+model ClassSession {
+  id          String  @id @default(uuid())
+  title       String
+  description String? @db.Text
+
+  courseId String
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  startTime DateTime
+  endTime   DateTime
+  location  String?
+
+  type ClassType @default(LECTURE)
+
+  instructorId String?
+  instructor   User?   @relation(fields: [instructorId], references: [id])
+
+  attendances Attendance[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([courseId])
+  @@index([startTime])
+  @@map("class_sessions")
+}
+
+model ExamSession {
   id    String @id @default(uuid())
   title String
 
@@ -363,28 +419,40 @@ model ScheduleEvent {
   endTime   DateTime
   location  String?
 
-  type EventType @default(LECTURE)
+  type ExamType @default(MIDTERM)
 
-  instructorName String?
+  proctorInfo String? @db.Text
+  maxScore    Float?  @default(10)
+  rules       String? @db.Text
 
   attendances Attendance[]
 
-  @@index([startTime])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
   @@index([courseId])
-  @@map("schedule_events")
+  @@index([startTime])
+  @@map("exam_sessions")
 }
 
 model Attendance {
-  id      String        @id @default(uuid())
-  eventId String
-  userId  String
-  event   ScheduleEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  user    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id     String @id @default(uuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  classSessionId String?
+  classSession   ClassSession? @relation(fields: [classSessionId], references: [id], onDelete: Cascade)
+
+  examSessionId String?
+  examSession   ExamSession? @relation(fields: [examSessionId], references: [id], onDelete: Cascade)
 
   status AttendanceStatus @default(ABSENT)
   note   String?
 
-  @@unique([eventId, userId])
+  checkInTime DateTime? @default(now())
+
+  @@unique([userId, classSessionId])
+  @@unique([userId, examSessionId])
   @@map("attendances")
 }
 
@@ -442,4 +510,25 @@ model CommentLike {
   @@unique([userId, commentId])
   @@index([commentId])
   @@map("comment_likes")
+}
+
+model SystemActivityLog {
+  id String @id @default(uuid())
+
+  actorId String?
+  actor   User?   @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  action LogAction
+
+  entityType EntityType
+  entityId   String?
+
+  metadata Json?
+
+  createdAt DateTime @default(now())
+
+  @@index([actorId])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+  @@map("system_activity_logs")
 }

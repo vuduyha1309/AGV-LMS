@@ -1,5 +1,6 @@
 "use client"
-import logout from "@/app/(auth)/mutations/logout"
+
+import logout from "@/app/(auth)/data/mutations/logout.mutation"
 import styles from "@/app/styles/Home.module.css"
 import { useMutation } from "@blitzjs/rpc"
 import { useRouter } from "next/navigation"

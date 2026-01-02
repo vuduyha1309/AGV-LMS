@@ -1,9 +1,9 @@
 "use client"
+import resetPassword from "@/app/(auth)/data/mutations/reset-password.mutation"
+import { ResetPassword } from "@/app/(auth)/data/schema"
 import { useMutation } from "@blitzjs/rpc"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
-import resetPassword from "src/app/(auth)/mutations/resetPassword"
-import { ResetPassword } from "src/app/(auth)/validations"
 import { Form, FORM_ERROR } from "src/app/components/Form"
 import { LabeledTextField } from "src/app/components/LabeledTextField"
 
