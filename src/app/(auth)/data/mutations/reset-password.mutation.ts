@@ -2,7 +2,7 @@ import { hash256 } from "@blitzjs/auth"
 import { SecurePassword } from "@blitzjs/auth/secure-password"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
-import { ResetPassword } from "../schema"
+import { ResetPassword } from "src/app/(auth)/data/schema"
 
 export class ResetPasswordError extends Error {
   name = "ResetPasswordError"

@@ -2,8 +2,8 @@ import { SecurePassword } from "@blitzjs/auth/secure-password"
 import { resolver } from "@blitzjs/rpc"
 import { NotFoundError } from "blitz"
 import db from "db"
-import { ChangePassword } from "../schema/validations"
-import { authenticateUser } from "./login.mutation"
+import { authenticateUser } from "src/app/(auth)/data/mutations/login.mutation"
+import { ChangePassword } from "src/app/(auth)/data/schema/validations"
 
 export default resolver.pipe(
   resolver.zod(ChangePassword),

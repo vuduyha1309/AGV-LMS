@@ -1,4 +1,4 @@
-"Use Client"
+"use client"
 
 import {
   Breadcrumb,
@@ -28,7 +28,6 @@ const ROUTE_NAME_MAP: Record<string, string> = {
 export function DynamicBreadcrumb() {
   const pathname = usePathname()
 
-  // Tách URL thành mảng, bỏ phần tử rỗng
   const paths = pathname.split("/").filter((path) => path)
 
   return (

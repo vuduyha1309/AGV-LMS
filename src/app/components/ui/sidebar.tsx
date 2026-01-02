@@ -1,4 +1,4 @@
-"Use Client"
+"use client"
 
 import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
@@ -22,7 +22,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/app/components/ui/tooltip"
-import { useIsMobile } from "@/app/hooks/use-mobile"
+import { useIsMobile } from "@/app/hooks/useMobile"
 import { cn } from "src/lib/utils"
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state"

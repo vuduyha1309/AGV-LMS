@@ -1,4 +1,4 @@
-"Use Client"
+"use client"
 
 import {
   Collapsible,

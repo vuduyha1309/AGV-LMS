@@ -7,7 +7,7 @@ import {
 import { useMutation } from "@blitzjs/rpc"
 import { ChevronsUpDown, LogOut } from "lucide-react"
 import { useRouter } from "next/navigation"
-import logout from "src/app/(auth)/mutations/logout"
+import logout from "src/app/(auth)/data/mutations/logout.mutation"
 import { Avatar, AvatarFallback, AvatarImage } from "src/app/components/ui/avatar"
 import { useCurrentUser } from "src/app/users/hooks/useCurrentUser"
 
