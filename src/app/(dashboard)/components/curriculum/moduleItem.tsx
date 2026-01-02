@@ -1,5 +1,14 @@
-"Use Client"
+"use client"
 
+import { LessonForm } from "@/app/(dashboard)/components/curriculum/lessonForm"
+import { Button } from "@/app/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/app/components/ui/dropdown-menu"
+import { Input } from "@/app/components/ui/input"
 import {
   ArrowDown,
   ArrowUp,
@@ -11,15 +20,6 @@ import {
   Video,
 } from "lucide-react"
 import { useState } from "react"
-import { LessonForm } from "src/app/(dashboard)/components/curriculum/lessonForm"
-import { Button } from "src/app/components/ui/button"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "src/app/components/ui/dropdown-menu"
-import { Input } from "src/app/components/ui/input"
 
 export function ModuleItem() {
   const [isAddingLesson, setIsAddingLesson] = useState(false)

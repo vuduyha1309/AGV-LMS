@@ -1,4 +1,4 @@
-"Use Client"
+"use client"
 
 import { useMutation } from "@blitzjs/rpc"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -13,14 +13,8 @@ import { FormHeader } from "@/app/(dashboard)/components/courses/courseFormHeade
 import CourseFormTabsList from "@/app/(dashboard)/components/courses/courseFormTabsList"
 import { CategoryType, CourseLevel, CourseStatus } from "@prisma/client"
 
-import createCourse from "src/app/(dashboard)/mutations/createCourse"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "src/app/components/ui/card"
+import createCourse from "@/app/(dashboard)/mutations/createCourse"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/app/components/ui/card"
 import {
   Form,
   FormControl,
@@ -28,19 +22,19 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "src/app/components/ui/form"
-import { Input } from "src/app/components/ui/input"
+} from "@/app/components/ui/form"
+import { Input } from "@/app/components/ui/input"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "src/app/components/ui/select"
-import { Tabs, TabsContent } from "src/app/components/ui/tabs"
-import { Textarea } from "src/app/components/ui/textarea"
-import { CreateCourseInput, CreateCourseSchema } from "src/data/course/course.schema"
-import { CATEGORY_OPTIONS, LEVEL_OPTIONS, STATUS_OPTIONS } from "src/lib/constants"
+} from "@/app/components/ui/select"
+import { Tabs, TabsContent } from "@/app/components/ui/tabs"
+import { Textarea } from "@/app/components/ui/textarea"
+import { CreateCourseInput, CreateCourseSchema } from "@/data/course/course.schema"
+import { CATEGORY_OPTIONS, LEVEL_OPTIONS, STATUS_OPTIONS } from "@/lib/constants"
 // eslint-disable-next-line max-lines-per-function
 export function CourseCreateForm() {
   const router = useRouter()

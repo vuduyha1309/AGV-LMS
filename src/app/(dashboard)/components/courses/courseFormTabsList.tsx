@@ -1,5 +1,5 @@
+import { TabsList, TabsTrigger } from "@/app/components/ui/tabs"
 import { LayoutGrid, PanelsTopLeft, Settings } from "lucide-react"
-import { TabsList, TabsTrigger } from "src/app/components/ui/tabs"
 
 export default function CourseFormTabsList() {
   return (

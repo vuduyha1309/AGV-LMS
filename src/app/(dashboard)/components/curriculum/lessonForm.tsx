@@ -3,21 +3,21 @@
 import { Eye, X } from "lucide-react"
 import { useState } from "react"
 
-import { cn } from "@/lib/utils"
-import { LessonType } from "@prisma/client"
-import { Button } from "src/app/components/ui/button"
-import { Checkbox } from "src/app/components/ui/checkbox"
-import { Input } from "src/app/components/ui/input"
-import { Label } from "src/app/components/ui/label"
+import { Button } from "@/app/components/ui/button"
+import { Checkbox } from "@/app/components/ui/checkbox"
+import { Input } from "@/app/components/ui/input"
+import { Label } from "@/app/components/ui/label"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "src/app/components/ui/select"
-import { Textarea } from "src/app/components/ui/textarea"
-import { LESSON_TYPE_OPTIONS } from "src/lib/constants"
+} from "@/app/components/ui/select"
+import { Textarea } from "@/app/components/ui/textarea"
+import { LESSON_TYPE_OPTIONS } from "@/lib/constants"
+import { cn } from "@/lib/utils"
+import { LessonType } from "@prisma/client"
 
 interface LessonFormProps {
   onCancel: () => void

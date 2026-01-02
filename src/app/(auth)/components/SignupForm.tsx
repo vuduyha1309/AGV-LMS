@@ -3,8 +3,8 @@ import signup from "@/app/(auth)/data/mutations/signup.mutation"
 import { Signup } from "@/app/(auth)/data/schema"
 import { useMutation } from "@blitzjs/rpc"
 import { useRouter } from "next/navigation"
-import { Form, FORM_ERROR } from "src/app/components/Form"
-import { LabeledTextField } from "src/app/components/LabeledTextField"
+import { Form, FORM_ERROR } from "@/app/components/Form"
+import { LabeledTextField } from "@/app/components/LabeledTextField"
 
 type SignupFormProps = {
   onSuccess?: () => void
