@@ -21,7 +21,7 @@ export function FormHeader({ isSubmitting, onSubmit }: FormHeaderProps) {
           <ChevronLeft className="h-5 w-5" />
         </Button>
         <div>
-          <h2 className="text-3xl font-black text-foreground tracking-tight">Tạo Khóa Học Mới</h2>
+          <h2 className="text-3xl font-black tracking-tight">Tạo Khóa Học Mới</h2>
           <p className="text-sm text-muted-foreground font-medium">
             Thiết kế hành trình giáo dục của bạn từ đầu
           </p>
@@ -30,7 +30,7 @@ export function FormHeader({ isSubmitting, onSubmit }: FormHeaderProps) {
       <div className="flex items-center gap-2">
         <Button
           variant="outline"
-          className="gap-1 px-4 h-10 rounded-3xl font-bold hover:bg-background hover:text-foreground"
+          className="gap-1 px-3 h-10 bg-muted rounded-3xl  hover:bg-background hover:text-foreground"
           type="button"
         >
           <Eye className="h-4 w-4 mr-2" /> Xem trước

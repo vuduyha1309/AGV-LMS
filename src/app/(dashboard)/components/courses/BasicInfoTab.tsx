@@ -24,7 +24,7 @@ interface BasicInfoTabProps {
 // eslint-disable-next-line max-lines-per-function
 export function BasicInfoTab({ form }: BasicInfoTabProps) {
   return (
-    <Card className="ring-foreground/10 bg-card text-card-foreground flex flex-col border-border shadow-xl shadow-primary/20 rounded-3xl overflow-hidden">
+    <Card className="ring-foreground/10 bg-card text-card-foreground gap-6 py-6 text-sm flex flex-col border-border shadow-xl shadow-primary/20 rounded-3xl overflow-hidden">
       <CardHeader className="gap-2 rounded-t-xl bg-muted/30 border-b p-4 md:p-8">
         <CardTitle className="font-medium text-lg md:text-xl">Thông Tin Khóa Học</CardTitle>
         <CardDescription className="text-xs md:text-sm">
