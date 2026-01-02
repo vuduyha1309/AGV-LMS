@@ -20,16 +20,25 @@ CREATE TYPE "Timezone" AS ENUM ('ASIA_HO_CHI_MINH', 'ASIA_SINGAPORE', 'EUROPE_LO
 CREATE TYPE "LessonType" AS ENUM ('VIDEO', 'TEXT', 'QUIZ', 'ASSIGNMENT');
 
 -- CreateEnum
-CREATE TYPE "AssignmentType" AS ENUM ('ESSAY', 'MULTIPLE_CHOICE');
+CREATE TYPE "AssignmentType" AS ENUM ('PENDING', 'UNDER_REVIEW');
 
 -- CreateEnum
 CREATE TYPE "SubmissionStatus" AS ENUM ('PENDING', 'SUBMITTED', 'GRADED', 'LATE');
 
 -- CreateEnum
-CREATE TYPE "EventType" AS ENUM ('LECTURE', 'PRACTICE', 'EXAM_MIDTERM', 'EXAM_FINAL', 'DEFENSE');
+CREATE TYPE "ClassType" AS ENUM ('LECTURE', 'PRACTICE', 'TUTORIAL');
+
+-- CreateEnum
+CREATE TYPE "ExamType" AS ENUM ('QUIZ', 'MIDTERM', 'FINAL', 'DEFENSE');
 
 -- CreateEnum
 CREATE TYPE "AttendanceStatus" AS ENUM ('PRESENT', 'ABSENT', 'LATE', 'EXCUSED');
+
+-- CreateEnum
+CREATE TYPE "LogAction" AS ENUM ('CREATE', 'UPDATE', 'DELETE', 'LOGIN', 'LOGOUT', 'SUBMIT', 'GRADE', 'EXPORT', 'VIEW_SENSITIVE');
+
+-- CreateEnum
+CREATE TYPE "EntityType" AS ENUM ('USER', 'COURSE', 'LESSON', 'EXAM', 'SUBMISSION', 'SYSTEM');
 
 -- CreateTable
 CREATE TABLE "users" (
@@ -178,6 +187,7 @@ CREATE TABLE "assignments" (
     "courseId" TEXT NOT NULL,
     "deadline" TIMESTAMP(3),
     "maxScore" DOUBLE PRECISION NOT NULL DEFAULT 100,
+    "assignmentType" "AssignmentType" NOT NULL DEFAULT 'PENDING',
     "rubric" JSONB,
 
     CONSTRAINT "assignments_pkey" PRIMARY KEY ("id")
@@ -225,26 +235,49 @@ CREATE TABLE "rubric_item_grades" (
 );
 
 -- CreateTable
-CREATE TABLE "schedule_events" (
+CREATE TABLE "class_sessions" (
+    "id" TEXT NOT NULL,
+    "title" TEXT NOT NULL,
+    "description" TEXT,
+    "courseId" TEXT NOT NULL,
+    "startTime" TIMESTAMP(3) NOT NULL,
+    "endTime" TIMESTAMP(3) NOT NULL,
+    "location" TEXT,
+    "type" "ClassType" NOT NULL DEFAULT 'LECTURE',
+    "instructorId" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "class_sessions_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "exam_sessions" (
     "id" TEXT NOT NULL,
     "title" TEXT NOT NULL,
     "courseId" TEXT NOT NULL,
     "startTime" TIMESTAMP(3) NOT NULL,
     "endTime" TIMESTAMP(3) NOT NULL,
     "location" TEXT,
-    "type" "EventType" NOT NULL DEFAULT 'LECTURE',
-    "instructorName" TEXT,
+    "type" "ExamType" NOT NULL DEFAULT 'MIDTERM',
+    "proctorInfo" TEXT,
+    "maxScore" DOUBLE PRECISION DEFAULT 10,
+    "rules" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
 
-    CONSTRAINT "schedule_events_pkey" PRIMARY KEY ("id")
+    CONSTRAINT "exam_sessions_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
 CREATE TABLE "attendances" (
     "id" TEXT NOT NULL,
-    "eventId" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
+    "classSessionId" TEXT,
+    "examSessionId" TEXT,
     "status" "AttendanceStatus" NOT NULL DEFAULT 'ABSENT',
     "note" TEXT,
+    "checkInTime" TIMESTAMP(3) DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT "attendances_pkey" PRIMARY KEY ("id")
 );
@@ -283,6 +316,19 @@ CREATE TABLE "comment_likes" (
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT "comment_likes_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "system_activity_logs" (
+    "id" TEXT NOT NULL,
+    "actorId" TEXT,
+    "action" "LogAction" NOT NULL,
+    "entityType" "EntityType" NOT NULL,
+    "entityId" TEXT,
+    "metadata" JSONB,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "system_activity_logs_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateIndex
@@ -334,13 +380,22 @@ CREATE INDEX "submission_files_submissionId_idx" ON "submission_files"("submissi
 CREATE INDEX "rubric_item_grades_submissionId_idx" ON "rubric_item_grades"("submissionId");
 
 -- CreateIndex
-CREATE INDEX "schedule_events_startTime_idx" ON "schedule_events"("startTime");
+CREATE INDEX "class_sessions_courseId_idx" ON "class_sessions"("courseId");
 
 -- CreateIndex
-CREATE INDEX "schedule_events_courseId_idx" ON "schedule_events"("courseId");
+CREATE INDEX "class_sessions_startTime_idx" ON "class_sessions"("startTime");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "attendances_eventId_userId_key" ON "attendances"("eventId", "userId");
+CREATE INDEX "exam_sessions_courseId_idx" ON "exam_sessions"("courseId");
+
+-- CreateIndex
+CREATE INDEX "exam_sessions_startTime_idx" ON "exam_sessions"("startTime");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "attendances_userId_classSessionId_key" ON "attendances"("userId", "classSessionId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "attendances_userId_examSessionId_key" ON "attendances"("userId", "examSessionId");
 
 -- CreateIndex
 CREATE INDEX "notifications_userId_idx" ON "notifications"("userId");
@@ -353,6 +408,15 @@ CREATE INDEX "comment_likes_commentId_idx" ON "comment_likes"("commentId");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "comment_likes_userId_commentId_key" ON "comment_likes"("userId", "commentId");
+
+-- CreateIndex
+CREATE INDEX "system_activity_logs_actorId_idx" ON "system_activity_logs"("actorId");
+
+-- CreateIndex
+CREATE INDEX "system_activity_logs_entityType_entityId_idx" ON "system_activity_logs"("entityType", "entityId");
+
+-- CreateIndex
+CREATE INDEX "system_activity_logs_createdAt_idx" ON "system_activity_logs"("createdAt");
 
 -- AddForeignKey
 ALTER TABLE "Session" ADD CONSTRAINT "Session_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
@@ -403,13 +467,22 @@ ALTER TABLE "submission_files" ADD CONSTRAINT "submission_files_submissionId_fke
 ALTER TABLE "rubric_item_grades" ADD CONSTRAINT "rubric_item_grades_submissionId_fkey" FOREIGN KEY ("submissionId") REFERENCES "submissions"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "schedule_events" ADD CONSTRAINT "schedule_events_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "courses"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "class_sessions" ADD CONSTRAINT "class_sessions_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "courses"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "attendances" ADD CONSTRAINT "attendances_eventId_fkey" FOREIGN KEY ("eventId") REFERENCES "schedule_events"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "class_sessions" ADD CONSTRAINT "class_sessions_instructorId_fkey" FOREIGN KEY ("instructorId") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "exam_sessions" ADD CONSTRAINT "exam_sessions_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "courses"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "attendances" ADD CONSTRAINT "attendances_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "attendances" ADD CONSTRAINT "attendances_classSessionId_fkey" FOREIGN KEY ("classSessionId") REFERENCES "class_sessions"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "attendances" ADD CONSTRAINT "attendances_examSessionId_fkey" FOREIGN KEY ("examSessionId") REFERENCES "exam_sessions"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "notifications" ADD CONSTRAINT "notifications_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
@@ -428,3 +501,6 @@ ALTER TABLE "comment_likes" ADD CONSTRAINT "comment_likes_commentId_fkey" FOREIG
 
 -- AddForeignKey
 ALTER TABLE "comment_likes" ADD CONSTRAINT "comment_likes_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "system_activity_logs" ADD CONSTRAINT "system_activity_logs_actorId_fkey" FOREIGN KEY ("actorId") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;

@@ -1,10 +1,10 @@
 "use client"
 import signup from "@/app/(auth)/data/mutations/signup.mutation"
 import { Signup } from "@/app/(auth)/data/schema"
-import { useMutation } from "@blitzjs/rpc"
-import { useRouter } from "next/navigation"
 import { Form, FORM_ERROR } from "@/app/components/Form"
 import { LabeledTextField } from "@/app/components/LabeledTextField"
+import { useMutation } from "@blitzjs/rpc"
+import { useRouter } from "next/navigation"
 
 type SignupFormProps = {
   onSuccess?: () => void

@@ -57,8 +57,8 @@ enum LessonType {
 }
 
 enum AssignmentType {
-  ESSAY
-  MULTIPLE_CHOICE
+  PENDING
+  UNDER_REVIEW
 }
 
 enum SubmissionStatus {
@@ -311,10 +311,10 @@ model Assignment {
   courseId    String
   course      Course  @relation(fields: [courseId], references: [id], onDelete: Cascade)
 
-  deadline DateTime?
-  maxScore Float     @default(100)
-
-  rubric Json?
+  deadline       DateTime?
+  maxScore       Float          @default(100)
+  assignmentType AssignmentType @default(PENDING)
+  rubric         Json?
 
   submissions Submission[]
 

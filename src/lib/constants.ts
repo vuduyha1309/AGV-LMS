@@ -3,12 +3,16 @@ import {
   Bell,
   BookOpen,
   Calendar,
+  ChevronLeft,
   FileText,
+  Filter,
   HelpCircle,
   LayoutDashboard,
   LucideIcon,
   PenTool,
   PlayCircle,
+  Plus,
+  Search,
   Settings,
   Users,
 } from "lucide-react"
@@ -39,6 +43,26 @@ export const LESSON_TYPE_OPTIONS: Record<LessonType, { label: string; icon: Luci
   QUIZ: { label: "Quiz", icon: HelpCircle },
   ASSIGNMENT: { label: "Bài tập", icon: PenTool },
 }
+
+export const SEARCH_FILTER_ICONS = {
+  SEARCH: Search,
+  FILTER: Filter,
+}
+
+export const ASSIGNMENT_TABLE_ICONS = {
+  FILE_TEXT: FileText,
+  CALENDAR: Calendar,
+  USERS: Users,
+}
+
+export const FORM_HEADER_ICONS = {
+  CHEVRON_LEFT: ChevronLeft,
+}
+
+export const ASSIGNMENT_PAGE_ICONS = {
+  PLUS: Plus,
+}
+
 export const SIDEBAR_ITEMS = {
   platform: [
     { title: "Bảng điều khiển", url: "/dashboard", icon: LayoutDashboard },

@@ -71,12 +71,20 @@ module.exports = {
           border: "var(--sidebar-border)",
           ring: "var(--sidebar-ring)",
         },
+        "search-bg": "oklch(0.922 0 0 / 0.3)",
+        "search-border": "oklch(0.922 0 0)",
+        "search-text": "oklch(0.145 0 0)",
+        "tab-border": "oklch(0.922 0 0)",
+        "tab-text": "oklch(0.556 0 0)",
+        "primary-blue": "oklch(0.546 0.245 262.881)",
       },
 
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+        full: "30px",
+        tab: "14px",
       },
       keyframes: {
         "accordion-down": {
