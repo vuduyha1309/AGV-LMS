@@ -1,4 +1,4 @@
-"Use Client"
+"use client"
 
 import * as TooltipPrimitive from "@radix-ui/react-tooltip"
 import * as React from "react"

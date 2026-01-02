@@ -1,27 +1,42 @@
+"use client"
+
 import { TabsList, TabsTrigger } from "@/app/components/ui/tabs"
-import { LayoutGrid, PanelsTopLeft, Settings } from "lucide-react"
+import { cn } from "@/lib/utils"
+import { LayoutGrid, LucideIcon, PanelsTopLeft, Settings } from "lucide-react"
+
+interface TabItemProps {
+  value: string
+  icon: LucideIcon
+  label: string
+}
+
+function TabItem({ value, icon: Icon, label }: TabItemProps) {
+  return (
+    <TabsTrigger
+      value={value}
+      className={cn(
+        "relative inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 py-2 transition-all",
+        "text-[10px] font-black uppercase tracking-widest",
+        "text-muted-foreground hover:text-foreground data-[state=active]:text-foreground",
+        "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
+        "data-[state=active]:bg-background data-[state=active]:shadow-sm",
+        "md:px-10"
+      )}
+    >
+      <Icon className="h-4 w-4" />
+      <span className="hidden sm:inline">{label}</span> <span className="sm:hidden">{label}</span>
+    </TabsTrigger>
+  )
+}
 
 export default function CourseFormTabsList() {
   return (
-    <TabsList className=" bg-background border p-1.5 rounded-3xl shadow-sm inline-flex">
-      <TabsTrigger
-        value="basic"
-        className="rounded-xl border border-transparent py-1 group-data-vertical/tabs:px-2.5 group-data-vertical/tabs:py-1.5 [&_svg:not([class*='size-'])]:size-4 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring text-foreground/60 hover:text-foreground dark:text-muted-foreground dark:hover:text-foreground relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center whitespace-nowrap transition-all group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent data-active:bg-background dark:data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 data-active:text-foreground after:bg-foreground after:absolute after:opacity-0 after:transition-opacity group-data-[orientation=horizontal]/tabs:after:inset-x-0 group-data-[orientation=horizontal]/tabs:after:bottom-[-5px] group-data-[orientation=horizontal]/tabs:after:h-0.5 group-data-[orientation=vertical]/tabs:after:inset-y-0 group-data-[orientation=vertical]/tabs:after:-right-1 group-data-[orientation=vertical]/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100 px-10 font-black text-[10px] uppercase tracking-widest gap-2"
-      >
-        <PanelsTopLeft className="h-4 w-4" /> Thông Tin Cơ Bản
-      </TabsTrigger>
-      <TabsTrigger
-        value="curriculum"
-        className="rounded-xl border border-transparent py-1 group-data-vertical/tabs:px-2.5 group-data-vertical/tabs:py-1.5 [&_svg:not([class*='size-'])]:size-4 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring text-foreground/60 hover:text-foreground dark:text-muted-foreground dark:hover:text-foreground relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center whitespace-nowrap transition-all group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent data-active:bg-background dark:data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 data-active:text-foreground after:bg-foreground after:absolute after:opacity-0 after:transition-opacity group-data-[orientation=horizontal]/tabs:after:inset-x-0 group-data-[orientation=horizontal]/tabs:after:bottom-[-5px] group-data-[orientation=horizontal]/tabs:after:h-0.5 group-data-[orientation=vertical]/tabs:after:inset-y-0 group-data-[orientation=vertical]/tabs:after:-right-1 group-data-[orientation=vertical]/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100 px-10 font-black text-[10px] uppercase tracking-widest gap-2"
-      >
-        <LayoutGrid className="h-4 w-4" /> Chương Trình Học
-      </TabsTrigger>
-      <TabsTrigger
-        value="settings"
-        className="rounded-xl border border-transparent py-1 group-data-vertical/tabs:px-2.5 group-data-vertical/tabs:py-1.5 [&_svg:not([class*='size-'])]:size-4 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring text-foreground/60 hover:text-foreground dark:text-muted-foreground dark:hover:text-foreground relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center whitespace-nowrap transition-all group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent data-active:bg-background dark:data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 data-active:text-foreground after:bg-foreground after:absolute after:opacity-0 after:transition-opacity group-data-[orientation=horizontal]/tabs:after:inset-x-0 group-data-[orientation=horizontal]/tabs:after:bottom-[-5px] group-data-[orientation=horizontal]/tabs:after:h-0.5 group-data-[orientation=vertical]/tabs:after:inset-y-0 group-data-[orientation=vertical]/tabs:after:-right-1 group-data-[orientation=vertical]/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100 px-10 font-black text-[10px] uppercase tracking-widest gap-2"
-      >
-        <Settings className="h-4 w-4" /> Cài Đặt
-      </TabsTrigger>
-    </TabsList>
+    <div className="w-full overflow-x-auto pb-2 no-scrollbar">
+      <TabsList className="bg-muted/20 border p-1.5 rounded-3xl w-full">
+        <TabItem value="basic" icon={PanelsTopLeft} label="Thông Tin Cơ Bản" />
+        <TabItem value="curriculum" icon={LayoutGrid} label="Chương Trình Học" />
+        <TabItem value="settings" icon={Settings} label="Cấu hình" />
+      </TabsList>
+    </div>
   )
 }

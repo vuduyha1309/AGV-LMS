@@ -1,4 +1,5 @@
-import { CreateCourseSchema } from "@/data/course/course.schema"
+"use server"
+import { CreateCourseSchema } from "@/app/(dashboard)/data/schema/create-course.schema"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
 

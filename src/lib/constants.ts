@@ -14,7 +14,9 @@ import {
   Plus,
   Search,
   Settings,
+  SquarePen,
   Users,
+  Video,
 } from "lucide-react"
 
 export const CATEGORY_OPTIONS: Record<CategoryType, string> = {
@@ -38,10 +40,10 @@ export const STATUS_OPTIONS: Record<CourseStatus, string> = {
   ARCHIVED: "Đã lưu trữ (Ẩn)",
 }
 export const LESSON_TYPE_OPTIONS: Record<LessonType, { label: string; icon: LucideIcon }> = {
-  VIDEO: { label: "Video", icon: PlayCircle },
+  VIDEO: { label: "Video", icon: Video },
   TEXT: { label: "Text", icon: FileText },
   QUIZ: { label: "Quiz", icon: HelpCircle },
-  ASSIGNMENT: { label: "Bài tập", icon: PenTool },
+  ASSIGNMENT: { label: "Bài tập", icon: SquarePen },
 }
 
 export const SEARCH_FILTER_ICONS = {

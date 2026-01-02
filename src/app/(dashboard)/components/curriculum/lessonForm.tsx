@@ -1,8 +1,9 @@
-"Use Client"
+"use client"
 
-import { Eye, X } from "lucide-react"
+import { ChevronLeft, Eye } from "lucide-react"
 import { useState } from "react"
 
+import { LessonTypeSelector } from "@/app/(dashboard)/components/curriculum/LessonTypeSelector"
 import { Button } from "@/app/components/ui/button"
 import { Checkbox } from "@/app/components/ui/checkbox"
 import { Input } from "@/app/components/ui/input"
@@ -15,8 +16,6 @@ import {
   SelectValue,
 } from "@/app/components/ui/select"
 import { Textarea } from "@/app/components/ui/textarea"
-import { LESSON_TYPE_OPTIONS } from "@/lib/constants"
-import { cn } from "@/lib/utils"
 import { LessonType } from "@prisma/client"
 
 interface LessonFormProps {
@@ -29,157 +28,133 @@ export function LessonForm({ onCancel, onSave }: LessonFormProps) {
   const [type, setType] = useState<LessonType>(LessonType.VIDEO)
 
   return (
-    <div className="bg-card border border-border rounded-3xl p-6 space-y-6 animate-in fade-in zoom-in-95 duration-200 shadow-sm">
-      {/* Header Form */}
-      <div className="flex justify-between items-start">
-        <div>
-          <h3 className="text-xl font-black tracking-tight">Tạo Bài Học Mới</h3>
-          <p className="text-sm text-muted-foreground font-medium">
-            Thiết kế nội dung bài học cho khóa học của bạn
-          </p>
-        </div>
+    <div className="space-y-8 px-4 lg:px-6 pb-20 animate-in fade-in slide-in-from-bottom-4 duration-300">
+      {/* Header */}
+      <div className="flex items-center gap-3">
         <Button
           variant="ghost"
           size="icon"
           onClick={onCancel}
-          className="hover:bg-muted rounded-full"
+          className="rounded-full size-9 hover:bg-muted text-muted-foreground"
         >
-          <X className="w-5 h-5 text-muted-foreground" />
+          <ChevronLeft className="h-5 w-5" />
         </Button>
-      </div>
-
-      <div className="space-y-5">
-        {/* Title Input */}
-        <div className="space-y-2">
-          <Label className="text-xs font-bold text-muted-foreground uppercase">
-            Tiêu đề bài học *
-          </Label>
-          <Input
-            placeholder="Nhập tiêu đề bài học"
-            className="h-11 bg-input/30 border-input rounded-2xl focus-visible:ring-primary"
-          />
+        <div>
+          <h2 className="text-3xl font-black tracking-tight">Tạo Bài Học Mới</h2>
+          <p className="text-sm text-muted-foreground font-medium mt-1">
+            Thiết kế nội dung bài học cho khóa học của bạn
+          </p>
         </div>
+      </div>
+      <div className="max-w-4xl mx-auto">
+        <div className="space-y-6">
+          {/* Title */}
+          <div className="space-y-4">
+            <div>
+              <Label className="text-[10px] font-black uppercase text-muted-foreground tracking-[0.2em]">
+                Tiêu đề bài học *
+              </Label>
+              <Input placeholder="Nhập tiêu đề bài học" className="bg-input/30" />
 
-        {/* Type Selector */}
-        <div className="space-y-2">
-          <Label className="text-xs font-bold text-muted-foreground uppercase">Loại bài học</Label>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            {Object.entries(LESSON_TYPE_OPTIONS).map(([key, value]) => {
-              const isActive = type === key
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setType(key as LessonType)}
-                  className={cn(
-                    "flex flex-col items-center justify-center gap-2 p-4 rounded-xl border-2 transition-all",
-                    isActive
-                      ? "border-primary bg-primary/5 text-primary"
-                      : "border-border bg-background text-muted-foreground hover:bg-muted/50"
-                  )}
-                >
-                  <value.icon
-                    className={cn("w-5 h-5", isActive ? "text-primary" : "text-muted-foreground")}
+              {/* Type Selector */}
+              <div>
+                <Label className="text-[10px] font-black uppercase text-muted-foreground tracking-[0.2em]">
+                  Loại bài học
+                </Label>
+                <LessonTypeSelector value={type} onChange={setType} />
+              </div>
+
+              {/* Dynamic Fields */}
+
+              {type === LessonType.VIDEO && (
+                <div>
+                  <Label className="text-xs font-bold text-muted-foreground uppercase">
+                    URL Video *
+                  </Label>
+                  <Input placeholder="https://youtube.com/watch?v=..." className="bg-input/30" />
+                </div>
+              )}
+
+              {type === LessonType.TEXT && (
+                <div>
+                  <Label className="text-xs font-bold text-muted-foreground uppercase">
+                    Nội dung bài học *
+                  </Label>
+                  <Textarea
+                    placeholder="Nhập nội dung bài học (có thể dùng Markdown)"
+                    className="min-h-[150px] bg-input/30 border-input rounded-2xl resize-none"
                   />
-                  <span className="text-sm font-bold">{value.label}</span>
-                </button>
-              )
-            })}
+                </div>
+              )}
+
+              {(type === LessonType.QUIZ || type === LessonType.ASSIGNMENT) && (
+                <div>
+                  <Label className="text-xs font-bold text-muted-foreground uppercase">
+                    {type === LessonType.QUIZ ? "Chọn bài kiểm tra *" : "Chọn bài tập *"}
+                  </Label>
+                  <Select>
+                    <SelectTrigger className="h-11 bg-input/30 border-input rounded-2xl">
+                      <SelectValue placeholder="Chọn từ thư viện" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="1">Bài kiểm tra số 1</SelectItem>
+                      <SelectItem value="2">Bài tập cuối khóa</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              )}
+
+              {/* Duration */}
+              <div>
+                <Label className="text-xs font-bold text-muted-foreground uppercase">
+                  Thời lượng *
+                </Label>
+                <Input placeholder="VD: 45 min, 1 hour" className="bg-input/30" />
+              </div>
+            </div>
+
+            {/* Footer Actions */}
+            <div className="flex items-center justify-between pt-2">
+              <div className="flex items-center">
+                <Checkbox
+                  id="is-completed"
+                  className="h-4 w-4 text-primary rounded border-primary"
+                />
+                <label
+                  htmlFor="is-completed"
+                  className="ml-2 block text-sm text-primary font-medium"
+                >
+                  Đánh dấu hoàn thành
+                </label>
+              </div>
+
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="rounded-full h-8 px-3 bg-input/30 border-border hover:bg-input/50 gap-2 font-medium"
+              >
+                <Eye className="w-4 h-4" /> Xem preview
+              </Button>
+            </div>
           </div>
-        </div>
-
-        {/* Dynamic Fields */}
-        <div className="space-y-4">
-          {type === "VIDEO" && (
-            <div className="space-y-2">
-              <Label className="text-xs font-bold text-muted-foreground uppercase">
-                URL Video *
-              </Label>
-              <Input
-                placeholder="https://youtube.com/watch?v=..."
-                className="h-11 bg-input/30 border-input rounded-2xl"
-              />
-            </div>
-          )}
-
-          {type === "TEXT" && (
-            <div className="space-y-2">
-              <Label className="text-xs font-bold text-muted-foreground uppercase">
-                Nội dung bài học *
-              </Label>
-              <Textarea
-                placeholder="Nhập nội dung bài học (có thể dùng Markdown)"
-                className="min-h-[150px] bg-input/30 border-input rounded-2xl resize-none"
-              />
-            </div>
-          )}
-
-          {(type === "QUIZ" || type === "ASSIGNMENT") && (
-            <div className="space-y-2">
-              <Label className="text-xs font-bold text-muted-foreground uppercase">
-                {type === "QUIZ" ? "Chọn bài kiểm tra *" : "Chọn bài tập *"}
-              </Label>
-              <Select>
-                <SelectTrigger className="h-11 bg-input/30 border-input rounded-2xl">
-                  <SelectValue placeholder="Chọn từ thư viện" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="1">Bài kiểm tra số 1</SelectItem>
-                  <SelectItem value="2">Bài tập cuối khóa</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          )}
-
-          {/* Duration */}
-          <div className="space-y-2">
-            <Label className="text-xs font-bold text-muted-foreground uppercase">
-              Thời lượng *
-            </Label>
-            <Input
-              placeholder="VD: 45 min, 1 hour"
-              className="h-11 bg-input/30 border-input rounded-2xl"
-            />
-          </div>
-
-          {/* Checkbox */}
-          <div className="flex items-center space-x-2 pt-1">
-            <Checkbox
-              id="is-free"
-              className="rounded-md border-muted-foreground data-[state=checked]:bg-primary data-[state=checked]:border-primary"
-            />
-            <label
-              htmlFor="is-free"
-              className="text-sm font-medium text-muted-foreground leading-none cursor-pointer"
+          <div className="flex justify-end gap-3 pt-4 border-t border-muted/50">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={onCancel}
+              className="h-9 rounded-full px-4 border-border bg-input/30 hover:bg-input/50 font-medium text-muted-foreground"
             >
-              Đánh dấu hoàn thành (Học thử)
-            </label>
+              Hủy
+            </Button>
+            <Button
+              type="button"
+              onClick={onSave}
+              className="h-9 rounded-full px-4 bg-primary text-primary-foreground hover:bg-primary/80 font-medium shadow-sm"
+            >
+              Tạo bài học
+            </Button>
           </div>
-        </div>
-      </div>
-
-      {/* Footer Actions */}
-      <div className="flex items-center justify-between pt-2">
-        <Button
-          variant="outline"
-          className="rounded-xl border-border text-muted-foreground hover:text-foreground"
-        >
-          <Eye className="w-4 h-4 mr-2" /> Xem preview
-        </Button>
-        <div className="flex gap-3">
-          <Button
-            variant="ghost"
-            onClick={onCancel}
-            className="rounded-xl hover:bg-muted font-bold text-muted-foreground"
-          >
-            Hủy
-          </Button>
-          <Button
-            onClick={onSave}
-            className="rounded-xl bg-primary text-primary-foreground font-bold shadow-lg shadow-primary/20 hover:bg-primary/90"
-          >
-            Tạo bài học
-          </Button>
         </div>
       </div>
     </div>
