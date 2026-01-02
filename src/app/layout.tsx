@@ -1,6 +1,6 @@
+import { BlitzProvider } from "@/app/blitz-client"
 import "@/app/globals.css"
 import { Nunito_Sans } from "next/font/google"
-import { BlitzProvider } from "src/app/blitz-client"
 
 const nunitoSans = Nunito_Sans({
   subsets: ["latin", "vietnamese"],

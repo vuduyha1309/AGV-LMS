@@ -17,8 +17,17 @@ module.exports = {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ["var(--font-nunito)", "sans-serif"],
+      },
+      backgroundImage: {
+        "auth-pattern": "var(--auth-bg)",
+      },
+
       colors: {
-        // Cấu hình thế này giúp giữ nguyên globals.css mà vẫn dùng được /30
+        "header-title": "var(--header-title)",
+        "header-subtitle": "var(--header-subtitle)",
+        "auth-text": "var(--auth-foreground)",
         border: "oklch(from var(--border) l c h / <alpha-value>)",
         input: "oklch(from var(--input) l c h / <alpha-value>)",
         ring: "oklch(from var(--ring) l c h / <alpha-value>)",
@@ -65,6 +74,7 @@ module.exports = {
           ring: "oklch(from var(--sidebar-ring) l c h / <alpha-value>)",
         },
       },
+
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
@@ -91,6 +101,9 @@ module.exports = {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+      },
+      backgroundImage: {
+        "auth-pattern": "var(--auth-bg)",
       },
     },
   },

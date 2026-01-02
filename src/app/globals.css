@@ -36,6 +36,17 @@
   --sidebar-accent-foreground: oklch(97% 0.014 254.604);
   --sidebar-border: oklch(92.2% 0 0);
   --sidebar-ring: oklch(70.8% 0 0);
+  --auth-bg: linear-gradient(
+    to right bottom,
+    oklch(0.97 0.014 254.604) 0px,
+    oklch(0.93 0.034 272.788) 100%
+  );
+  --auth-foreground: oklch(0.145 0 0);
+  --input-bg-custom: oklab(0.922 0 0 / 0.3);
+  --input-border-custom: oklch(0.922 0 0);
+  --header-title: oklch(0.21 0.034 264.665);
+  --header-subtitle: oklch(0.446 0.03 256.802);
+  --btn-bg-custom: oklab(0.488 -0.0238138 -0.24183);
 }
 
 .dark {
@@ -71,6 +82,16 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.439 0 0);
 }
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
 .sidebar-gradient {
   background: radial-gradient(circle at top, #fff9, #0000 40vw), linear-gradient(#fbfbfb, #1f75cb),
     radial-gradient(farthest-side at 50% 0, #1f75cb, #0000 50vw),
