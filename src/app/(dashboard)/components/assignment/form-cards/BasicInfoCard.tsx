@@ -45,7 +45,7 @@ export function BasicInfoCard({ courses, isLoading, formData, onFormChange }: Ba
             value: course.id,
             label: course.title,
           }))}
-          disabled={Boolean(isLoading)}
+          disabled={isLoading}
           value={formData.courseId ?? ""}
           onChange={(e) => onFormChange("courseId", e.target.value)}
         />

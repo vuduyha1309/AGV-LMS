@@ -3,17 +3,19 @@
 import { useMutation } from "@blitzjs/rpc"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { CategoryType, CourseLevel, CourseStatus } from "@prisma/client"
+import { Eye, Save } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 
 // UI Imports
-import { BasicInfoTab } from "@/app/(dashboard)/components/courses/BasicInfoTab"
-import { FormHeader } from "@/app/(dashboard)/components/courses/CourseFormHeader"
-import CourseFormTabsList from "@/app/(dashboard)/components/courses/CourseFormTabsList"
-import { CurriculumTab } from "@/app/(dashboard)/components/curriculum/CurriculumTab"
+import { BasicInfoTab } from "@/app/(dashboard)/components/course-form/BasicInfoTab"
+import CourseFormTabsList from "@/app/(dashboard)/components/course-form/CourseFormTabsList"
+import { CurriculumTab } from "@/app/(dashboard)/components/course-form/curriculum/CurriculumTab"
+import { SettingsTab } from "@/app/(dashboard)/components/course-form/settings/SettingsTab"
 import createCourse from "@/app/(dashboard)/data/mutations/create-course.mutation"
 import { CreateCourseInput, CreateCourseSchema } from "@/app/(dashboard)/data/schema"
+import { PageHeader } from "@/app/components/shared/component/PageHeader"
 import { Form } from "@/app/components/ui/form"
 import { Tabs, TabsContent } from "@/app/components/ui/tabs"
 import { useCurriculum } from "@/app/hooks/useCurriculum"
@@ -56,7 +58,22 @@ export function CourseCreateForm() {
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>
           {/* Header */}
-          <FormHeader isSubmitting={isSubmitting} onSubmit={form.handleSubmit(onSubmit)} />
+          <PageHeader
+            title="Tạo Khóa Học Mới"
+            description="Thiết kế hành trình giáo dục của bạn từ đầu"
+            showBackButton
+            secondaryAction={{
+              label: "Xem trước",
+              icon: <Eye className="h-4 w-4 mr-2" />,
+              variant: "outline",
+            }}
+            primaryAction={{
+              label: isSubmitting ? "Đang xử lý..." : "Tạo Khóa Học",
+              icon: <Save className="h-4 w-4 mr-2" />,
+              onClick: form.handleSubmit(onSubmit),
+              disabled: isSubmitting,
+            }}
+          />
 
           {/* Main Tabs Navigation */}
           <Tabs defaultValue="basic" className="w-full space-y-8 mt-8 gap-2">
@@ -83,10 +100,11 @@ export function CourseCreateForm() {
             </TabsContent>
 
             {/* Tab Settings */}
-            <TabsContent value="settings">
-              <div className="p-10 text-center text-muted-foreground">
-                Cài đặt khóa học (Coming soon)
-              </div>
+            <TabsContent
+              value="settings"
+              className="outline-none animate-in fade-in slide-in-from-bottom-2 duration-300"
+            >
+              <SettingsTab form={form} />
             </TabsContent>
           </Tabs>
         </form>

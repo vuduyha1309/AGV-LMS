@@ -1,7 +1,9 @@
 "use client"
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/app/components/ui/card"
-import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/app/components/ui/form"
+import { DashboardCard } from "@/app/components/shared/component/DashboardCard"
+import { FormLabelCaps } from "@/app/components/shared/component/FormLabelCaps"
+import { CardContent, CardDescription, CardHeader, CardTitle } from "@/app/components/ui/card"
+import { FormControl, FormField, FormItem, FormMessage } from "@/app/components/ui/form"
 import { Input } from "@/app/components/ui/input"
 import {
   Select,
@@ -24,7 +26,7 @@ interface BasicInfoTabProps {
 // eslint-disable-next-line max-lines-per-function
 export function BasicInfoTab({ form }: BasicInfoTabProps) {
   return (
-    <Card className="ring-foreground/10 bg-card text-card-foreground flex flex-col border-border shadow-xl shadow-primary/20 rounded-3xl overflow-hidden">
+    <DashboardCard>
       <CardHeader className="gap-2 rounded-t-xl bg-muted/30 border-b p-4 md:p-8">
         <CardTitle className="font-medium text-lg md:text-xl">Thông Tin Khóa Học</CardTitle>
         <CardDescription className="text-xs md:text-sm">
@@ -40,9 +42,7 @@ export function BasicInfoTab({ form }: BasicInfoTabProps) {
             name="title"
             render={({ field }) => (
               <FormItem className="space-y-2.5">
-                <FormLabel className="text-[10px] font-black uppercase text-muted-foreground tracking-[0.2em]">
-                  Tiêu Đề Khóa Học *
-                </FormLabel>
+                <FormLabelCaps asFormLabel>Tiêu Đề Khóa Học *</FormLabelCaps>
                 <FormControl>
                   <Input
                     placeholder="ví dụ: Thành thạo Công nghệ hiện đại"
@@ -60,9 +60,7 @@ export function BasicInfoTab({ form }: BasicInfoTabProps) {
             name="categoryType"
             render={({ field }) => (
               <FormItem className="space-y-2.5">
-                <FormLabel className="text-[10px] font-black uppercase text-muted-foreground tracking-[0.2em]">
-                  Danh Mục
-                </FormLabel>
+                <FormLabelCaps asFormLabel>Danh Mục</FormLabelCaps>
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                   <FormControl>
                     <SelectTrigger className="flex h-12 w-full rounded-xl border border-input bg-background px-3 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-primary">
@@ -94,9 +92,7 @@ export function BasicInfoTab({ form }: BasicInfoTabProps) {
             name="level"
             render={({ field }) => (
               <FormItem className="space-y-2.5">
-                <FormLabel className="text-[10px] font-black uppercase text-muted-foreground tracking-[0.2em]">
-                  Mức Độ Khó
-                </FormLabel>
+                <FormLabelCaps asFormLabel>Mức Độ Khó</FormLabelCaps>
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                   <FormControl>
                     <SelectTrigger className="flex h-12 w-full rounded-xl border border-border bg-background px-3 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-primary">
@@ -125,9 +121,7 @@ export function BasicInfoTab({ form }: BasicInfoTabProps) {
             name="status"
             render={({ field }) => (
               <FormItem className="space-y-2.5">
-                <FormLabel className="text-[10px] font-black uppercase text-muted-foreground tracking-[0.2em]">
-                  Trạng Thái
-                </FormLabel>
+                <FormLabelCaps asFormLabel>Trạng Thái</FormLabelCaps>
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                   <FormControl>
                     <SelectTrigger className="flex h-12 w-full rounded-xl border border-border bg-background px-3 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-primary">
@@ -158,9 +152,7 @@ export function BasicInfoTab({ form }: BasicInfoTabProps) {
           name="description"
           render={({ field }) => (
             <FormItem className="space-y-2.5">
-              <FormLabel className="text-[10px] font-black uppercase text-muted-foreground tracking-[0.2em]">
-                Tổng Quan Khóa Học
-              </FormLabel>
+              <FormLabelCaps asFormLabel>Tổng Quan Khóa Học</FormLabelCaps>
               <FormControl>
                 <Textarea
                   placeholder="Viết bản tóm tắt hấp dẫn mô tả những gì sinh viên sẽ học..."
@@ -174,6 +166,6 @@ export function BasicInfoTab({ form }: BasicInfoTabProps) {
           )}
         />
       </CardContent>
-    </Card>
+    </DashboardCard>
   )
 }
