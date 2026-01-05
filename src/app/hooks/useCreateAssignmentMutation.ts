@@ -3,6 +3,7 @@ import { useState } from "react"
 
 import createAssignmentMutation from "@/app/(dashboard)/data/mutations/create-assignment.mutation"
 import type { FormData, RubricItem } from "@/app/hooks/useCreateAssignmentForm"
+import { formatDateToISOString } from "@/lib/helpers"
 
 export function useCreateAssignmentMutation() {
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -20,7 +21,7 @@ export function useCreateAssignmentMutation() {
         title: formData.title,
         courseId: formData.courseId,
         description: formData.description || "",
-        deadline: formData.deadline?.toISOString(),
+        deadline: formatDateToISOString(formData.deadline),
         maxScore: formData.maxScore,
         assignmentType: formData.assignmentType,
         rubric: rubricItems,

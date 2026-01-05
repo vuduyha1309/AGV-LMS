@@ -5,6 +5,7 @@ import {
   AssignmentTextarea,
 } from "@/app/(dashboard)/components/assignment/form-input"
 import { ASSIGNMENT_PAGE_ICONS, ASSIGNMENT_TYPE_OPTIONS } from "@/lib/constants"
+import { formatDateToInputValue, parseInputValueToDate } from "@/lib/helpers"
 import type { Assignment, AssignmentType, Course } from "@prisma/client"
 
 type FormDataSubset = Pick<
@@ -73,10 +74,8 @@ export function BasicInfoCard({ courses, isLoading, formData, onFormChange }: Ba
         <AssignmentInput
           label="Hạn nộp"
           type="date"
-          value={formData.deadline ? new Date(formData.deadline).toISOString().split("T")[0] : ""}
-          onChange={(e) =>
-            onFormChange("deadline", e.target.value ? new Date(e.target.value) : null)
-          }
+          value={formatDateToInputValue(formData.deadline)}
+          onChange={(e) => onFormChange("deadline", parseInputValueToDate(e.target.value))}
         />
         <AssignmentInput
           label="Điểm tối đa"
