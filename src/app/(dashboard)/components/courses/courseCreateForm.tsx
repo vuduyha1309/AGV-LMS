@@ -17,6 +17,7 @@ import { CreateCourseInput, CreateCourseSchema } from "@/app/(dashboard)/data/sc
 import { Form } from "@/app/components/ui/form"
 import { Tabs, TabsContent } from "@/app/components/ui/tabs"
 import { useCurriculum } from "@/app/hooks/useCurriculum"
+import { SettingsTab } from "@/app/(dashboard)/components/settings/SettingsTab"
 
 export function CourseCreateForm() {
   const router = useRouter()
@@ -84,9 +85,7 @@ export function CourseCreateForm() {
 
             {/* Tab Settings */}
             <TabsContent value="settings">
-              <div className="p-10 text-center text-muted-foreground">
-                Cài đặt khóa học (Coming soon)
-              </div>
+              <SettingsTab form={form} />
             </TabsContent>
           </Tabs>
         </form>

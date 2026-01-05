@@ -59,3 +59,29 @@ export const SIDEBAR_ITEMS = {
     { title: "Cài đặt", url: "/dashboard/settings", icon: Settings },
   ],
 }
+export const SETTINGS_CONFIG = {
+  duration: {
+    label: "THỜI LƯỢNG",
+    placeholder: "ví dụ: 4 tuần, 20 giờ",
+  },
+  maxStudents: {
+    label: "SỐ SINH VIÊN TỐI ĐA",
+    placeholder: "100",
+  },
+  price: {
+    label: "GIÁ (USD)",
+    placeholder: "0",
+  },
+  thumbnailUrl: {
+    label: "URL HÌNH THU NHỎ",
+    placeholder: "https://picsum.photos/400/225",
+  },
+  autoEnroll: {
+    label: "Tự động đăng ký",
+    desc: "Cho phép sinh viên đăng ký tự động.",
+  },
+  prerequisites: {
+    label: "Logic tiên quyết",
+    desc: "Yêu cầu hoàn thành khóa học trước đó.",
+  },
+}
