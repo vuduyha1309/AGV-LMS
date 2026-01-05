@@ -50,11 +50,13 @@ export function LessonForm({ onCancel, onSave }: LessonFormProps) {
         <div className="space-y-6">
           {/* Title */}
           <div className="space-y-4">
-            <div>
-              <Label className="text-[10px] font-black uppercase text-muted-foreground tracking-[0.2em]">
-                Tiêu đề bài học *
-              </Label>
-              <Input placeholder="Nhập tiêu đề bài học" className="bg-input/30" />
+            <div className="space-y-4">
+              <div>
+                <Label className="text-[10px] font-black uppercase text-muted-foreground tracking-[0.2em]">
+                  Tiêu đề bài học *
+                </Label>
+                <Input placeholder="Nhập tiêu đề bài học" className="bg-input/30" />
+              </div>
 
               {/* Type Selector */}
               <div>

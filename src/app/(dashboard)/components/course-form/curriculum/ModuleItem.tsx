@@ -57,18 +57,12 @@ export function ModuleItem({ module, onDelete }: ModuleItemProps) {
         <div className="flex items-start md:items-center gap-3 md:gap-6 flex-1">
           {/* Drag Controls */}
           <div className="sm:flex flex-row gap-1 text-muted-foreground/20 group-hover:text-muted-foreground/50 transition-colors">
-            <div>
-              <button className="hover:text-primary">
-                <ArrowUp className="w-4 h-4" />
-              </button>
-            </div>
-            <div>
-              <div>
-                <button className="hover:text-primary">
-                  <ArrowDown className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
+            <button className="hover:text-primary">
+              <ArrowUp className="w-4 h-4" />
+            </button>
+            <button className="hover:text-primary">
+              <ArrowDown className="w-4 h-4" />
+            </button>
           </div>
           <div className="flex flex-col gap-1 flex-1 min-w-0">
             <span className="text-[9px] font-black text-primary uppercase tracking-[0.3em]">
