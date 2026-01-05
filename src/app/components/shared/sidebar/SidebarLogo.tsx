@@ -17,7 +17,7 @@ export function SidebarLogo() {
             className="hover:bg-primary hover:text-primary-foreground"
           >
             <a href="/dashboard">
-              <div className="flex aspect-square size-8 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
+              <div className="flex aspect-square size-8 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                 <BookOpen className="size-4" />
               </div>
               <div className="grid flex-1 text-left text-sm leading-tight">
