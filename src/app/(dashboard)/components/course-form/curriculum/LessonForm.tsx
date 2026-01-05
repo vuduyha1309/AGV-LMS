@@ -3,7 +3,7 @@
 import { ChevronLeft, Eye } from "lucide-react"
 import { useState } from "react"
 
-import { LessonTypeSelector } from "@/app/(dashboard)/components/curriculum/LessonTypeSelector"
+import { LessonTypeSelector } from "@/app/(dashboard)/components/course-form/curriculum/LessonTypeSelector"
 import { Button } from "@/app/components/ui/button"
 import { Checkbox } from "@/app/components/ui/checkbox"
 import { Input } from "@/app/components/ui/input"
@@ -132,7 +132,7 @@ export function LessonForm({ onCancel, onSave }: LessonFormProps) {
                 type="button"
                 variant="outline"
                 size="sm"
-                className="rounded-full h-8 px-3 bg-input/30 border-border hover:bg-input/50 gap-2 font-medium"
+                className="rounded-full h-8 px-3 bg-muted/50 hover:bg-muted hover:text-foreground"
               >
                 <Eye className="w-4 h-4" /> Xem preview
               </Button>
@@ -143,7 +143,7 @@ export function LessonForm({ onCancel, onSave }: LessonFormProps) {
               type="button"
               variant="outline"
               onClick={onCancel}
-              className="h-9 rounded-full px-4 border-border bg-input/30 hover:bg-input/50 font-medium text-muted-foreground"
+              className="h-9 rounded-full bg-muted/50 hover:bg-muted hover:text-foreground"
             >
               Hủy
             </Button>

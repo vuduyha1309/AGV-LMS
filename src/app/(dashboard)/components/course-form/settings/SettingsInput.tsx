@@ -1,6 +1,7 @@
 "use client"
 
-import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/app/components/ui/form"
+import { FormLabelCaps } from "@/app/components/shared/component/FormLabelCaps"
+import { FormControl, FormField, FormItem, FormMessage } from "@/app/components/ui/form"
 import { Input } from "@/app/components/ui/input"
 import { BaseSettingsFieldProps } from "@/lib/types/course"
 
@@ -22,9 +23,7 @@ export function SettingsInput({
       name={name}
       render={({ field }) => (
         <FormItem className="space-y-2">
-          <FormLabel className="text-[10px] font-black uppercase text-muted-foreground tracking-[0.2em]">
-            {label}
-          </FormLabel>
+          <FormLabelCaps asFormLabel>{label}</FormLabelCaps>
           <FormControl>
             <Input
               {...field}

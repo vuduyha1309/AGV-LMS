@@ -1,4 +1,4 @@
-import { CourseCreateForm } from "@/app/(dashboard)/components/courses/CourseCreateForm"
+import { CourseCreateForm } from "@/app/(dashboard)/components/course-form/CourseCreateForm"
 
 export default function CreateCoursePage() {
   return <CourseCreateForm />
