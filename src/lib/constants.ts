@@ -3,10 +3,14 @@ import {
   Bell,
   BookOpen,
   Calendar,
+  ChevronLeft,
   FileText,
+  Filter,
   HelpCircle,
   LayoutDashboard,
   LucideIcon,
+  Plus,
+  Search,
   Settings,
   SquarePen,
   Users,
@@ -41,10 +45,33 @@ export const LESSON_TYPE_OPTIONS: Record<LessonType, { label: string; icon: Luci
   ASSIGNMENT: { label: "Bài tập", icon: SquarePen },
 }
 
+export const SEARCH_FILTER_ICONS = {
+  SEARCH: Search,
+  FILTER: Filter,
+}
+
+export const ASSIGNMENT_TABLE_ICONS = {
+  FILE_TEXT: FileText,
+  CALENDAR: Calendar,
+  USERS: Users,
+}
+
+export const FORM_HEADER_ICONS = {
+  CHEVRON_LEFT: ChevronLeft,
+}
+
+export const ASSIGNMENT_PAGE_ICONS = {
+  PLUS: Plus,
+}
 export const COURSE_STATUS: Record<CourseStatus, string> = {
   DRAFT: "Bản nháp",
   PUBLISHED: "Đã xuất bản",
   ARCHIVED: "Đã lưu trữ",
+}
+
+export const ASSIGNMENT_STATUS = {
+  PENDING: "PENDING",
+  UNDER_REVIEW: "UNDER_REVIEW",
 }
 
 export const SIDEBAR_ITEMS = {

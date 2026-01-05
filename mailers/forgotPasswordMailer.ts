@@ -1,4 +1,4 @@
-import { getMailConfig, renderEmailTemplate, sendEmail } from "integrations/mail"
+import { getMailConfig, renderEmailTemplate, sendEmail } from "../integrations/mail"
 
 type ResetPasswordMailer = {
   to: string
