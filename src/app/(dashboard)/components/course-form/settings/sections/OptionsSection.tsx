@@ -1,6 +1,6 @@
 "use client"
 
-import { SettingsSwitch } from "@/app/(dashboard)/components/settings/SettingsSwitch"
+import { SettingsSwitch } from "@/app/(dashboard)/components/course-form/settings/SettingsSwitch"
 import { CreateCourseInput } from "@/app/(dashboard)/data/schema"
 import { SETTINGS_CONFIG } from "@/lib/constants"
 import { Control } from "react-hook-form"

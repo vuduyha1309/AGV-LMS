@@ -1,13 +1,12 @@
 "use client"
 
-import { LogisticsSection } from "@/app/(dashboard)/components/settings/LogisticsSection"
-import { OptionsSection } from "@/app/(dashboard)/components/settings/OptionsSection"
-import { PricingSection } from "@/app/(dashboard)/components/settings/PricingSection"
+import { LogisticsSection } from "@/app/(dashboard)/components/course-form/settings/sections/LogisticsSection"
+import { OptionsSection } from "@/app/(dashboard)/components/course-form/settings/sections/OptionsSection"
+import { PricingSection } from "@/app/(dashboard)/components/course-form/settings/sections/PricingSection"
 import { CreateCourseInput } from "@/app/(dashboard)/data/schema"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/app/components/ui/card"
+import { DashboardCard } from "@/app/components/shared/component/DashboardCard"
+import { CardContent, CardDescription, CardHeader, CardTitle } from "@/app/components/ui/card"
 import { UseFormReturn } from "react-hook-form"
-
-// Import các section con
 
 interface SettingsTabProps {
   form: UseFormReturn<CreateCourseInput>
@@ -15,7 +14,7 @@ interface SettingsTabProps {
 
 export function SettingsTab({ form }: SettingsTabProps) {
   return (
-    <Card className="ring-foreground/10 bg-card text-card-foreground gap-6 py-6 text-sm flex flex-col border-border shadow-xl shadow-primary/20 rounded-3xl overflow-hidden">
+    <DashboardCard>
       <CardHeader className="gap-2 rounded-t-xl bg-muted/30 border-b p-4 md:p-8">
         <CardTitle className="font-medium text-xl">Logistics Khóa Học</CardTitle>
         <CardDescription className="text-sm text-muted-foreground">
@@ -28,6 +27,6 @@ export function SettingsTab({ form }: SettingsTabProps) {
         <PricingSection control={form.control} />
         <OptionsSection control={form.control} />
       </CardContent>
-    </Card>
+    </DashboardCard>
   )
 }

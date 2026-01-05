@@ -1,6 +1,6 @@
 "use client"
 
-import { SettingsInput } from "@/app/(dashboard)/components/settings/SettingsInput"
+import { SettingsInput } from "@/app/(dashboard)/components/course-form/settings/SettingsInput"
 import { CreateCourseInput } from "@/app/(dashboard)/data/schema"
 import { SETTINGS_CONFIG } from "@/lib/constants"
 import { Control } from "react-hook-form"

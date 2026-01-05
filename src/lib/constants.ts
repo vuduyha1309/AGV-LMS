@@ -33,12 +33,20 @@ export const STATUS_OPTIONS: Record<CourseStatus, string> = {
   PUBLISHED: "Đã xuất bản (Công khai)",
   ARCHIVED: "Đã lưu trữ (Ẩn)",
 }
+
 export const LESSON_TYPE_OPTIONS: Record<LessonType, { label: string; icon: LucideIcon }> = {
   VIDEO: { label: "Video", icon: Video },
   TEXT: { label: "Text", icon: FileText },
   QUIZ: { label: "Quiz", icon: HelpCircle },
   ASSIGNMENT: { label: "Bài tập", icon: SquarePen },
 }
+
+export const COURSE_STATUS: Record<CourseStatus, string> = {
+  DRAFT: "Bản nháp",
+  PUBLISHED: "Đã xuất bản",
+  ARCHIVED: "Đã lưu trữ",
+}
+
 export const SIDEBAR_ITEMS = {
   platform: [
     { title: "Bảng điều khiển", url: "/dashboard", icon: LayoutDashboard },
@@ -59,6 +67,7 @@ export const SIDEBAR_ITEMS = {
     { title: "Cài đặt", url: "/dashboard/settings", icon: Settings },
   ],
 }
+
 export const SETTINGS_CONFIG = {
   duration: {
     label: "THỜI LƯỢNG",
