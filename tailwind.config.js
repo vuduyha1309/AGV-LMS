@@ -79,6 +79,8 @@ module.exports = {
         "tab-border": "oklch(0.922 0 0)",
         "tab-text": "oklch(0.556 0 0)",
         "primary-blue": "oklch(0.546 0.245 262.881)",
+        "input-bg": "oklab(0.922 0 0 / 0.3)",
+        "input-border": "oklch(0.708 0 0)",
       },
 
       borderRadius: {
