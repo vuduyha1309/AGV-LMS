@@ -2,7 +2,7 @@ import { resolver } from "@blitzjs/rpc"
 import db from "db"
 import { UserRole } from "@prisma/client"
 
-import { GetStudentsSchema, StudentListResult } from "@/students/schemas"
+import { GetStudentsSchema, StudentListResult } from "@/students/students.schemas"
 
 export default resolver.pipe(
   resolver.authorize(UserRole.TEACHER),
