@@ -39,9 +39,9 @@ export const LESSON_TYPE_OPTIONS: Record<LessonType, { label: string; icon: Luci
   QUIZ: { label: "Quiz", icon: HelpCircle },
   ASSIGNMENT: { label: "Bài tập", icon: SquarePen },
 }
-export const SIDEBAR_ITEMS = {
+export const TEACHER_SIDEBAR_ITEMS = {
   platform: [
-    { title: "Bảng điều khiển", url: "/dashboard", icon: LayoutDashboard },
+    { title: "Bảng điều khiển", url: "/teacher", icon: LayoutDashboard },
     {
       title: "Khóa học",
       icon: BookOpen,
@@ -50,12 +50,26 @@ export const SIDEBAR_ITEMS = {
         { title: "Tạo mới", url: "/teacher/courses/create" },
       ],
     },
-    { title: "Sinh viên", url: "/dashboard/students", icon: Users, badge: "Mới" },
-    { title: "Bài tập", url: "/dashboard/assignments", icon: FileText, badge: "12" },
-    { title: "Lịch trình", url: "/dashboard/schedule", icon: Calendar },
+    { title: "Sinh viên", url: "/teacher/students", icon: Users, badge: "Mới" },
+    { title: "Bài tập", url: "/teacher/assignments", icon: FileText, badge: "12" },
+    { title: "Lịch trình", url: "/teacher/schedule", icon: Calendar },
   ],
   system: [
-    { title: "Thông báo", url: "/dashboard/notifications", icon: Bell, badge: "3" },
-    { title: "Cài đặt", url: "/dashboard/settings", icon: Settings },
+    { title: "Thông báo", url: "/teacher/notifications", icon: Bell, badge: "3" },
+    { title: "Cài đặt", url: "/teacher/settings", icon: Settings },
+  ],
+}
+
+// 2. MENU CỦA SINH VIÊN (Trỏ về /student)
+export const STUDENT_SIDEBAR_ITEMS = {
+  platform: [
+    { title: "Bảng điều khiển", url: "/student", icon: LayoutDashboard },
+    { title: "Khóa học của tôi", url: "/student/my-courses", icon: BookOpen },
+    { title: "Bài tập", url: "/student/assignments", icon: FileText },
+    { title: "Lịch trình", url: "/student/schedule", icon: Calendar },
+  ],
+  system: [
+    { title: "Thông báo", url: "/student/notifications", icon: Bell },
+    { title: "Cài đặt", url: "/student/settings", icon: Settings },
   ],
 }

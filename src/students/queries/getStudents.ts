@@ -2,7 +2,7 @@ import { resolver } from "@blitzjs/rpc"
 import db from "db"
 import { UserRole } from "@prisma/client"
 
-import { GetStudentsSchema, StudentListResult } from "@/students/schemas"
+import { GetStudentsSchema, StudentListResult } from "@/students/students.schemas"
 
 export default resolver.pipe(
   resolver.authorize(UserRole.TEACHER),
@@ -21,9 +21,6 @@ export default resolver.pipe(
               ],
             }
           : {}),
-        enrollments: {
-          some: { course: { teacherId } },
-        },
       },
       include: {
         enrollments: {
@@ -32,7 +29,7 @@ export default resolver.pipe(
             id: true,
             progress: true,
             lastActiveAt: true,
-            createdAt: true,
+            enrollmentDate: true,
           },
         },
       },
@@ -40,15 +37,15 @@ export default resolver.pipe(
     })
 
     const formattedStudents = students.map((student) => {
+      const hasEnrollment = student.enrollments.length > 0
       const totalProgress = student.enrollments.reduce((acc, curr) => acc + (curr.progress || 0), 0)
-      const avgProgress =
-        student.enrollments.length > 0 ? Math.round(totalProgress / student.enrollments.length) : 0
+      const avgProgress = hasEnrollment ? Math.round(totalProgress / student.enrollments.length) : 0
 
       const lastActive = student.enrollments.sort(
         (a, b) => new Date(b.lastActiveAt).getTime() - new Date(a.lastActiveAt).getTime()
       )[0]?.lastActiveAt
 
-      const joinDate = student.enrollments[0]?.createdAt
+      const joinDate = student.enrollments[0]?.enrollmentDate
 
       return {
         id: student.id,

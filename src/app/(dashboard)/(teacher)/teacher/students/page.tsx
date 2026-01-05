@@ -1,15 +1,23 @@
 "use client"
 
-import { Suspense } from "react"
+import { Suspense, useCallback } from "react"
+import { invalidateQuery } from "@blitzjs/rpc"
 import { useStudentList } from "@/app/hooks/useStudentList"
 import { StudentToolbar } from "@/app/(dashboard)/components/students/StudentToolbar"
 import { StudentTable } from "@/app/(dashboard)/components/students/StudentTable"
+
+import { AddStudentModal } from "@/app/(dashboard)/components/students/AddStudentModal"
+import getStudents from "@/students/queries/getStudents"
 
 const PAGE_TITLE = "Sinh viên"
 const PAGE_DESCRIPTION = "Quản lý sinh viên đã đăng ký và theo dõi tiến độ của họ."
 
 const StudentListView = () => {
   const { students, searchTerm, setSearchTerm, isNotFound, isEmpty } = useStudentList()
+
+  const handleRefreshData = useCallback(async () => {
+    await invalidateQuery(getStudents)
+  }, [])
 
   return (
     <div className="space-y-8 font-sans p-6 max-w-[1400px] w-full">
@@ -26,9 +34,7 @@ const StudentListView = () => {
       <StudentToolbar
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}
-        onAddClick={() => {
-          // TODO: Open Modal
-        }}
+        action={<AddStudentModal onSuccess={handleRefreshData} />}
       />
 
       {/* Table */}

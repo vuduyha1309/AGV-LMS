@@ -20,7 +20,7 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/app/components/ui/sidebar"
-import { SIDEBAR_ITEMS } from "@/lib/constants"
+import { TEACHER_SIDEBAR_ITEMS } from "@/lib/constants"
 import { ChevronRight } from "lucide-react"
 import { Route } from "next"
 import Link from "next/link"
@@ -28,6 +28,10 @@ import { usePathname } from "next/navigation"
 
 export function TeacherSidebar() {
   const pathname = usePathname()
+
+  // Gán vào biến items cho gọn code
+  const items = TEACHER_SIDEBAR_ITEMS
+
   return (
     <Sidebar collapsible="icon" variant="inset">
       {/* --- HEADER: LOGO --- */}
@@ -39,7 +43,8 @@ export function TeacherSidebar() {
           <SidebarGroupLabel>Nền tảng</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {SIDEBAR_ITEMS.platform.map((item) => {
+              {/* 👇 SỬA 2: Dùng items.platform (tức là TEACHER_SIDEBAR_ITEMS.platform) */}
+              {items.platform.map((item) => {
                 const isGroupActive = item.items?.some((sub) => sub.url === pathname)
                 return item.items ? (
                   <Collapsible
@@ -100,7 +105,8 @@ export function TeacherSidebar() {
           <SidebarGroupLabel>Hệ thống</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {SIDEBAR_ITEMS.system.map((item) => (
+              {/* 👇 SỬA 3: Dùng items.system */}
+              {items.system.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild tooltip={item.title} isActive={pathname === item.url}>
                     <Link href={item.url as Route}>

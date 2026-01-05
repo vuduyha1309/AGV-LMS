@@ -3,7 +3,7 @@
 import { Mail, BarChart2 } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar"
 import { ProgressBar, TimeAgoBadge } from "@/app/(dashboard)/components/students/StudentStats"
-import type { StudentListResult } from "@/students/schemas"
+import type { StudentListResult } from "@/students/students.schemas"
 
 export const StudentRow = ({ student }: { student: StudentListResult }) => {
   return (
@@ -40,7 +40,7 @@ export const StudentRow = ({ student }: { student: StudentListResult }) => {
         <TimeAgoBadge date={student.lastActive} />
       </td>
       <td className="p-6 text-right">
-        <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-all duration-200">
+        <div className="flex items-center justify-end gap-2">
           <button className="p-2 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-full transition-colors">
             <BarChart2 className="h-4 w-4" />
           </button>

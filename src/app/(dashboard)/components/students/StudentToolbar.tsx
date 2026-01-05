@@ -1,16 +1,15 @@
 "use client"
 
-import { Search, Plus } from "lucide-react"
+import { Search } from "lucide-react"
 import { Input } from "@/app/components/ui/input"
-import { Button } from "@/app/components/ui/button"
 
 interface StudentToolbarProps {
   searchTerm: string
   onSearchChange: (value: string) => void
-  onAddClick?: () => void
+  action?: React.ReactNode
 }
 
-export const StudentToolbar = ({ searchTerm, onSearchChange, onAddClick }: StudentToolbarProps) => {
+export const StudentToolbar = ({ searchTerm, onSearchChange, action }: StudentToolbarProps) => {
   return (
     <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
       <div className="relative w-full sm:w-[320px]">
@@ -24,13 +23,7 @@ export const StudentToolbar = ({ searchTerm, onSearchChange, onAddClick }: Stude
         />
       </div>
 
-      <Button
-        onClick={onAddClick}
-        className="h-11 rounded-full bg-primary hover:bg-primary/90 px-6 font-medium shadow-sm transition-colors"
-      >
-        <Plus className="mr-2 h-4 w-4" />
-        Thêm sinh viên
-      </Button>
+      {action && <div>{action}</div>}
     </div>
   )
 }
