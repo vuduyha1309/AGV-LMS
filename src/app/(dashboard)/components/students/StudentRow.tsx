@@ -1,6 +1,8 @@
 "use client"
 
-import { Mail, BarChart2 } from "lucide-react"
+import { Mail, ChartSpline } from "lucide-react"
+import Link from "next/link"
+import { Route } from "next"
 import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar"
 import { ProgressBar, TimeAgoBadge } from "@/app/(dashboard)/components/students/StudentStats"
 import type { StudentListResult } from "@/students/students.schemas"
@@ -41,9 +43,13 @@ export const StudentRow = ({ student }: { student: StudentListResult }) => {
       </td>
       <td className="p-6 text-right">
         <div className="flex items-center justify-end gap-2">
-          <button className="p-2 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-full transition-colors">
-            <BarChart2 className="h-4 w-4" />
-          </button>
+          <Link
+            href={`/teacher/students/${student.id}` as Route}
+            className="p-2 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-full transition-colors flex items-center justify-center"
+            title="Xem chi tiết tiến độ"
+          >
+            <ChartSpline className="h-4 w-4" />
+          </Link>
           <button className="p-2 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-full transition-colors">
             <Mail className="h-4 w-4" />
           </button>

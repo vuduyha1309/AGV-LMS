@@ -32,7 +32,7 @@ function TabItem({ value, icon: Icon, label }: TabItemProps) {
 export default function CourseFormTabsList() {
   return (
     <div className="w-full overflow-x-auto pb-2 no-scrollbar">
-      <TabsList className="bg-muted/20 border p-1.5 rounded-3xl w-full">
+      <TabsList className="group-data-horizontal/tabs:h-9 group-data-vertical/tabs:rounded-2xl data-[variant=line]:rounded-none group/tabs-list text-muted-foreground w-fit items-center justify-center group-data-[orientation=vertical]/tabs:h-fit group-data-[orientation=vertical]/tabs:flex-col bg-white border p-1.5 rounded-2xl shadow-sm inline-flex">
         <TabItem value="basic" icon={PanelsTopLeft} label="Thông Tin Cơ Bản" />
         <TabItem value="curriculum" icon={LayoutGrid} label="Chương Trình Học" />
         <TabItem value="settings" icon={Settings} label="Cấu hình" />
