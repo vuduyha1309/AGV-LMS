@@ -14,6 +14,7 @@ interface FormHeaderBaseProps {
   showBackButton?: boolean
   backButtonClassName?: string
   backButtonIcon?: LucideIcon
+  showBackButtonText?: boolean
   onBack?: () => void
 
   actions?: {
@@ -38,6 +39,7 @@ export function FormHeaderBase({
   showBackButton = true,
   backButtonClassName = "rounded-full size-9 hover:bg-border",
   backButtonIcon: BackIcon = FORM_HEADER_ICONS.CHEVRON_LEFT,
+  showBackButtonText = false,
   onBack,
   actions = [],
   layout = "horizontal",
@@ -45,6 +47,14 @@ export function FormHeaderBase({
   const router = useRouter()
 
   const handleBack = onBack || (() => router.back())
+
+  const finalTitleClassName = showBackButtonText
+    ? "text-2xl font-black tracking-tight"
+    : titleClassName
+  const finalDescriptionClassName = showBackButtonText
+    ? "text-sm text-muted-foreground font-medium"
+    : descriptionClassName
+  const descriptionMargin = showBackButtonText ? "mt-0" : "mt-1"
 
   return (
     <div
@@ -55,15 +65,27 @@ export function FormHeaderBase({
           : "flex flex-col gap-4 mx-6")
       }
     >
-      <div className="flex items-center gap-3">
+      <div className={`flex ${showBackButtonText ? "items-start" : "items-center"} gap-3`}>
         {showBackButton && (
           <Button variant="ghost" size="icon" className={backButtonClassName} onClick={handleBack}>
             <BackIcon className="h-5 w-5" />
           </Button>
         )}
+        {showBackButtonText && (
+          <Button
+            variant="outline"
+            onClick={handleBack}
+            className="px-3 py-1 border rounded-full text-xs"
+          >
+            <FORM_HEADER_ICONS.ARROW_LEFT className="h-4 w-4 mr-2" />
+            Quay lại
+          </Button>
+        )}
         <div>
-          <h1 className={titleClassName}>{title}</h1>
-          {description && <p className={`${descriptionClassName} mt-1`}>{description}</p>}
+          <h1 className={finalTitleClassName}>{title}</h1>
+          {description && (
+            <p className={`${finalDescriptionClassName} ${descriptionMargin}`}>{description}</p>
+          )}
         </div>
       </div>
 

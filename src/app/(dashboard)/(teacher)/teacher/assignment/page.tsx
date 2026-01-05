@@ -3,9 +3,9 @@
 import { useSession } from "@blitzjs/auth"
 import { useState } from "react"
 
-import { AssignmentTable } from "@/app/(dashboard)/components/assignment/AssignmentTable"
-import { SearchFilterBar } from "@/app/(dashboard)/components/assignment/SearchFilterBar"
-import { TabsBar } from "@/app/(dashboard)/components/assignment/TabsBar"
+import { AssignmentTable } from "@/app/(dashboard)/components/assignment/list/AssignmentTable"
+import { SearchFilterBar } from "@/app/(dashboard)/components/assignment/list/SearchFilterBar"
+import { TabsBar } from "@/app/(dashboard)/components/assignment/list/TabsBar"
 import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
 import { useAssignment } from "@/app/hooks/useAssignment"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"

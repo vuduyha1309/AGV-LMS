@@ -1,20 +1,29 @@
-import { CategoryType, CourseLevel, CourseStatus, LessonType } from "@prisma/client"
+import { TripleCircleIcon } from "@/app/components/ui/triple-circle-icon"
+import { AssignmentType, CategoryType, CourseLevel, CourseStatus, LessonType } from "@prisma/client"
 import {
+  ArrowLeft,
   Bell,
   BookOpen,
   Calendar,
   ChevronLeft,
+  Clipboard,
+  Clock,
+  Eye,
+  EyeOff,
   FileText,
   Filter,
   HelpCircle,
   LayoutDashboard,
   LucideIcon,
   Plus,
+  Save,
   Search,
   Settings,
   SquarePen,
+  Upload,
   Users,
   Video,
+  X,
 } from "lucide-react"
 
 export const CATEGORY_OPTIONS: Record<CategoryType, string> = {
@@ -44,6 +53,11 @@ export const LESSON_TYPE_OPTIONS: Record<LessonType, { label: string; icon: Luci
   ASSIGNMENT: { label: "Bài tập", icon: SquarePen },
 }
 
+export const ASSIGNMENT_TYPE_OPTIONS: Record<AssignmentType, string> = {
+  ESSAY: "Bài viết",
+  MULTIPLE_CHOICE: "Trắc nghiệm",
+}
+
 export const SEARCH_FILTER_ICONS = {
   SEARCH: Search,
   FILTER: Filter,
@@ -57,10 +71,22 @@ export const ASSIGNMENT_TABLE_ICONS = {
 
 export const FORM_HEADER_ICONS = {
   CHEVRON_LEFT: ChevronLeft,
+  ARROW_LEFT: ArrowLeft,
 }
 
 export const ASSIGNMENT_PAGE_ICONS = {
   PLUS: Plus,
+  SAVE: Save,
+  FILE_TEXT: FileText,
+  CALENDAR: Calendar,
+  CLOCK: Clock,
+  CLIPBOARD: Clipboard,
+  SETTINGS: Settings,
+  UPLOAD: Upload,
+  TRIPLE_CIRCLE: TripleCircleIcon,
+  EYE: Eye,
+  EYE_OFF: EyeOff,
+  X: X,
 }
 
 export const SIDEBAR_ITEMS = {
