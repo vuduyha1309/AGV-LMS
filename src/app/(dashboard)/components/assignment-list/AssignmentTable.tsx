@@ -1,6 +1,7 @@
 "use client"
 
 import { ASSIGNMENT_TABLE_ICONS } from "@/lib/constants"
+import { formatDateToInputValue } from "@/lib/helpers"
 
 interface Assignment {
   id: string
@@ -64,9 +65,7 @@ export function AssignmentTable({ assignments, loading }: AssignmentTableProps) 
 
           <div className="col-span-2 flex items-center text-xs text-gray-600 pr-2 font-medium">
             <ASSIGNMENT_TABLE_ICONS.CALENDAR className="w-4 h-4 text-gray-400" strokeWidth={1.5} />
-            {assignment.deadline
-              ? new Date(assignment.deadline).toISOString().split("T")[0]
-              : "Không có"}
+            {assignment.deadline ? formatDateToInputValue(assignment.deadline) : "Không có"}
           </div>
 
           <div className="col-span-1 flex items-center gap-3 ">
