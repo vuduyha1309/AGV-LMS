@@ -1,7 +1,7 @@
 "use client"
 
-import { LessonForm } from "@/app/(dashboard)/components/curriculum/lessonForm"
-import { LessonItem } from "@/app/(dashboard)/components/curriculum/LessonItem"
+import { LessonForm } from "@/app/(dashboard)/components/course-form/curriculum/LessonForm"
+import { LessonItem } from "@/app/(dashboard)/components/course-form/curriculum/LessonItem"
 import { ModuleData } from "@/app/(dashboard)/data/schema/create-course.schema"
 import { Button } from "@/app/components/ui/button"
 import {
@@ -24,10 +24,7 @@ function AddLessonButton({ onAdd }: { onAdd: () => void }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
-          variant="outline"
-          className="h-9 w-full sm:w-auto rounded-full bg-input/30 gap-2 border-dashed border-border text-muted-foreground hover:border-primary hover:text-primary hover:bg-primary/5 font-bold text-[11px] uppercase tracking-wider px-5"
-        >
+        <Button className="h-9 rounded-full px-5">
           <Plus className="w-3.5 h-3.5" /> Thêm bài học
         </Button>
       </DropdownMenuTrigger>

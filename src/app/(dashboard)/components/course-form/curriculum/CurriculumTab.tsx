@@ -1,9 +1,10 @@
 "use client"
 
-import { ModuleItem } from "@/app/(dashboard)/components/curriculum/moduleItem"
+import { ModuleItem } from "@/app/(dashboard)/components/course-form/curriculum/ModuleItem"
 import { ModuleData } from "@/app/(dashboard)/data/schema/create-course.schema"
+import { DashboardCard } from "@/app/components/shared/component/DashboardCard"
 import { Button } from "@/app/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/app/components/ui/card"
+import { CardContent, CardDescription, CardHeader, CardTitle } from "@/app/components/ui/card"
 import { LayoutGrid, Plus } from "lucide-react"
 
 interface CurriculumTabProps {
@@ -14,7 +15,7 @@ interface CurriculumTabProps {
 
 export function CurriculumTab({ modules, onAddModule, onDeleteModule }: CurriculumTabProps) {
   return (
-    <Card className="ring-foreground/10 bg-card text-card-foreground gap-6 py-6 text-sm flex flex-col border-border shadow-xl shadow-primary/20 rounded-3xl overflow-hidden">
+    <DashboardCard>
       {/* Curriculum Header */}
       <CardHeader className="gap-2 rounded-t-xl bg-muted/30 border-b p-8 flex-row items-center justify-between space-y-0">
         <div>
@@ -77,6 +78,6 @@ export function CurriculumTab({ modules, onAddModule, onDeleteModule }: Curricul
           </div>
         )}
       </CardContent>
-    </Card>
+    </DashboardCard>
   )
 }

@@ -23,6 +23,12 @@ export const CreateCourseSchema = z.object({
   level: z.nativeEnum(CourseLevel, { required_error: "Vui lòng chọn mức độ" }),
   status: z.nativeEnum(CourseStatus, { required_error: "Vui lòng chọn trạng thái" }),
   // modules: z.array(ModuleSchema).optional().default([]),
+  duration: z.number().optional(),
+  maxStudents: z.number().optional().default(100),
+  price: z.number().optional().default(0),
+  thumbnailUrl: z.string().url("URL không hợp lệ").optional().or(z.literal("")),
+  autoEnroll: z.boolean().default(true),
+  prerequisites: z.boolean().default(false),
 })
 
 export type CreateCourseInput = z.infer<typeof CreateCourseSchema>
