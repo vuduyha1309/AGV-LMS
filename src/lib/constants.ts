@@ -95,6 +95,11 @@ export const COURSE_STATUS: Record<CourseStatus, string> = {
   ARCHIVED: "Đã lưu trữ",
 }
 
+export const ASSIGNMENT_STATUS = {
+  PENDING: "PENDING",
+  UNDER_REVIEW: "UNDER_REVIEW",
+}
+
 export const SIDEBAR_ITEMS = {
   platform: [
     { title: "Bảng điều khiển", url: "/dashboard", icon: LayoutDashboard },

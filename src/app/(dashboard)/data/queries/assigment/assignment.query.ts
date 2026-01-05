@@ -1,5 +1,6 @@
 "use server"
 
+import { ASSIGNMENT_STATUS } from "@/lib/constants"
 import { AssignmentStatusType } from "@/types"
 import db from "db"
 
@@ -46,8 +47,11 @@ export default async function getTeacherAssignments(
 
     const stats = {
       all: allAssignments.length,
-      pending: allAssignments.filter((a) => a.assignmentStatus === "PENDING").length,
-      underReview: allAssignments.filter((a) => a.assignmentStatus === "UNDER_REVIEW").length,
+      pending: allAssignments.filter((a) => a.assignmentStatus === ASSIGNMENT_STATUS.PENDING)
+        .length,
+      underReview: allAssignments.filter(
+        (a) => a.assignmentStatus === ASSIGNMENT_STATUS.UNDER_REVIEW
+      ).length,
     }
 
     let filteredAssignments = allAssignments
