@@ -7,7 +7,7 @@ import { CourseDetailTabs } from "@/app/(dashboard)/components/course-detail/Cou
 import { CourseNeedHelp } from "@/app/(dashboard)/components/course-detail/CourseNeedHelp"
 import { Skeleton } from "@/app/components/ui/skeleton"
 import { useCourseDetail } from "@/app/hooks/useCourseDetail"
-import { TEACHER_ROUTES } from "@/lib/constants"
+import { COURSE_DETAIL_TABS, TEACHER_ROUTES } from "@/lib/constants"
 import { useParams, useRouter } from "next/navigation"
 
 export default function CourseDetailPage() {
@@ -23,7 +23,7 @@ export default function CourseDetailPage() {
   }
 
   const handleViewDiscussion = () => {
-    setActiveTab("discussion")
+    setActiveTab(COURSE_DETAIL_TABS.DISCUSSION.value)
   }
 
   if (isLoading) {
