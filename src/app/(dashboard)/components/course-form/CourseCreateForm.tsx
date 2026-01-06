@@ -12,7 +12,7 @@ import { Tabs, TabsContent } from "@/app/components/ui/tabs"
 import { useCourseForm } from "@/app/hooks/useCourseForm"
 
 export function CourseCreateForm() {
-  const { form, curriculum, isSubmitting, onSubmit } = useCourseForm()
+  const { form, isSubmitting, onSubmit } = useCourseForm()
 
   return (
     <div className="space-y-8 px-4 lg:px-6 pb-20">
@@ -58,17 +58,7 @@ export function CourseCreateForm() {
               value="curriculum"
               className="outline-none animate-in fade-in slide-in-from-bottom-2 duration-300"
             >
-              <CurriculumTab
-                modules={curriculum.modules}
-                onAddModule={curriculum.addModule}
-                onDeleteModule={curriculum.deleteModule}
-                onUpdateModuleTitle={curriculum.updateModuleTitle}
-                onMoveModuleUp={curriculum.moveModuleUp}
-                onMoveModuleDown={curriculum.moveModuleDown}
-                onAddLesson={curriculum.addLesson}
-                onDeleteLesson={curriculum.deleteLesson}
-                onUpdateLesson={curriculum.updateLesson}
-              />
+              <CurriculumTab />
             </TabsContent>
 
             {/* Tab Settings */}

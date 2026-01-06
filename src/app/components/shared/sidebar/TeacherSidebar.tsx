@@ -40,7 +40,8 @@ export function TeacherSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               {SIDEBAR_ITEMS.platform.map((item) => {
-                const isGroupActive = item.items?.some((sub) => sub.url === pathname)
+                // Check if any sub item is active (using startsWith for nested routes)
+                const isGroupActive = item.items?.some((sub) => pathname.startsWith(sub.url))
                 return item.items ? (
                   <Collapsible
                     key={item.title}
@@ -60,7 +61,10 @@ export function TeacherSidebar() {
                         <SidebarMenuSub>
                           {item.items.map((subItem) => (
                             <SidebarMenuSubItem key={subItem.title}>
-                              <SidebarMenuSubButton asChild isActive={pathname === subItem.url}>
+                              <SidebarMenuSubButton
+                                asChild
+                                isActive={pathname.startsWith(subItem.url)}
+                              >
                                 <Link href={subItem.url as Route}>
                                   <span>{subItem.title}</span>
                                 </Link>

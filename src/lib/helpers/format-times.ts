@@ -20,3 +20,19 @@ export function formatDateToISOString(date: Date | null | undefined): string | u
     return undefined
   }
 }
+
+export function formatDuration(minutes: number): string {
+  const mins = Math.floor(minutes)
+  const secs = Math.round((minutes - mins) * 60)
+  return `${mins}:${secs.toString().padStart(2, "0")}`
+}
+
+export function formatDurationText(minutes: number): string {
+  if (minutes < 1) {
+    return `${Math.round(minutes * 60)} sec`
+  }
+  if (Number.isInteger(minutes)) {
+    return `${minutes} MIN`
+  }
+  return formatDuration(minutes)
+}

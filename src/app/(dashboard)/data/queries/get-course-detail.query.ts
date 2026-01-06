@@ -1,0 +1,47 @@
+"use server"
+
+import {
+  CourseDetailData,
+  GetCourseDetailSchema,
+} from "@/app/(dashboard)/data/schema/course-detail.schema"
+import { resolver } from "@blitzjs/rpc"
+import db from "db"
+
+export default resolver.pipe(
+  resolver.zod(GetCourseDetailSchema),
+  resolver.authorize(),
+
+  async (input): Promise<CourseDetailData | null> => {
+    const { courseId } = input
+
+    const course = await db.course.findUnique({
+      where: { id: courseId },
+      include: {
+        teacher: {
+          select: {
+            id: true,
+            name: true,
+            email: true,
+            image: true,
+          },
+        },
+        modules: {
+          orderBy: { position: "asc" },
+          include: {
+            lessons: {
+              orderBy: { position: "asc" },
+            },
+          },
+        },
+        _count: {
+          select: {
+            enrollments: true,
+            modules: true,
+          },
+        },
+      },
+    })
+
+    return course
+  }
+)

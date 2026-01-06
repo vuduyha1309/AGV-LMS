@@ -153,7 +153,7 @@ export function useCurriculum(options?: UseCurriculumOptions): UseCurriculumRetu
       return (
         total +
         m.lessons.reduce((lessonTotal, l) => {
-          return lessonTotal + (parseInt(l.duration || "0", 10) || 0)
+          return lessonTotal + (l.duration || 0 || 0)
         }, 0)
       )
     }, 0)

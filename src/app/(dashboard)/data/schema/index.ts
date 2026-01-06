@@ -13,3 +13,7 @@ export type { CreateCourseInput, LessonInput, ModuleInput } from "./create-cours
 // Get Courses (list)
 export { GetCoursesSchema } from "./list-courses.schema"
 export type { CourseWithCounts, GetCoursesInput } from "./list-courses.schema"
+
+// Get Course Detail
+export { GetCourseDetailSchema } from "./course-detail.schema"
+export type { CourseDetailData, GetCourseDetailInput, ModuleDetail } from "./course-detail.schema"

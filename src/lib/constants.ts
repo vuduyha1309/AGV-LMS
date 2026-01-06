@@ -3,6 +3,7 @@ import { FilterStatus } from "@/lib/types/course"
 import { AssignmentType, CategoryType, CourseLevel, CourseStatus, LessonType } from "@prisma/client"
 import {
   ArrowLeft,
+  Award,
   Bell,
   BookOpen,
   Calendar,
@@ -119,13 +120,13 @@ export const SIDEBAR_ITEMS = {
         { title: "Tạo mới", url: "/teacher/courses/create" },
       ],
     },
-    { title: "Sinh viên", url: "/dashboard/students", icon: Users, badge: "Mới" },
-    { title: "Bài tập", url: "/dashboard/assignments", icon: FileText, badge: "12" },
-    { title: "Lịch trình", url: "/dashboard/schedule", icon: Calendar },
+    { title: "Sinh viên", url: "/teacher/students", icon: Users, badge: "Mới" },
+    { title: "Bài tập", url: "/teacher/assignment", icon: FileText, badge: "12" },
+    { title: "Lịch trình", url: "/teacher/schedule", icon: Calendar },
   ],
   system: [
-    { title: "Thông báo", url: "/dashboard/notifications", icon: Bell, badge: "3" },
-    { title: "Cài đặt", url: "/dashboard/settings", icon: Settings },
+    { title: "Thông báo", url: "/teacher/notifications", icon: Bell, badge: "3" },
+    { title: "Cài đặt", url: "/teacher/settings", icon: Settings },
   ],
 }
 
@@ -197,4 +198,26 @@ export const DEFAULT_VALUES = {
   MAX_STUDENTS: 100,
   PRICE: 0,
   IS_PUBLISHED: false,
+} as const
+
+// COURSE DETAIL
+export const COURSE_DETAIL_TABS = {
+  CONTENT: { value: "content", label: "Nội dung" },
+  DISCUSSION: { value: "discussion", label: "Thảo luận Q&A" },
+  INFO: { value: "info", label: "Tổng quan" },
+} as const
+
+export const COURSE_DETAIL_ACTIONS = {
+  STUDENTS: { label: "Sinh viên", icon: Users },
+  GRADEBOOK: { label: "Sổ điểm", icon: Award },
+  EDIT: { label: "Chỉnh sửa", icon: Settings },
+} as const
+
+export const COURSE_DETAIL_LABELS = {
+  CURRICULUM_TITLE: "Chương trình học",
+  MODULE_PREFIX: "Mô-đun",
+  NEED_HELP_TITLE: "Cần trợ giúp?",
+  NEED_HELP_DESC: "Bị mắc kẹt ở bài học này? Kiểm tra phần Q&A để xem những người khác đã hỏi gì.",
+  VIEW_DISCUSSION: "Xem thảo luận",
+  CLICK_TO_PLAY: "Nhấn để phát bài học",
 } as const

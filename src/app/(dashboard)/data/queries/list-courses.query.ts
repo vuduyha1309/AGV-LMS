@@ -7,14 +7,14 @@ import db from "db"
 
 export default resolver.pipe(
   resolver.zod(GetCoursesSchema),
-  // resolver.authorize(),
+  resolver.authorize(),
 
-  async (input) => {
-    // const userId = ctx.session.userId
+  async (input, ctx) => {
+    const userId = ctx.session.userId
     const { search, status } = input
 
     const where: Prisma.CourseWhereInput = {
-      // teacherId: userId,
+      teacherId: userId,
     }
 
     if (search && search.trim().length > 0) {
