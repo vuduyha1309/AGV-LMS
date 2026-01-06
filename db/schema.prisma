@@ -189,7 +189,7 @@ model Course {
   description String? @db.Text
   imageUrl    String? @db.Text
   price       Float   @default(0)
-  duration    Int?    @default(0)
+  duration    Int? // in minutes
   maxStudents Int?    @default(100)
 
   status       CourseStatus @default(DRAFT)

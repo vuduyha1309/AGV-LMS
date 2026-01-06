@@ -331,6 +331,7 @@ const SidebarInset = React.forwardRef<HTMLDivElement, React.ComponentProps<"main
         {...props}
       />
     )
+    // eslint-disable-next-line max-lines
   }
 )
 SidebarInset.displayName = "SidebarInset"
