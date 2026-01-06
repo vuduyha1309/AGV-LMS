@@ -9,7 +9,7 @@ import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
 import { formatDateToInputValue, parseInputValueToDate } from "@/lib/helpers"
 import type { Course } from "@prisma/client"
 
-interface AssignmentDetailsCardProps {
+interface AssignmentUpdateCardProps {
   courses: Pick<Course, "id" | "title">[] | undefined
   isLoading: boolean
   title: string
@@ -23,7 +23,7 @@ interface AssignmentDetailsCardProps {
   onSave?: () => void
 }
 
-export function AssignmentDetailsCard({
+export function AssignmentUpdateCard({
   courses,
   isLoading,
   title,
@@ -35,7 +35,7 @@ export function AssignmentDetailsCard({
   onDueDateChange,
   onInstructionsChange,
   onSave,
-}: AssignmentDetailsCardProps) {
+}: AssignmentUpdateCardProps) {
   return (
     <AssignmentFormCard title="Assignment Details">
       <div className="space-y-2 pb-4">

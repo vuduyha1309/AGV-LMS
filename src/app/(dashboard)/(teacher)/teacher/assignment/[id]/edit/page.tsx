@@ -1,6 +1,6 @@
 "use client"
 
-import { AssignmentDetailsCard } from "@/app/(dashboard)/components/assignment/form-cards"
+import { AssignmentUpdateCard } from "@/app/(dashboard)/components/assignment/form-cards"
 import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
 import { useUpdateAssignmentMutation } from "@/app/hooks"
 import { FORM_HEADER_ICONS } from "@/lib/constants"
@@ -42,7 +42,7 @@ export default function EditAssignmentPage({ params }: EditAssignmentPageProps) 
       />
 
       <div className="px-4 lg:px-6">
-        <AssignmentDetailsCard
+        <AssignmentUpdateCard
           courses={courses}
           isLoading={isLoadingCourses}
           title={formData.title}

@@ -1,4 +1,4 @@
-export { AssignmentDetailsCard } from "./AssignmentDetailsCard"
+export { AssignmentUpdateCard } from "./AssignmentUpdateCard"
 export { AttachmentsCard } from "./AttachmentsCard"
 export { BasicInfoCard } from "./BasicInfoCard"
 export { InstructionsCard } from "./InstructionsCard"
