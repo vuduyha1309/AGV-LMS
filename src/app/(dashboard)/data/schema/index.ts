@@ -17,3 +17,7 @@ export type { CourseWithCounts, GetCoursesInput } from "./list-courses.schema"
 // Get Course Detail
 export { GetCourseDetailSchema } from "./course-detail.schema"
 export type { CourseDetailData, GetCourseDetailInput, ModuleDetail } from "./course-detail.schema"
+
+// Update Assignment
+export { UpdateAssignmentSchema } from "./update-assignment.schema"
+export type { UpdateAssignmentInput } from "./update-assignment.schema"
