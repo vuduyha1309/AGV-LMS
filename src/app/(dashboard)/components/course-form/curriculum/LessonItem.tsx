@@ -1,44 +1,74 @@
 "use client"
 
-import { LESSON_TYPE_OPTIONS } from "@/lib/constants"
+import { LessonInput } from "@/app/(dashboard)/data/schema/create-course.schema"
+import { Button } from "@/app/components/ui/button"
+import { useLessonItem } from "@/app/hooks/useLessonItem"
 import { cn } from "@/lib/utils"
-import { LessonType } from "@prisma/client"
+import { Clock, Pencil, Trash2 } from "lucide-react"
 
 interface LessonItemProps {
-  title: string
-  type: LessonType
-  duration: string
+  lesson: LessonInput
+  onDelete: () => void
+  onUpdate: (updates: Partial<LessonInput>) => void
 }
 
-export function LessonItem({ title, type, duration }: LessonItemProps) {
-  const config = LESSON_TYPE_OPTIONS[type]
-  const Icon = config.icon
+export function LessonItem({ lesson, onDelete, onUpdate }: LessonItemProps) {
+  const { isEditing, TypeIcon, typeLabel, enableEditing, handleTitleChange, handleKeyDown } =
+    useLessonItem({ lesson, onUpdate })
 
   return (
-    <div className="flex items-center gap-3 md:gap-4 px-4 py-4 md:px-8 md:py-5 hover:bg-muted/30 group/lesson transition-all border-b border-border/40 last:border-0">
-      <div className="flex items-center gap-4 md:gap-5 flex-1 min-w-0">
-        {/* Icon Box */}
-        <div
-          className={cn(
-            "h-10 w-10 md:h-11 md:w-11 rounded-xl flex items-center justify-center shrink-0 shadow-sm border",
-            config.icon
-          )}
-        >
-          <Icon className="h-4 w-4 md:h-5 md:w-5" />
-        </div>
+    <div className="group flex items-center gap-3 px-4 py-3 md:px-8 md:py-4 hover:bg-muted/30 transition-colors">
+      {/* Type Icon */}
+      <div
+        className={cn(
+          "flex items-center justify-center w-8 h-8 rounded-lg",
+          "bg-primary/10 text-primary"
+        )}
+      >
+        {TypeIcon && <TypeIcon className="w-4 h-4" />}
+      </div>
 
-        {/* Info */}
-        <div className="min-w-0 flex flex-col gap-1">
-          <p className="text-sm font-bold text-foreground truncate">{title}</p>
-          <div className="flex items-center gap-2 md:gap-3">
-            <span className="h-5 rounded-md border px-2 inline-flex items-center justify-center text-[9px] uppercase font-black text-muted-foreground border-border bg-background shadow-sm">
-              {config.label}
-            </span>
-            <span className="text-[9px] md:text-[10px] text-muted-foreground/70 font-bold uppercase tracking-widest">
-              {duration}
-            </span>
-          </div>
+      {/* Lesson Info */}
+      <div className="flex-1 min-w-0">
+        {isEditing ? (
+          <input
+            type="text"
+            defaultValue={lesson.title}
+            onBlur={handleTitleChange}
+            onKeyDown={handleKeyDown}
+            autoFocus
+            className="w-full bg-transparent border-b border-primary outline-none text-sm font-medium"
+          />
+        ) : (
+          <p className="text-sm font-medium truncate">{lesson.title}</p>
+        )}
+        <div className="flex items-center gap-2 mt-0.5">
+          <span className="text-xs text-muted-foreground">{typeLabel}</span>{" "}
+          {lesson.duration && (
+            <>
+              <span className="text-muted-foreground/30">•</span>
+              <span className="text-xs text-muted-foreground flex items-center gap-1">
+                <Clock className="w-3 h-3" />
+                {lesson.duration}
+              </span>
+            </>
+          )}
         </div>
+      </div>
+
+      {/* Actions */}
+      <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+        <Button variant="secondary" size="icon" onClick={enableEditing}>
+          <Pencil className="w-3.5 h-3.5" />
+        </Button>
+        <Button
+          variant="secondary"
+          size="icon"
+          onClick={onDelete}
+          className="text-destructive/50 hover:text-destructive"
+        >
+          <Trash2 className="w-3.5 h-3.5" />
+        </Button>
       </div>
     </div>
   )

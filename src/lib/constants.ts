@@ -1,3 +1,4 @@
+import { FilterStatus } from "@/lib/types/course"
 import { CategoryType, CourseLevel, CourseStatus, LessonType } from "@prisma/client"
 import {
   Bell,
@@ -47,6 +48,13 @@ export const COURSE_STATUS: Record<CourseStatus, string> = {
   ARCHIVED: "Đã lưu trữ",
 }
 
+export const COURSE_FILTER_OPTIONS: Record<FilterStatus, string> = {
+  ALL: "Tất cả",
+  PUBLISHED: "Đã xuất bản",
+  DRAFT: "Bản nháp",
+  ARCHIVED: "Đã lưu trữ",
+}
+
 export const SIDEBAR_ITEMS = {
   platform: [
     { title: "Bảng điều khiển", url: "/dashboard", icon: LayoutDashboard },
@@ -81,7 +89,7 @@ export const SETTINGS_CONFIG = {
     label: "GIÁ (USD)",
     placeholder: "0",
   },
-  thumbnailUrl: {
+  imageUrl: {
     label: "URL HÌNH THU NHỎ",
     placeholder: "https://picsum.photos/400/225",
   },

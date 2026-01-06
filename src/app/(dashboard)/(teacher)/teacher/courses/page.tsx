@@ -1,9 +1,28 @@
+"use client"
+
 import { CourseTable } from "@/app/(dashboard)/components/course-list/CourseTable"
 import { SearchFilterBar } from "@/app/(dashboard)/components/course-list/SearchFilterBar"
-import { PageHeader, Plus } from "@/app/components/shared/component/PageHeader"
-import { mockCourses } from "@/lib/data/mockCourses"
+import { PageHeader } from "@/app/components/shared/component/PageHeader"
+import { useCourses } from "@/app/hooks/useCourses"
+import { Plus } from "lucide-react"
+import { useRouter } from "next/navigation"
 
 export default function TeacherCoursesPage() {
+  const router = useRouter()
+  const { courses, isLoading, search, status, setSearch, setStatus } = useCourses()
+
+  const handleCreateCourse = () => {
+    router.push("/teacher/courses/create")
+  }
+
+  const handleEditCourse = (id: string) => {
+    router.push(`/teacher/courses/${id}/edit`)
+  }
+
+  const handleViewCourse = (id: string) => {
+    router.push(`/teacher/courses/${id}`)
+  }
+
   return (
     <div className="space-y-6 px-4 lg:px-6">
       {/* Header */}
@@ -13,14 +32,25 @@ export default function TeacherCoursesPage() {
         primaryAction={{
           label: "Tạo khóa học mới",
           icon: <Plus className="mr-2 h-4 w-4" />,
+          onClick: handleCreateCourse,
         }}
       />
 
       {/* Search & Filter */}
-      <SearchFilterBar />
+      <SearchFilterBar
+        search={search}
+        status={status}
+        onSearchChange={setSearch}
+        onStatusChange={setStatus}
+      />
 
       {/* Course Table */}
-      <CourseTable courses={mockCourses} />
+      <CourseTable
+        courses={courses}
+        isLoading={isLoading}
+        onEdit={handleEditCourse}
+        onView={handleViewCourse}
+      />
     </div>
   )
 }

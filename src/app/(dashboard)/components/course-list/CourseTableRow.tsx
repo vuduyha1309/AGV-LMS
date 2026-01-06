@@ -1,18 +1,20 @@
 "use client"
+import { CourseWithCounts } from "@/app/(dashboard)/data/schema"
 import { CourseStatusBadge } from "@/app/components/shared/component/StatusBadge"
 import { Button } from "@/app/components/ui/button"
 import { TableCell, TableRow } from "@/app/components/ui/table"
-import { MockCourse } from "@/lib/data/mockCourses"
 import { BookOpen, ExternalLink, SquarePen, Users } from "lucide-react"
 import Image from "next/image"
 
 interface CourseTableRowProps {
-  course: MockCourse
+  course: CourseWithCounts
   onEdit?: (id: string) => void
   onView?: (id: string) => void
 }
 
 export function CourseTableRow({ course, onEdit, onView }: CourseTableRowProps) {
+  const imageUrl = course.imageUrl || "https://picsum.photos/400/225?random=1"
+
   return (
     <TableRow className="group">
       {/* Course Content */}
@@ -20,7 +22,7 @@ export function CourseTableRow({ course, onEdit, onView }: CourseTableRowProps) 
         <div className="flex items-center gap-4">
           <div className="h-12 w-20 rounded overflow-hidden shrink-0 border">
             <Image
-              src={course.imageUrl}
+              src={imageUrl}
               alt={course.title}
               width={80}
               height={48}
@@ -31,7 +33,9 @@ export function CourseTableRow({ course, onEdit, onView }: CourseTableRowProps) 
             <p className="font-bold truncate group-hover:text-primary transition-colors cursor-pointer">
               {course.title}
             </p>
-            <p className="text-xs text-muted-foreground line-clamp-1">{course.description}</p>
+            <p className="text-xs text-muted-foreground line-clamp-1">
+              {course.description || "Chưa có mô tả"}
+            </p>
           </div>
         </div>
       </TableCell>
@@ -41,18 +45,18 @@ export function CourseTableRow({ course, onEdit, onView }: CourseTableRowProps) 
         <CourseStatusBadge status={course.status} />
       </TableCell>
 
-      {/* Students */}
+      {/* Students - enrollment count */}
       <TableCell>
         <div className="flex items-center gap-1.5 text-xs">
           <Users className="h-3 w-3 text-muted-foreground" />
-          <span className="font-bold ">{course.studentCount}</span> sinh viên
+          <span className="font-bold">{course._count.enrollments}</span> sinh viên
         </div>
       </TableCell>
 
       {/* Lessons */}
       <TableCell>
         <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <BookOpen className="h-3 w-3 " />
+          <BookOpen className="h-3 w-3" />
           {course.lessonCount} bài học
         </div>
       </TableCell>

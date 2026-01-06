@@ -1,73 +1,61 @@
 "use client"
 
+import { useCurriculumContext } from "@/app/(dashboard)/components/course-form/curriculum/context/curriculum.context"
+import { AddLessonButton } from "@/app/(dashboard)/components/course-form/curriculum/LessonAddButton"
 import { LessonForm } from "@/app/(dashboard)/components/course-form/curriculum/LessonForm"
 import { LessonItem } from "@/app/(dashboard)/components/course-form/curriculum/LessonItem"
-import { ModuleData } from "@/app/(dashboard)/data/schema/create-course.schema"
+import { ModuleInput } from "@/app/(dashboard)/data/schema/create-course.schema"
 import { Button } from "@/app/components/ui/button"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/app/components/ui/dropdown-menu"
 import { Input } from "@/app/components/ui/input"
-import { LESSON_TYPE_OPTIONS } from "@/lib/constants"
-import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react"
-import { useState } from "react"
+import { useModuleItem } from "@/app/hooks/useModuleItem"
+import { ArrowDown, ArrowUp, Trash2 } from "lucide-react"
 
 interface ModuleItemProps {
-  module: ModuleData
-  onDelete?: () => void
+  module: ModuleInput
+  isFirst?: boolean
+  isLast?: boolean
 }
 
-function AddLessonButton({ onAdd }: { onAdd: () => void }) {
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button className="h-9 rounded-full px-5">
-          <Plus className="w-3.5 h-3.5" /> Thêm bài học
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="start"
-        className="w-56 rounded-2xl p-1.5 shadow-xl border-border bg-foreground"
-      >
-        {Object.entries(LESSON_TYPE_OPTIONS).map(([key, option]) => (
-          <DropdownMenuItem
-            key={key}
-            onClick={onAdd}
-            className="gap-3 py-2.5 px-3 cursor-pointer text-input hover:bg-primary/10 hover:text-primary hover:border-primary rounded-xl font-medium"
-          >
-            <option.icon className="w-4 h-4" />
-            {option.label}
-          </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
-  )
-}
+// eslint-disable-next-line max-lines-per-function
+export function ModuleItem({ module, isFirst, isLast }: ModuleItemProps) {
+  const { moveModuleUp, moveModuleDown, deleteModule, deleteLesson, updateLesson } =
+    useCurriculumContext()
 
-export function ModuleItem({ module, onDelete }: ModuleItemProps) {
-  const [isAddingLesson, setIsAddingLesson] = useState(false)
+  const {
+    isAddingLesson,
+    selectedLessonType,
+    handleSelectLessonType,
+    handleSaveLesson,
+    handleCancelLesson,
+    handleTitleBlur,
+  } = useModuleItem(module)
 
   return (
     <div className="group flex flex-col bg-card border border-border rounded-3xl shadow-sm overflow-hidden transition-all hover:border-primary/40 hover:shadow-md">
       {/* --- Module Header --- */}
       <div className="bg-card px-4 py-4 md:px-8 md:py-6 flex items-start md:items-center justify-between border-b border-border/60 gap-4">
         <div className="flex items-start md:items-center gap-3 md:gap-6 flex-1">
-          {/* Drag Controls */}
+          {/* Move Controls */}
           <div className="sm:flex flex-row gap-1 text-muted-foreground/20 group-hover:text-muted-foreground/50 transition-colors">
             <div>
-              <button className="hover:text-primary">
+              <button
+                type="button"
+                className="hover:text-primary disabled:opacity-30 disabled:cursor-not-allowed"
+                onClick={() => moveModuleUp(module.id)}
+                disabled={isFirst}
+              >
                 <ArrowUp className="w-4 h-4" />
               </button>
             </div>
             <div>
-              <div>
-                <button className="hover:text-primary">
-                  <ArrowDown className="w-4 h-4" />
-                </button>
-              </div>
+              <button
+                type="button"
+                className="hover:text-primary disabled:opacity-30 disabled:cursor-not-allowed"
+                onClick={() => moveModuleDown(module.id)}
+                disabled={isLast}
+              >
+                <ArrowDown className="w-4 h-4" />
+              </button>
             </div>
           </div>
           <div className="flex flex-col gap-1 flex-1 min-w-0">
@@ -76,6 +64,7 @@ export function ModuleItem({ module, onDelete }: ModuleItemProps) {
             </span>
             <Input
               defaultValue={module.title}
+              onBlur={handleTitleBlur}
               className="text-base md:text-lg font-bold border-none px-0 h-auto focus-visible:ring-0 shadow-none hover:bg-muted/30 rounded-lg transition-colors w-full"
             />
           </div>
@@ -84,7 +73,8 @@ export function ModuleItem({ module, onDelete }: ModuleItemProps) {
         <Button
           variant="ghost"
           size="icon"
-          onClick={onDelete}
+          type="button"
+          onClick={() => deleteModule(module.id)}
           className="h-9 w-9 rounded-xl text-destructive/50 hover:text-destructive hover:bg-destructive/10 sm:opacity-0 sm:group-hover:opacity-100 transition-all"
         >
           <Trash2 className="w-5 h-5" />
@@ -96,21 +86,22 @@ export function ModuleItem({ module, onDelete }: ModuleItemProps) {
         {isAddingLesson ? (
           <div className="p-4 md:p-6 bg-muted/5">
             <LessonForm
-              onCancel={() => setIsAddingLesson(false)}
-              onSave={() => setIsAddingLesson(false)}
+              defaultType={selectedLessonType}
+              onCancel={handleCancelLesson}
+              onSave={handleSaveLesson}
             />
           </div>
         ) : (
           <div className="flex flex-col">
-            {/* Dynamic Lesson List */}
+            {/* Lesson List */}
             {module.lessons.length > 0 ? (
               <div className="divide-y divide-border/40">
                 {module.lessons.map((lesson) => (
                   <LessonItem
                     key={lesson.id}
-                    title={lesson.title}
-                    type={lesson.type}
-                    duration={lesson.duration}
+                    lesson={lesson}
+                    onDelete={() => deleteLesson(module.id, lesson.id)}
+                    onUpdate={(updates) => updateLesson(module.id, lesson.id, updates)}
                   />
                 ))}
               </div>
@@ -124,7 +115,7 @@ export function ModuleItem({ module, onDelete }: ModuleItemProps) {
 
             {/* Footer */}
             <div className="px-4 py-4 md:px-8 md:pb-6 md:pt-4 border-t border-border/30 bg-background/30">
-              <AddLessonButton onAdd={() => setIsAddingLesson(true)} />
+              <AddLessonButton onSelectType={handleSelectLessonType} />
             </div>
           </div>
         )}

@@ -184,7 +184,7 @@ model Course {
   description String? @db.Text
   imageUrl    String? @db.Text
   price       Float   @default(0)
-  duration    Int?    @default(0)
+  duration    String? @db.Text
   maxStudents Int?    @default(100)
 
   status       CourseStatus @default(DRAFT)
@@ -247,7 +247,7 @@ model Lesson {
   type        LessonType @default(VIDEO)
 
   videoUrl String?
-  duration Int?
+  duration String?
   muxData  MuxData?
 
   content String? @db.Text
