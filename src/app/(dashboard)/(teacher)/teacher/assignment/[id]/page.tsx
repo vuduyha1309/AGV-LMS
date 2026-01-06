@@ -5,7 +5,7 @@ import {
   AssignmentStatsCard,
   StudentSubmissionsTable,
 } from "@/app/(dashboard)/components/assignment/detail"
-import getAssignmentDetail from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail"
+import getAssignmentDetail from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
 import { PromptCard } from "@/app/components/shared/component/PromptCard"
 import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
 import { useAssignmentStats } from "@/app/hooks"

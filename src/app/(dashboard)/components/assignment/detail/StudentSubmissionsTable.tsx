@@ -1,6 +1,6 @@
 "use client"
 
-import type { AssignmentDetail } from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail"
+import type { AssignmentDetail } from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
 import { SUBMISSION_STATUS } from "@/lib/constants"
 import { formatDateWithTime } from "@/lib/helpers"
 import type { SubmissionStatus } from "@prisma/client"

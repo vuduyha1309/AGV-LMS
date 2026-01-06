@@ -1,6 +1,6 @@
 "use client"
 
-import type { AssignmentDetail } from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail"
+import type { AssignmentDetail } from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
 import { formatDateToInputValue } from "@/lib/helpers"
 

@@ -1,4 +1,4 @@
-import type { AssignmentDetail } from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail"
+import type { AssignmentDetail } from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
 
 type Submission = AssignmentDetail["submissions"][number]
 
