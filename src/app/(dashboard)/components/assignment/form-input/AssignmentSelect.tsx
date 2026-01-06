@@ -7,10 +7,29 @@ interface AssignmentSelectProps extends PropsWithoutRef<React.JSX.IntrinsicEleme
   required?: boolean
   helperText?: string
   placeholder?: string
+  variant?: "default" | "compact"
 }
 
 export const AssignmentSelect = forwardRef<HTMLSelectElement, AssignmentSelectProps>(
-  ({ label, options, error, required, helperText, placeholder, className, ...props }, ref) => {
+  (
+    {
+      label,
+      options,
+      error,
+      required,
+      helperText,
+      placeholder,
+      className,
+      variant = "default",
+      ...props
+    },
+    ref
+  ) => {
+    const selectClassName =
+      variant === "compact"
+        ? "w-full px-3 py-1 text-sm bg-white border border-input-border/30 rounded-[12px] focus:outline-none focus:ring-2 focus:ring-blue-500 hover:border-input-border transition-colors flex items-center shadow-sm hover:shadow-md"
+        : "w-full px-3 py-2 text-sm bg-input-bg border border-input-border/30 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 hover:border-input-border transition-colors"
+
     return (
       <div className="w-full">
         <label className="block text-sm font-semibold text-gray-900 mb-2">
@@ -19,9 +38,7 @@ export const AssignmentSelect = forwardRef<HTMLSelectElement, AssignmentSelectPr
         </label>
         <select
           ref={ref}
-          className={`w-full px-3 py-2 text-sm bg-input-bg border border-input-border/30 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 hover:border-input-border transition-colors ${
-            error ? "border-red-500" : ""
-          } ${className || ""}`}
+          className={`${selectClassName} ${error ? "border-red-500" : ""} ${className || ""}`}
           {...props}
         >
           {placeholder && <option value="">{placeholder}</option>}
