@@ -81,6 +81,7 @@ module.exports = {
         "primary-blue": "oklch(0.546 0.245 262.881)",
         "input-bg": "oklab(0.922 0 0 / 0.3)",
         "input-border": "oklch(0.708 0 0)",
+        "avatar-bg": "oklch(0.967 0.003 264.542)",
       },
 
       borderRadius: {

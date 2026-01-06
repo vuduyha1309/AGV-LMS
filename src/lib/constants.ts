@@ -22,6 +22,7 @@ import {
   Search,
   Settings,
   SquarePen,
+  Star,
   Upload,
   Users,
   Video,
@@ -90,7 +91,9 @@ export const ASSIGNMENT_PAGE_ICONS = {
   EYE: Eye,
   EYE_OFF: EyeOff,
   X: X,
+  STAR: Star,
 }
+
 export const COURSE_STATUS: Record<CourseStatus, string> = {
   DRAFT: "Bản nháp",
   PUBLISHED: "Đã xuất bản",
@@ -221,3 +224,10 @@ export const COURSE_DETAIL_LABELS = {
   VIEW_DISCUSSION: "Xem thảo luận",
   CLICK_TO_PLAY: "Nhấn để phát bài học",
 } as const
+
+export const SUBMISSION_STATUS: Record<string, string> = {
+  GRADED: "Graded",
+  SUBMITTED: "Submitted",
+  PENDING: "Pending",
+  LATE: "Late",
+}
