@@ -5,10 +5,13 @@ import { ModuleItem } from "@/app/(dashboard)/components/course-form/curriculum/
 import { DashboardCard } from "@/app/components/shared/component/DashboardCard"
 import { Button } from "@/app/components/ui/button"
 import { CardContent, CardDescription, CardHeader, CardTitle } from "@/app/components/ui/card"
+import { ARRAY_LENGTH } from "@/lib/constants"
 import { LayoutGrid, Plus } from "lucide-react"
 
 export function CurriculumTab() {
   const { modules, addModule } = useCurriculumContext()
+  const hasModules = modules.length > ARRAY_LENGTH.EMPTY
+
   return (
     <DashboardCard>
       {/* Curriculum Header */}
@@ -19,7 +22,7 @@ export function CurriculumTab() {
             Tổ chức chương trình học bằng cách thêm mô-đun và bài học.
           </CardDescription>
         </div>
-        {modules.length > 0 && (
+        {hasModules && (
           <Button
             variant="outline"
             type="button"
@@ -34,7 +37,7 @@ export function CurriculumTab() {
 
       {/* Module List or Empty State */}
       <CardContent className="p-8 space-y-8">
-        {modules.length > 0 ? (
+        {hasModules ? (
           <div className="grid gap-8 animate-in fade-in zoom-in-95 duration-300">
             {modules.map((module, index) => (
               <ModuleItem

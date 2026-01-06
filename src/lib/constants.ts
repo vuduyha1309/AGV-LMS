@@ -155,3 +155,46 @@ export const SETTINGS_CONFIG = {
     desc: "Yêu cầu hoàn thành khóa học trước đó.",
   },
 }
+
+// ROUTES
+export const TEACHER_ROUTES = {
+  COURSES: {
+    LIST: "/teacher/courses",
+    CREATE: "/teacher/courses/create",
+    EDIT: (id: string) => `/teacher/courses/${id}/edit`,
+    VIEW: (id: string) => `/teacher/courses/${id}`,
+  },
+  DASHBOARD: "/teacher/dashboard",
+} as const
+
+export const STUDENT_ROUTES = {
+  COURSES: {
+    LIST: "/courses",
+    VIEW: (id: string) => `/courses/${id}`,
+    LEARN: (id: string) => `/courses/${id}/learn`,
+  },
+  DASHBOARD: "/dashboard",
+} as const
+
+export const AUTH_ROUTES = {
+  LOGIN: "/login",
+  REGISTER: "/register",
+  FORGOT_PASSWORD: "/forgot-password",
+} as const
+
+// DEFAULT CONSTANTS
+export const ARRAY_LENGTH = {
+  EMPTY: 0,
+  HAS_ITEMS: 0,
+} as const
+
+export const POSITION = {
+  FIRST_INDEX: 0,
+  START_POSITION: 1,
+} as const
+
+export const DEFAULT_VALUES = {
+  MAX_STUDENTS: 100,
+  PRICE: 0,
+  IS_PUBLISHED: false,
+} as const

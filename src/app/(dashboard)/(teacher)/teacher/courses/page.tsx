@@ -4,6 +4,7 @@ import { CourseTable } from "@/app/(dashboard)/components/course-list/CourseTabl
 import { SearchFilterBar } from "@/app/(dashboard)/components/course-list/SearchFilterBar"
 import { PageHeader } from "@/app/components/shared/component/PageHeader"
 import { useCourses } from "@/app/hooks/useCourses"
+import { TEACHER_ROUTES } from "@/lib/constants"
 import { Plus } from "lucide-react"
 import { useRouter } from "next/navigation"
 
@@ -12,15 +13,15 @@ export default function TeacherCoursesPage() {
   const { courses, isLoading, search, status, setSearch, setStatus } = useCourses()
 
   const handleCreateCourse = () => {
-    router.push("/teacher/courses/create")
+    router.push(TEACHER_ROUTES.COURSES.CREATE)
   }
 
   const handleEditCourse = (id: string) => {
-    router.push(`/teacher/courses/${id}/edit`)
+    router.push(TEACHER_ROUTES.COURSES.EDIT(id))
   }
 
   const handleViewCourse = (id: string) => {
-    router.push(`/teacher/courses/${id}`)
+    router.push(TEACHER_ROUTES.COURSES.VIEW(id))
   }
 
   return (

@@ -7,12 +7,12 @@ export const LessonInputSchema = z
     id: z.string(),
     title: z.string().min(1, "Tiêu đề không được để trống"),
     type: z.nativeEnum(LessonType),
-    duration: z.string().optional(),
+    duration: z.coerce.number().optional(),
     content: z.string().optional(),
     videoUrl: z.string().optional(),
   })
   .superRefine((data, ctx) => {
-    if (!data.duration || data.duration.trim() === "") {
+    if (!data.duration || data.duration <= 0) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: "Thời lượng không được để trống",
@@ -69,7 +69,7 @@ export const CreateCourseSchema = z.object({
   modules: z.array(ModuleInputSchema).optional().default([]),
 
   // Settings
-  duration: z.string().optional(),
+  duration: z.coerce.number().optional(),
   maxStudents: z.coerce.number().min(1, "Phải có ít nhất 1 sinh viên").optional().default(100),
   price: z.coerce.number().min(0, "Giá không được âm").optional().default(0),
   imageUrl: z.string().url("URL không hợp lệ").optional().or(z.literal("")),

@@ -1,8 +1,6 @@
 "use server"
-import {
-  CourseWithCounts,
-  GetCoursesSchema,
-} from "@/app/(dashboard)/data/schema/get-courses.schema"
+
+import { CourseWithCounts, GetCoursesSchema } from "@/app/(dashboard)/data/schema"
 import { resolver } from "@blitzjs/rpc"
 import { Prisma } from "@prisma/client"
 import db from "db"

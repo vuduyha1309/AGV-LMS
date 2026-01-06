@@ -49,7 +49,7 @@ export function LessonItem({ lesson, onDelete, onUpdate }: LessonItemProps) {
               <span className="text-muted-foreground/30">•</span>
               <span className="text-xs text-muted-foreground flex items-center gap-1">
                 <Clock className="w-3 h-3" />
-                {lesson.duration}
+                {lesson.duration} m
               </span>
             </>
           )}

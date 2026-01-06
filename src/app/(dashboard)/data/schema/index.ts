@@ -11,5 +11,5 @@ export type { CreateCourseInput, LessonInput, ModuleInput } from "./create-cours
 // export type { UpdateCourseInput } from "./update-course.schema"
 
 // Get Courses (list)
-export { GetCoursesSchema } from "./get-courses.schema"
-export type { CourseWithCounts, GetCoursesInput } from "./get-courses.schema"
+export { GetCoursesSchema } from "./list-courses.schema"
+export type { CourseWithCounts, GetCoursesInput } from "./list-courses.schema"
