@@ -23,6 +23,9 @@ CREATE TYPE "LessonType" AS ENUM ('VIDEO', 'TEXT', 'QUIZ', 'ASSIGNMENT');
 CREATE TYPE "AssignmentType" AS ENUM ('ESSAY', 'MULTIPLE_CHOICE');
 
 -- CreateEnum
+CREATE TYPE "AssignmentStatus" AS ENUM ('PENDING', 'UNDER_REVIEW');
+
+-- CreateEnum
 CREATE TYPE "SubmissionStatus" AS ENUM ('PENDING', 'SUBMITTED', 'GRADED', 'LATE');
 
 -- CreateEnum
@@ -187,6 +190,8 @@ CREATE TABLE "assignments" (
     "courseId" TEXT NOT NULL,
     "deadline" TIMESTAMP(3),
     "maxScore" DOUBLE PRECISION NOT NULL DEFAULT 100,
+    "assignmentStatus" "AssignmentStatus" NOT NULL DEFAULT 'PENDING',
+    "assignmentType" "AssignmentType" NOT NULL,
     "rubric" JSONB,
 
     CONSTRAINT "assignments_pkey" PRIMARY KEY ("id")

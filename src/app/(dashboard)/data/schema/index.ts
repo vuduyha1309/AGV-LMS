@@ -1,3 +1,7 @@
+// Re-export mutations for RPC system
+export { CreateAssignmentSchema } from "./create-assignment/create-assignment.schema"
+export type { CreateAssignmentInput } from "./create-assignment/create-assignment.schema"
+
 // Create Course
 export { CreateCourseSchema, LessonInputSchema, ModuleInputSchema } from "./create-course.schema"
 export type { CreateCourseInput, LessonInput, ModuleInput } from "./create-course.schema"

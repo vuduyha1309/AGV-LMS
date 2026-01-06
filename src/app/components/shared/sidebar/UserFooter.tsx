@@ -29,13 +29,16 @@ export function UserFooter() {
         .toUpperCase()
         .slice(0, 2)
     : "U"
+
   return (
     <SidebarFooter>
       <SidebarMenu>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <LogOut />
-            <div onClick={handleLogout}>Đăng xuất</div>
+            <div onClick={handleLogout} className="cursor-pointer">
+              Đăng xuất
+            </div>
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
