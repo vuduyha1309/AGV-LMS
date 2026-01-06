@@ -1,7 +1,7 @@
 import updateAssignmentMutation from "@/app/(dashboard)/data/mutations/update-assignment.mutation"
 import getAssignmentDetail, {
   type AssignmentDetail,
-} from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail"
+} from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
 import getTeacherCoursesQuery from "@/app/(dashboard)/data/queries/assigment/get-teacher-courses-for-assignment.query"
 import { formatDateToISOString } from "@/lib/helpers"
 import { useMutation, useQuery } from "@blitzjs/rpc"
