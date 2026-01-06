@@ -5,10 +5,16 @@ interface AssignmentTextareaProps extends PropsWithoutRef<React.JSX.IntrinsicEle
   error?: string
   required?: boolean
   helperText?: string
+  variant?: "default" | "compact"
 }
 
 export const AssignmentTextarea = forwardRef<HTMLTextAreaElement, AssignmentTextareaProps>(
-  ({ label, error, required, helperText, className, ...props }, ref) => {
+  ({ label, error, required, helperText, className, variant = "default", ...props }, ref) => {
+    const textareaClassName =
+      variant === "compact"
+        ? "w-full px-3 py-2 text-sm bg-white border border-input-border/30 rounded-[12px] focus:outline-none focus:ring-2 focus:ring-blue-500 hover:border-input-border transition-colors resize-none placeholder:text-gray-600 placeholder:font-medium shadow-sm hover:shadow-md"
+        : "w-full px-3 py-3 text-sm bg-input-bg border border-input-border/30 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 hover:border-input-border transition-colors resize-none placeholder:text-gray-600 placeholder:font-medium"
+
     return (
       <div className="w-full">
         <label className="block text-sm font-semibold text-gray-900 mb-2">
@@ -17,9 +23,7 @@ export const AssignmentTextarea = forwardRef<HTMLTextAreaElement, AssignmentText
         </label>
         <textarea
           ref={ref}
-          className={`w-full px-3 py-3 text-sm bg-input-bg border border-input-border/30 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 hover:border-input-border transition-colors resize-none placeholder:text-gray-600 placeholder:font-medium ${
-            error ? "border-red-500" : ""
-          } ${className || ""}`}
+          className={`${textareaClassName} ${error ? "border-red-500" : ""} ${className || ""}`}
           {...props}
         />
         {error && <p className="text-red-500 text-sm mt-1">{error}</p>}

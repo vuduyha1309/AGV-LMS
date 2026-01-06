@@ -1,5 +1,4 @@
 import { Button } from "@/app/components/ui/button"
-import { FORM_HEADER_ICONS } from "@/lib/constants"
 import { LucideIcon } from "lucide-react"
 import { useRouter } from "next/navigation"
 
@@ -39,7 +38,7 @@ export function FormHeaderBase({
   description,
   showBackButton = true,
   backButtonClassName = "rounded-full size-9 hover:bg-border",
-  backButtonIcon: BackIcon = FORM_HEADER_ICONS.CHEVRON_LEFT,
+  backButtonIcon: BackIcon,
   backButtonText = "Quay lại",
   showBackButtonText = false,
   onBack,
@@ -68,18 +67,14 @@ export function FormHeaderBase({
       }
     >
       <div className={`flex ${showBackButtonText ? "items-start" : "items-center"} gap-3`}>
-        {showBackButton && (
+        {showBackButton && BackIcon && (
           <Button variant="ghost" size="icon" className={backButtonClassName} onClick={handleBack}>
             <BackIcon className="h-5 w-5" />
           </Button>
         )}
-        {showBackButtonText && (
-          <Button
-            variant="outline"
-            onClick={handleBack}
-            className="px-3 py-1 border rounded-full text-xs"
-          >
-            <FORM_HEADER_ICONS.ARROW_LEFT className="h-4 w-4 mr-2" />
+        {showBackButtonText && BackIcon && (
+          <Button variant="ghost" onClick={handleBack} className="px-3 py-1 text-sm">
+            <BackIcon className="h-4 w-4 mr-2" />
             {backButtonText}
           </Button>
         )}
