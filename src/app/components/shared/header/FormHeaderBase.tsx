@@ -8,12 +8,13 @@ interface FormHeaderBaseProps {
   titleClassName?: string
   descriptionClassName?: string
 
-  title: string
+  title?: string
   description?: string
 
   showBackButton?: boolean
   backButtonClassName?: string
   backButtonIcon?: LucideIcon
+  backButtonText?: string
   showBackButtonText?: boolean
   onBack?: () => void
 
@@ -39,6 +40,7 @@ export function FormHeaderBase({
   showBackButton = true,
   backButtonClassName = "rounded-full size-9 hover:bg-border",
   backButtonIcon: BackIcon = FORM_HEADER_ICONS.CHEVRON_LEFT,
+  backButtonText = "Quay lại",
   showBackButtonText = false,
   onBack,
   actions = [],
@@ -78,7 +80,7 @@ export function FormHeaderBase({
             className="px-3 py-1 border rounded-full text-xs"
           >
             <FORM_HEADER_ICONS.ARROW_LEFT className="h-4 w-4 mr-2" />
-            Quay lại
+            {backButtonText}
           </Button>
         )}
         <div>
