@@ -1,7 +1,8 @@
 "use client"
 
 import { ASSIGNMENT_TABLE_ICONS } from "@/lib/constants"
-import { formatDateToInputValue } from "@/lib/helpers"
+import { formatAssignmentId, formatDateToInputValue } from "@/lib/helpers"
+import { useRouter } from "next/navigation"
 
 interface Assignment {
   id: string
@@ -17,6 +18,8 @@ interface AssignmentTableProps {
 }
 
 export function AssignmentTable({ assignments, loading }: AssignmentTableProps) {
+  const router = useRouter()
+
   if (loading) {
     return <p className="p-4 text-center text-gray-500">Đang tải...</p>
   }
@@ -53,7 +56,7 @@ export function AssignmentTable({ assignments, loading }: AssignmentTableProps) 
             </div>
             <div className="min-w-0">
               <p className="font-bold text-gray-900 text-sm truncate">{assignment.title}</p>
-              <p className="text-xs text-gray-500">ID: A{index + 1}</p>
+              <p className="text-xs text-gray-500">ID: {formatAssignmentId(index)}</p>
             </div>
           </div>
 
@@ -73,7 +76,12 @@ export function AssignmentTable({ assignments, loading }: AssignmentTableProps) 
           </div>
 
           <div className="col-span-2 flex justify-end">
-            <button className="font-bold text-xs transition-colors">XEM</button>
+            <button
+              className="font-bold text-xs transition-colors hover:text-primary"
+              onClick={() => router.push(`/teacher/assignment/${assignment.id}`)}
+            >
+              XEM
+            </button>
           </div>
         </div>
       ))}

@@ -1,4 +1,5 @@
 export { useAssignment } from "./useAssignment"
+export { useAssignmentStats } from "./useAssignmentStats"
 export { useCreateAssignmentForm } from "./useCreateAssignmentForm"
 export type { FormData, RubricItem } from "./useCreateAssignmentForm"
 export { useCreateAssignmentMutation } from "./useCreateAssignmentMutation"

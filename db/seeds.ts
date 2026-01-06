@@ -1,41 +1,10 @@
-import db from "db"
 import { SecurePassword } from "@blitzjs/auth/secure-password"
-import { UserRole } from "@prisma/client"
+import { SubmissionStatus, UserRole } from "@prisma/client"
+import db from "db"
 
 const seed = async () => {
-  // 1. Clean up old data
-  await db.enrollment.deleteMany()
-  await db.lesson.deleteMany()
-  await db.module.deleteMany()
-  await db.course.deleteMany()
-  await db.user.deleteMany()
-
-  // 2. Create hashed password
   const hashedPassword = await SecurePassword.hash("12345678")
 
-  // 3. Create Teacher
-  const teacher = await db.user.create({
-    data: {
-      email: "teacher@gmail.com",
-      hashedPassword,
-      role: UserRole.TEACHER,
-      name: "Teacher Demo",
-      bio: "Giảng viên lập trình Fullstack",
-    },
-  })
-
-  // 4. Create Course
-  const course = await db.course.create({
-    data: {
-      title: "Next.js Fullstack (AGV)",
-      description: "Khóa học đào tạo từ cơ bản đến nâng cao.",
-      teacherId: teacher.id,
-      price: 0,
-      imageUrl: "https://i.ytimg.com/vi/b7NrCvUFPAI/maxresdefault.jpg",
-    },
-  })
-
-  // 5. Create Student list
   const studentNames = [
     "Nguyen Van An",
     "Tran Thi Bich",
@@ -49,34 +18,87 @@ const seed = async () => {
     "Bui Anh Tuan",
   ]
 
-  // 6. Loop to create Students & Enrollments
-  for (const name of studentNames) {
-    // Create student
-    const student = await db.user.create({
-      data: {
-        email: `student_${Math.floor(Math.random() * 10000)}@gmail.com`,
-        hashedPassword,
-        role: UserRole.STUDENT,
-        name: name,
-        image: `https://api.dicebear.com/7.x/avataaars/svg?seed=${name.replace(/ /g, "")}`,
-      },
-    })
+  const submissionStatuses: Array<{
+    status: SubmissionStatus
+    grade?: number
+    feedback?: string
+  }> = [
+    { status: SubmissionStatus.GRADED, grade: 85, feedback: "Great work! Well structured code." },
+    { status: SubmissionStatus.SUBMITTED },
+    { status: SubmissionStatus.GRADED, grade: 92, feedback: "Excellent implementation!" },
+    { status: SubmissionStatus.PENDING },
+    { status: SubmissionStatus.GRADED, grade: 78, feedback: "Good but needs refactoring." },
+    { status: SubmissionStatus.SUBMITTED },
+    { status: SubmissionStatus.GRADED, grade: 88 },
+    { status: SubmissionStatus.LATE },
+    { status: SubmissionStatus.GRADED, grade: 95, feedback: "Perfect solution!" },
+    { status: SubmissionStatus.SUBMITTED },
+  ]
 
-    const randomProgress = Math.floor(Math.random() * 101)
-    const randomDate = new Date()
-    randomDate.setDate(randomDate.getDate() - Math.floor(Math.random() * 30))
+  for (let i = 0; i < studentNames.length; i++) {
+    const name = studentNames[i]
+    const email = `student_${name.replace(/ /g, "_").toLowerCase()}_${Date.now()}_${i}@gmail.com`
 
-    // Create Enrollment using CORRECT fields from your schema
-    await db.enrollment.create({
-      data: {
+    console.error(`[${i + 1}/${studentNames.length}] Creating: ${name}`)
+
+    try {
+      const student = await db.user.create({
+        data: {
+          email,
+          hashedPassword,
+          role: UserRole.STUDENT,
+          name,
+          image: `https://api.dicebear.com/7.x/avataaars/svg?seed=${name.replace(/ /g, "")}`,
+        },
+      })
+
+      const enrollment = await db.enrollment.create({
+        data: {
+          studentId: student.id,
+          courseId: "course-005",
+          progress: Math.floor(Math.random() * 101),
+          enrollmentDate: new Date(2023, 9, 1),
+          lastActiveAt: new Date(),
+        },
+      })
+
+      const submissionData = submissionStatuses[i]
+      const submittedAt = new Date("2023-11-14")
+      submittedAt.setHours(Math.random() * 24)
+
+      const submissionPayload: any = {
+        assignmentId: "assignment-026",
         studentId: student.id,
-        courseId: course.id,
-        progress: randomProgress,
-        enrollmentDate: new Date(2023, 9, 1),
-        lastActiveAt: randomDate,
-      },
-    })
+        status: submissionData.status,
+        score: submissionData.grade || null,
+        feedback: submissionData.feedback || null,
+        content: "function withAnalytics(Component) { ... }",
+      }
+
+      if (submissionData.status !== SubmissionStatus.PENDING) {
+        submissionPayload.submittedAt = submittedAt
+      }
+
+      const submission = await db.submission.create({
+        data: submissionPayload,
+      })
+
+      console.error(`  ✓ Submission: ${submission.id}`)
+    } catch (error: any) {
+      console.error(`  ❌ Error: ${error.message}`)
+    }
   }
+
+  console.error("\n✅ Seed completed!")
 }
+
+seed()
+  .catch((e) => {
+    console.error("Seed Error:", e)
+    process.exit(1)
+  })
+  .finally(async () => {
+    process.exit(0)
+  })
 
 export default seed
