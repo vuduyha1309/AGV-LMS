@@ -13,7 +13,6 @@ const prisma = new PrismaClient()
 async function main() {
   console.log("🌱 Starting seeding...")
 
-  // 1. Tạo (hoặc tìm) một Giáo viên mẫu
   const teacher = await prisma.user.upsert({
     where: { email: "teacher@example.com" },
     update: {},
@@ -28,10 +27,6 @@ async function main() {
 
   console.log(`👤 Teacher created: ${teacher.name} (${teacher.id})`)
 
-  // 2. Xóa dữ liệu cũ (tùy chọn, để tránh duplicate khi chạy lại nhiều lần nếu không dùng upsert)
-  // await prisma.course.deleteMany({ where: { teacherId: teacher.id } })
-
-  // --- COURSE 1: Lập trình (Full nội dung, Published) ---
   const course1 = await prisma.course.create({
     data: {
       title: "Fullstack Next.js 14 Ultimate Course",
@@ -47,7 +42,6 @@ async function main() {
       isAutoEnroll: true,
       hasCertificate: true,
       teacherId: teacher.id,
-      // Tạo luôn Modules và Lessons đi kèm
       modules: {
         create: [
           {
@@ -93,17 +87,16 @@ async function main() {
   })
   console.log(`📚 Course 1 created: ${course1.title}`)
 
-  // --- COURSE 2: Thiết kế (Draft, Miễn phí) ---
   const course2 = await prisma.course.create({
     data: {
       title: "Figma Mastery: UI/UX Design",
       description:
         "Học cách thiết kế giao diện người dùng chuyên nghiệp với Figma. Tư duy màu sắc và Typography.",
       imageUrl: "https://picsum.photos/seed/figma/800/600",
-      price: 0, // Miễn phí
+      price: 0,
       duration: "1h",
       maxStudents: 1000,
-      status: CourseStatus.DRAFT, // Đang soạn thảo
+      status: CourseStatus.DRAFT,
       categoryType: CategoryType.DESIGN,
       level: CourseLevel.BEGINNER,
       teacherId: teacher.id,
@@ -130,18 +123,16 @@ async function main() {
   })
   console.log(`📚 Course 2 created: ${course2.title}`)
 
-  // --- COURSE 3: Kinh doanh (Archived, Nâng cao) ---
   const course3 = await prisma.course.create({
     data: {
       title: "Chiến lược quản trị doanh nghiệp 4.0",
       description: "Dành cho cấp quản lý và CEO. Phân tích dữ liệu và ra quyết định dựa trên AI.",
       imageUrl: "https://picsum.photos/seed/business/800/600",
       price: 599.0,
-      status: CourseStatus.ARCHIVED, // Đã lưu trữ (không còn bán)
+      status: CourseStatus.ARCHIVED,
       categoryType: CategoryType.BUSINESS,
       level: CourseLevel.ADVANCED,
       teacherId: teacher.id,
-      // Course này không tạo module để test trường hợp course rỗng
     },
   })
   console.log(`📚 Course 3 created: ${course3.title}`)
