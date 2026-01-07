@@ -2,6 +2,7 @@ import { useQuery } from "@blitzjs/rpc"
 import { useState } from "react"
 
 import getTeacherAssignments from "@/app/(dashboard)/data/queries/assigment/assignment.query"
+import { ASSIGNMENT_STATUS } from "@/lib/constants"
 import { AssignmentStatusType } from "@/types"
 
 interface UseAssignmentOptions {
@@ -26,8 +27,8 @@ export function useAssignment({ teacherId }: UseAssignmentOptions) {
 
   const tabs = [
     { id: "all", label: `Tất cả (${stats?.all || 0})` },
-    { id: "PENDING", label: `Đang chờ (${stats?.pending || 0})` },
-    { id: "UNDER_REVIEW", label: `Cần xem xét (${stats?.underReview || 0})` },
+    { id: ASSIGNMENT_STATUS.DRAFT, label: `Bản nháp (${stats?.draft || 0})` },
+    { id: ASSIGNMENT_STATUS.PUBLISHED, label: `Công khai (${stats?.published || 0})` },
   ]
 
   return {
