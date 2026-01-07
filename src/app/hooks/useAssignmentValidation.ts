@@ -1,4 +1,4 @@
-import type { FormData, RubricItem } from "@/app/hooks/useCreateAssignmentForm"
+import type { FormData, RubricItem } from "@/app/hooks/assignment/useCreateAssignmentForm"
 import { ASSIGNMENT_VALIDATION_ERRORS } from "@/lib/constants/assignment-validation"
 
 export function validateAssignment(formData: FormData, rubricItems: RubricItem[]): string | null {

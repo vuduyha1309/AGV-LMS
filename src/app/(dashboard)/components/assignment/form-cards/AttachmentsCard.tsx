@@ -1,8 +1,6 @@
-import {
-  AssignmentFormCard,
-  DocumentUpload,
-} from "@/app/(dashboard)/components/assignment/form-input"
-import type { AssignmentFileInput } from "@/app/hooks/useCreateAssignmentForm"
+import { AssignmentFormCard } from "@/app/(dashboard)/components/assignment/form-input/AssignmentFormCard"
+import { DocumentUpload } from "@/app/(dashboard)/components/assignment/form-input/DocumentUpload"
+import { AssignmentFileInput } from "@/app/hooks/assignment/useCreateAssignmentForm"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
 
 interface AttachmentsCardProps {

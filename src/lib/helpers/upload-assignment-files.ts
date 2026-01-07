@@ -1,4 +1,4 @@
-import type { AssignmentFileInput } from "@/app/hooks/useCreateAssignmentForm"
+import type { AssignmentFileInput } from "@/app/hooks/assignment/useCreateAssignmentForm"
 
 interface FileUploadHelper {
   uploadFile: (input: {

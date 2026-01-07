@@ -1,9 +1,9 @@
 "use client"
 
-import { Suspense } from "react"
-import { useStudentList } from "@/app/hooks/useStudentList"
-import { StudentToolbar } from "@/app/(dashboard)/components/students/StudentToolbar"
 import { StudentTable } from "@/app/(dashboard)/components/students/StudentTable"
+import { StudentToolbar } from "@/app/(dashboard)/components/students/StudentToolbar"
+import { useStudentList } from "@/app/hooks"
+import { Suspense } from "react"
 
 const PAGE_TITLE = "Sinh viên"
 const PAGE_DESCRIPTION = "Quản lý sinh viên đã đăng ký và theo dõi tiến độ của họ."

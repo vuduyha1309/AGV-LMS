@@ -1,14 +1,11 @@
-import {
-  AssignmentFormCard,
-  AssignmentInput,
-  AssignmentSelect,
-  AssignmentTextarea,
-} from "@/app/(dashboard)/components/assignment/form-input"
-import type { FormData } from "@/app/hooks/useCreateAssignmentForm"
+import { AssignmentFormCard } from "@/app/(dashboard)/components/assignment/form-input/AssignmentFormCard"
+import { AssignmentInput } from "@/app/(dashboard)/components/assignment/form-input/AssignmentInput"
+import { AssignmentSelect } from "@/app/(dashboard)/components/assignment/form-input/AssignmentSelect"
+import { AssignmentTextarea } from "@/app/(dashboard)/components/assignment/form-input/AssignmentTextarea"
+import type { FormData } from "@/app/hooks/assignment/useCreateAssignmentForm"
 import { ASSIGNMENT_PAGE_ICONS, ASSIGNMENT_STATUS, ASSIGNMENT_TYPE_OPTIONS } from "@/lib/constants"
 import { formatDateToInputValue, parseInputValueToDate } from "@/lib/helpers"
 import type { AssignmentStatus, AssignmentType, Course } from "@prisma/client"
-
 interface BasicInfoCardProps {
   courses: Pick<Course, "id" | "title">[] | undefined
   isLoading: boolean

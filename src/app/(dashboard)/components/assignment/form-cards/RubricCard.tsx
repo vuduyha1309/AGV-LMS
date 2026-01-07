@@ -1,4 +1,5 @@
-import { AssignmentFormCard, RubricList } from "@/app/(dashboard)/components/assignment/form-input"
+import { AssignmentFormCard } from "@/app/(dashboard)/components/assignment/form-input/AssignmentFormCard"
+import { RubricList } from "@/app/(dashboard)/components/assignment/form-input/RubricList"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
 
 interface RubricCardProps {
