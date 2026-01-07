@@ -1,6 +1,0 @@
-export { AssignmentUpdateCard } from "./AssignmentUpdateCard"
-export { AttachmentsCard } from "./AttachmentsCard"
-export { BasicInfoCard } from "./BasicInfoCard"
-export { InstructionsCard } from "./InstructionsCard"
-export { RubricCard } from "./RubricCard"
-export { SubmissionSettingsCard } from "./SubmissionSettingsCard"

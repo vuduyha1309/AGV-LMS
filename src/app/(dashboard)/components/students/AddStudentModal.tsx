@@ -1,11 +1,10 @@
 "use client"
 
-import { Plus, Loader2 } from "lucide-react"
-import { useAddStudent } from "@/app/hooks/useAddStudent"
+import { useAddStudent } from "@/app/hooks"
+import { Loader2, Plus } from "lucide-react"
 
 // Import UI Components
 import { Button } from "@/app/components/ui/button"
-import { Input } from "@/app/components/ui/input"
 import {
   Dialog,
   DialogContent,
@@ -23,6 +22,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/app/components/ui/form"
+import { Input } from "@/app/components/ui/input"
 
 interface AddStudentModalProps {
   onSuccess?: () => void

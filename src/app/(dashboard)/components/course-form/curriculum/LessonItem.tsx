@@ -2,7 +2,7 @@
 
 import { LessonInput } from "@/app/(dashboard)/data/schema/create-course.schema"
 import { Button } from "@/app/components/ui/button"
-import { useLessonItem } from "@/app/hooks/useLessonItem"
+import { useLessonItem } from "@/app/hooks"
 import { cn } from "@/lib/utils"
 import { Clock, Pencil, Trash2 } from "lucide-react"
 

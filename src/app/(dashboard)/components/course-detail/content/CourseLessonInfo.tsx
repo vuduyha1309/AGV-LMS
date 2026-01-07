@@ -23,11 +23,11 @@ export function CourseLessonInfo({ lesson, description }: CourseLessonInfoProps)
           <Badge variant="secondary" className="mb-2 bg-primary/5 text-primary border-primary/10">
             {lessonTypeInfo.label.toUpperCase()} • {durationDisplay}
           </Badge>
-          <h1 className="text-3xl font-bold text-gray-900">{lesson.title}</h1>
+          <h1 className="text-3xl font-bold text-foreground">{lesson.title}</h1>
         </div>
       </div>
       {description && (
-        <div className="prose prose-slate max-w-none text-gray-600 mt-4">
+        <div className="prose prose-slate max-w-none text-ring mt-4">
           <p className="text-lg leading-relaxed">{description}</p>
         </div>
       )}

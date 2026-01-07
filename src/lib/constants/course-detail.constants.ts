@@ -1,0 +1,23 @@
+import { Award, Settings, Users } from "lucide-react"
+
+// COURSE DETAIL
+export const COURSE_DETAIL_TABS = {
+  CONTENT: { value: "content", label: "Nội dung" },
+  DISCUSSION: { value: "discussion", label: "Thảo luận Q&A" },
+  INFO: { value: "info", label: "Tổng quan" },
+} as const
+
+export const COURSE_DETAIL_ACTIONS = {
+  STUDENTS: { label: "Sinh viên", icon: Users },
+  GRADEBOOK: { label: "Sổ điểm", icon: Award },
+  EDIT: { label: "Chỉnh sửa", icon: Settings },
+} as const
+
+export const COURSE_DETAIL_LABELS = {
+  CURRICULUM_TITLE: "Chương trình học",
+  MODULE_PREFIX: "Mô-đun",
+  NEED_HELP_TITLE: "Cần trợ giúp?",
+  NEED_HELP_DESC: "Bị mắc kẹt ở bài học này? Kiểm tra phần Q&A để xem những người khác đã hỏi gì.",
+  VIEW_DISCUSSION: "Xem thảo luận",
+  CLICK_TO_PLAY: "Nhấn để phát bài học",
+} as const

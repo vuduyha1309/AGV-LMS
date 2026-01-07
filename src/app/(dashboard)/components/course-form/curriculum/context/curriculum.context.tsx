@@ -1,7 +1,7 @@
 "use client"
 
 import { ModuleInput } from "@/app/(dashboard)/data/schema/create-course.schema"
-import { useCurriculum } from "@/app/hooks/useCurriculum"
+import { useCurriculum } from "@/app/hooks"
 import { createContext, ReactNode, useContext } from "react"
 
 type CurriculumContextType = ReturnType<typeof useCurriculum>

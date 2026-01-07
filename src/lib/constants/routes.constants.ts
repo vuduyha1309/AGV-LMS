@@ -1,0 +1,28 @@
+// ROUTES
+export const TEACHER_ROUTES = {
+  COURSES: {
+    LIST: "/teacher/courses",
+    CREATE: "/teacher/courses/create",
+    EDIT: (id: string) => `/teacher/courses/${id}/edit`,
+    VIEW: (id: string) => `/teacher/courses/${id}`,
+    DISCUSSION: (courseId: string, discussionId: string) =>
+      `/teacher/courses/${courseId}/discussions/${discussionId}`,
+  },
+  DASHBOARD: "/teacher/dashboard",
+} as const
+
+export const STUDENT_ROUTES = {
+  COURSES: {
+    LIST: "/courses",
+    VIEW: (id: string) => `/courses/${id}`,
+    LEARN: (id: string) => `/courses/${id}/learn`,
+    DISCUSSION: (id: string) => `/courses/${id}/discussions`,
+  },
+  DASHBOARD: "/dashboard",
+} as const
+
+export const AUTH_ROUTES = {
+  LOGIN: "/login",
+  REGISTER: "/register",
+  FORGOT_PASSWORD: "/forgot-password",
+} as const

@@ -7,7 +7,7 @@ import { LessonItem } from "@/app/(dashboard)/components/course-form/curriculum/
 import { ModuleInput } from "@/app/(dashboard)/data/schema/create-course.schema"
 import { Button } from "@/app/components/ui/button"
 import { Input } from "@/app/components/ui/input"
-import { useModuleItem } from "@/app/hooks/useModuleItem"
+import { useModuleItem } from "@/app/hooks"
 import { ArrowDown, ArrowUp, Trash2 } from "lucide-react"
 
 interface ModuleItemProps {
