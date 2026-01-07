@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react"
 import { useQuery } from "@blitzjs/rpc"
-import getStudents from "@/students/queries/getStudents"
+import getStudents from "@/students/queries/get-students.query"
 
 export const useStudentList = () => {
   const [searchTerm, setSearchTerm] = useState("")
