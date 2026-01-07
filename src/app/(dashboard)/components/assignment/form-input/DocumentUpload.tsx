@@ -1,32 +1,23 @@
 "use client"
 
-import { useRef, useState } from "react"
-
+import { useDocumentUpload } from "@/app/hooks/useDocumentUpload"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
 
-export function DocumentUpload() {
-  const fileInputRef = useRef<HTMLInputElement>(null)
-  const [selectedFiles, setSelectedFiles] = useState<File[]>([])
+export interface DocumentUploadProps {
+  onFilesSelect?: (files: FileList | null) => void | Promise<void>
+  isLoading?: boolean
+}
 
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.currentTarget.files
-    if (files) {
-      setSelectedFiles(Array.from(files))
-    }
-  }
-
-  const handleButtonClick = () => {
-    fileInputRef.current?.click()
-  }
-
-  const handleRemoveFile = (index: number) => {
-    setSelectedFiles(selectedFiles.filter((_, i) => i !== index))
-  }
-
-  const formatFileSize = (bytes: number) => {
-    const mb = bytes / (1024 * 1024)
-    return mb.toFixed(2) + " MB"
-  }
+export function DocumentUpload({ onFilesSelect, isLoading }: DocumentUploadProps) {
+  const {
+    fileInputRef,
+    selectedFiles,
+    error,
+    handleFileSelect,
+    handleButtonClick,
+    handleRemoveFile,
+    formatFileSize,
+  } = useDocumentUpload(onFilesSelect)
 
   return (
     <div className="space-y-4">
@@ -49,9 +40,10 @@ export function DocumentUpload() {
         <button
           type="button"
           onClick={handleButtonClick}
-          className="px-3 py-0 text-sm font-medium rounded-[30px] border border-input-border/50 bg-input-bg text-gray-900 hover:border-input-border hover:bg-input-bg/80 transition-colors"
+          disabled={isLoading}
+          className="px-3 py-0 text-sm font-medium rounded-[30px] border border-input-border/50 bg-input-bg text-gray-900 hover:border-input-border hover:bg-input-bg/80 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          Chọn tệp
+          {isLoading ? "Đang tải..." : "Chọn tệp"}
         </button>
       </div>
 
@@ -78,6 +70,12 @@ export function DocumentUpload() {
               </button>
             </div>
           ))}
+        </div>
+      )}
+
+      {error && (
+        <div className="p-3 bg-red-50 border border-red-200 rounded-lg">
+          <p className="text-sm text-red-800">{error}</p>
         </div>
       )}
     </div>

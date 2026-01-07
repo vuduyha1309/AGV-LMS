@@ -21,6 +21,7 @@ export const AssignmentSelect = forwardRef<HTMLSelectElement, AssignmentSelectPr
       placeholder,
       className,
       variant = "default",
+      disabled,
       ...props
     },
     ref
@@ -39,6 +40,7 @@ export const AssignmentSelect = forwardRef<HTMLSelectElement, AssignmentSelectPr
         <select
           ref={ref}
           className={`${selectClassName} ${error ? "border-red-500" : ""} ${className || ""}`}
+          disabled={disabled === true}
           {...props}
         >
           {placeholder && <option value="">{placeholder}</option>}
