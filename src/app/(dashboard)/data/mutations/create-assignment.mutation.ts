@@ -27,6 +27,7 @@ export default resolver.pipe(
       data: {
         title: input.title,
         description: input.description,
+        instructions: input.instructions,
         courseId: input.courseId,
         deadline: input.deadline ? new Date(input.deadline) : null,
         maxScore: input.maxScore,
@@ -34,6 +35,17 @@ export default resolver.pipe(
         ...(input.rubric && { rubric: JSON.stringify(input.rubric) }),
         canSubmitLate: input.canSubmitLate,
         shouldRequireFileUpload: input.shouldRequireFileUpload,
+        ...(input.files &&
+          input.files.length > 0 && {
+            attachments: {
+              create: input.files.map((file) => ({
+                fileName: file.fileName,
+                objectKey: file.objectKey,
+                fileSize: file.fileSize,
+                fileType: file.fileType,
+              })),
+            },
+          }),
       },
     })
 

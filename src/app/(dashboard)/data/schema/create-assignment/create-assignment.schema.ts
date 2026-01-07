@@ -3,12 +3,14 @@ import { z } from "zod"
 
 export const CreateAssignmentSchema = z.object({
   title: z.string().min(1, "Tiêu đề không được để trống"),
-  description: z.string().optional(),
+  description: z.string().min(1, "Mô tả ngắn không được để trống"),
   courseId: z.string().min(1, "Vui lòng chọn khóa học"),
-  instructions: z.string().optional(),
-  deadline: z.string().optional(),
-  maxScore: z.number().default(100),
-  assignmentType: z.nativeEnum(AssignmentType).optional(),
+  instructions: z.string().min(1, "Hướng dẫn chi tiết không được để trống"),
+  deadline: z.string().min(1, "Hạn nộp không được để trống"),
+  maxScore: z.number().min(1, "Điểm tối đa phải lớn hơn 0"),
+  assignmentType: z.nativeEnum(AssignmentType, {
+    errorMap: () => ({ message: "Vui lòng chọn loại bài tập" }),
+  }),
   rubric: z
     .array(
       z.object({
@@ -16,6 +18,16 @@ export const CreateAssignmentSchema = z.object({
         title: z.string(),
         description: z.string(),
         points: z.number(),
+      })
+    )
+    .min(1, "Rubric không được để trống"),
+  files: z
+    .array(
+      z.object({
+        fileName: z.string(),
+        objectKey: z.string(),
+        fileSize: z.number(),
+        fileType: z.string(),
       })
     )
     .optional(),

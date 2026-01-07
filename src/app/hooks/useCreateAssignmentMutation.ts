@@ -1,44 +1,103 @@
 import { useMutation } from "@blitzjs/rpc"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 import createAssignmentMutation from "@/app/(dashboard)/data/mutations/create-assignment.mutation"
-import type { FormData, RubricItem } from "@/app/hooks/useCreateAssignmentForm"
+import uploadAssignmentFileMutation from "@/app/(dashboard)/data/mutations/upload-assignment-file.mutation"
+import { validateAssignment } from "@/app/hooks/useAssignmentValidation"
+import type { AssignmentFileInput, FormData, RubricItem } from "@/app/hooks/useCreateAssignmentForm"
 import { formatDateToISOString } from "@/lib/helpers"
+import { uploadAssignmentFiles } from "@/lib/helpers/upload-assignment-files"
+
+interface SubmitResult {
+  success: boolean
+  error: string
+}
 
 export function useCreateAssignmentMutation() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [createAssignment] = useMutation(createAssignmentMutation)
+  const [uploadFile] = useMutation(uploadAssignmentFileMutation)
+  const [showErrorDialog, setShowErrorDialog] = useState(false)
+  const [errorMessage, setErrorMessage] = useState("")
+  const [showSuccessDialog, setShowSuccessDialog] = useState(false)
+  const [mounted, setMounted] = useState(false)
 
-  const submit = async (formData: FormData, rubricItems: RubricItem[]) => {
-    if (formData.assignmentType === null) {
-      console.error("Assignment type is required")
-      return false
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  const submit = async (
+    formData: FormData,
+    rubricItems: RubricItem[],
+    files: AssignmentFileInput[] = []
+  ): Promise<SubmitResult> => {
+    const validationError = validateAssignment(formData, rubricItems)
+    if (validationError) {
+      return { success: false, error: validationError }
     }
 
     setIsSubmitting(true)
     try {
+      const deadlineString = formatDateToISOString(formData.deadline)
+      if (!deadlineString) {
+        return { success: false, error: "Ngày hết hạn không hợp lệ" }
+      }
+
+      const uploadedFiles = files.length > 0 ? await uploadAssignmentFiles(files, uploadFile) : []
+      const validatedFiles = uploadedFiles.filter(
+        (
+          file
+        ): file is { fileName: string; fileSize: number; fileType: string; objectKey: string } =>
+          file.fileSize !== null && file.fileType !== null
+      )
+
       await createAssignment({
         title: formData.title,
         courseId: formData.courseId,
-        description: formData.description || "",
-        deadline: formatDateToISOString(formData.deadline),
+        description: formData.description,
+        instructions: formData.instructions,
+        deadline: deadlineString,
         maxScore: formData.maxScore,
         assignmentType: formData.assignmentType,
         rubric: rubricItems,
         canSubmitLate: formData.canSubmitLate,
         shouldRequireFileUpload: formData.shouldRequireFileUpload,
+        files: validatedFiles,
       })
-      return true
+      return { success: true, error: "" }
     } catch (error) {
+      const msg =
+        error instanceof Error ? error.message : "Không thể tạo bài tập. Vui lòng thử lại."
       console.error("Failed to create assignment:", error)
-      return false
+      return { success: false, error: msg }
     } finally {
       setIsSubmitting(false)
+    }
+  }
+
+  const handleSubmit = async (
+    formData: FormData,
+    rubricItems: RubricItem[],
+    files: AssignmentFileInput[] = []
+  ) => {
+    const result = await submit(formData, rubricItems, files)
+    if (result.success) {
+      setShowSuccessDialog(true)
+    } else {
+      setErrorMessage(result.error)
+      setShowErrorDialog(true)
     }
   }
 
   return {
     isSubmitting,
     submit,
+    handleSubmit,
+    showErrorDialog,
+    setShowErrorDialog,
+    errorMessage,
+    showSuccessDialog,
+    setShowSuccessDialog,
+    mounted,
   }
 }

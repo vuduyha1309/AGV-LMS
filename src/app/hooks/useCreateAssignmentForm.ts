@@ -1,4 +1,5 @@
-import type { Assignment, AssignmentType } from "@prisma/client"
+import { ASSIGNMENT_TYPE_OPTIONS } from "@/lib/constants"
+import type { Assignment, AssignmentFile, AssignmentType } from "@prisma/client"
 import { useState } from "react"
 
 export type RubricItem = {
@@ -6,6 +7,13 @@ export type RubricItem = {
   title: string
   description: string
   points: number
+}
+
+export type AssignmentFileInput = Pick<
+  AssignmentFile,
+  "id" | "fileName" | "fileSize" | "fileType"
+> & {
+  file: File
 }
 
 export type FormData = Pick<
@@ -19,8 +27,10 @@ export type FormData = Pick<
   | "canSubmitLate"
   | "shouldRequireFileUpload"
 > & {
-  assignmentType: AssignmentType | null
+  assignmentType: AssignmentType
   instructions: string
+  deadline: Date
+  description: string
 }
 
 const INITIAL_FORM_DATA: FormData = {
@@ -28,9 +38,9 @@ const INITIAL_FORM_DATA: FormData = {
   courseId: "",
   description: "",
   instructions: "",
-  deadline: null,
+  deadline: new Date(),
   maxScore: 100,
-  assignmentType: null,
+  assignmentType: Object.keys(ASSIGNMENT_TYPE_OPTIONS)[0] as AssignmentType,
   canSubmitLate: false,
   shouldRequireFileUpload: true,
 }
@@ -38,6 +48,7 @@ const INITIAL_FORM_DATA: FormData = {
 export function useCreateAssignmentForm() {
   const [formData, setFormData] = useState<FormData>(INITIAL_FORM_DATA)
   const [rubricItems, setRubricItems] = useState<RubricItem[]>([])
+  const [files, setFiles] = useState<AssignmentFileInput[]>([])
 
   const handleFormChange = (key: keyof FormData, value: FormData[keyof FormData]) => {
     setFormData((prev) => ({ ...prev, [key]: value }))
@@ -46,12 +57,15 @@ export function useCreateAssignmentForm() {
   const resetForm = () => {
     setFormData(INITIAL_FORM_DATA)
     setRubricItems([])
+    setFiles([])
   }
 
   return {
     formData,
     rubricItems,
     setRubricItems,
+    files,
+    setFiles,
     handleFormChange,
     resetForm,
   }
