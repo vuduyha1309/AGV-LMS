@@ -1,7 +1,6 @@
 "use client"
 
 import { Button } from "@/app/components/ui/button"
-import { Textarea } from "@/app/components/ui/textarea"
 import { DISCUSSION_THREAD_LABELS } from "@/lib/constants"
 import { Send } from "lucide-react"
 
@@ -22,7 +21,7 @@ export function DiscussionReplyInput({
     <div className="sticky bottom-6 shadow-2xl shadow-primary/20 border border-primary/20 bg-card rounded-3xl overflow-hidden z-20">
       <div className="p-2 flex gap-2">
         <div className="flex-1 bg-muted rounded-2xl px-4 flex items-center">
-          <Textarea
+          <textarea
             className="w-full py-3 bg-transparent border-none focus:outline-none focus:ring-0 text-sm font-medium resize-none min-h-[48px] max-h-[120px]"
             placeholder={DISCUSSION_THREAD_LABELS.REPLY_PLACEHOLDER}
             rows={1}

@@ -49,6 +49,6 @@ export const COURSE_FILTER_OPTIONS: Record<FilterStatus, string> = {
 }
 
 export const ASSIGNMENT_STATUS = {
-  PENDING: "PENDING",
-  UNDER_REVIEW: "UNDER_REVIEW",
+  DRAFT: "DRAFT",
+  PUBLISHED: "PUBLISHED",
 }
