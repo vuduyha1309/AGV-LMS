@@ -6,7 +6,7 @@ import {
   useCreateAssignmentMutation,
   useTeacherCourses,
 } from "@/app/hooks"
-import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
+import { ASSIGNMENT_PAGE_ICONS, FORM_HEADER_ICONS } from "@/lib/constants"
 
 import {
   AttachmentsCard,
@@ -34,6 +34,7 @@ export default function CreateAssignmentPage() {
         description="Tạo bài tập mới cho học sinh"
         showBackButton={false}
         showBackButtonText={true}
+        backButtonIcon={FORM_HEADER_ICONS.ARROW_LEFT}
         actions={[
           {
             icon: ASSIGNMENT_PAGE_ICONS.SAVE,

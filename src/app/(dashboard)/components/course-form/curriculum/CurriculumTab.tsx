@@ -1,19 +1,17 @@
 "use client"
 
+import { useCurriculumContext } from "@/app/(dashboard)/components/course-form/curriculum/context/curriculum.context"
 import { ModuleItem } from "@/app/(dashboard)/components/course-form/curriculum/ModuleItem"
-import { ModuleData } from "@/app/(dashboard)/data/schema/create-course.schema"
 import { DashboardCard } from "@/app/components/shared/component/DashboardCard"
 import { Button } from "@/app/components/ui/button"
 import { CardContent, CardDescription, CardHeader, CardTitle } from "@/app/components/ui/card"
+import { ARRAY_LENGTH } from "@/lib/constants"
 import { LayoutGrid, Plus } from "lucide-react"
 
-interface CurriculumTabProps {
-  modules: ModuleData[]
-  onAddModule: () => void
-  onDeleteModule: (id: string) => void
-}
+export function CurriculumTab() {
+  const { modules, addModule } = useCurriculumContext()
+  const hasModules = modules.length > ARRAY_LENGTH.EMPTY
 
-export function CurriculumTab({ modules, onAddModule, onDeleteModule }: CurriculumTabProps) {
   return (
     <DashboardCard>
       {/* Curriculum Header */}
@@ -24,40 +22,39 @@ export function CurriculumTab({ modules, onAddModule, onDeleteModule }: Curricul
             Tổ chức chương trình học bằng cách thêm mô-đun và bài học.
           </CardDescription>
         </div>
-        {modules.length > 0 && (
+        {hasModules && (
           <Button
             variant="outline"
             type="button"
-            onClick={onAddModule}
+            onClick={addModule}
             className="h-10 rounded-xl px-5 border-dashed border-primary text-primary font-black text-[10px] uppercase tracking-widest gap-2 hover:text-foreground hover:bg-background"
           >
-            <Plus className="w-4 h-4" /> Mô-đun Mới
+            <Plus className="w-4 h-4" />
+            Thêm Mô-đun
           </Button>
         )}
       </CardHeader>
 
-      {/* Content Area */}
+      {/* Module List or Empty State */}
       <CardContent className="p-8 space-y-8">
-        {modules.length > 0 ? (
+        {hasModules ? (
           <div className="grid gap-8 animate-in fade-in zoom-in-95 duration-300">
-            {modules.map((module) => (
+            {modules.map((module, index) => (
               <ModuleItem
                 key={module.id}
                 module={module}
-                onDelete={() => onDeleteModule(module.id)}
+                isFirst={index === 0}
+                isLast={index === modules.length - 1}
               />
             ))}
           </div>
         ) : (
-          /* Empty State  */
+          /* Empty State */
           <div className="text-center py-12 border-2 border-dashed rounded-2xl border-border bg-popover">
-            {/* Icon Grid */}
             <div className="space-y-4">
               <div className="h-16 w-16 bg-sidebar-border rounded-full flex items-center justify-center mx-auto">
                 <LayoutGrid className="w-8 h-8 text-primary" />
               </div>
-
-              {/* Text Content */}
               <h3 className="font-bold text-xl text-foreground">
                 Bắt Đầu Xây Dựng Chương Trình Học
               </h3>
@@ -65,12 +62,11 @@ export function CurriculumTab({ modules, onAddModule, onDeleteModule }: Curricul
                 Sau khi tạo khóa học, bạn sẽ có thể thêm mô-đun và bài học để cấu trúc nội dung của
                 mình.
               </p>
-
               <Button
                 type="button"
                 variant="default"
                 className="rounded-full text-[13px]"
-                onClick={onAddModule}
+                onClick={addModule}
               >
                 Hoàn Thành Thông Tin Cơ Bản Trước
               </Button>

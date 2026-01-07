@@ -97,7 +97,7 @@ CREATE TABLE "courses" (
     "description" TEXT,
     "imageUrl" TEXT,
     "price" DOUBLE PRECISION NOT NULL DEFAULT 0,
-    "duration" INTEGER DEFAULT 0,
+    "duration" TEXT,
     "maxStudents" INTEGER DEFAULT 100,
     "status" "CourseStatus" NOT NULL DEFAULT 'DRAFT',
     "categoryType" "CategoryType" NOT NULL DEFAULT 'OTHER',
@@ -142,7 +142,7 @@ CREATE TABLE "lessons" (
     "isPublished" BOOLEAN NOT NULL DEFAULT false,
     "type" "LessonType" NOT NULL DEFAULT 'VIDEO',
     "videoUrl" TEXT,
-    "duration" INTEGER,
+    "duration" TEXT,
     "content" TEXT,
 
     CONSTRAINT "lessons_pkey" PRIMARY KEY ("id")

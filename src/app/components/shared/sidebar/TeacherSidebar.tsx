@@ -29,7 +29,7 @@ import { usePathname } from "next/navigation"
 export function TeacherSidebar() {
   const pathname = usePathname()
 
-  // Gán vào biến items cho gọn code
+  // Gán vào biến items cho gọn code và đồng nhất với TEACHER_SIDEBAR_ITEMS
   const items = TEACHER_SIDEBAR_ITEMS
 
   return (
@@ -43,9 +43,10 @@ export function TeacherSidebar() {
           <SidebarGroupLabel>Nền tảng</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {/* 👇 SỬA 2: Dùng items.platform (tức là TEACHER_SIDEBAR_ITEMS.platform) */}
               {items.platform.map((item) => {
-                const isGroupActive = item.items?.some((sub) => sub.url === pathname)
+                // Logic từ develop: Dùng startsWith để check active cho cả route con
+                const isGroupActive = item.items?.some((sub) => pathname.startsWith(sub.url))
+
                 return item.items ? (
                   <Collapsible
                     key={item.title}
@@ -65,7 +66,10 @@ export function TeacherSidebar() {
                         <SidebarMenuSub>
                           {item.items.map((subItem) => (
                             <SidebarMenuSubItem key={subItem.title}>
-                              <SidebarMenuSubButton asChild isActive={pathname === subItem.url}>
+                              <SidebarMenuSubButton
+                                asChild
+                                isActive={pathname.startsWith(subItem.url)}
+                              >
                                 <Link href={subItem.url as Route}>
                                   <span>{subItem.title}</span>
                                 </Link>
@@ -105,7 +109,6 @@ export function TeacherSidebar() {
           <SidebarGroupLabel>Hệ thống</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {/* 👇 SỬA 3: Dùng items.system */}
               {items.system.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild tooltip={item.title} isActive={pathname === item.url}>

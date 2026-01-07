@@ -17,9 +17,9 @@ export function PricingSection({ control }: { control: Control<CreateCourseInput
       />
       <SettingsInput
         control={control}
-        name="thumbnailUrl"
-        label={SETTINGS_CONFIG.thumbnailUrl.label}
-        placeholder={SETTINGS_CONFIG.thumbnailUrl.placeholder}
+        name="imageUrl"
+        label={SETTINGS_CONFIG.imageUrl.label}
+        placeholder={SETTINGS_CONFIG.imageUrl.placeholder}
       />
     </div>
   )

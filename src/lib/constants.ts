@@ -1,7 +1,9 @@
 import { TripleCircleIcon } from "@/app/components/ui/triple-circle-icon"
+import { FilterStatus } from "@/lib/types/course"
 import { AssignmentType, CategoryType, CourseLevel, CourseStatus, LessonType } from "@prisma/client"
 import {
   ArrowLeft,
+  Award,
   Bell,
   BookOpen,
   Calendar,
@@ -20,6 +22,7 @@ import {
   Search,
   Settings,
   SquarePen,
+  Star,
   Upload,
   Users,
   Video,
@@ -88,11 +91,19 @@ export const ASSIGNMENT_PAGE_ICONS = {
   EYE: Eye,
   EYE_OFF: EyeOff,
   X: X,
+  STAR: Star,
 }
 
 export const COURSE_STATUS: Record<CourseStatus, string> = {
   DRAFT: "Bản nháp",
   PUBLISHED: "Đã xuất bản",
+  ARCHIVED: "Đã lưu trữ",
+}
+
+export const COURSE_FILTER_OPTIONS: Record<FilterStatus, string> = {
+  ALL: "Tất cả",
+  PUBLISHED: "Đã xuất bản",
+  DRAFT: "Bản nháp",
   ARCHIVED: "Đã lưu trữ",
 }
 
@@ -122,7 +133,7 @@ export const TEACHER_SIDEBAR_ITEMS = {
   ],
 }
 
-// Alias để nếu có file nào ở develop dùng SIDEBAR_ITEMS thì vẫn không bị lỗi
+// Alias để tương thích với code cũ/mới
 export const SIDEBAR_ITEMS = TEACHER_SIDEBAR_ITEMS
 
 export const STUDENT_SIDEBAR_ITEMS = {
@@ -151,7 +162,7 @@ export const SETTINGS_CONFIG = {
     label: "GIÁ (USD)",
     placeholder: "0",
   },
-  thumbnailUrl: {
+  imageUrl: {
     label: "URL HÌNH THU NHỎ",
     placeholder: "https://picsum.photos/400/225",
   },
@@ -163,4 +174,76 @@ export const SETTINGS_CONFIG = {
     label: "Logic tiên quyết",
     desc: "Yêu cầu hoàn thành khóa học trước đó.",
   },
+}
+
+// ROUTES
+export const TEACHER_ROUTES = {
+  COURSES: {
+    LIST: "/teacher/courses",
+    CREATE: "/teacher/courses/create",
+    EDIT: (id: string) => `/teacher/courses/${id}/edit`,
+    VIEW: (id: string) => `/teacher/courses/${id}`,
+  },
+  DASHBOARD: "/teacher/dashboard",
+} as const
+
+export const STUDENT_ROUTES = {
+  COURSES: {
+    LIST: "/courses",
+    VIEW: (id: string) => `/courses/${id}`,
+    LEARN: (id: string) => `/courses/${id}/learn`,
+  },
+  DASHBOARD: "/dashboard",
+} as const
+
+export const AUTH_ROUTES = {
+  LOGIN: "/login",
+  REGISTER: "/register",
+  FORGOT_PASSWORD: "/forgot-password",
+} as const
+
+// DEFAULT CONSTANTS
+export const ARRAY_LENGTH = {
+  EMPTY: 0,
+  HAS_ITEMS: 0,
+} as const
+
+export const POSITION = {
+  FIRST_INDEX: 0,
+  START_POSITION: 1,
+} as const
+
+export const DEFAULT_VALUES = {
+  MAX_STUDENTS: 100,
+  PRICE: 0,
+  IS_PUBLISHED: false,
+} as const
+
+// COURSE DETAIL
+export const COURSE_DETAIL_TABS = {
+  CONTENT: { value: "content", label: "Nội dung" },
+  DISCUSSION: { value: "discussion", label: "Thảo luận Q&A" },
+  INFO: { value: "info", label: "Tổng quan" },
+} as const
+
+export const COURSE_DETAIL_ACTIONS = {
+  STUDENTS: { label: "Sinh viên", icon: Users },
+  GRADEBOOK: { label: "Sổ điểm", icon: Award },
+  EDIT: { label: "Chỉnh sửa", icon: Settings },
+} as const
+
+export const COURSE_DETAIL_LABELS = {
+  CURRICULUM_TITLE: "Chương trình học",
+  MODULE_PREFIX: "Mô-đun",
+  NEED_HELP_TITLE: "Cần trợ giúp?",
+  NEED_HELP_DESC: "Bị mắc kẹt ở bài học này? Kiểm tra phần Q&A để xem những người khác đã hỏi gì.",
+  VIEW_DISCUSSION: "Xem thảo luận",
+  CLICK_TO_PLAY: "Nhấn để phát bài học",
+} as const
+
+export const SUBMISSION_STATUS: Record<string, string> = {
+  GRADED: "Graded",
+  SUBMITTED: "Submitted",
+  PENDING: "Pending",
+  LATE: "Late",
 }

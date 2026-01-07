@@ -21,7 +21,7 @@
   },
   "prisma": {
     "schema": "db/schema.prisma",
-    "seed": "npx ts-node -r tsconfig-paths/register --compiler-options {\"module\":\"CommonJS\"} db/seeds.ts"
+    "seed": "ts-node db/seed.ts"
   },
   "prettier": {
     "semi": false,

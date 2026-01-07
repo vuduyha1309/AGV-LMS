@@ -189,7 +189,7 @@ model Course {
   description String? @db.Text
   imageUrl    String? @db.Text
   price       Float   @default(0)
-  duration    Int?    @default(0)
+  duration    Int? // in minutes
   maxStudents Int?    @default(100)
 
   status       CourseStatus @default(DRAFT)
@@ -310,11 +310,12 @@ model UserProgress {
 // --- GROUP 4: ASSIGNMENTS & GRADING ---
 
 model Assignment {
-  id          String  @id @default(uuid())
-  title       String
-  description String? @db.Text
-  courseId    String
-  course      Course  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  id           String  @id @default(uuid())
+  title        String
+  description  String? @db.Text
+  instructions String? @db.Text
+  courseId     String
+  course       Course  @relation(fields: [courseId], references: [id], onDelete: Cascade)
 
   deadline                DateTime?
   maxScore                Float            @default(100)
