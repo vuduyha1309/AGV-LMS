@@ -1,5 +1,10 @@
 import { ASSIGNMENT_TYPE_OPTIONS } from "@/lib/constants"
-import type { Assignment, AssignmentFile, AssignmentType } from "@prisma/client"
+import {
+  AssignmentStatus,
+  type Assignment,
+  type AssignmentFile,
+  type AssignmentType,
+} from "@prisma/client"
 import { useState } from "react"
 
 export type RubricItem = {
@@ -24,6 +29,7 @@ export type FormData = Pick<
   | "deadline"
   | "maxScore"
   | "assignmentType"
+  | "assignmentStatus"
   | "canSubmitLate"
   | "shouldRequireFileUpload"
 > & {
@@ -41,6 +47,7 @@ const INITIAL_FORM_DATA: FormData = {
   deadline: new Date(),
   maxScore: 100,
   assignmentType: Object.keys(ASSIGNMENT_TYPE_OPTIONS)[0] as AssignmentType,
+  assignmentStatus: AssignmentStatus.DRAFT,
   canSubmitLate: false,
   shouldRequireFileUpload: true,
 }

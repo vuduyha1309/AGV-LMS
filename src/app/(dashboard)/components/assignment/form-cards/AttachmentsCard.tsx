@@ -26,34 +26,9 @@ export function AttachmentsCard({ files, onFilesChange, isLoading }: Attachments
     onFilesChange([...files, ...newFiles])
   }
 
-  const handleRemoveFile = (fileId: string) => {
-    onFilesChange(files.filter((f) => f.id !== fileId))
-  }
-
   return (
     <AssignmentFormCard icon={ASSIGNMENT_PAGE_ICONS.UPLOAD} title="Tài liệu đính kèm">
       <DocumentUpload onFilesSelect={handleFileSelect} isLoading={isLoading} />
-      {files.length > 0 && (
-        <div className="mt-4 space-y-2">
-          {files.map((file) => (
-            <div key={file.id} className="flex items-center justify-between p-3 bg-gray-50 rounded">
-              <div className="flex-1">
-                <p className="text-sm font-medium text-gray-900">{file.fileName}</p>
-                <p className="text-xs text-gray-500">
-                  {file.fileSize ? (file.fileSize / 1024).toFixed(2) : "Unknown"} KB
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => handleRemoveFile(file.id)}
-                className="text-red-500 hover:text-red-700 text-sm"
-              >
-                Xóa
-              </button>
-            </div>
-          ))}
-        </div>
-      )}
     </AssignmentFormCard>
   )
 }

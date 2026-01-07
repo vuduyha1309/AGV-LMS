@@ -2,7 +2,7 @@
 
 import { CreateAssignmentSchema } from "@/app/(dashboard)/data/schema"
 import { resolver } from "@blitzjs/rpc"
-import { AssignmentType } from "@prisma/client"
+import { AssignmentStatus, AssignmentType } from "@prisma/client"
 import db from "db"
 
 export default resolver.pipe(
@@ -32,6 +32,7 @@ export default resolver.pipe(
         deadline: input.deadline ? new Date(input.deadline) : null,
         maxScore: input.maxScore,
         assignmentType: input.assignmentType ? (input.assignmentType as AssignmentType) : undefined,
+        assignmentStatus: (input.assignmentStatus as AssignmentStatus) || "DRAFT",
         ...(input.rubric && { rubric: JSON.stringify(input.rubric) }),
         canSubmitLate: input.canSubmitLate,
         shouldRequireFileUpload: input.shouldRequireFileUpload,

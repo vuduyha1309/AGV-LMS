@@ -5,9 +5,9 @@ import {
   AssignmentTextarea,
 } from "@/app/(dashboard)/components/assignment/form-input"
 import type { FormData } from "@/app/hooks/useCreateAssignmentForm"
-import { ASSIGNMENT_PAGE_ICONS, ASSIGNMENT_TYPE_OPTIONS } from "@/lib/constants"
+import { ASSIGNMENT_PAGE_ICONS, ASSIGNMENT_STATUS, ASSIGNMENT_TYPE_OPTIONS } from "@/lib/constants"
 import { formatDateToInputValue, parseInputValueToDate } from "@/lib/helpers"
-import type { AssignmentType, Course } from "@prisma/client"
+import type { AssignmentStatus, AssignmentType, Course } from "@prisma/client"
 
 interface BasicInfoCardProps {
   courses: Pick<Course, "id" | "title">[] | undefined
@@ -36,6 +36,20 @@ export function BasicInfoCard({ courses, isLoading, formData, onFormChange }: Ba
             disabled={isLoading}
             value={formData.courseId ?? ""}
             onChange={(e) => onFormChange("courseId", e.target.value)}
+          />
+        </div>
+        <div className="w-1/3">
+          <AssignmentSelect
+            label="Trạng thái"
+            options={[
+              { value: ASSIGNMENT_STATUS.DRAFT, label: "Bản nháp" },
+              { value: ASSIGNMENT_STATUS.PUBLISHED, label: "Công khai" },
+            ]}
+            value={(formData.assignmentStatus ?? ASSIGNMENT_STATUS.DRAFT) as string}
+            onChange={(e) => {
+              const value = e.target.value
+              onFormChange("assignmentStatus", value as AssignmentStatus)
+            }}
           />
         </div>
       </div>

@@ -19,20 +19,38 @@ export function useDocumentUpload(
         (file) => !ALLOWED_DOCUMENT_TYPES.includes(file.type)
       )
 
+      // Check for duplicate file names
+      const duplicateFiles = validFiles.filter((file) =>
+        selectedFiles.some((existingFile) => existingFile.name === file.name)
+      )
+
       if (invalidFiles.length > 0) {
         setError(
           `Tệp không hợp lệ: ${invalidFiles
             .map((f) => f.name)
             .join(", ")}. Chỉ cho phép PDF, DOC, DOCX, PPT, PPTX.`
         )
-      } else {
-        setError("")
+        return
       }
 
-      setSelectedFiles(validFiles)
-      await onFilesSelect?.(
-        validFiles.length > 0 ? (Object.assign(files, validFiles) as FileList) : null
-      )
+      if (duplicateFiles.length > 0) {
+        setError(
+          `Bạn đã upload những file này rồi: ${duplicateFiles.map((f) => f.name).join(", ")}`
+        )
+        return
+      }
+
+      setError("")
+      setSelectedFiles((prevFiles) => [...prevFiles, ...validFiles])
+
+      // Convert File[] to FileList using DataTransfer
+      if (validFiles.length > 0) {
+        const dataTransfer = new DataTransfer()
+        validFiles.forEach((file) => dataTransfer.items.add(file))
+        await onFilesSelect?.(dataTransfer.files)
+      } else {
+        await onFilesSelect?.(null)
+      }
     }
   }
 

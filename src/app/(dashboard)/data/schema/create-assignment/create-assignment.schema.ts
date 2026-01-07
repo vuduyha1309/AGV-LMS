@@ -1,4 +1,4 @@
-import { AssignmentType } from "@prisma/client"
+import { AssignmentStatus, AssignmentType } from "@prisma/client"
 import { z } from "zod"
 
 export const CreateAssignmentSchema = z.object({
@@ -11,6 +11,11 @@ export const CreateAssignmentSchema = z.object({
   assignmentType: z.nativeEnum(AssignmentType, {
     errorMap: () => ({ message: "Vui lòng chọn loại bài tập" }),
   }),
+  assignmentStatus: z
+    .nativeEnum(AssignmentStatus, {
+      errorMap: () => ({ message: "Vui lòng chọn trạng thái" }),
+    })
+    .default(AssignmentStatus.DRAFT),
   rubric: z
     .array(
       z.object({

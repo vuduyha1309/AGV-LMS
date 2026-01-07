@@ -62,8 +62,8 @@ enum AssignmentType {
 }
 
 enum AssignmentStatus {
-  PENDING
-  UNDER_REVIEW
+  DRAFT
+  PUBLISHED
 }
 
 enum SubmissionStatus {
@@ -319,7 +319,7 @@ model Assignment {
 
   deadline                DateTime?
   maxScore                Float            @default(100)
-  assignmentStatus        AssignmentStatus @default(PENDING)
+  assignmentStatus        AssignmentStatus @default(DRAFT)
   assignmentType          AssignmentType?
   rubric                  Json?
   canSubmitLate           Boolean          @default(false)
