@@ -18,7 +18,7 @@ export function CourseTableRow({ course, onEdit, onView }: CourseTableRowProps) 
   return (
     <TableRow className="group">
       {/* Course Content */}
-      <TableCell className="font-medium">
+      <TableCell className="font-medium ">
         <div className="flex items-center gap-4">
           <div className="h-12 w-20 rounded overflow-hidden shrink-0 border">
             <Image
@@ -29,7 +29,7 @@ export function CourseTableRow({ course, onEdit, onView }: CourseTableRowProps) 
               className="w-full h-full object-cover"
             />
           </div>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <p className="font-bold truncate group-hover:text-primary transition-colors cursor-pointer">
               {course.title}
             </p>
@@ -41,12 +41,12 @@ export function CourseTableRow({ course, onEdit, onView }: CourseTableRowProps) 
       </TableCell>
 
       {/* Status */}
-      <TableCell>
+      <TableCell className="whitespace-nowrap">
         <CourseStatusBadge status={course.status} />
       </TableCell>
 
       {/* Students - enrollment count */}
-      <TableCell>
+      <TableCell className="whitespace-nowrap">
         <div className="flex items-center gap-1.5 text-xs">
           <Users className="h-3 w-3 text-muted-foreground" />
           <span className="font-bold">{course._count.enrollments}</span> sinh viên
@@ -54,7 +54,7 @@ export function CourseTableRow({ course, onEdit, onView }: CourseTableRowProps) 
       </TableCell>
 
       {/* Lessons */}
-      <TableCell>
+      <TableCell className="whitespace-nowrap">
         <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <BookOpen className="h-3 w-3" />
           {course.lessonCount} bài học
@@ -62,7 +62,7 @@ export function CourseTableRow({ course, onEdit, onView }: CourseTableRowProps) 
       </TableCell>
 
       {/* Actions */}
-      <TableCell className="text-right">
+      <TableCell className="whitespace-nowrap text-right">
         <div className="flex justify-end gap-1">
           <Button
             variant="ghost"

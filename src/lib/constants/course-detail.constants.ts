@@ -21,3 +21,14 @@ export const COURSE_DETAIL_LABELS = {
   VIEW_DISCUSSION: "Xem thảo luận",
   CLICK_TO_PLAY: "Nhấn để phát bài học",
 } as const
+
+// COURSE OVERVIEW (Info tab)
+export const COURSE_OVERVIEW_LABELS = {
+  CARD_TITLE: "Thông tin khóa học",
+  INSTRUCTOR: "Giảng viên",
+  LESSONS: "Bài học",
+  ENROLLED: "Đã đăng ký",
+  ENROLLED_SUFFIX: "học viên",
+  LAST_UPDATED: "Cập nhật lần cuối",
+  ABOUT_COURSE: "Về khóa học này",
+} as const
