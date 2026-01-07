@@ -234,7 +234,8 @@ model Module {
   position    Int
   isPublished Boolean @default(false)
 
-  lessons Lesson[]
+  lessons  Lesson[]
+  comments Comment[]
 
   @@index([courseId])
   @@map("modules")
@@ -258,7 +259,6 @@ model Lesson {
   content String? @db.Text
 
   userProgress UserProgress[]
-  comments     Comment[]
 
   @@index([moduleId])
   @@map("lessons")
@@ -487,8 +487,8 @@ model Comment {
   userId String
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  lessonId String
-  lesson   Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  moduleId String
+  module   Module @relation(fields: [moduleId], references: [id], onDelete: Cascade)
 
   // Self-relation (Reply)
   parentId String?
@@ -500,7 +500,7 @@ model Comment {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@index([lessonId])
+  @@index([moduleId])
   @@map("comments")
 }
 

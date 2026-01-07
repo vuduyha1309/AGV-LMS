@@ -1,10 +1,8 @@
 "use client"
 
-import {
-  AssignmentInfoCard,
-  AssignmentStatsCard,
-  StudentSubmissionsTable,
-} from "@/app/(dashboard)/components/assignment/detail"
+import { AssignmentInfoCard } from "@/app/(dashboard)/components/assignment/detail/AssignmentInfoCard"
+import { AssignmentStatsCard } from "@/app/(dashboard)/components/assignment/detail/AssignmentStatsCard"
+import { StudentSubmissionsTable } from "@/app/(dashboard)/components/assignment/detail/StudentSubmissionsTable"
 import getAssignmentDetail from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
 import { PromptCard } from "@/app/components/shared/component/PromptCard"
 import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"

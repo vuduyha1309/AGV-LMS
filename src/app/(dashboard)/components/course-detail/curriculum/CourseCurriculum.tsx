@@ -1,5 +1,6 @@
 "use client"
 
+import { useCourseDetailContext } from "@/app/(dashboard)/components/course-detail/context/course-detail.context"
 import { ModuleDetail } from "@/app/(dashboard)/data/schema"
 import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card"
 import { COURSE_DETAIL_LABELS, LESSON_TYPE_OPTIONS } from "@/lib/constants"
@@ -8,12 +9,6 @@ import { cn } from "@/lib/utils"
 import { Lesson, LessonType } from "@prisma/client"
 import { FileText, PlayCircle } from "lucide-react"
 
-interface CourseCurriculumProps {
-  modules: ModuleDetail[]
-  selectedLesson: Lesson | null
-  onLessonSelect: (lesson: Lesson) => void
-}
-
 function getLessonIcon(type: LessonType) {
   if (type === LessonType.VIDEO) {
     return PlayCircle
@@ -21,11 +16,13 @@ function getLessonIcon(type: LessonType) {
   return FileText
 }
 
-export function CourseCurriculum({
-  modules,
-  selectedLesson,
-  onLessonSelect,
-}: CourseCurriculumProps) {
+interface CourseCurriculumProps {
+  modules: ModuleDetail[]
+}
+
+export function CourseCurriculum({ modules }: CourseCurriculumProps) {
+  const { selectedLesson, setSelectedLesson } = useCourseDetailContext()
+
   return (
     <Card className="ring-foreground/10 bg-card text-card-foreground gap-6 rounded-2xl py-6 text-sm ring-1 flex flex-col shadow-sm">
       <CardHeader className="gap-2 rounded-t-xl px-6 pb-4 border-b">
@@ -58,7 +55,7 @@ export function CourseCurriculum({
                         "flex items-center gap-4 px-5 py-4 cursor-pointer group transition-all relative",
                         isSelected ? "bg-primary/5 text-primary" : "hover:bg-ring/5"
                       )}
-                      onClick={() => onLessonSelect(lesson)}
+                      onClick={() => setSelectedLesson(lesson as Lesson)}
                     >
                       {/* Active indicator */}
                       {isSelected && (

@@ -3,9 +3,10 @@
 import { CourseTable } from "@/app/(dashboard)/components/course-list/CourseTable"
 import { SearchFilterBar } from "@/app/(dashboard)/components/course-list/SearchFilterBar"
 import { PageHeader } from "@/app/components/shared/component/PageHeader"
-import { useCourses } from "@/app/hooks/useCourses"
+import { useCourses } from "@/app/hooks"
 import { TEACHER_ROUTES } from "@/lib/constants"
 import { Plus } from "lucide-react"
+import { Route } from "next"
 import { useRouter } from "next/navigation"
 
 export default function TeacherCoursesPage() {
@@ -17,11 +18,11 @@ export default function TeacherCoursesPage() {
   }
 
   const handleEditCourse = (id: string) => {
-    router.push(TEACHER_ROUTES.COURSES.EDIT(id))
+    router.push(TEACHER_ROUTES.COURSES.EDIT(id) as Route)
   }
 
   const handleViewCourse = (id: string) => {
-    router.push(TEACHER_ROUTES.COURSES.VIEW(id))
+    router.push(TEACHER_ROUTES.COURSES.VIEW(id) as Route)
   }
 
   return (

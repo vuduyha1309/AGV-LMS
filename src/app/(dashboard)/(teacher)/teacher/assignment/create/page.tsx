@@ -8,13 +8,11 @@ import {
 } from "@/app/hooks"
 import { ASSIGNMENT_PAGE_ICONS, FORM_HEADER_ICONS } from "@/lib/constants"
 
-import {
-  AttachmentsCard,
-  BasicInfoCard,
-  InstructionsCard,
-  RubricCard,
-  SubmissionSettingsCard,
-} from "@/app/(dashboard)/components/assignment/form-cards"
+import { AttachmentsCard } from "@/app/(dashboard)/components/assignment/form-cards/AttachmentsCard"
+import { BasicInfoCard } from "@/app/(dashboard)/components/assignment/form-cards/BasicInfoCard"
+import { InstructionsCard } from "@/app/(dashboard)/components/assignment/form-cards/InstructionsCard"
+import { RubricCard } from "@/app/(dashboard)/components/assignment/form-cards/RubricCard"
+import { SubmissionSettingsCard } from "@/app/(dashboard)/components/assignment/form-cards/SubmissionSettingsCard"
 
 export default function CreateAssignmentPage() {
   const { formData, rubricItems, setRubricItems, handleFormChange } = useCreateAssignmentForm()

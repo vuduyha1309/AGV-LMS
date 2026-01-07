@@ -1,29 +1,37 @@
 "use client"
 
-import { CourseContent } from "@/app/(dashboard)/components/course-detail/CourseContent"
-import { CourseCurriculum } from "@/app/(dashboard)/components/course-detail/CourseCurriculum"
+import { CourseContent } from "@/app/(dashboard)/components/course-detail/content/CourseContent"
+import {
+  CourseDetailProvider,
+  useCourseDetailContext,
+} from "@/app/(dashboard)/components/course-detail/context/course-detail.context"
 import { CourseDetailHeader } from "@/app/(dashboard)/components/course-detail/CourseDetailHeader"
 import { CourseDetailTabs } from "@/app/(dashboard)/components/course-detail/CourseDetailTabs"
 import { CourseNeedHelp } from "@/app/(dashboard)/components/course-detail/CourseNeedHelp"
+import { CourseCurriculum } from "@/app/(dashboard)/components/course-detail/curriculum/CourseCurriculum"
+import { CourseDiscussion } from "@/app/(dashboard)/components/course-detail/discussion/CourseDiscussion"
 import { Skeleton } from "@/app/components/ui/skeleton"
-import { useCourseDetail } from "@/app/hooks/useCourseDetail"
-import { COURSE_DETAIL_TABS, TEACHER_ROUTES } from "@/lib/constants"
+import { TEACHER_ROUTES } from "@/lib/constants"
+import { Route } from "next"
 import { useParams, useRouter } from "next/navigation"
 
 export default function CourseDetailPage() {
-  const router = useRouter()
   const params = useParams()
   const courseId = params.courseId as string
 
-  const { course, isLoading, selectedLesson, activeTab, setSelectedLesson, setActiveTab } =
-    useCourseDetail(courseId)
+  return (
+    <CourseDetailProvider courseId={courseId}>
+      <CourseDetailPageContent />
+    </CourseDetailProvider>
+  )
+}
+
+function CourseDetailPageContent() {
+  const router = useRouter()
+  const { course, isLoading, courseId } = useCourseDetailContext()
 
   const handleEditClick = () => {
-    router.push(TEACHER_ROUTES.COURSES.EDIT(courseId))
-  }
-
-  const handleViewDiscussion = () => {
-    setActiveTab(COURSE_DETAIL_TABS.DISCUSSION.value)
+    router.push(TEACHER_ROUTES.COURSES.EDIT(courseId) as Route)
   }
 
   if (isLoading) {
@@ -50,29 +58,21 @@ export default function CourseDetailPage() {
 
       {/* Tabs */}
       <CourseDetailTabs
-        activeTab={activeTab}
-        onTabChange={setActiveTab}
         contentSlot={
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Main Content - 2/3 */}
             <div className="lg:col-span-2 space-y-6">
-              <CourseContent
-                selectedLesson={selectedLesson}
-                description={course.description ?? undefined}
-              />
+              <CourseContent description={course.description ?? undefined} />
             </div>
 
             {/* Sidebar - 1/3 */}
             <div className="space-y-6 px-6">
-              <CourseCurriculum
-                modules={course.modules}
-                selectedLesson={selectedLesson}
-                onLessonSelect={setSelectedLesson}
-              />
-              <CourseNeedHelp onViewDiscussion={handleViewDiscussion} />
+              <CourseCurriculum modules={course.modules} />
+              <CourseNeedHelp />
             </div>
           </div>
         }
+        discussionSlot={<CourseDiscussion />}
       />
     </div>
   )
