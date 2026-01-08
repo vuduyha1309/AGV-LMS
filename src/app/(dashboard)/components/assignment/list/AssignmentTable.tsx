@@ -35,9 +35,8 @@ export function AssignmentTable({ assignments, loading }: AssignmentTableProps) 
         style={{ columnGap: "32px" }}
       >
         <div className="col-span-4 text-sm font-medium text-gray-900 pr-16">Tên bài tập</div>
-        <div className="col-span-3 text-sm font-medium text-gray-900 pr-4">Khóa học</div>
-        <div className="col-span-2 text-sm font-medium text-gray-900 pr-2">Hạn chót</div>
-        <div className="col-span-2 text-sm font-medium text-gray-900">Bài làm của sinh viên</div>
+        <div className="col-span-4 text-sm font-medium text-gray-900 pr-4">Khóa học</div>
+        <div className="col-span-3 text-sm font-medium text-gray-900 pr-2">Hạn chót</div>
         <div className="col-span-1 text-sm font-medium text-gray-900 text-right">Thao tác</div>
       </div>
 
@@ -60,22 +59,18 @@ export function AssignmentTable({ assignments, loading }: AssignmentTableProps) 
             </div>
           </div>
 
-          <div className="col-span-3 flex items-center pr-4">
+          <div className="col-span-4 flex items-center pr-4">
             <span className="inline-block px-3 py-1 bg-gray-100 text-gray-700 text-[11px] font-semibold rounded-full">
               {assignment.courseName}
             </span>
           </div>
 
-          <div className="col-span-2 flex items-center text-xs text-gray-600 pr-2 font-medium">
+          <div className="col-span-3 flex items-center text-xs text-gray-600 pr-2 font-medium">
             <ASSIGNMENT_TABLE_ICONS.CALENDAR className="w-4 h-4 text-gray-400" strokeWidth={1.5} />
             {assignment.deadline ? formatDateToInputValue(assignment.deadline) : "Không có"}
           </div>
 
-          <div className="col-span-1 flex items-center gap-3 ">
-            <ASSIGNMENT_TABLE_ICONS.USERS className="w-6 h-6 text-black" strokeWidth={1.5} />
-          </div>
-
-          <div className="col-span-2 flex justify-end">
+          <div className="col-span-1 flex justify-end">
             <button
               className="font-bold text-xs transition-colors hover:text-primary"
               onClick={() => router.push(`/teacher/assignment/${assignment.id}`)}

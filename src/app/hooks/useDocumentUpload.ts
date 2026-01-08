@@ -19,7 +19,6 @@ export function useDocumentUpload(
         (file) => !ALLOWED_DOCUMENT_TYPES.includes(file.type)
       )
 
-      // Check for duplicate file names
       const duplicateFiles = validFiles.filter((file) =>
         selectedFiles.some((existingFile) => existingFile.name === file.name)
       )
@@ -43,7 +42,6 @@ export function useDocumentUpload(
       setError("")
       setSelectedFiles((prevFiles) => [...prevFiles, ...validFiles])
 
-      // Convert File[] to FileList using DataTransfer
       if (validFiles.length > 0) {
         const dataTransfer = new DataTransfer()
         validFiles.forEach((file) => dataTransfer.items.add(file))
