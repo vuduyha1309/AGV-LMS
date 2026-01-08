@@ -22,7 +22,7 @@ export function DiscussionReplyInput({
       <div className="p-2 flex gap-2">
         <div className="flex-1 bg-muted rounded-2xl px-4 flex items-center">
           <textarea
-            className="w-full py-3 bg-transparent border-none focus:outline-none focus:ring-0 text-sm font-medium resize-none min-h-[48px] max-h-[120px]"
+            className="w-full py-3 bg-transparent border-none focus:outline-none focus:ring-0 text-sm font-medium resize-none overflow-hidden min-h-[48px] max-h-[120px]"
             placeholder={DISCUSSION_THREAD_LABELS.REPLY_PLACEHOLDER}
             rows={1}
             value={value}

@@ -5,6 +5,7 @@ import { SearchFilterBar } from "@/app/(dashboard)/components/course-list/Search
 import { PageHeader } from "@/app/components/shared/component/PageHeader"
 import { useCourses } from "@/app/hooks"
 import { TEACHER_ROUTES } from "@/lib/constants"
+import { COURSE_LIST_HEADERS } from "@/lib/constants/course-list.constants"
 import { Plus } from "lucide-react"
 import { Route } from "next"
 import { useRouter } from "next/navigation"
@@ -29,10 +30,10 @@ export default function TeacherCoursesPage() {
     <div className="space-y-6 px-4 lg:px-6">
       {/* Header */}
       <PageHeader
-        title="Quản lý khóa học"
-        description="Tạo, quản lý và xuất bản nội dung giáo dục"
+        title={COURSE_LIST_HEADERS.TITLE}
+        description={COURSE_LIST_HEADERS.DESCRIPTION}
         primaryAction={{
-          label: "Tạo khóa học mới",
+          label: COURSE_LIST_HEADERS.CREATE,
           icon: <Plus className="mr-2 h-4 w-4" />,
           onClick: handleCreateCourse,
         }}

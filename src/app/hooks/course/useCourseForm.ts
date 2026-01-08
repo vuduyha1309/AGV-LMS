@@ -8,13 +8,12 @@ import { useCallback } from "react"
 import { useForm, UseFormReturn } from "react-hook-form"
 import { toast } from "sonner"
 
+import { useCurriculumContext } from "@/app/(dashboard)/components/course-form/curriculum/context/curriculum.context"
 import createCourse from "@/app/(dashboard)/data/mutations/create-course.mutation"
 import { CreateCourseInput, CreateCourseSchema } from "@/app/(dashboard)/data/schema"
-import { useCurriculum } from "@/app/hooks"
 
 interface UseCourseFormReturn {
   form: UseFormReturn<CreateCourseInput>
-  curriculum: ReturnType<typeof useCurriculum>
   isSubmitting: boolean
   onSubmit: () => void
 }
@@ -22,7 +21,7 @@ interface UseCourseFormReturn {
 export function useCourseForm(): UseCourseFormReturn {
   const router = useRouter()
   const [createCourseMutation, { isPending }] = useMutation(createCourse)
-  const curriculum = useCurriculum()
+  const { modules } = useCurriculumContext()
 
   const form = useForm<CreateCourseInput>({
     resolver: zodResolver(CreateCourseSchema),
@@ -46,7 +45,7 @@ export function useCourseForm(): UseCourseFormReturn {
       try {
         const dataToSubmit: CreateCourseInput = {
           ...values,
-          modules: curriculum.modules,
+          modules: modules,
         }
 
         await createCourseMutation(dataToSubmit)
@@ -57,7 +56,7 @@ export function useCourseForm(): UseCourseFormReturn {
         toast.error("Có lỗi xảy ra khi tạo khóa học")
       }
     },
-    [createCourseMutation, curriculum.modules, router]
+    [createCourseMutation, modules, router]
   )
 
   const onSubmit = useCallback(() => {
@@ -66,7 +65,6 @@ export function useCourseForm(): UseCourseFormReturn {
 
   return {
     form,
-    curriculum,
     isSubmitting: isPending || form.formState.isSubmitting,
     onSubmit,
   }

@@ -2,6 +2,7 @@
 export const ARRAY_LENGTH = {
   EMPTY: 0,
   HAS_ITEMS: 0,
+  LOADING: 3,
 } as const
 
 export const POSITION = {

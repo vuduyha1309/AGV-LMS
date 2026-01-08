@@ -10,6 +10,7 @@ import { CourseDetailTabs } from "@/app/(dashboard)/components/course-detail/Cou
 import { CourseNeedHelp } from "@/app/(dashboard)/components/course-detail/CourseNeedHelp"
 import { CourseCurriculum } from "@/app/(dashboard)/components/course-detail/curriculum/CourseCurriculum"
 import { CourseDiscussion } from "@/app/(dashboard)/components/course-detail/discussion/CourseDiscussion"
+import { CourseOverview } from "@/app/(dashboard)/components/course-detail/overview/CourseOverview"
 import { Skeleton } from "@/app/components/ui/skeleton"
 import { TEACHER_ROUTES } from "@/lib/constants"
 import { Route } from "next"
@@ -73,6 +74,7 @@ function CourseDetailPageContent() {
           </div>
         }
         discussionSlot={<CourseDiscussion />}
+        infoSlot={<CourseOverview />}
       />
     </div>
   )

@@ -1,6 +1,7 @@
+import { logActivity } from "@/lib/helpers/activity-log"
 import { SecurePassword } from "@blitzjs/auth/secure-password"
 import { resolver } from "@blitzjs/rpc"
-import { UserRole } from "@prisma/client"
+import { EntityType, LogAction, UserRole } from "@prisma/client"
 import db from "db"
 import { z } from "zod"
 
@@ -44,6 +45,18 @@ export default resolver.pipe(resolver.zod(Login), async ({ email, password, role
     userId: user.id,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     role: user.role as any,
+  })
+  await logActivity({
+    actorId: user.id,
+    action: LogAction.LOGIN,
+    entityType: EntityType.USER,
+    entityId: user.id,
+    metadata: {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+    },
   })
 
   return user
