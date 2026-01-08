@@ -56,14 +56,14 @@ enum LessonType {
   ASSIGNMENT
 }
 
-enum AssignmentType {
-  ESSAY
-  MULTIPLE_CHOICE
-}
-
 enum AssignmentStatus {
   DRAFT
   PUBLISHED
+}
+
+enum AssignmentType {
+  QUIZ
+  ESSAY
 }
 
 enum SubmissionStatus {
@@ -321,32 +321,19 @@ model UserProgress {
 }
 
 // --- GROUP 4: ASSIGNMENTS & GRADING ---
-// nếu có topic mới thì tự động lưu db, nếu là topic cũ thì gán id topic đó(upsert)
-model AssignmentTopic {
-  id          String       @id @default(uuid())
-  name        String       @unique
-  description String?      @db.Text
-  assignments Assignment[]
-  createdAt   DateTime     @default(now())
-  lastUsedAt  DateTime     @default(now()) @updatedAt
-
-  @@map("assignment_topics")
-}
 
 model Assignment {
   id                      String           @id @default(uuid())
   title                   String
   description             String?          @db.Text
   instructions            String?          @db.Text
-  topicId                 String?
-  topic                   AssignmentTopic? @relation(fields: [topicId], references: [id], onDelete: SetNull)
-  deadline                DateTime?
+  duration                Int
   maxScore                Float            @default(100)
+  assignmentType          AssignmentType   @default(ESSAY)
   assignmentStatus        AssignmentStatus @default(DRAFT)
-  assignmentType          AssignmentType?
+  assignmentConfig        Json? // example: single choice, multiple choice, fill blank, essay, media
   rubric                  Json?
-  quiz                    Json?
-  isQuiz                  Boolean          @default(false)
+  tags                    String[]         @default([]) //example: ["Javascript 1", "Web Development"]
   canSubmitLate           Boolean          @default(false)
   shouldRequireFileUpload Boolean?         @default(true)
   submissions             Submission[]
@@ -358,15 +345,14 @@ model Assignment {
 }
 
 model Submission {
-  id            String           @id @default(uuid())
-  assignmentId  String
-  studentId     String
-  assignment    Assignment       @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
-  student       User             @relation(fields: [studentId], references: [id], onDelete: Cascade)
-  quizAttempt   Json?
-  content       String?          @db.Text
-  attachments   SubmissionFile[]
-  notifications Notification[]
+  id               String           @id @default(uuid())
+  assignmentId     String
+  studentId        String
+  assignment       Assignment       @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  student          User             @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  assignmentConfig Json? // single choice, multiple choice, fill blank,... and student's answers
+  attachments      SubmissionFile[]
+  notifications    Notification[]
 
   score    Float?
   feedback String?          @db.Text
