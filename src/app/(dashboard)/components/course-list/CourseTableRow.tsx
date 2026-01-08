@@ -18,7 +18,7 @@ export function CourseTableRow({ course, onEdit, onView }: CourseTableRowProps) 
   return (
     <TableRow className="group">
       {/* Course Content */}
-      <TableCell className="font-medium ">
+      <TableCell className="font-medium">
         <div className="flex items-center gap-4">
           <div className="h-12 w-20 rounded overflow-hidden shrink-0 border">
             <Image
@@ -29,8 +29,11 @@ export function CourseTableRow({ course, onEdit, onView }: CourseTableRowProps) 
               className="w-full h-full object-cover"
             />
           </div>
-          <div className="min-w-0 flex-1">
-            <p className="font-bold truncate group-hover:text-primary transition-colors cursor-pointer">
+          <div className="min-w-0">
+            <p
+              className="font-bold truncate group-hover:text-primary transition-colors cursor-pointer"
+              onClick={() => onView?.(course.id)}
+            >
               {course.title}
             </p>
             <p className="text-xs text-muted-foreground line-clamp-1">
@@ -41,12 +44,12 @@ export function CourseTableRow({ course, onEdit, onView }: CourseTableRowProps) 
       </TableCell>
 
       {/* Status */}
-      <TableCell className="whitespace-nowrap">
+      <TableCell>
         <CourseStatusBadge status={course.status} />
       </TableCell>
 
       {/* Students - enrollment count */}
-      <TableCell className="whitespace-nowrap">
+      <TableCell>
         <div className="flex items-center gap-1.5 text-xs">
           <Users className="h-3 w-3 text-muted-foreground" />
           <span className="font-bold">{course._count.enrollments}</span> sinh viên
@@ -54,7 +57,7 @@ export function CourseTableRow({ course, onEdit, onView }: CourseTableRowProps) 
       </TableCell>
 
       {/* Lessons */}
-      <TableCell className="whitespace-nowrap">
+      <TableCell>
         <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <BookOpen className="h-3 w-3" />
           {course.lessonCount} bài học

@@ -114,6 +114,14 @@ enum EntityType {
   SYSTEM
 }
 
+enum NotificationType {
+  COURSE_UPDATE
+  DISCUSSION_REPLY
+  ASSIGNMENT_DEADLINE
+  NEW_ENROLLMENT
+  SYSTEM
+}
+
 // --- GROUP 1: USER & AUTH ---
 
 model User {
@@ -135,9 +143,8 @@ model User {
   comments     Comment[]
   commentLikes CommentLike[]
 
-  submissions   Submission[]
-  attendances   Attendance[]
-  notifications Notification[]
+  submissions Submission[]
+  attendances Attendance[]
 
   tokens   Token[]
   sessions Session[]
@@ -147,6 +154,10 @@ model User {
   UserProgress      UserProgress[]
   ClassSession      ClassSession[]
   SystemActivityLog SystemActivityLog[]
+
+  receivedNotifications Notification[]       @relation("NotificationReceiver")
+  sentNotifications     Notification[]       @relation("NotificationSender")
+  notificationSetting   NotificationSetting?
 
   @@map("users")
 }
@@ -208,9 +219,9 @@ model Course {
   assignments   Assignment[]
   classSessions ClassSession[]
   examSessions  ExamSession[]
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  notification  Notification[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
 
   @@map("courses")
 }
@@ -482,10 +493,31 @@ model Attendance {
   @@map("attendances")
 }
 
+model NotificationSetting {
+  id     String @id @default(uuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  courseUpdates       Boolean @default(true)
+  discussionReplies   Boolean @default(true)
+  assignmentDeadlines Boolean @default(true)
+  newEnrollments      Boolean @default(true)
+
+  @@map("notification_settings")
+}
+
 model Notification {
   id     String @id @default(uuid())
   userId String
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user   User   @relation("NotificationReceiver", fields: [userId], references: [id], onDelete: Cascade)
+
+  senderId String?
+  sender   User?   @relation("NotificationSender", fields: [senderId], references: [id], onDelete: SetNull)
+
+  courseId String?
+  course   Course? @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  type NotificationType
 
   title   String
   message String  @db.Text
@@ -495,6 +527,7 @@ model Notification {
   createdAt DateTime @default(now())
 
   @@index([userId])
+  @@index([courseId])
   @@map("notifications")
 }
 

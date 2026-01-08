@@ -20,6 +20,9 @@ export const COURSE_DETAIL_LABELS = {
   NEED_HELP_DESC: "Bị mắc kẹt ở bài học này? Kiểm tra phần Q&A để xem những người khác đã hỏi gì.",
   VIEW_DISCUSSION: "Xem thảo luận",
   CLICK_TO_PLAY: "Nhấn để phát bài học",
+  TEXT_READY: "Tài liệu đọc đã sẵn sàng",
+  QUIZ_READY: "Bài kiểm tra đã sẵn sàng",
+  ASSIGNMENT_READY: "Bài tập đã sẵn sàng",
 } as const
 
 // COURSE OVERVIEW (Info tab)

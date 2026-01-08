@@ -16,23 +16,23 @@ interface CourseTableProps {
 
 export function CourseTable({ courses, isLoading, onEdit, onView }: CourseTableProps) {
   return (
-    <DashboardCard className="w-full">
-      <Table>
+    <DashboardCard className="w-full !overflow-x-auto">
+      <Table className="w-full caption-bottom text-sm">
         <TableHeader>
           <TableRow>
-            <TableHead className="text-foreground w-full">
+            <TableHead className="text-foreground whitespace-nowrap w-full">
               {COURSE_LIST_LABELS.TABLE_HEAD_COURSE}
             </TableHead>
-            <TableHead className="text-foreground w-[1%] whitespace-nowrap">
+            <TableHead className="text-foreground  whitespace-nowrap">
               {COURSE_LIST_LABELS.TABLE_HEAD_STATUS}
             </TableHead>
-            <TableHead className="text-foreground w-[1%] whitespace-nowrap">
+            <TableHead className="text-foreground  whitespace-nowrap">
               {COURSE_LIST_LABELS.TABLE_HEAD_ENROLLED}
             </TableHead>
-            <TableHead className="text-foreground w-[1%] whitespace-nowrap">
+            <TableHead className="text-foreground  whitespace-nowrap">
               {COURSE_LIST_LABELS.TABLE_HEAD_LESSONS}
             </TableHead>
-            <TableHead className="text-foreground w-[1%] whitespace-nowrap text-right">
+            <TableHead className="text-foreground  whitespace-nowrap text-right">
               {COURSE_LIST_LABELS.TABLE_HEAD_ACTIONS}
             </TableHead>
           </TableRow>
