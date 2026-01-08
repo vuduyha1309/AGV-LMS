@@ -9,7 +9,7 @@ import { SettingsTab } from "@/app/(dashboard)/components/course-form/settings/S
 import { PageHeader } from "@/app/components/shared/component/PageHeader"
 import { Form } from "@/app/components/ui/form"
 import { Tabs, TabsContent } from "@/app/components/ui/tabs"
-import { useCourseForm } from "@/app/hooks/useCourseForm"
+import { useCourseForm } from "@/app/hooks"
 
 export function CourseCreateForm() {
   const { form, isSubmitting, onSubmit } = useCourseForm()

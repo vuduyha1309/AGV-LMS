@@ -1,7 +1,5 @@
-import {
-  AssignmentFormCard,
-  SubmissionSettings,
-} from "@/app/(dashboard)/components/assignment/form-input"
+import { AssignmentFormCard } from "@/app/(dashboard)/components/assignment/form-input/AssignmentFormCard"
+import { SubmissionSettings } from "@/app/(dashboard)/components/assignment/form-input/SubmissionSettings"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
 
 interface SubmissionSettingsCardProps {

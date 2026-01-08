@@ -10,7 +10,7 @@ import { toast } from "sonner"
 
 import createCourse from "@/app/(dashboard)/data/mutations/create-course.mutation"
 import { CreateCourseInput, CreateCourseSchema } from "@/app/(dashboard)/data/schema"
-import { useCurriculum } from "@/app/hooks/useCurriculum"
+import { useCurriculum } from "@/app/hooks"
 
 interface UseCourseFormReturn {
   form: UseFormReturn<CreateCourseInput>

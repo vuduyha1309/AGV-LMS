@@ -1,28 +1,24 @@
 "use client"
 
+import { useCourseDetailContext } from "@/app/(dashboard)/components/course-detail/context/course-detail.context"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/app/components/ui/tabs"
-import { CourseDetailTab } from "@/app/hooks/useCourseDetail"
+import { CourseDetailTab } from "@/app/hooks"
 import { COURSE_DETAIL_TABS } from "@/lib/constants"
+import { ReactNode } from "react"
 
 interface CourseDetailTabsProps {
-  activeTab: CourseDetailTab
-  onTabChange: (tab: CourseDetailTab) => void
-  contentSlot: React.ReactNode
-  discussionSlot?: React.ReactNode
-  infoSlot?: React.ReactNode
+  contentSlot: ReactNode
+  discussionSlot?: ReactNode
+  infoSlot?: ReactNode
 }
 
-export function CourseDetailTabs({
-  activeTab,
-  onTabChange,
-  contentSlot,
-  discussionSlot,
-  infoSlot,
-}: CourseDetailTabsProps) {
+export function CourseDetailTabs({ contentSlot, discussionSlot, infoSlot }: CourseDetailTabsProps) {
+  const { activeTab, setActiveTab } = useCourseDetailContext()
+
   return (
     <Tabs
       value={activeTab}
-      onValueChange={(value) => onTabChange(value as CourseDetailTab)}
+      onValueChange={(value) => setActiveTab(value as CourseDetailTab)}
       className="h-auto"
     >
       <TabsList className="h-9 bg-background border p-1 rounded-2xl shadow-sm mb-6 w-fit">

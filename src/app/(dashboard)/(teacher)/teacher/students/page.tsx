@@ -2,10 +2,9 @@
 
 import { Suspense, useCallback } from "react"
 import { invalidateQuery } from "@blitzjs/rpc"
-import { useStudentList } from "@/app/hooks/useStudentList"
+import { useStudentList } from "@/app/hooks/student/useStudentList"
 import { StudentToolbar } from "@/app/(dashboard)/components/students/StudentToolbar"
 import { StudentTable } from "@/app/(dashboard)/components/students/StudentTable"
-
 import { AddStudentModal } from "@/app/(dashboard)/components/students/AddStudentModal"
 import getStudents from "@/students/queries/get-students.query"
 

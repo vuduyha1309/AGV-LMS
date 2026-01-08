@@ -15,8 +15,8 @@ interface TeacherAssignmentResult {
 
 interface AssignmentStats {
   all: number
-  pending: number
-  underReview: number
+  draft: number
+  published: number
   assignments: TeacherAssignmentResult[]
 }
 
@@ -47,11 +47,9 @@ export default async function getTeacherAssignments(
 
     const stats = {
       all: allAssignments.length,
-      pending: allAssignments.filter((a) => a.assignmentStatus === ASSIGNMENT_STATUS.PENDING)
+      draft: allAssignments.filter((a) => a.assignmentStatus === ASSIGNMENT_STATUS.DRAFT).length,
+      published: allAssignments.filter((a) => a.assignmentStatus === ASSIGNMENT_STATUS.PUBLISHED)
         .length,
-      underReview: allAssignments.filter(
-        (a) => a.assignmentStatus === ASSIGNMENT_STATUS.UNDER_REVIEW
-      ).length,
     }
 
     let filteredAssignments = allAssignments
@@ -70,8 +68,8 @@ export default async function getTeacherAssignments(
 
     return {
       all: stats.all,
-      pending: stats.pending,
-      underReview: stats.underReview,
+      draft: stats.draft,
+      published: stats.published,
       assignments: assignmentResults,
     }
   } catch (error) {

@@ -19,7 +19,7 @@ export function useLessonForm({ defaultType, defaultValues, onSave }: UseLessonF
       id: "",
       title: defaultValues?.title ?? "",
       type: defaultValues?.type ?? defaultType,
-      duration: defaultValues?.duration ?? "",
+      duration: defaultValues?.duration ?? 0,
       content: defaultValues?.content ?? "",
       videoUrl: defaultValues?.videoUrl ?? "",
     },

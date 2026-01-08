@@ -26,7 +26,7 @@ import {
   SelectValue,
 } from "@/app/components/ui/select"
 import { Textarea } from "@/app/components/ui/textarea"
-import { useLessonForm } from "@/app/hooks/useLessonForm"
+import { useLessonForm } from "@/app/hooks"
 
 interface LessonFormProps {
   defaultType?: LessonType

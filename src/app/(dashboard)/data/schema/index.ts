@@ -21,3 +21,19 @@ export type { CourseDetailData, GetCourseDetailInput, ModuleDetail } from "./cou
 // Update Assignment
 export { UpdateAssignmentSchema } from "./update-assignment.schema"
 export type { UpdateAssignmentInput } from "./update-assignment.schema"
+
+// Discussions
+export {
+  CreateDiscussionSchema,
+  CreateReplySchema,
+  GetCourseDiscussionsSchema,
+  GetDiscussionDetailSchema,
+  ToggleLikeSchema,
+} from "./discussion.schema"
+export type {
+  CreateDiscussionInput,
+  CreateReplyInput,
+  GetCourseDiscussionsInput,
+  GetDiscussionDetailInput,
+  ToggleLikeInput,
+} from "./discussion.schema"

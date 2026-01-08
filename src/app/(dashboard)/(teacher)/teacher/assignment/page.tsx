@@ -3,13 +3,11 @@
 import { useSession } from "@blitzjs/auth"
 import { useState } from "react"
 
-import {
-  AssignmentTable,
-  SearchFilterBar,
-  TabsBar,
-} from "@/app/(dashboard)/components/assignment/list"
+import { AssignmentTable } from "@/app/(dashboard)/components/assignment/list/AssignmentTable"
+import { SearchFilterBar } from "@/app/(dashboard)/components/assignment/list/SearchFilterBar"
+import { TabsBar } from "@/app/(dashboard)/components/assignment/list/TabsBar"
 import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
-import { useAssignment } from "@/app/hooks/useAssignment"
+import { useAssignment } from "@/app/hooks"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
 import { AssignmentStatusType } from "@/types"
 
