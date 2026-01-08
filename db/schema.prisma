@@ -328,7 +328,7 @@ model AssignmentTopic {
   description String?      @db.Text
   assignments Assignment[]
   createdAt   DateTime     @default(now())
-  updatedAt   DateTime     @updatedAt
+  lastUsedAt  DateTime     @default(now()) @updatedAt
 
   @@map("assignment_topics")
 }
