@@ -218,7 +218,6 @@ model Course {
   modules       Module[]
   attachments   Attachment[]
   enrollments   Enrollment[]
-  assignments   Assignment[]
   classSessions ClassSession[]
   examSessions  ExamSession[]
   notification  Notification[]
@@ -338,8 +337,6 @@ model Assignment {
   submissions             Submission[]
   attachments             AssignmentFile[]
   AssignmentQuestion      AssignmentQuestion[]
-  Course                  Course?              @relation(fields: [courseId], references: [id])
-  courseId                String?
 
   @@map("assignments")
 }
