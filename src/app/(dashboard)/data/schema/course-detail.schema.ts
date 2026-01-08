@@ -1,4 +1,4 @@
-import { Course, Lesson, Module, User } from "@prisma/client"
+import { Course, Lesson, Module, User, UserProgress } from "@prisma/client"
 import { z } from "zod"
 
 export const GetCourseDetailSchema = z.object({
@@ -7,8 +7,12 @@ export const GetCourseDetailSchema = z.object({
 
 export type GetCourseDetailInput = z.infer<typeof GetCourseDetailSchema>
 
+export type LessonDetail = Lesson & {
+  userProgress: Pick<UserProgress, "isCompleted">[]
+}
+
 export type ModuleDetail = Module & {
-  lessons: Lesson[]
+  lessons: LessonDetail[]
 }
 
 export type CourseDetailData = Course & {

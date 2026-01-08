@@ -55,7 +55,11 @@ function CourseDetailPageContent() {
   return (
     <div className="space-y-6 px-4 lg:px-6">
       {/* Header */}
-      <CourseDetailHeader title={course.title} onEditClick={handleEditClick} />
+      <CourseDetailHeader
+        title={course.title}
+        status={course.status}
+        onEditClick={handleEditClick}
+      />
 
       {/* Tabs */}
       <CourseDetailTabs

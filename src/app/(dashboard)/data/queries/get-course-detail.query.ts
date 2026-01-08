@@ -11,8 +11,9 @@ export default resolver.pipe(
   resolver.zod(GetCourseDetailSchema),
   resolver.authorize(),
 
-  async (input): Promise<CourseDetailData | null> => {
+  async (input, ctx): Promise<CourseDetailData | null> => {
     const { courseId } = input
+    const userId = ctx.session.userId
 
     const course = await db.course.findUnique({
       where: { id: courseId },
@@ -30,6 +31,12 @@ export default resolver.pipe(
           include: {
             lessons: {
               orderBy: { position: "asc" },
+              include: {
+                userProgress: {
+                  where: { studentId: userId ?? undefined },
+                  select: { isCompleted: true },
+                },
+              },
             },
           },
         },
