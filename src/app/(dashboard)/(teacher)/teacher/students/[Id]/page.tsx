@@ -2,7 +2,7 @@
 
 import { Suspense } from "react"
 import Link from "next/link"
-import { useStudentLearning } from "@/app/hooks/useStudentLearning"
+import { useStudentLearning } from "@/app/hooks/student/useStudentLearning"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/app/components/ui/tabs"
 import { Button } from "@/app/components/ui/button"
 import { AlertCircle, ArrowLeft } from "lucide-react"
