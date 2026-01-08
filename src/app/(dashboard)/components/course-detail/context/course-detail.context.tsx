@@ -1,13 +1,17 @@
 "use client"
 
 import { useCourseDetail, useDiscussion } from "@/app/hooks"
-import { COURSE_DETAIL_TABS } from "@/lib/constants"
+import { COURSE_DETAIL_TABS, TEACHER_ROUTES } from "@/lib/constants"
+import { Route } from "next"
+import { useRouter } from "next/navigation"
 import { createContext, ReactNode, useContext } from "react"
 
 type CourseDetailContextType = ReturnType<typeof useCourseDetail> &
   ReturnType<typeof useDiscussion> & {
     courseId: string
     viewDiscussion: () => void
+    viewDiscussionOut: () => void
+    viewCourseDetail: () => void
   }
 
 const CourseDetailContext = createContext<CourseDetailContextType | null>(null)
@@ -18,18 +22,28 @@ interface CourseDetailProviderProps {
 }
 
 export function CourseDetailProvider({ children, courseId }: CourseDetailProviderProps) {
+  const router = useRouter()
   const courseDetail = useCourseDetail(courseId)
   const discussion = useDiscussion({ courseId })
 
   const viewDiscussion = () => {
     courseDetail.setActiveTab(COURSE_DETAIL_TABS.DISCUSSION.value)
   }
-
+  const viewDiscussionOut = () => {
+    router.push(
+      `${TEACHER_ROUTES.COURSES.VIEW(courseId)}?tab=${COURSE_DETAIL_TABS.DISCUSSION.value}` as Route
+    )
+  }
+  const viewCourseDetail = () => {
+    router.push(TEACHER_ROUTES.COURSES.VIEW(courseId) as Route)
+  }
   const value: CourseDetailContextType = {
     ...courseDetail,
     ...discussion,
     courseId,
     viewDiscussion,
+    viewDiscussionOut,
+    viewCourseDetail,
   }
 
   return <CourseDetailContext.Provider value={value}>{children}</CourseDetailContext.Provider>

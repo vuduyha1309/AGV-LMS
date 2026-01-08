@@ -3,16 +3,20 @@ import {
   ArrowLeft,
   Calendar,
   ChevronLeft,
+  CircleCheckBig,
+  CirclePlay,
   Clipboard,
   Clock,
   Eye,
   EyeOff,
   FileText,
   Filter,
+  HelpCircle,
   Plus,
   Save,
   Search,
   Settings,
+  SquarePen,
   Star,
   Upload,
   Users,
@@ -50,3 +54,11 @@ export const ASSIGNMENT_PAGE_ICONS = {
   X: X,
   STAR: Star,
 }
+
+export const LESSON_TYPE_ICONS = {
+  VIDEO: CirclePlay,
+  TEXT: FileText,
+  QUIZ: HelpCircle,
+  ASSIGNMENT: SquarePen,
+  CHECK_COMPLETE: CircleCheckBig,
+} as const

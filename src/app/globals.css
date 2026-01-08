@@ -36,6 +36,7 @@
   --sidebar-accent-foreground: oklch(97% 0.014 254.604);
   --sidebar-border: oklch(92.2% 0 0);
   --sidebar-ring: oklch(70.8% 0 0);
+  --completed: oklch(72.3% 0.219 149.579);
   --auth-bg: linear-gradient(
     to right bottom,
     oklch(0.97 0.014 254.604) 0px,
