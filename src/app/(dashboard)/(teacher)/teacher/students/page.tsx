@@ -7,7 +7,7 @@ import { StudentToolbar } from "@/app/(dashboard)/components/students/StudentToo
 import { StudentTable } from "@/app/(dashboard)/components/students/StudentTable"
 
 import { AddStudentModal } from "@/app/(dashboard)/components/students/AddStudentModal"
-import getStudents from "@/students/queries/getStudents"
+import getStudents from "@/students/queries/get-students.query"
 
 const PAGE_TITLE = "Sinh viên"
 const PAGE_DESCRIPTION = "Quản lý sinh viên đã đăng ký và theo dõi tiến độ của họ."
