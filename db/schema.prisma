@@ -323,36 +323,50 @@ model UserProgress {
 // --- GROUP 4: ASSIGNMENTS & GRADING ---
 
 model Assignment {
-  id                      String           @id @default(uuid())
+  id                      String               @id @default(uuid())
   title                   String
-  description             String?          @db.Text
-  instructions            String?          @db.Text
+  description             String?              @db.Text
+  instructions            String?              @db.Text
   duration                Int
-  maxScore                Float            @default(100)
-  assignmentType          AssignmentType   @default(ESSAY)
-  assignmentStatus        AssignmentStatus @default(DRAFT)
-  assignmentConfig        Json? // example: single choice, multiple choice, fill blank, essay, media
+  maxScore                Float                @default(100)
+  assignmentType          AssignmentType       @default(ESSAY)
+  assignmentStatus        AssignmentStatus     @default(DRAFT)
   rubric                  Json?
-  tags                    String[]         @default([]) //example: ["Javascript 1", "Web Development"]
-  canSubmitLate           Boolean          @default(false)
-  shouldRequireFileUpload Boolean?         @default(true)
+  tags                    String[]             @default([]) //example: ["Javascript 1", "Web Development"]
+  canSubmitLate           Boolean              @default(false)
+  shouldRequireFileUpload Boolean?             @default(true)
   submissions             Submission[]
   attachments             AssignmentFile[]
-  Course                  Course?          @relation(fields: [courseId], references: [id])
+  Course                  Course?              @relation(fields: [courseId], references: [id])
   courseId                String?
+  AssignmentQuestion      AssignmentQuestion[]
 
   @@map("assignments")
 }
 
-model Submission {
-  id               String           @id @default(uuid())
+model AssignmentQuestion {
+  id               String             @id @default(uuid())
   assignmentId     String
-  studentId        String
-  assignment       Assignment       @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
-  student          User             @relation(fields: [studentId], references: [id], onDelete: Cascade)
-  assignmentConfig Json? // single choice, multiple choice, fill blank,... and student's answers
-  attachments      SubmissionFile[]
-  notifications    Notification[]
+  assignment       Assignment         @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  question         String //question text (choose correct answer, fill in blank, etc)
+  content          Json? //question data, (A: "Option 1", B: "Option 2", ____ is the capital of Viet Nam., video, file) 
+  answer           Json? //correct answer data,( A Option 1, "Hanoi", video , voice, ...) 
+  createdAt        DateTime           @default(now())
+  SubmissionAnswer SubmissionAnswer[]
+
+  @@index([assignmentId])
+  @@map("assignment_questions")
+}
+
+model Submission {
+  id            String             @id @default(uuid())
+  assignmentId  String
+  studentId     String
+  assignment    Assignment         @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  student       User               @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  answers       SubmissionAnswer[]
+  attachments   SubmissionFile[]
+  notifications Notification[]
 
   score    Float?
   feedback String?          @db.Text
@@ -366,6 +380,19 @@ model Submission {
   @@index([assignmentId])
   @@index([studentId])
   @@map("submissions")
+}
+
+model SubmissionAnswer {
+  id           String     @id @default(uuid())
+  submissionId String
+  submission   Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  assignmentQuestionId String
+  assignmentQuestion   AssignmentQuestion @relation(fields: [assignmentQuestionId], references: [id], onDelete: Cascade)
+
+  answer Json? //student's answer data, ( A Option 1, "Hanoi", video , voice, ...)
+
+  @@map("submission_answers")
 }
 
 model SubmissionFile {
