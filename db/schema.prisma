@@ -337,9 +337,9 @@ model Assignment {
   shouldRequireFileUpload Boolean?             @default(true)
   submissions             Submission[]
   attachments             AssignmentFile[]
+  AssignmentQuestion      AssignmentQuestion[]
   Course                  Course?              @relation(fields: [courseId], references: [id])
   courseId                String?
-  AssignmentQuestion      AssignmentQuestion[]
 
   @@map("assignments")
 }
