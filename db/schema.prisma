@@ -321,13 +321,25 @@ model UserProgress {
 }
 
 // --- GROUP 4: ASSIGNMENTS & GRADING ---
+// nếu có topic mới thì tự động lưu db, nếu là topic cũ thì gán id topic đó(upsert)
+model AssignmentTopic {
+  id          String       @id @default(uuid())
+  name        String       @unique
+  description String?      @db.Text
+  assignments Assignment[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@map("assignment_topics")
+}
 
 model Assignment {
   id                      String           @id @default(uuid())
   title                   String
   description             String?          @db.Text
   instructions            String?          @db.Text
-  contentRelated          Json?
+  topicId                 String?
+  topic                   AssignmentTopic? @relation(fields: [topicId], references: [id], onDelete: SetNull)
   deadline                DateTime?
   maxScore                Float            @default(100)
   assignmentStatus        AssignmentStatus @default(DRAFT)
