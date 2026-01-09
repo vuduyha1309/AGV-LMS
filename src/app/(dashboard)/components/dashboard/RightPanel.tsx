@@ -1,21 +1,28 @@
 "use client"
 
 import { Card } from "@/app/components/ui/card"
-import { Badge } from "@/app/components/ui/badge"
-import { Clock, ArrowUpRight } from "lucide-react"
+import { LogAction, EntityType } from "@prisma/client"
+import {
+  ArrowUpRight,
+  PlusCircle,
+  Edit3,
+  Trash2,
+  LogIn,
+  FileText,
+  CheckCircle2,
+  Activity,
+} from "lucide-react"
 import Link from "next/link"
 import { Route } from "next"
 import * as React from "react"
 
 // --- TYPES ---
-interface Assignment {
+interface ActivityLog {
   id: string
-  title: string
-  deadline: Date | null
-  assignmentStatus: string
-  course: {
-    title: string
-  }
+  action: LogAction
+  entityType: EntityType
+  createdAt: Date
+  metadata: unknown
 }
 
 interface QuickCourse {
@@ -25,74 +32,63 @@ interface QuickCourse {
 }
 
 interface RightPanelProps {
-  assignments: Assignment[]
+  activities: ActivityLog[]
   quickCourses: QuickCourse[]
 }
 
-export const RightPanel = ({ assignments, quickCourses }: RightPanelProps) => {
+export const RightPanel = ({ activities, quickCourses }: RightPanelProps) => {
   return (
     <div className="col-span-4 lg:col-span-3 space-y-6">
-      {/* --- 1. CARD: HẠN CHỐT SẮP TỚI --- */}
       <Card className="rounded-[22px] p-6 border-none shadow-sm bg-card h-fit">
         {/* Header */}
         <div className="flex flex-row items-center justify-between mb-6">
-          <h3 className="text-base font-semibold text-foreground">Hạn chốt sắp tới</h3>
-          <Link
-            href={"/teacher/assignments" as Route}
-            className="text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline"
-          >
-            Xem tất cả
-          </Link>
+          <div className="flex items-center gap-2">
+            <Activity className="w-4 h-4 text-primary" />
+            <h3 className="text-base font-semibold text-foreground">Hoạt động gần đây</h3>
+          </div>
+          <span className="text-xs text-muted-foreground cursor-pointer hover:text-primary transition-colors">
+            Lịch sử
+          </span>
         </div>
 
         {/* Content List */}
-        <div className="space-y-5">
-          {assignments.length === 0 && (
+        <div className="space-y-6">
+          {activities.length === 0 && (
             <p className="text-sm text-muted-foreground text-center py-4">
-              Không có bài tập nào sắp đến hạn.
+              Chưa có hoạt động nào được ghi nhận.
             </p>
           )}
 
-          {assignments.map((item, index) => {
-            const styles = getPriorityStyles(index)
+          {activities.map((item, index) => {
+            const { icon: Icon, color, label, desc } = getActivityConfig(item)
+            const timeString = new Date(item.createdAt).toLocaleString("vi-VN", {
+              hour: "2-digit",
+              minute: "2-digit",
+              day: "2-digit",
+              month: "2-digit",
+            })
 
             return (
-              <div key={item.id} className="flex items-center justify-between group cursor-pointer">
-                <div className="flex items-start gap-3">
-                  <div className={`w-1 h-10 rounded-full ${styles.indicator}`} />
+              <div key={item.id} className="flex gap-4 relative">
+                {/* Timeline Line */}
+                {index !== activities.length - 1 && (
+                  <div className="absolute left-[15px] top-8 bottom-[-24px] w-[1px] bg-border/60 border-l border-dashed" />
+                )}
 
-                  <div className="space-y-1">
-                    <p className="text-sm font-medium leading-none text-foreground group-hover:text-primary transition-colors line-clamp-1">
-                      {item.title}
-                    </p>
-                    <div className="flex items-center text-xs text-muted-foreground">
-                      <Clock className="mr-1.5 h-3 w-3" />
-                      {item.deadline ? (
-                        <span>
-                          {new Date(item.deadline).toLocaleTimeString("vi-VN", {
-                            hour: "2-digit",
-                            minute: "2-digit",
-                          })}
-                          <span className="mx-1">•</span>
-                          {new Date(item.deadline).toLocaleDateString("vi-VN", {
-                            day: "2-digit",
-                            month: "2-digit",
-                          })}
-                        </span>
-                      ) : (
-                        "Không có hạn"
-                      )}
-                    </div>
-                  </div>
+                {/* Icon Box */}
+                <div
+                  className={`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border ${color} bg-background shadow-sm`}
+                >
+                  <Icon className="h-4 w-4" />
                 </div>
 
-                {/* Badge Trạng thái */}
-                <Badge
-                  variant="outline"
-                  className={`text-[10px] px-2 py-0.5 h-6 border-none ${styles.badge}`}
-                >
-                  {styles.label}
-                </Badge>
+                {/* Content */}
+                <div className="space-y-1 pt-0.5">
+                  <p className="text-sm font-medium leading-none text-foreground">{label}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {desc} <span className="mx-1 text-border">•</span> {timeString}
+                  </p>
+                </div>
               </div>
             )
           })}
@@ -100,9 +96,8 @@ export const RightPanel = ({ assignments, quickCourses }: RightPanelProps) => {
       </Card>
 
       {/* --- 2. CARD: TRUY CẬP NHANH --- */}
-      {/* Sử dụng màu tối (Slate-900 hoặc custom hex từ ảnh) để nổi bật */}
       <div className="relative rounded-[22px] p-6 bg-[#0f172a] text-white shadow-lg overflow-hidden">
-        {/* Background Star Icon (Trang trí) */}
+        {/* Background Star Icon */}
         <div className="absolute -top-2 -right-4 opacity-5 pointer-events-none">
           <StarIcon width={120} height={120} />
         </div>
@@ -137,30 +132,72 @@ export const RightPanel = ({ assignments, quickCourses }: RightPanelProps) => {
   )
 }
 
-// --- Helper: Get Styles based on Index (Giả lập Ưu tiên) ---
-function getPriorityStyles(index: number) {
-  if (index === 0) {
-    return {
-      indicator: "bg-red-500",
-      badge: "bg-red-100 text-red-600 hover:bg-red-200",
-      label: "ƯU TIÊN",
-    }
-  }
-  if (index === 1) {
-    return {
-      indicator: "bg-blue-500",
-      badge: "bg-blue-100 text-blue-600 hover:bg-blue-200",
-      label: "ĐANG CHỜ",
-    }
-  }
-  return {
-    indicator: "bg-orange-500",
-    badge: "bg-orange-100 text-orange-600 hover:bg-orange-200",
-    label: "ĐÃ LÊN LỊCH",
+function getActivityConfig(log: ActivityLog) {
+  const entityName =
+    {
+      COURSE: "Khóa học",
+      LESSON: "Bài học",
+      EXAM: "Bài kiểm tra",
+      SUBMISSION: "Bài nộp",
+      USER: "Tài khoản",
+      SYSTEM: "Hệ thống",
+    }[log.entityType] || "Mục"
+
+  const action = log.action.toString().toUpperCase()
+
+  switch (action) {
+    case "CREATE":
+      return {
+        icon: PlusCircle,
+        color: "border-green-200 text-green-600 bg-green-50",
+        label: `Đã tạo mới ${entityName}`,
+        desc: "Bạn đã thêm nội dung mới.",
+      }
+    case "UPDATE":
+      return {
+        icon: Edit3,
+        color: "border-blue-200 text-blue-600 bg-blue-50",
+        label: `Cập nhật ${entityName}`,
+        desc: "Nội dung đã được chỉnh sửa.",
+      }
+    case "DELETE":
+      return {
+        icon: Trash2,
+        color: "border-red-200 text-red-600 bg-red-50",
+        label: `Đã xóa ${entityName}`,
+        desc: "Dữ liệu đã bị xóa.",
+      }
+    case "LOGIN":
+      return {
+        icon: LogIn,
+        color: "border-purple-200 text-purple-600 bg-purple-50",
+        label: "Đăng nhập hệ thống",
+        desc: "Phiên làm việc mới bắt đầu.",
+      }
+    case "SUBMIT":
+      return {
+        icon: FileText,
+        color: "border-orange-200 text-orange-600 bg-orange-50",
+        label: "Nộp bài tập",
+        desc: "Sinh viên vừa nộp bài.",
+      }
+    case "GRADE":
+      return {
+        icon: CheckCircle2,
+        color: "border-indigo-200 text-indigo-600 bg-indigo-50",
+        label: "Đã chấm điểm",
+        desc: "Hoàn tất đánh giá.",
+      }
+    default:
+      return {
+        icon: Activity,
+        color: "border-gray-200 text-gray-600 bg-gray-50",
+        label: "Hoạt động khác",
+        desc: `Thao tác ${log.action} trên ${entityName}`,
+      }
   }
 }
 
-// SVG Component
 function StarIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg

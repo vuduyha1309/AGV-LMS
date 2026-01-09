@@ -9,10 +9,9 @@ import { Calendar, BarChart3, Loader2 } from "lucide-react"
 import { useEffect, useState } from "react"
 
 export default function TeacherDashboardPage() {
-  const { stats, chartData, upcomingAssignments, quickCourses, teacherName, isLoading } =
+  const { stats, chartData, recentActivities, quickCourses, teacherName, isLoading } =
     useTeacherDashboard()
 
-  // State để kiểm tra mount (Fix lỗi Hydration)
   const [isMounted, setIsMounted] = useState(false)
 
   useEffect(() => {
@@ -49,7 +48,8 @@ export default function TeacherDashboardPage() {
       {/* 3. Main Content Grid */}
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-7">
         <EnrollmentChart data={chartData} />
-        <RightPanel assignments={upcomingAssignments} quickCourses={quickCourses} />
+
+        <RightPanel activities={recentActivities} quickCourses={quickCourses} />
       </div>
     </div>
   )
