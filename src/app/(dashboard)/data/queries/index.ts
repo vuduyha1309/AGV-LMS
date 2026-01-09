@@ -1,5 +1,7 @@
 // export { default as getCourse } from "./get-course.query"
+export { default as getAvailableStudents } from "./get-available-students.query"
 export { default as getCourseDetail } from "./get-course-detail.query"
 export { default as getCourseDiscussions } from "./get-course-discussions.query"
+export { default as getCourseStudents } from "./get-course-students.query"
 export { default as getDiscussionDetail } from "./get-discussion-detail.query"
 export { default as getCourses } from "./list-courses.query"

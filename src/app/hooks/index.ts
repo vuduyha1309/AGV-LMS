@@ -1,6 +1,7 @@
 export * from "./assignment"
 export * from "./course"
 export * from "./discussion"
+export * from "./enrollment"
 export * from "./lesson"
 export * from "./module"
 export * from "./student"

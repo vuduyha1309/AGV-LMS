@@ -42,3 +42,17 @@ export type {
   GetDiscussionDetailInput,
   ToggleLikeInput,
 } from "./discussion.schema"
+
+// Course Students
+export {
+  CourseStudentsInputSchema,
+  DerivedEnrollmentStatus,
+  deriveEnrollmentStatus,
+} from "./course-students.schema"
+export type {
+  CourseStudentResult,
+  CourseStudentsInput,
+  CourseStudentsStats,
+} from "./course-students.schema"
+export { EnrollStudentsSchema, GetAvailableStudentsSchema } from "./enroll-students.schema"
+export type { AvailableStudentResult, EnrollStudentsInput } from "./enroll-students.schema"
