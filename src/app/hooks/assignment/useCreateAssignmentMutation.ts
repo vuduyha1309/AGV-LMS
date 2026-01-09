@@ -9,7 +9,6 @@ import type {
   RubricItem,
 } from "@/app/hooks/assignment/useCreateAssignmentForm"
 import { validateAssignment } from "@/app/hooks/useAssignmentValidation"
-import { formatDateToISOString } from "@/lib/helpers"
 import { uploadAssignmentFiles } from "@/lib/helpers/upload-assignment-files"
 
 interface SubmitResult {
@@ -42,11 +41,6 @@ export function useCreateAssignmentMutation() {
 
     setIsSubmitting(true)
     try {
-      const deadlineString = formatDateToISOString(formData.deadline)
-      if (!deadlineString) {
-        return { success: false, error: "Ngày hết hạn không hợp lệ" }
-      }
-
       const uploadedFiles = files.length > 0 ? await uploadAssignmentFiles(files, uploadFile) : []
       const validatedFiles = uploadedFiles.filter(
         (
@@ -57,13 +51,15 @@ export function useCreateAssignmentMutation() {
 
       await createAssignment({
         title: formData.title,
-        courseId: formData.courseId,
         description: formData.description,
         instructions: formData.instructions,
-        deadline: deadlineString,
+        duration: formData.duration,
         maxScore: formData.maxScore,
         assignmentType: formData.assignmentType,
+        assignmentStatus: formData.assignmentStatus,
+        tags: formData.tags || [],
         rubric: rubricItems,
+        questions: formData.questions || [],
         canSubmitLate: formData.canSubmitLate,
         shouldRequireFileUpload: formData.shouldRequireFileUpload,
         files: validatedFiles,

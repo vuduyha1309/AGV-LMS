@@ -32,7 +32,7 @@ export const LESSON_TYPE_OPTIONS: Record<LessonType, { label: string; icon: Luci
 
 export const ASSIGNMENT_TYPE_OPTIONS: Record<AssignmentType, string> = {
   ESSAY: "Bài viết",
-  MULTIPLE_CHOICE: "Trắc nghiệm",
+  QUIZ: "Trắc nghiệm",
 }
 
 export const COURSE_STATUS: Record<CourseStatus, string> = {
@@ -52,3 +52,21 @@ export const ASSIGNMENT_STATUS = {
   DRAFT: "DRAFT",
   PUBLISHED: "PUBLISHED",
 }
+export const QUIZ_TYPES = [
+  { value: "multiple-choice", label: "Nhiều lựa chọn" },
+  { value: "single-choice", label: "Một lựa chọn" },
+  { value: "fill-blank", label: "Điền chỗ trống" },
+]
+
+export const QUESTION_TYPE = {
+  ESSAY: "essay",
+  MULTIPLE_CHOICE: "multiple-choice",
+  SINGLE_CHOICE: "single-choice",
+  FILL_BLANK: "fill-blank",
+}
+export const CREATE_ASSIGNMENT_TABS = [
+  { id: "questions", label: "Bài tập" },
+  { id: "instructions", label: "Hướng dẫn chi tiết" },
+  { id: "rubric", label: "Bảng đánh giá" },
+  { id: "attachments", label: "Tài liệu đính kèm" },
+]

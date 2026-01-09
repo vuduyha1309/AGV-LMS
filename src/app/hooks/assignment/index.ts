@@ -1,3 +1,8 @@
+export { useQuestionBuilder } from "@/app/hooks/assignment/useQuestionBuilder"
+export { useQuestionForm } from "@/app/hooks/assignment/useQuestionForm"
+export { useQuestionManagement } from "@/app/hooks/assignment/useQuestionManagement"
+export { useQuestionsCardState } from "@/app/hooks/assignment/useQuestionsCardState"
+export { useQuizOptions } from "@/app/hooks/assignment/useQuizOptions"
 export { useAssignment } from "./useAssignment"
 export { useAssignmentStats } from "./useAssignmentStats"
 export { useCreateAssignmentForm } from "./useCreateAssignmentForm"

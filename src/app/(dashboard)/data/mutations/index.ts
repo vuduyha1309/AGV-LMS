@@ -4,3 +4,4 @@ export { default as createAssignmentMutation } from "./create-assignment.mutatio
 export { default as createDiscussion } from "./create-discussion.mutation"
 export { default as createReply } from "./create-reply.mutation"
 export { default as toggleLike } from "./toggle-like.mutation"
+export { default as uploadAssignmentFileMutation } from "./upload-assignment-file.mutation"

@@ -9,16 +9,13 @@ import {
 } from "@/app/hooks"
 import { ASSIGNMENT_PAGE_ICONS, FORM_HEADER_ICONS } from "@/lib/constants"
 
-import { AttachmentsCard } from "@/app/(dashboard)/components/assignment/form-cards/AttachmentsCard"
+import { FormTabs } from "@/app/(dashboard)/components/assignment/form-cards"
 import { BasicInfoCard } from "@/app/(dashboard)/components/assignment/form-cards/BasicInfoCard"
-import { InstructionsCard } from "@/app/(dashboard)/components/assignment/form-cards/InstructionsCard"
-import { RubricCard } from "@/app/(dashboard)/components/assignment/form-cards/RubricCard"
 import { SubmissionSettingsCard } from "@/app/(dashboard)/components/assignment/form-cards/SubmissionSettingsCard"
 
 export default function CreateAssignmentPage() {
-  const { formData, rubricItems, setRubricItems, files, setFiles, handleFormChange } =
-    useCreateAssignmentForm()
-  const { courses, isLoading: isLoadingCourses } = useTeacherCourses()
+  const { formData, rubricItems, files, handleFormChange } = useCreateAssignmentForm()
+  const { isLoading: isLoadingCourses } = useTeacherCourses()
   const {
     isSubmitting,
     handleSubmit,
@@ -57,21 +54,11 @@ export default function CreateAssignmentPage() {
           {mounted && (
             <>
               <BasicInfoCard
-                courses={courses || []}
                 isLoading={isLoadingCourses}
                 formData={formData}
                 onFormChange={handleFormChange}
               />
-              <InstructionsCard
-                instructions={formData.instructions}
-                onInstructionsChange={(value) => handleFormChange("instructions", value)}
-              />
-              <RubricCard
-                items={rubricItems}
-                onAdd={(item) => setRubricItems([...rubricItems, item])}
-                onRemove={(id) => setRubricItems(rubricItems.filter((item) => item.id !== id))}
-              />
-              <AttachmentsCard files={files} onFilesChange={setFiles} isLoading={isSubmitting} />
+              <FormTabs formData={formData} onFormChange={handleFormChange} />
               <SubmissionSettingsCard
                 canSubmitLate={formData.canSubmitLate}
                 shouldRequireFileUpload={formData.shouldRequireFileUpload}

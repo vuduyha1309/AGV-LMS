@@ -1,10 +1,6 @@
 import { ASSIGNMENT_TYPE_OPTIONS } from "@/lib/constants"
-import {
-  AssignmentStatus,
-  type Assignment,
-  type AssignmentFile,
-  type AssignmentType,
-} from "@prisma/client"
+import type { AssignmentQuestion } from "@/lib/types/assignment.types"
+import { AssignmentStatus, type AssignmentFile, type AssignmentType } from "@prisma/client"
 import { useState } from "react"
 
 export type RubricItem = {
@@ -21,35 +17,36 @@ export type AssignmentFileInput = Pick<
   file: File
 }
 
-export type FormData = Pick<
-  Assignment,
-  | "title"
-  | "courseId"
-  | "description"
-  | "deadline"
-  | "maxScore"
-  | "assignmentType"
-  | "assignmentStatus"
-  | "canSubmitLate"
-  | "shouldRequireFileUpload"
-> & {
-  assignmentType: AssignmentType
-  instructions: string
-  deadline: Date
+export type FormData = {
+  title: string
   description: string
+  instructions: string
+  duration: number
+  maxScore: number
+  assignmentType: AssignmentType
+  assignmentStatus: AssignmentStatus
+  canSubmitLate: boolean
+  shouldRequireFileUpload: boolean
+  tags?: string[]
+  questions?: AssignmentQuestion[]
+  rubric?: RubricItem[]
+  attachments?: AssignmentFileInput[]
 }
 
 const INITIAL_FORM_DATA: FormData = {
   title: "",
-  courseId: "",
   description: "",
   instructions: "",
-  deadline: new Date(),
+  duration: 60,
   maxScore: 100,
   assignmentType: Object.keys(ASSIGNMENT_TYPE_OPTIONS)[0] as AssignmentType,
   assignmentStatus: AssignmentStatus.DRAFT,
   canSubmitLate: false,
   shouldRequireFileUpload: true,
+  tags: [],
+  questions: [],
+  rubric: [],
+  attachments: [],
 }
 
 export function useCreateAssignmentForm() {
