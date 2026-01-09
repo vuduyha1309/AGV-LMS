@@ -1,9 +1,35 @@
 "use server"
 
-import { CreateAssignmentSchema } from "@/app/(dashboard)/data/schema"
+import { CreateAssignmentInput, CreateAssignmentSchema } from "@/app/(dashboard)/data/schema"
 import { resolver } from "@blitzjs/rpc"
 import { AssignmentStatus, AssignmentType } from "@prisma/client"
 import db from "db"
+
+type Question = NonNullable<CreateAssignmentInput["questions"]>[number]
+type FileInput = NonNullable<CreateAssignmentInput["files"]>[number]
+
+const prepareQuestions = (questions: Question[] | undefined) => {
+  if (!questions?.length) return undefined
+  return {
+    create: questions.map((q) => ({
+      question: q.question,
+      content: q.content,
+      answer: q.answer,
+    })),
+  }
+}
+
+const prepareAttachments = (files: FileInput[] | undefined) => {
+  if (!files?.length) return undefined
+  return {
+    create: files.map((file) => ({
+      fileName: file.fileName,
+      objectKey: file.objectKey,
+      fileSize: file.fileSize,
+      fileType: file.fileType,
+    })),
+  }
+}
 
 export default resolver.pipe(
   resolver.zod(CreateAssignmentSchema),
@@ -23,27 +49,8 @@ export default resolver.pipe(
         rubric: input.rubric || [],
         canSubmitLate: input.canSubmitLate || false,
         shouldRequireFileUpload: input.shouldRequireFileUpload ?? true,
-        AssignmentQuestion:
-          input.questions && input.questions.length > 0
-            ? {
-                create: input.questions.map((q) => ({
-                  question: q.question,
-                  content: q.content,
-                  answer: q.answer,
-                })),
-              }
-            : undefined,
-        attachments:
-          input.files && input.files.length > 0
-            ? {
-                create: input.files.map((file) => ({
-                  fileName: file.fileName,
-                  objectKey: file.objectKey,
-                  fileSize: file.fileSize,
-                  fileType: file.fileType,
-                })),
-              }
-            : undefined,
+        AssignmentQuestion: prepareQuestions(input.questions),
+        attachments: prepareAttachments(input.files),
       },
       include: {
         AssignmentQuestion: true,

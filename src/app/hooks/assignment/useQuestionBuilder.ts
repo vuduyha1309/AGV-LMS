@@ -21,25 +21,25 @@ export function useQuestionBuilder(
   const isQuiz = assignmentType === AssignmentType.QUIZ
 
   const buildQuestion = (): AssignmentQuestion | null => {
-    if (isEssay) {
-      const essayQuestion: EssayQuestion = {
-        type: QUESTION_TYPE.ESSAY,
-        question: questionText,
-        content: contentText,
-        answer: null,
-      }
-      return essayQuestion
-    } else if (isQuiz) {
-      if (selectedQuizType === QUESTION_TYPE.FILL_BLANK) {
-        const fillBlankQuestion: FillBlankQuestion = {
+    switch (true) {
+      case isEssay:
+        return {
+          type: QUESTION_TYPE.ESSAY,
+          question: questionText,
+          content: contentText,
+          answer: null,
+        } as EssayQuestion
+
+      case selectedQuizType === QUESTION_TYPE.FILL_BLANK:
+        return {
           type: QUESTION_TYPE.FILL_BLANK,
           question: questionText,
           content: contentText,
           answer: fillBlankAnswer,
-        }
-        return fillBlankQuestion
-      } else if (selectedQuizType === QUESTION_TYPE.MULTIPLE_CHOICE) {
-        const multipleChoiceQuestion: MultipleChoiceQuestion = {
+        } as FillBlankQuestion
+
+      case selectedQuizType === QUESTION_TYPE.MULTIPLE_CHOICE:
+        return {
           type: QUESTION_TYPE.MULTIPLE_CHOICE,
           question: questionText,
           content: {
@@ -48,10 +48,10 @@ export function useQuestionBuilder(
             body: contentText,
           },
           answer: Array.isArray(correctAnswers) ? correctAnswers : [correctAnswers],
-        }
-        return multipleChoiceQuestion
-      } else if (selectedQuizType === QUESTION_TYPE.SINGLE_CHOICE) {
-        const singleChoiceQuestion: SingleChoiceQuestion = {
+        } as MultipleChoiceQuestion
+
+      case selectedQuizType === QUESTION_TYPE.SINGLE_CHOICE:
+        return {
           type: QUESTION_TYPE.SINGLE_CHOICE,
           question: questionText,
           content: {
@@ -60,11 +60,11 @@ export function useQuestionBuilder(
             body: contentText,
           },
           answer: String(correctAnswers),
-        }
-        return singleChoiceQuestion
-      }
+        } as SingleChoiceQuestion
+
+      default:
+        return null
     }
-    return null
   }
 
   return {

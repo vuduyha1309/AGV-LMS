@@ -1,6 +1,7 @@
 "use client"
 
 import { QuestionForm, QuizOptions } from "@/app/(dashboard)/components/assignment/form-cards"
+import { QUESTION_TYPE } from "@/lib/constants"
 interface QuestionFormSectionProps {
   isEssay: boolean
   isQuiz: boolean
@@ -57,7 +58,7 @@ export function QuestionFormSection({
         onQuizTypeChange={onQuizTypeChange}
       />
 
-      {isQuiz && selectedQuizType !== "fill-blank" && (
+      {isQuiz && selectedQuizType !== QUESTION_TYPE.FILL_BLANK && (
         <QuizOptions
           selectedQuizType={selectedQuizType}
           quizOptions={quizOptions}

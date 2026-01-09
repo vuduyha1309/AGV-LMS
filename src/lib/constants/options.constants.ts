@@ -64,9 +64,15 @@ export const QUESTION_TYPE = {
   SINGLE_CHOICE: "single-choice",
   FILL_BLANK: "fill-blank",
 }
-export const CREATE_ASSIGNMENT_TABS = [
-  { id: "questions", label: "Bài tập" },
-  { id: "instructions", label: "Hướng dẫn chi tiết" },
-  { id: "rubric", label: "Bảng đánh giá" },
-  { id: "attachments", label: "Tài liệu đính kèm" },
+export const CREATE_ASSIGNMENT_TABS = {
+  QUESTION: "questions",
+  INSTRUCTIONS: "instructions",
+  RUBRIC: "rubric",
+  ATTACHMENTS: "attachments",
+}
+export const CREATE_ASSIGNMENT_TABS_ARRAY = [
+  { id: CREATE_ASSIGNMENT_TABS.QUESTION, label: "Questions" },
+  { id: CREATE_ASSIGNMENT_TABS.INSTRUCTIONS, label: "Instructions" },
+  { id: CREATE_ASSIGNMENT_TABS.RUBRIC, label: "Rubric" },
+  { id: CREATE_ASSIGNMENT_TABS.ATTACHMENTS, label: "Attachments" },
 ]

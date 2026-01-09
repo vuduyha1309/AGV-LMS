@@ -8,6 +8,17 @@ import {
 import type { FormData } from "@/app/hooks/assignment/useCreateAssignmentForm"
 import { ASSIGNMENT_PAGE_ICONS, ASSIGNMENT_STATUS, ASSIGNMENT_TYPE_OPTIONS } from "@/lib/constants"
 import type { AssignmentStatus, AssignmentType } from "@prisma/client"
+
+const handleTagsChange = (input: string): string[] => {
+  return input
+    .split(",")
+    .map((tag) => tag.trim())
+    .filter((tag) => tag.length > 0)
+}
+
+const formatTags = (tags: string[] | undefined): string => {
+  return tags?.join(", ") ?? ""
+}
 interface BasicInfoCardProps {
   isLoading: boolean
   formData: FormData
@@ -30,13 +41,9 @@ export function BasicInfoCard({ formData, onFormChange }: BasicInfoCardProps) {
           <AssignmentInput
             label="Tags"
             placeholder="Nhập tags (cách nhau bằng dấu phẩy)"
-            value={formData.tags?.join(", ") ?? ""}
+            value={formatTags(formData.tags)}
             onChange={(e) => {
-              const tags = e.target.value
-                .split(",")
-                .map((tag) => tag.trim())
-                .filter((tag) => tag.length > 0)
-              onFormChange("tags", tags)
+              onFormChange("tags", handleTagsChange(e.target.value))
             }}
           />
         </div>

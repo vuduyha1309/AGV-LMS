@@ -1,7 +1,8 @@
 "use client"
 
 import { AssignmentInput } from "@/app/(dashboard)/components/assignment/form-input/AssignmentInput"
-import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
+import { useCorrectAnswerDisplay } from "@/app/hooks/assignment/useCorrectAnswerDisplay"
+import { ASSIGNMENT_PAGE_ICONS, QUESTION_TYPE } from "@/lib/constants"
 
 interface QuizOptionsProps {
   selectedQuizType: string
@@ -12,7 +13,6 @@ interface QuizOptionsProps {
   onRemoveOption: (index: number) => void
   onCorrectAnswersChange: (answers: string | string[]) => void
 }
-
 export function QuizOptions({
   selectedQuizType,
   quizOptions,
@@ -22,17 +22,11 @@ export function QuizOptions({
   onRemoveOption,
   onCorrectAnswersChange,
 }: QuizOptionsProps) {
-  const getCorrectAnswerDisplay = () => {
-    if (selectedQuizType === "multiple-choice" && Array.isArray(correctAnswers)) {
-      return correctAnswers
-        .map((ans) => String.fromCharCode(65 + quizOptions.indexOf(ans)))
-        .join(",")
-    } else if (selectedQuizType === "single-choice" && typeof correctAnswers === "string") {
-      return String.fromCharCode(65 + quizOptions.indexOf(correctAnswers))
-    }
-    return ""
-  }
-
+  const correctAnswerDisplay = useCorrectAnswerDisplay(
+    selectedQuizType,
+    correctAnswers,
+    quizOptions
+  )
   return (
     <div className="space-y-4 border-t pt-4">
       <div className="bg-blue-50 p-4 rounded-lg">
@@ -50,7 +44,7 @@ export function QuizOptions({
                   value={option}
                   onChange={(e) => onOptionChange(index, e.target.value)}
                 />
-                {selectedQuizType === "multiple-choice" && (
+                {selectedQuizType === QUESTION_TYPE.MULTIPLE_CHOICE && (
                   <label className="flex items-center gap-2 cursor-pointer min-w-fit">
                     <input
                       type="checkbox"
@@ -100,12 +94,13 @@ export function QuizOptions({
             </button>
           </div>
 
-          {(selectedQuizType === "multiple-choice" || selectedQuizType === "single-choice") &&
-            getCorrectAnswerDisplay() && (
+          {(selectedQuizType === QUESTION_TYPE.MULTIPLE_CHOICE ||
+            selectedQuizType === QUESTION_TYPE.SINGLE_CHOICE) &&
+            correctAnswerDisplay && (
               <div className="border-t pt-3 bg-white p-3 rounded border">
                 <p className="text-sm text-gray-700">
                   <span className="font-medium">Đáp án đúng:</span>{" "}
-                  <span className="text-blue-600 font-semibold">{getCorrectAnswerDisplay()}</span>
+                  <span className="text-blue-600 font-semibold">{correctAnswerDisplay}</span>
                 </p>
               </div>
             )}
