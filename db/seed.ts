@@ -6,20 +6,25 @@ import {
   PrismaClient,
   UserRole,
 } from "@prisma/client"
+import { SecurePassword } from "@blitzjs/auth/secure-password.js"
 
 const prisma = new PrismaClient()
-
 // eslint-disable-next-line max-lines-per-function
 async function main() {
   console.log("🌱 Starting seeding...")
 
+  const hashedPassword = await SecurePassword.hash("12345678")
+
   const teacher = await prisma.user.upsert({
     where: { email: "teacher@example.com" },
-    update: {},
+    update: {
+      hashedPassword: hashedPassword,
+    },
     create: {
       email: "teacher@example.com",
       name: "Nguyen Van Teacher",
       role: UserRole.TEACHER,
+      hashedPassword: hashedPassword,
       bio: "Giảng viên có 10 năm kinh nghiệm trong ngành công nghệ.",
       image: "https://i.pravatar.cc/150?u=teacher",
     },
