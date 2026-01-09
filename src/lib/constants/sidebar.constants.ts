@@ -1,4 +1,13 @@
-import { Bell, BookOpen, Calendar, FileText, LayoutDashboard, Settings, Users } from "lucide-react"
+import {
+  Bell,
+  BookOpen,
+  Calendar,
+  FileText,
+  GraduationCap,
+  LayoutDashboard,
+  Settings,
+  Users,
+} from "lucide-react"
 
 export const SIDEBAR_ITEMS = {
   platform: [
@@ -18,6 +27,49 @@ export const SIDEBAR_ITEMS = {
   system: [
     { title: "Thông báo", url: "/teacher/notifications", icon: Bell, badge: "3" },
     { title: "Cài đặt", url: "/teacher/settings", icon: Settings },
+  ],
+}
+export const STUDENT_SIDEBAR_ITEMS = {
+  platform: [
+    {
+      title: "Bảng điều khiển",
+      url: "/student/dashboard",
+      icon: LayoutDashboard,
+    },
+    {
+      title: "Khóa học của tôi",
+      url: "/student/my-courses",
+      icon: BookOpen,
+    },
+    {
+      title: "Bài tập",
+      url: "/student/assignments",
+      icon: FileText,
+      badge: "3",
+    },
+    {
+      title: "Tiến độ học tập",
+      url: "/student/progress",
+      icon: GraduationCap,
+    },
+    {
+      title: "Lịch trình",
+      url: "/student/schedule",
+      icon: Calendar,
+    },
+  ],
+  system: [
+    {
+      title: "Thông báo",
+      url: "/student/notifications",
+      icon: Bell,
+      badge: "3",
+    },
+    {
+      title: "Cài đặt",
+      url: "/student/settings",
+      icon: Settings,
+    },
   ],
 }
 
