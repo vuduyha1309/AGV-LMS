@@ -34,7 +34,7 @@ export const COURSE_STUDENTS_TABLE_HEADERS = {
   JOIN_DATE: "Ngày tham gia",
   PROGRESS: "Tiến độ khóa học",
   STATUS: "Trạng thái",
-  ACTIONS: "Thao tác",
+  // ACTIONS: "Thao tác",
 } as const
 
 // Stats cards

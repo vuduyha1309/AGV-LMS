@@ -32,7 +32,7 @@ export function CourseStudentsTable({
               <TableHead>{COURSE_STUDENTS_TABLE_HEADERS.JOIN_DATE}</TableHead>
               <TableHead>{COURSE_STUDENTS_TABLE_HEADERS.PROGRESS}</TableHead>
               <TableHead>{COURSE_STUDENTS_TABLE_HEADERS.STATUS}</TableHead>
-              <TableHead className="text-right">{COURSE_STUDENTS_TABLE_HEADERS.ACTIONS}</TableHead>
+              {/* <TableHead className="text-right">{COURSE_STUDENTS_TABLE_HEADERS.ACTIONS}</TableHead> */}
             </TableRow>
           </TableHeader>
           <TableBody>

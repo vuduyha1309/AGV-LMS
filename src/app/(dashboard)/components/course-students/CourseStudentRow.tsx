@@ -3,9 +3,7 @@
 import { CourseStudentResult, DerivedEnrollmentStatus } from "@/app/(dashboard)/data/schema"
 import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar"
 import { Badge } from "@/app/components/ui/badge"
-import { Button } from "@/app/components/ui/button"
 import { ENROLLMENT_STATUS } from "@/lib/constants"
-import { Ellipsis, Mail, Search } from "lucide-react"
 
 interface CourseStudentRowProps {
   student: CourseStudentResult
@@ -79,7 +77,7 @@ export function CourseStudentRow({ student }: CourseStudentRowProps) {
       <td className="p-3 align-middle whitespace-nowrap">{getStatusBadge(student.status)}</td>
 
       {/* Actions */}
-      <td className="p-3 align-middle whitespace-nowrap text-right">
+      {/* <td className="p-3 align-middle whitespace-nowrap text-right">
         <div className="flex items-center justify-end gap-1">
           <Button variant="ghost" size="icon" className="h-8 w-8">
             <Search className="h-4 w-4 text-muted-foreground" />
@@ -91,7 +89,7 @@ export function CourseStudentRow({ student }: CourseStudentRowProps) {
             <Ellipsis className="h-4 w-4 text-muted-foreground" />
           </Button>
         </div>
-      </td>
+      </td> */}
     </tr>
   )
 }
