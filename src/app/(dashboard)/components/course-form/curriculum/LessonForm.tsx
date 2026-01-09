@@ -214,7 +214,6 @@ export function LessonForm({
             >
               Hủy
             </Button>
-            {/* Dùng onClick thay vì type="submit" */}
             <Button
               type="button"
               onClick={handleSaveClick}

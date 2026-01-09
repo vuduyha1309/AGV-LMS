@@ -56,14 +56,14 @@ enum LessonType {
   ASSIGNMENT
 }
 
-enum AssignmentType {
-  ESSAY
-  MULTIPLE_CHOICE
-}
-
 enum AssignmentStatus {
   DRAFT
   PUBLISHED
+}
+
+enum AssignmentType {
+  QUIZ
+  ESSAY
 }
 
 enum SubmissionStatus {
@@ -114,6 +114,16 @@ enum EntityType {
   SYSTEM
 }
 
+enum NotificationType {
+  COURSE_UPDATE
+  DISCUSSION_REPLY
+  ASSIGNMENT_DEADLINE
+  NEW_ENROLLMENT
+  ASSIGNMENT_SUBMITTED
+  ASSIGNMENT_GRADED
+  SYSTEM
+}
+
 // --- GROUP 1: USER & AUTH ---
 
 model User {
@@ -135,9 +145,8 @@ model User {
   comments     Comment[]
   commentLikes CommentLike[]
 
-  submissions   Submission[]
-  attendances   Attendance[]
-  notifications Notification[]
+  submissions Submission[]
+  attendances Attendance[]
 
   tokens   Token[]
   sessions Session[]
@@ -147,6 +156,10 @@ model User {
   UserProgress      UserProgress[]
   ClassSession      ClassSession[]
   SystemActivityLog SystemActivityLog[]
+
+  receivedNotifications Notification[]       @relation("NotificationReceiver")
+  sentNotifications     Notification[]       @relation("NotificationSender")
+  notificationSetting   NotificationSetting?
 
   @@map("users")
 }
@@ -205,12 +218,11 @@ model Course {
   modules       Module[]
   attachments   Attachment[]
   enrollments   Enrollment[]
-  assignments   Assignment[]
   classSessions ClassSession[]
   examSessions  ExamSession[]
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  notification  Notification[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
 
   @@map("courses")
 }
@@ -310,36 +322,48 @@ model UserProgress {
 // --- GROUP 4: ASSIGNMENTS & GRADING ---
 
 model Assignment {
-  id           String  @id @default(uuid())
-  title        String
-  description  String? @db.Text
-  instructions String? @db.Text
-  courseId     String
-  course       Course  @relation(fields: [courseId], references: [id], onDelete: Cascade)
-
-  deadline                DateTime?
-  maxScore                Float            @default(100)
-  assignmentStatus        AssignmentStatus @default(DRAFT)
-  assignmentType          AssignmentType?
+  id                      String               @id @default(uuid())
+  title                   String
+  description             String?              @db.Text
+  instructions            String?              @db.Text
+  duration                Int
+  maxScore                Float                @default(100)
+  assignmentType          AssignmentType       @default(ESSAY)
+  assignmentStatus        AssignmentStatus     @default(DRAFT)
   rubric                  Json?
-  canSubmitLate           Boolean          @default(false)
-  shouldRequireFileUpload Boolean          @default(true)
+  tags                    String[]             @default([]) //example: ["Javascript 1", "Web Development"]
+  canSubmitLate           Boolean              @default(false)
+  shouldRequireFileUpload Boolean?             @default(true)
   submissions             Submission[]
   attachments             AssignmentFile[]
+  AssignmentQuestion      AssignmentQuestion[]
 
-  @@index([courseId])
   @@map("assignments")
 }
 
-model Submission {
-  id           String     @id @default(uuid())
-  assignmentId String
-  studentId    String
-  assignment   Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
-  student      User       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+model AssignmentQuestion {
+  id               String             @id @default(uuid())
+  assignmentId     String
+  assignment       Assignment         @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  question         String //question text (choose correct answer, fill in blank, etc)
+  content          Json? //question data, (A: "Option 1", B: "Option 2", ____ is the capital of Viet Nam., video, file) 
+  answer           Json? //correct answer data,( A Option 1, "Hanoi", video , voice, ...) 
+  createdAt        DateTime           @default(now())
+  SubmissionAnswer SubmissionAnswer[]
 
-  content     String?          @db.Text
-  attachments SubmissionFile[]
+  @@index([assignmentId])
+  @@map("assignment_questions")
+}
+
+model Submission {
+  id            String             @id @default(uuid())
+  assignmentId  String
+  studentId     String
+  assignment    Assignment         @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  student       User               @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  answers       SubmissionAnswer[]
+  attachments   SubmissionFile[]
+  notifications Notification[]
 
   score    Float?
   feedback String?          @db.Text
@@ -353,6 +377,19 @@ model Submission {
   @@index([assignmentId])
   @@index([studentId])
   @@map("submissions")
+}
+
+model SubmissionAnswer {
+  id           String     @id @default(uuid())
+  submissionId String
+  submission   Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  assignmentQuestionId String
+  assignmentQuestion   AssignmentQuestion @relation(fields: [assignmentQuestionId], references: [id], onDelete: Cascade)
+
+  answer Json? //student's answer data, ( A Option 1, "Hanoi", video , voice, ...)
+
+  @@map("submission_answers")
 }
 
 model SubmissionFile {
@@ -482,10 +519,34 @@ model Attendance {
   @@map("attendances")
 }
 
+model NotificationSetting {
+  id     String @id @default(uuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  courseUpdates       Boolean @default(true)
+  discussionReplies   Boolean @default(true)
+  assignmentDeadlines Boolean @default(true)
+  newEnrollments      Boolean @default(true)
+
+  @@map("notification_settings")
+}
+
 model Notification {
   id     String @id @default(uuid())
   userId String
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user   User   @relation("NotificationReceiver", fields: [userId], references: [id], onDelete: Cascade)
+
+  senderId String?
+  sender   User?   @relation("NotificationSender", fields: [senderId], references: [id], onDelete: SetNull)
+
+  courseId String?
+  course   Course? @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  submissionId String?
+  submission   Submission? @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  type NotificationType
 
   title   String
   message String  @db.Text
@@ -495,6 +556,8 @@ model Notification {
   createdAt DateTime @default(now())
 
   @@index([userId])
+  @@index([courseId])
+  @@index([submissionId])
   @@map("notifications")
 }
 

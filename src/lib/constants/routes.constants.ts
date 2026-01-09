@@ -18,6 +18,10 @@ export const STUDENT_ROUTES = {
     LEARN: (id: string) => `/courses/${id}/learn`,
     DISCUSSION: (id: string) => `/courses/${id}/discussions`,
   },
+  LESSONS: {
+    VIEW: (courseId: string, lessonId: string) =>
+      `/teacher/courses/${courseId}/lessons/${lessonId}/view`,
+  },
   DASHBOARD: "/dashboard",
 } as const
 

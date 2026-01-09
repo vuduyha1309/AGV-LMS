@@ -1,0 +1,26 @@
+// LESSON VIEWER PAGE
+export const LESSON_VIEWER_LABELS = {
+  HEADER: {
+    COURSE_CONTENT: "Nội dung khóa học",
+    COMPLETION: "Hoàn thành",
+  },
+  SIDEBAR: {
+    TITLE: "Mục lục khóa học",
+    SUBTITLE: "Danh sách bài học",
+    MODULES_SUFFIX: "Mô-đun",
+  },
+  FOOTER: {
+    PREVIOUS: "Bài trước",
+    NEXT: "Bài tiếp theo",
+  },
+  ACTIONS: {
+    DISCUSSION: "Thảo luận",
+    COMPLETE_LESSON: "Hoàn thành bài học",
+    CONTINUE_LEARNING: "Tiếp tục học",
+  },
+  CONTENT: {
+    VIDEO_STREAM: "Video bài giảng",
+    LESSON_PREFIX: "Bài học",
+    OF: "của",
+  },
+} as const

@@ -1,20 +1,10 @@
 "use client"
 
 import { useCourseDetailContext } from "@/app/(dashboard)/components/course-detail/context/course-detail.context"
+import { LessonItem } from "@/app/(dashboard)/components/course-detail/curriculum/LessonItem"
 import { ModuleDetail } from "@/app/(dashboard)/data/schema"
 import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card"
-import { COURSE_DETAIL_LABELS, LESSON_TYPE_OPTIONS } from "@/lib/constants"
-import { formatDurationText } from "@/lib/helpers/format-times"
-import { cn } from "@/lib/utils"
-import { Lesson, LessonType } from "@prisma/client"
-import { FileText, PlayCircle } from "lucide-react"
-
-function getLessonIcon(type: LessonType) {
-  if (type === LessonType.VIDEO) {
-    return PlayCircle
-  }
-  return FileText
-}
+import { COURSE_DETAIL_LABELS } from "@/lib/constants"
 
 interface CourseCurriculumProps {
   modules: ModuleDetail[]
@@ -41,53 +31,14 @@ export function CourseCurriculum({ modules }: CourseCurriculumProps) {
 
               {/* Lessons */}
               <div className="py-1">
-                {module.lessons.map((lesson) => {
-                  const isSelected = selectedLesson?.id === lesson.id
-                  const LessonIcon = getLessonIcon(lesson.type)
-                  const duration = lesson.duration
-                    ? formatDurationText(lesson.duration)
-                    : LESSON_TYPE_OPTIONS[lesson.type].label
-
-                  return (
-                    <div
-                      key={lesson.id}
-                      className={cn(
-                        "flex items-center gap-4 px-5 py-4 cursor-pointer group transition-all relative",
-                        isSelected ? "bg-primary/5 text-primary" : "hover:bg-ring/5"
-                      )}
-                      onClick={() => setSelectedLesson(lesson as Lesson)}
-                    >
-                      {/* Active indicator */}
-                      {isSelected && (
-                        <div className="absolute left-0 top-0 bottom-0 w-1 bg-primary" />
-                      )}
-
-                      {/* Icon */}
-                      <div
-                        className={cn(
-                          isSelected ? "text-primary" : "text-ring group-hover:text-foreground"
-                        )}
-                      >
-                        <LessonIcon className="h-4 w-4" />
-                      </div>
-
-                      {/* Content */}
-                      <div className="flex-1 min-w-0">
-                        <p
-                          className={cn(
-                            "text-xs font-bold truncate",
-                            isSelected ? "text-primary" : "text-muted-foreground"
-                          )}
-                        >
-                          {lesson.title}
-                        </p>
-                        <p className="text-[10px] text-ring mt-1 uppercase font-semibold">
-                          {duration}
-                        </p>
-                      </div>
-                    </div>
-                  )
-                })}
+                {module.lessons.map((lesson) => (
+                  <LessonItem
+                    key={lesson.id}
+                    lesson={lesson}
+                    isSelected={selectedLesson?.id === lesson.id}
+                    onClick={setSelectedLesson}
+                  />
+                ))}
               </div>
             </div>
           ))}
