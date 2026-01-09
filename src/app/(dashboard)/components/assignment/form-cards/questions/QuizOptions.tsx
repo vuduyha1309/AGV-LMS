@@ -22,6 +22,17 @@ export function QuizOptions({
   onRemoveOption,
   onCorrectAnswersChange,
 }: QuizOptionsProps) {
+  const getCorrectAnswerDisplay = () => {
+    if (selectedQuizType === "multiple-choice" && Array.isArray(correctAnswers)) {
+      return correctAnswers
+        .map((ans) => String.fromCharCode(65 + quizOptions.indexOf(ans)))
+        .join(",")
+    } else if (selectedQuizType === "single-choice" && typeof correctAnswers === "string") {
+      return String.fromCharCode(65 + quizOptions.indexOf(correctAnswers))
+    }
+    return ""
+  }
+
   return (
     <div className="space-y-4 border-t pt-4">
       <div className="bg-blue-50 p-4 rounded-lg">
@@ -39,6 +50,38 @@ export function QuizOptions({
                   value={option}
                   onChange={(e) => onOptionChange(index, e.target.value)}
                 />
+                {selectedQuizType === "multiple-choice" && (
+                  <label className="flex items-center gap-2 cursor-pointer min-w-fit">
+                    <input
+                      type="checkbox"
+                      checked={
+                        Array.isArray(correctAnswers) ? correctAnswers.includes(option) : false
+                      }
+                      onChange={(e) => {
+                        const selected = Array.isArray(correctAnswers) ? correctAnswers : []
+                        if (e.target.checked) {
+                          onCorrectAnswersChange([...selected, option])
+                        } else {
+                          onCorrectAnswersChange(selected.filter((ans) => ans !== option))
+                        }
+                      }}
+                      className="rounded"
+                    />
+                    <span className="text-xs text-gray-600 whitespace-nowrap">Đúng</span>
+                  </label>
+                )}
+                {selectedQuizType === "single-choice" && (
+                  <label className="flex items-center gap-2 cursor-pointer min-w-fit">
+                    <input
+                      type="radio"
+                      name="correct-answer"
+                      checked={correctAnswers === option}
+                      onChange={() => onCorrectAnswersChange(option)}
+                      className="rounded"
+                    />
+                    <span className="text-xs text-gray-600 whitespace-nowrap">Đúng</span>
+                  </label>
+                )}
                 {quizOptions.length > 2 && (
                   <button
                     onClick={() => onRemoveOption(index)}
@@ -57,52 +100,15 @@ export function QuizOptions({
             </button>
           </div>
 
-          <div className="border-t pt-3">
-            <label className="block text-sm font-medium text-gray-700 mb-2">Đáp án đúng:</label>
-            {selectedQuizType === "multiple-choice" ? (
-              <div className="space-y-2 bg-white p-3 rounded border">
-                {quizOptions
-                  .filter((opt) => opt.trim())
-                  .map((option, index) => (
-                    <label key={index} className="flex items-center gap-3 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={
-                          Array.isArray(correctAnswers) ? correctAnswers.includes(option) : false
-                        }
-                        onChange={(e) => {
-                          const selected = Array.isArray(correctAnswers) ? correctAnswers : []
-                          if (e.target.checked) {
-                            onCorrectAnswersChange([...selected, option])
-                          } else {
-                            onCorrectAnswersChange(selected.filter((ans) => ans !== option))
-                          }
-                        }}
-                        className="rounded"
-                      />
-                      <span className="text-sm text-gray-700">
-                        {String.fromCharCode(65 + quizOptions.indexOf(option))}. {option}
-                      </span>
-                    </label>
-                  ))}
+          {(selectedQuizType === "multiple-choice" || selectedQuizType === "single-choice") &&
+            getCorrectAnswerDisplay() && (
+              <div className="border-t pt-3 bg-white p-3 rounded border">
+                <p className="text-sm text-gray-700">
+                  <span className="font-medium">Đáp án đúng:</span>{" "}
+                  <span className="text-blue-600 font-semibold">{getCorrectAnswerDisplay()}</span>
+                </p>
               </div>
-            ) : (
-              <select
-                value={String(correctAnswers)}
-                onChange={(e) => onCorrectAnswersChange(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500"
-              >
-                <option value="">Chọn đáp án đúng</option>
-                {quizOptions
-                  .filter((opt) => opt.trim())
-                  .map((option) => (
-                    <option key={option} value={option}>
-                      {String.fromCharCode(65 + quizOptions.indexOf(option))}. {option}
-                    </option>
-                  ))}
-              </select>
             )}
-          </div>
         </div>
       </div>
     </div>
