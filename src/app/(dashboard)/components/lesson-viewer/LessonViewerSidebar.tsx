@@ -1,8 +1,8 @@
 "use client"
 
-import { ModuleDetail } from "@/app/(dashboard)/data/schema"
 import { Button } from "@/app/components/ui/button"
 import { LESSON_TYPE_ICONS, LESSON_VIEWER_LABELS, STUDENT_ROUTES } from "@/lib/constants"
+import { ModuleDetail } from "@/lib/types/course"
 import { Route } from "next"
 import { useRouter } from "next/navigation"
 

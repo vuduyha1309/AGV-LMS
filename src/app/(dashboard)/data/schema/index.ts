@@ -16,12 +16,7 @@ export type { CourseWithCounts, GetCoursesInput } from "./list-courses.schema"
 
 // Get Course Detail
 export { GetCourseDetailSchema } from "./course-detail.schema"
-export type {
-  CourseDetailData,
-  GetCourseDetailInput,
-  LessonDetail,
-  ModuleDetail,
-} from "./course-detail.schema"
+export type { GetCourseDetailInput } from "./course-detail.schema"
 
 // Update Assignment
 export { UpdateAssignmentSchema } from "./update-assignment.schema"
@@ -44,15 +39,10 @@ export type {
 } from "./discussion.schema"
 
 // Course Students
-export {
-  CourseStudentsInputSchema,
-  DerivedEnrollmentStatus,
-  deriveEnrollmentStatus,
-} from "./course-students.schema"
-export type {
-  CourseStudentResult,
-  CourseStudentsInput,
-  CourseStudentsStats,
-} from "./course-students.schema"
+export { CourseStudentsInputSchema, deriveEnrollmentStatus } from "./course-students.schema"
+export type { CourseStudentsInput } from "./course-students.schema"
 export { EnrollStudentsSchema, GetAvailableStudentsSchema } from "./enroll-students.schema"
-export type { AvailableStudentResult, EnrollStudentsInput } from "./enroll-students.schema"
+export type { EnrollStudentsInput } from "./enroll-students.schema"
+
+export { GetCourseGradebookSchema } from "./gradebook.schema"
+export type { GetCourseGradebookInput } from "./gradebook.schema"

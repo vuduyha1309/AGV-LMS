@@ -1,6 +1,5 @@
 "use client"
 
-import { AvailableStudentResult } from "@/app/(dashboard)/data/schema/enroll-students.schema"
 import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar"
 import { Button } from "@/app/components/ui/button"
 import { Checkbox } from "@/app/components/ui/checkbox"
@@ -13,6 +12,7 @@ import {
 } from "@/app/components/ui/dialog"
 import { Input } from "@/app/components/ui/input"
 import { ADD_STUDENT_MODAL, COURSE_STUDENTS_ICONS } from "@/lib/constants"
+import { AvailableStudentResult } from "@/lib/types/course"
 import { cn } from "@/lib/utils"
 import { Search } from "lucide-react"
 

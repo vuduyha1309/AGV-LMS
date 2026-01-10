@@ -1,7 +1,7 @@
 "use client"
 
 import getCourseStudents from "@/app/(dashboard)/data/queries/get-course-students.query"
-import { DerivedEnrollmentStatus } from "@/app/(dashboard)/data/schema/course-students.schema"
+import { DerivedEnrollmentStatus } from "@/lib/types/course"
 import { useQuery } from "@blitzjs/rpc"
 import { useMemo, useState } from "react"
 

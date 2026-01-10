@@ -2,9 +2,9 @@
 
 import { useCourseDetailContext } from "@/app/(dashboard)/components/course-detail/context/course-detail.context"
 import { LessonItem } from "@/app/(dashboard)/components/course-detail/curriculum/LessonItem"
-import { ModuleDetail } from "@/app/(dashboard)/data/schema"
 import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card"
 import { COURSE_DETAIL_LABELS } from "@/lib/constants"
+import { ModuleDetail } from "@/lib/types/course"
 
 interface CourseCurriculumProps {
   modules: ModuleDetail[]
