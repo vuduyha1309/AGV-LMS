@@ -3,12 +3,12 @@ import { useEffect, useState } from "react"
 
 import createAssignmentMutation from "@/app/(dashboard)/data/mutations/create-assignment.mutation"
 import uploadAssignmentFileMutation from "@/app/(dashboard)/data/mutations/upload-assignment-file.mutation"
+import { validateAssignment } from "@/app/hooks/assignment/useAssignmentValidation"
 import type {
   AssignmentFileInput,
   FormData,
   RubricItem,
 } from "@/app/hooks/assignment/useCreateAssignmentForm"
-import { validateAssignment } from "@/app/hooks/useAssignmentValidation"
 import { QUESTION_TYPE } from "@/lib/constants"
 import { uploadAssignmentFiles } from "@/lib/helpers/upload-assignment-files"
 import { AssignmentType } from "@prisma/client"
@@ -103,7 +103,6 @@ export function useCreateAssignmentMutation() {
     const result = await submit(formData, rubricItems, files)
     if (result.success) {
       setShowSuccessDialog(true)
-      // Call the callback after success (e.g., to reset form)
       onSuccess?.()
     } else {
       setErrorMessage(result.error)

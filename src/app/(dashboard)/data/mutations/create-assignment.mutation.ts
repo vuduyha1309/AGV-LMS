@@ -1,6 +1,7 @@
 "use server"
 
 import { CreateAssignmentInput, CreateAssignmentSchema } from "@/app/(dashboard)/data/schema"
+import { DEFAULT_VALUES } from "@/lib/constants/defaults.constants"
 import { resolver } from "@blitzjs/rpc"
 import { AssignmentStatus, AssignmentType } from "@prisma/client"
 import db from "db"
@@ -65,7 +66,7 @@ export default resolver.pipe(
         title: input.title,
         description: input.description,
         instructions: input.instructions,
-        duration: input.duration || 0,
+        duration: input.duration || DEFAULT_VALUES.MIN_DURATION,
         maxScore: input.maxScore,
         assignmentType: input.assignmentType as AssignmentType,
         assignmentStatus: input.assignmentStatus as AssignmentStatus,

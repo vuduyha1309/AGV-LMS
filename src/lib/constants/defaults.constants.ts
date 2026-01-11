@@ -13,6 +13,8 @@ export const POSITION = {
 export const DEFAULT_VALUES = {
   MAX_STUDENTS: 100,
   PRICE: 0,
+  MIN_DURATION: 0,
+  MIN_SCORE: 0,
   IS_PUBLISHED: false,
 } as const
 
