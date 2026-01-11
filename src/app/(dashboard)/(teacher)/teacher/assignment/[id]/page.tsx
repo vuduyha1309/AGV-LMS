@@ -9,6 +9,7 @@ import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
 import { useAssignmentStats } from "@/app/hooks"
 
 import { useQuery } from "@blitzjs/rpc"
+import { useRouter } from "next/navigation"
 import { use } from "react"
 
 interface AssignmentDetailPageProps {
@@ -18,9 +19,12 @@ interface AssignmentDetailPageProps {
 }
 
 export default function AssignmentDetailPage({ params }: AssignmentDetailPageProps) {
+  const router = useRouter()
   const { id: assignmentId } = use(params)
   const [assignmentData, { isLoading }] = useQuery(getAssignmentDetail, assignmentId)
   const { submittedCount, averageGrade } = useAssignmentStats(assignmentData?.submissions || [])
+
+  const totalEnrolledStudents = 5
 
   if (isLoading || !assignmentData) {
     return <div>Loading...</div>
@@ -40,10 +44,9 @@ export default function AssignmentDetailPage({ params }: AssignmentDetailPagePro
             <AssignmentInfoCard
               assignmentName={assignmentData.assignmentName}
               instructions={assignmentData.instructions}
-              deadline={assignmentData.deadline}
-              courseName={assignmentData.courseName}
+              duration={assignmentData.duration}
               onEdit={() => {
-                // edit logic
+                router.push(`/teacher/assignment/${assignmentId}/edit`)
               }}
             />
           </div>
@@ -54,7 +57,7 @@ export default function AssignmentDetailPage({ params }: AssignmentDetailPagePro
         <div className="col-span-4 space-y-6">
           <div className="bg-background rounded-[22px] p-6 border border-border">
             <AssignmentStatsCard
-              totalEnrolledStudents={assignmentData.totalEnrolledStudents}
+              totalEnrolledStudents={totalEnrolledStudents}
               submittedCount={submittedCount}
               averageGrade={averageGrade}
             />
