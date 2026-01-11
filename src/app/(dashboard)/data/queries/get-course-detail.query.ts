@@ -1,7 +1,7 @@
 "use server"
 
 import { GetCourseDetailSchema } from "@/app/(dashboard)/data/schema/course-detail.schema"
-import { CourseWithFullDetail } from "@/lib/types/prisma.types"
+// import { CourseWithFullDetail } from "@/lib/types/prisma.types"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
 
@@ -9,7 +9,7 @@ export default resolver.pipe(
   resolver.zod(GetCourseDetailSchema),
   resolver.authorize(),
 
-  async (input, ctx): Promise<CourseWithFullDetail | null> => {
+  async (input, ctx) => {
     const { courseId } = input
     const userId = ctx.session.userId
 
