@@ -46,3 +46,7 @@ export type { EnrollStudentsInput } from "./enroll-students.schema"
 
 export { GetCourseGradebookSchema } from "./gradebook.schema"
 export type { GetCourseGradebookInput } from "./gradebook.schema"
+
+// Student Courses
+export { GetStudentCoursesSchema } from "./student-courses.schema"
+export type { GetStudentCoursesInput } from "./student-courses.schema"

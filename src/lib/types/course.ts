@@ -41,7 +41,11 @@ export enum DerivedEnrollmentStatus {
   InProgress = "in_progress",
   Completed = "completed",
 }
-
+export enum StudentCourseFilterStatus {
+  ALL = "ALL",
+  IN_PROGRESS = "IN_PROGRESS",
+  COMPLETED = "COMPLETED",
+}
 // Result type for each student
 export interface CourseStudentResult {
   id: string
@@ -95,4 +99,21 @@ export interface GradebookStats {
   totalSubmissions: number
   pendingReview: number
   avgScore: number | null
+}
+
+// Type cho enrolled course với progress
+export interface EnrolledCourse {
+  id: string
+  courseId: string
+  title: string
+  description: string | null
+  imageUrl: string | null
+  lessonCount: number
+  progress: number
+  lastActiveAt: Date | null
+  enrollmentDate: Date
+  teacher: {
+    name: string | null
+    image: string | null
+  }
 }

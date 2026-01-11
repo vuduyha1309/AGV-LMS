@@ -1,4 +1,4 @@
-import { FilterStatus } from "@/lib/types/course"
+import { FilterStatus, StudentCourseFilterStatus } from "@/lib/types/course"
 import { AssignmentType, CategoryType, CourseLevel, CourseStatus, LessonType } from "@prisma/client"
 import { FileText, HelpCircle, LucideIcon, SquarePen, Video } from "lucide-react"
 
@@ -52,3 +52,10 @@ export const ASSIGNMENT_STATUS = {
   DRAFT: "DRAFT",
   PUBLISHED: "PUBLISHED",
 }
+
+// Filter Options
+export const STUDENT_COURSE_FILTER_OPTIONS: Record<StudentCourseFilterStatus, string> = {
+  ALL: "Tất cả trạng thái",
+  IN_PROGRESS: "Đang học",
+  COMPLETED: "Hoàn thành",
+} as const

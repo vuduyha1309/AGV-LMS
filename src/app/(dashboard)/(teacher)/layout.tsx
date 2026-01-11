@@ -2,8 +2,9 @@ import { DynamicBreadcrumb } from "@/app/components/shared/breadcrumb/DynamicBre
 import { TeacherSidebar } from "@/app/components/shared/sidebar/TeacherSidebar"
 import { Separator } from "@/app/components/ui/separator"
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/app/components/ui/sidebar"
+import { UserRole } from "@prisma/client"
 
-export default function TeacherLayout({ children }: { children: React.ReactNode }) {
+export default async function TeacherLayout({ children }: { children: React.ReactNode }) {
   return (
     <SidebarProvider className="sidebar-gradient">
       {/* Sidebar */}
@@ -15,7 +16,7 @@ export default function TeacherLayout({ children }: { children: React.ReactNode 
           <div className="flex items-center gap-2 px-4">
             <SidebarTrigger className="-ml-1" />
             <Separator orientation="vertical" className="mr-2 h-4" />
-            <DynamicBreadcrumb />
+            <DynamicBreadcrumb role={UserRole.TEACHER} />
           </div>
         </header>
 

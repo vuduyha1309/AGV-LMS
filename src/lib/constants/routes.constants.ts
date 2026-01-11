@@ -32,3 +32,10 @@ export const AUTH_ROUTES = {
   REGISTER: "/register",
   FORGOT_PASSWORD: "/forgot-password",
 } as const
+
+export const ROLE_ROUTES = {
+  TEACHER: "/teacher",
+  STUDENT: "/student",
+  TEACHER_SIDEBAR_ITEMS: "/teacher/dashboard",
+  STUDENT_SIDEBAR_ITEMS: "/student/dashboard",
+} as const
