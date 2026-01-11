@@ -1,7 +1,7 @@
 "use client"
 
 import { useSession } from "@blitzjs/auth"
-import { useState } from "react"
+import { useRouter } from "next/navigation"
 
 import { AssignmentTable } from "@/app/(dashboard)/components/assignment/list/AssignmentTable"
 import { SearchFilterBar } from "@/app/(dashboard)/components/assignment/list/SearchFilterBar"
@@ -12,20 +12,15 @@ import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
 import { AssignmentStatusType } from "@/types"
 
 export default function TeacherAssignmentPage() {
+  const router = useRouter()
   const session = useSession()
-  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const { setActiveTab, setSearchQuery, filteredAssignments, loading, tabs } = useAssignment({
     teacherId: session.userId || "",
   })
 
   const handleSubmit = async () => {
-    setIsSubmitting(true)
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 1500))
-    } finally {
-      setIsSubmitting(false)
-    }
+    router.push("/teacher/assignment/create")
   }
 
   return (
@@ -39,8 +34,6 @@ export default function TeacherAssignmentPage() {
             icon: ASSIGNMENT_PAGE_ICONS.PLUS,
             label: "Bài tập mới",
             onClick: handleSubmit,
-            isLoading: isSubmitting,
-            loadingText: "Đang xử lý...",
           },
         ]}
       />
