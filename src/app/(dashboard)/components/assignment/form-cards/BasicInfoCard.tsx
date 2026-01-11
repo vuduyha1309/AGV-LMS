@@ -86,6 +86,12 @@ export function BasicInfoCard({ formData, onFormChange }: BasicInfoCardProps) {
               const value = e.target.value
               onFormChange("assignmentType", value as AssignmentType)
             }}
+            disabled={formData.assignmentStatus === ASSIGNMENT_STATUS.PUBLISHED}
+            title={
+              formData.assignmentStatus === ASSIGNMENT_STATUS.PUBLISHED
+                ? "Không thể thay đổi loại bài tập khi bài tập đã được công khai"
+                : undefined
+            }
           />
         </div>
         <AssignmentInput

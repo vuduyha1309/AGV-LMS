@@ -1,100 +1,132 @@
 import updateAssignmentMutation from "@/app/(dashboard)/data/mutations/update-assignment.mutation"
-import getAssignmentDetail, {
-  type AssignmentDetail,
-} from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
-import getTeacherCoursesQuery from "@/app/(dashboard)/data/queries/assigment/get-teacher-courses-for-assignment.query"
-import { formatDateToISOString } from "@/lib/helpers"
-import { useMutation, useQuery } from "@blitzjs/rpc"
+import type {
+  AssignmentFileInput,
+  FormData,
+  RubricItem,
+} from "@/app/hooks/assignment/useCreateAssignmentForm"
+import { useMutation } from "@blitzjs/rpc"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 
-interface FormData {
-  title: string
-  courseId: string
-  dueDate: Date | null
-  instructions: string
+interface SubmitResult {
+  success: boolean
+  error: string
 }
 
 interface UseUpdateAssignmentMutationReturn {
   assignmentId: string
-  assignmentData: AssignmentDetail | undefined
-  isLoadingAssignment: boolean
-  courses: Awaited<ReturnType<typeof getTeacherCoursesQuery>> | undefined
-  isLoadingCourses: boolean
-  formData: FormData
   isSubmitting: boolean
-  onTitleChange: (value: string) => void
-  onCourseChange: (value: string) => void
-  onDueDateChange: (value: Date | null) => void
-  onInstructionsChange: (value: string) => void
-  handleSave: () => Promise<void>
+  showErrorDialog: boolean
+  setShowErrorDialog: (show: boolean) => void
+  errorMessage: string
+  showSuccessDialog: boolean
+  setShowSuccessDialog: (show: boolean) => void
+  handleSubmit: (
+    formData: FormData,
+    rubricItems: RubricItem[],
+    files: AssignmentFileInput[],
+    onSuccess?: () => void
+  ) => Promise<void>
+  mounted: boolean
 }
 
 export function useUpdateAssignmentMutation(
   assignmentId: string
 ): UseUpdateAssignmentMutationReturn {
   const router = useRouter()
-  const [assignmentData, { isLoading: isLoadingAssignment }] = useQuery(
-    getAssignmentDetail,
-    assignmentId
-  )
-  const [courses, { isLoading: isLoadingCourses }] = useQuery(getTeacherCoursesQuery, null)
   const [updateAssignment] = useMutation(updateAssignmentMutation)
   const [isSubmitting, setIsSubmitting] = useState(false)
-
-  const [formData, setFormData] = useState<FormData>({
-    title: "",
-    courseId: "",
-    dueDate: null,
-    instructions: "",
-  })
+  const [showErrorDialog, setShowErrorDialog] = useState(false)
+  const [errorMessage, setErrorMessage] = useState("")
+  const [showSuccessDialog, setShowSuccessDialog] = useState(false)
+  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    if (assignmentData) {
-      setFormData({
-        title: assignmentData.assignmentName || "",
-        courseId: assignmentData.courseId || "",
-        dueDate: assignmentData.deadline || null,
-        instructions: assignmentData.instructions || "",
-      })
-    }
-  }, [assignmentData])
+    setMounted(true)
+  }, [])
 
-  const handleSave = async () => {
+  const submit = async (
+    formData: FormData,
+    rubricItems: RubricItem[],
+    files: AssignmentFileInput[] = []
+  ): Promise<SubmitResult> => {
     setIsSubmitting(true)
     try {
       const result = await updateAssignment({
         id: assignmentId,
         ...(formData.title && { title: formData.title }),
-        ...(formData.courseId && { courseId: formData.courseId }),
+        ...(formData.description !== undefined && { description: formData.description }),
         ...(formData.instructions !== undefined && { instructions: formData.instructions }),
-        ...(formData.dueDate !== undefined && {
-          deadline: formData.dueDate ? formatDateToISOString(formData.dueDate) : undefined,
+        ...(formData.duration !== undefined && { duration: formData.duration }),
+        ...(formData.maxScore !== undefined && { maxScore: formData.maxScore }),
+        ...(formData.assignmentStatus && { assignmentStatus: formData.assignmentStatus }),
+        ...(formData.tags && formData.tags.length > 0 && { tags: formData.tags }),
+        ...(formData.rubric !== undefined && { rubric: formData.rubric }),
+        ...(formData.canSubmitLate !== undefined && { canSubmitLate: formData.canSubmitLate }),
+        ...(formData.shouldRequireFileUpload !== undefined && {
+          shouldRequireFileUpload: formData.shouldRequireFileUpload,
         }),
+        ...(formData.questions &&
+          formData.questions.length > 0 && { questions: formData.questions }),
+        ...(files &&
+          files.length > 0 &&
+          files.some((f) => (f as unknown as Record<string, unknown>).objectKey) && {
+            files: files
+              .filter((f) => (f as unknown as Record<string, unknown>).objectKey)
+              .map((f) => {
+                const fileData = f as unknown as Record<string, unknown>
+                return {
+                  id: f.id,
+                  fileName: f.fileName,
+                  objectKey: String(fileData.objectKey || ""),
+                  fileSize: f.fileSize,
+                  fileType: f.fileType || undefined,
+                }
+              }),
+          }),
       })
 
       if (result) {
-        router.push(`/teacher/assignment/${assignmentId}`)
+        return { success: true, error: "" }
       }
+      return { success: false, error: "Cập nhật bài tập thất bại" }
     } catch (error) {
-      console.error("Failed to save assignment:", error)
+      const msg =
+        error instanceof Error ? error.message : "Không thể cập nhật bài tập. Vui lòng thử lại."
+      return { success: false, error: msg }
     } finally {
       setIsSubmitting(false)
     }
   }
 
+  const handleSubmit = async (
+    formData: FormData,
+    rubricItems: RubricItem[],
+    files: AssignmentFileInput[] = [],
+    onSuccess?: () => void
+  ) => {
+    const result = await submit(formData, rubricItems, files)
+    if (result.success) {
+      setShowSuccessDialog(true)
+      setTimeout(() => {
+        router.push(`/teacher/assignment`)
+      }, 1500)
+      onSuccess?.()
+    } else {
+      setErrorMessage(result.error)
+      setShowErrorDialog(true)
+    }
+  }
+
   return {
     assignmentId,
-    assignmentData,
-    isLoadingAssignment,
-    courses,
-    isLoadingCourses,
-    formData,
     isSubmitting,
-    onTitleChange: (value) => setFormData({ ...formData, title: value }),
-    onCourseChange: (value) => setFormData({ ...formData, courseId: value }),
-    onDueDateChange: (value) => setFormData({ ...formData, dueDate: value }),
-    onInstructionsChange: (value) => setFormData({ ...formData, instructions: value }),
-    handleSave,
+    showErrorDialog,
+    setShowErrorDialog,
+    errorMessage,
+    showSuccessDialog,
+    setShowSuccessDialog,
+    handleSubmit,
+    mounted,
   }
 }

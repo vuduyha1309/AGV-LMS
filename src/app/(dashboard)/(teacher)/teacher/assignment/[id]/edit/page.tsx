@@ -1,9 +1,21 @@
 "use client"
 
-import { AssignmentUpdateCard } from "@/app/(dashboard)/components/assignment/form-cards/AssignmentUpdateCard"
+import { ErrorDialog, SuccessDialog } from "@/app/(dashboard)/components/assignment/dialogs"
 import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
-import { useUpdateAssignmentMutation } from "@/app/hooks"
-import { FORM_HEADER_ICONS } from "@/lib/constants"
+import {
+  useTeacherCourses,
+  useUpdateAssignmentForm,
+  useUpdateAssignmentMutation,
+} from "@/app/hooks"
+import { useQuestionsCache } from "@/app/hooks/assignment"
+import { ASSIGNMENT_PAGE_ICONS, FORM_HEADER_ICONS } from "@/lib/constants"
+
+import {
+  BasicInfoCard,
+  FormTabs,
+  SubmissionSettingsCard,
+} from "@/app/(dashboard)/components/assignment/form-cards"
+
 import { use } from "react"
 
 interface EditAssignmentPageProps {
@@ -14,48 +26,78 @@ interface EditAssignmentPageProps {
 
 export default function EditAssignmentPage({ params }: EditAssignmentPageProps) {
   const { id: assignmentId } = use(params)
+  const { clearCache } = useQuestionsCache()
+  const { formData, rubricItems, files, handleFormChange, isLoadingAssignment, mounted } =
+    useUpdateAssignmentForm(assignmentId)
+
+  const { isLoading: isLoadingCourses } = useTeacherCourses()
+
   const {
-    assignmentData,
-    isLoadingAssignment,
-    courses,
-    isLoadingCourses,
-    formData,
-    onTitleChange,
-    onCourseChange,
-    onDueDateChange,
-    onInstructionsChange,
-    handleSave,
+    isSubmitting,
+    handleSubmit,
+    showErrorDialog,
+    setShowErrorDialog,
+    errorMessage,
+    showSuccessDialog,
+    setShowSuccessDialog,
   } = useUpdateAssignmentMutation(assignmentId)
 
-  if (isLoadingAssignment || !assignmentData) {
-    return <div>Loading...</div>
+  const onSubmit = async () => {
+    await handleSubmit(formData, rubricItems, files, () => {
+      clearCache()
+    })
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <FormHeaderBase
-        title="Edit Assignment"
+        title="Chỉnh sửa bài tập"
+        description="Cập nhật thông tin bài tập cho học sinh"
         showBackButton={false}
         showBackButtonText={true}
-        backButtonText="Back to assignments"
-        backButtonIcon={FORM_HEADER_ICONS.CHEVRON_LEFT}
+        backButtonIcon={FORM_HEADER_ICONS.ARROW_LEFT}
+        actions={[
+          {
+            icon: ASSIGNMENT_PAGE_ICONS.SAVE,
+            label: "Lưu bài tập",
+            onClick: onSubmit,
+            isLoading: isSubmitting,
+            loadingText: "Đang lưu...",
+          },
+        ]}
+      />
+      <div className="border-t px-4 lg:px-6 py-8">
+        <div className="space-y-6">
+          {mounted && isLoadingAssignment ? (
+            <div className="text-center py-8">Loading...</div>
+          ) : !mounted ? null : (
+            <>
+              <BasicInfoCard
+                isLoading={isLoadingCourses}
+                formData={formData}
+                onFormChange={handleFormChange}
+              />
+              <FormTabs formData={formData} onFormChange={handleFormChange} />
+              <SubmissionSettingsCard
+                canSubmitLate={formData.canSubmitLate}
+                shouldRequireFileUpload={formData.shouldRequireFileUpload}
+                onCanSubmitLateChange={(value) => handleFormChange("canSubmitLate", value)}
+                onShouldRequireFileUploadChange={(value) =>
+                  handleFormChange("shouldRequireFileUpload", value)
+                }
+              />
+            </>
+          )}
+        </div>
+      </div>
+
+      <ErrorDialog
+        open={showErrorDialog}
+        onOpenChange={setShowErrorDialog}
+        message={errorMessage}
       />
 
-      <div className="px-4 lg:px-6">
-        <AssignmentUpdateCard
-          courses={courses}
-          isLoading={isLoadingCourses}
-          title={formData.title}
-          courseId={formData.courseId}
-          dueDate={formData.dueDate}
-          instructions={formData.instructions}
-          onTitleChange={onTitleChange}
-          onCourseChange={onCourseChange}
-          onDueDateChange={onDueDateChange}
-          onInstructionsChange={onInstructionsChange}
-          onSave={handleSave}
-        />
-      </div>
+      <SuccessDialog open={showSuccessDialog} onOpenChange={setShowSuccessDialog} />
     </div>
   )
 }

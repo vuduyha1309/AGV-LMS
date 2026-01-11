@@ -8,6 +8,7 @@ interface AssignmentSelectProps extends PropsWithoutRef<React.JSX.IntrinsicEleme
   helperText?: string
   placeholder?: string
   variant?: "default" | "compact"
+  title?: string
 }
 
 export const AssignmentSelect = forwardRef<HTMLSelectElement, AssignmentSelectProps>(
