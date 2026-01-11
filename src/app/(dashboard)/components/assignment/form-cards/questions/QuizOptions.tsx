@@ -1,7 +1,6 @@
 "use client"
 
 import { AssignmentInput } from "@/app/(dashboard)/components/assignment/form-input/AssignmentInput"
-import { useCorrectAnswerDisplay } from "@/app/hooks/assignment/useCorrectAnswerDisplay"
 import { ASSIGNMENT_PAGE_ICONS, QUESTION_TYPE } from "@/lib/constants"
 
 interface QuizOptionsProps {
@@ -22,11 +21,11 @@ export function QuizOptions({
   onRemoveOption,
   onCorrectAnswersChange,
 }: QuizOptionsProps) {
-  const correctAnswerDisplay = useCorrectAnswerDisplay(
-    selectedQuizType,
-    correctAnswers,
-    quizOptions
-  )
+  const correctAnswerDisplay =
+    selectedQuizType === QUESTION_TYPE.SINGLE_CHOICE && typeof correctAnswers === "string"
+      ? String.fromCharCode(65 + quizOptions.indexOf(correctAnswers))
+      : ""
+
   return (
     <div className="space-y-4 border-t pt-4">
       <div className="bg-blue-50 p-4 rounded-lg">
@@ -44,27 +43,8 @@ export function QuizOptions({
                   value={option}
                   onChange={(e) => onOptionChange(index, e.target.value)}
                 />
-                {selectedQuizType === QUESTION_TYPE.MULTIPLE_CHOICE && (
-                  <label className="flex items-center gap-2 cursor-pointer min-w-fit">
-                    <input
-                      type="checkbox"
-                      checked={
-                        Array.isArray(correctAnswers) ? correctAnswers.includes(option) : false
-                      }
-                      onChange={(e) => {
-                        const selected = Array.isArray(correctAnswers) ? correctAnswers : []
-                        if (e.target.checked) {
-                          onCorrectAnswersChange([...selected, option])
-                        } else {
-                          onCorrectAnswersChange(selected.filter((ans) => ans !== option))
-                        }
-                      }}
-                      className="rounded"
-                    />
-                    <span className="text-xs text-gray-600 whitespace-nowrap">Đúng</span>
-                  </label>
-                )}
-                {selectedQuizType === "single-choice" && (
+
+                {selectedQuizType === QUESTION_TYPE.SINGLE_CHOICE && (
                   <label className="flex items-center gap-2 cursor-pointer min-w-fit">
                     <input
                       type="radio"
@@ -94,16 +74,14 @@ export function QuizOptions({
             </button>
           </div>
 
-          {(selectedQuizType === QUESTION_TYPE.MULTIPLE_CHOICE ||
-            selectedQuizType === QUESTION_TYPE.SINGLE_CHOICE) &&
-            correctAnswerDisplay && (
-              <div className="border-t pt-3 bg-white p-3 rounded border">
-                <p className="text-sm text-gray-700">
-                  <span className="font-medium">Đáp án đúng:</span>{" "}
-                  <span className="text-blue-600 font-semibold">{correctAnswerDisplay}</span>
-                </p>
-              </div>
-            )}
+          {selectedQuizType === QUESTION_TYPE.SINGLE_CHOICE && correctAnswerDisplay && (
+            <div className="border-t pt-3 bg-white p-3 rounded border">
+              <p className="text-sm text-gray-700">
+                <span className="font-medium">Đáp án đúng:</span>{" "}
+                <span className="text-blue-600 font-semibold">{correctAnswerDisplay}</span>
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </div>

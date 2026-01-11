@@ -8,13 +8,37 @@ import db from "db"
 type Question = NonNullable<CreateAssignmentInput["questions"]>[number]
 type FileInput = NonNullable<CreateAssignmentInput["files"]>[number]
 
-const prepareQuestions = (questions: Question[] | undefined) => {
+const prepareQuestions = (questions: Question[] | undefined, assignmentType: AssignmentType) => {
   if (!questions?.length) return undefined
+
+  const filteredQuestions = questions.filter((q) => {
+    const hasQuestion = q.question && q.question.trim().length > 0
+
+    if (assignmentType === AssignmentType.FILL_IN_BLANK) {
+      const hasAnswer = q.answer && q.answer.trim().length > 0
+      return hasQuestion && hasAnswer
+    }
+
+    if (assignmentType === AssignmentType.QUIZ) {
+      const hasContent =
+        q.content &&
+        typeof q.content === "object" &&
+        "body" in q.content &&
+        q.content.body &&
+        q.content.body.trim().length > 0
+      return hasQuestion && hasContent
+    }
+
+    return false
+  })
+
+  if (!filteredQuestions.length) return undefined
+
   return {
-    create: questions.map((q) => ({
-      question: q.question,
-      content: q.content,
-      answer: q.answer,
+    create: filteredQuestions.map((q) => ({
+      question: q.question || "",
+      content: q.content || null,
+      answer: q.answer || null,
     })),
   }
 }
@@ -44,12 +68,15 @@ export default resolver.pipe(
         duration: input.duration || 0,
         maxScore: input.maxScore,
         assignmentType: input.assignmentType as AssignmentType,
-        assignmentStatus: (input.assignmentStatus as AssignmentStatus) || "DRAFT",
+        assignmentStatus: input.assignmentStatus as AssignmentStatus,
         tags: input.tags || [],
         rubric: input.rubric || [],
         canSubmitLate: input.canSubmitLate || false,
         shouldRequireFileUpload: input.shouldRequireFileUpload ?? true,
-        AssignmentQuestion: prepareQuestions(input.questions),
+        AssignmentQuestion: prepareQuestions(
+          input.questions,
+          input.assignmentType as AssignmentType
+        ),
         attachments: prepareAttachments(input.files),
       },
       include: {

@@ -49,7 +49,7 @@ const INITIAL_FORM_DATA: FormData = {
   attachments: [],
 }
 
-export function useCreateAssignmentForm() {
+export function useCreateAssignmentForm(onResetCallback?: () => void) {
   const [formData, setFormData] = useState<FormData>(INITIAL_FORM_DATA)
   const [rubricItems, setRubricItems] = useState<RubricItem[]>([])
   const [files, setFiles] = useState<AssignmentFileInput[]>([])
@@ -62,6 +62,7 @@ export function useCreateAssignmentForm() {
     setFormData(INITIAL_FORM_DATA)
     setRubricItems([])
     setFiles([])
+    onResetCallback?.()
   }
 
   return {

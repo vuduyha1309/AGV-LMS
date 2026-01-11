@@ -7,7 +7,7 @@ import {
 import { AssignmentFormCard } from "@/app/(dashboard)/components/assignment/form-input"
 import type { FormData } from "@/app/hooks/assignment/useCreateAssignmentForm"
 import { useQuestionsCardState } from "@/app/hooks/assignment/useQuestionsCardState"
-import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
+import { ASSIGNMENT_PAGE_ICONS, QUESTION_TYPE } from "@/lib/constants"
 import { AssignmentType } from "@prisma/client"
 
 interface QuestionsCardProps {
@@ -17,39 +17,54 @@ interface QuestionsCardProps {
 
 export function QuestionsCard({ formData, onFormChange }: QuestionsCardProps) {
   const assignmentType = formData.assignmentType
-  const isEssay = assignmentType === AssignmentType.ESSAY
+  const isFillInBlank = assignmentType === AssignmentType.FILL_IN_BLANK
   const isQuiz = assignmentType === AssignmentType.QUIZ
 
   const state = useQuestionsCardState(assignmentType, formData.questions || [])
+
+  const currentTypeQuestions = state.questions.filter((q) => {
+    if (isFillInBlank) {
+      return q.type === QUESTION_TYPE.FILL_BLANK
+    }
+    if (isQuiz) {
+      return q.type === QUESTION_TYPE.SINGLE_CHOICE
+    }
+    return false
+  })
+
+  const handleRemoveQuestion = (index: number) => {
+    const actualIndex = state.questions.findIndex((q) => q === currentTypeQuestions[index])
+    if (actualIndex >= 0) {
+      const updated = state.questions.filter((_, i) => i !== actualIndex)
+      state.removeQuestionByIndex(actualIndex)
+      const filteredQuestions = updated.filter((q) => {
+        if (isFillInBlank) return q.type === QUESTION_TYPE.FILL_BLANK
+        if (isQuiz) return q.type === QUESTION_TYPE.SINGLE_CHOICE
+        return false
+      })
+      onFormChange("questions", filteredQuestions)
+    }
+  }
 
   const handleAddQuestion = () => {
     const newQuestion = state.addNewQuestion()
     if (newQuestion) {
       const updated = [...state.questions, newQuestion]
-      onFormChange("questions", updated)
+      const filteredQuestions = updated.filter((q) => {
+        if (isFillInBlank) return q.type === QUESTION_TYPE.FILL_BLANK
+        if (isQuiz) return q.type === QUESTION_TYPE.SINGLE_CHOICE
+        return false
+      })
+      onFormChange("questions", filteredQuestions)
     }
-  }
-
-  const handleRemoveQuestion = (index: number) => {
-    state.removeQuestionByIndex(index)
-    const updated = state.questions.filter((_, i) => i !== index)
-    onFormChange("questions", updated)
-  }
-
-  if (!isEssay && !isQuiz) {
-    return (
-      <AssignmentFormCard icon={ASSIGNMENT_PAGE_ICONS.FILE_TEXT} title="Bài tập">
-        <p className="text-gray-500">Vui lòng chọn loại bài tập ở phần Thông tin cơ bản</p>
-      </AssignmentFormCard>
-    )
   }
 
   return (
     <div className="space-y-6">
-      {state.questions.length > 0 && (
+      {currentTypeQuestions.length > 0 && (
         <AssignmentFormCard icon={ASSIGNMENT_PAGE_ICONS.FILE_TEXT} title="Danh sách câu hỏi">
           <div className="space-y-3">
-            {state.questions.map((q, index) => (
+            {currentTypeQuestions.map((q, index) => (
               <QuestionListItem
                 key={index}
                 question={q}
@@ -64,7 +79,7 @@ export function QuestionsCard({ formData, onFormChange }: QuestionsCardProps) {
 
       <AssignmentFormCard icon={ASSIGNMENT_PAGE_ICONS.PLUS} title="Thêm câu hỏi">
         <QuestionFormSection
-          isEssay={isEssay}
+          isFillInBlank={isFillInBlank}
           isQuiz={isQuiz}
           selectedQuizType={state.selectedQuizType}
           questionText={state.questionText}

@@ -7,15 +7,23 @@ import {
   useCreateAssignmentMutation,
   useTeacherCourses,
 } from "@/app/hooks"
+import { useQuestionsCache } from "@/app/hooks/assignment"
 import { ASSIGNMENT_PAGE_ICONS, FORM_HEADER_ICONS } from "@/lib/constants"
 
-import { FormTabs } from "@/app/(dashboard)/components/assignment/form-cards"
-import { BasicInfoCard } from "@/app/(dashboard)/components/assignment/form-cards/BasicInfoCard"
-import { SubmissionSettingsCard } from "@/app/(dashboard)/components/assignment/form-cards/SubmissionSettingsCard"
+import {
+  BasicInfoCard,
+  FormTabs,
+  SubmissionSettingsCard,
+} from "@/app/(dashboard)/components/assignment/form-cards"
 
 export default function CreateAssignmentPage() {
-  const { formData, rubricItems, files, handleFormChange } = useCreateAssignmentForm()
-  const { isLoading: isLoadingCourses } = useTeacherCourses()
+  const { clearCache } = useQuestionsCache()
+  const { formData, rubricItems, files, handleFormChange, resetForm } = useCreateAssignmentForm(
+    () => {
+      clearCache()
+    }
+  )
+  const { isLoading } = useTeacherCourses()
   const {
     isSubmitting,
     handleSubmit,
@@ -28,7 +36,7 @@ export default function CreateAssignmentPage() {
   } = useCreateAssignmentMutation()
 
   const onSubmit = async () => {
-    await handleSubmit(formData, rubricItems, files)
+    await handleSubmit(formData, rubricItems, files, resetForm)
   }
 
   return (
@@ -54,7 +62,7 @@ export default function CreateAssignmentPage() {
           {mounted && (
             <>
               <BasicInfoCard
-                isLoading={isLoadingCourses}
+                isLoading={isLoading}
                 formData={formData}
                 onFormChange={handleFormChange}
               />

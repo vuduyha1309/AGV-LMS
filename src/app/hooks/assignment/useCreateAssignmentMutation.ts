@@ -9,11 +9,30 @@ import type {
   RubricItem,
 } from "@/app/hooks/assignment/useCreateAssignmentForm"
 import { validateAssignment } from "@/app/hooks/useAssignmentValidation"
+import { QUESTION_TYPE } from "@/lib/constants"
 import { uploadAssignmentFiles } from "@/lib/helpers/upload-assignment-files"
+import { AssignmentType } from "@prisma/client"
 
 interface SubmitResult {
   success: boolean
   error: string
+}
+
+const filterQuestionsByType = (
+  questions: FormData["questions"],
+  assignmentType: AssignmentType
+) => {
+  if (!questions?.length) return []
+
+  return questions.filter((q) => {
+    if (assignmentType === AssignmentType.FILL_IN_BLANK) {
+      return q.type === QUESTION_TYPE.FILL_BLANK
+    }
+    if (assignmentType === AssignmentType.QUIZ) {
+      return q.type === QUESTION_TYPE.SINGLE_CHOICE
+    }
+    return false
+  })
 }
 
 export function useCreateAssignmentMutation() {
@@ -59,7 +78,7 @@ export function useCreateAssignmentMutation() {
         assignmentStatus: formData.assignmentStatus,
         tags: formData.tags || [],
         rubric: rubricItems,
-        questions: formData.questions || [],
+        questions: filterQuestionsByType(formData.questions, formData.assignmentType),
         canSubmitLate: formData.canSubmitLate,
         shouldRequireFileUpload: formData.shouldRequireFileUpload,
         files: validatedFiles,
@@ -78,11 +97,14 @@ export function useCreateAssignmentMutation() {
   const handleSubmit = async (
     formData: FormData,
     rubricItems: RubricItem[],
-    files: AssignmentFileInput[] = []
+    files: AssignmentFileInput[] = [],
+    onSuccess?: () => void
   ) => {
     const result = await submit(formData, rubricItems, files)
     if (result.success) {
       setShowSuccessDialog(true)
+      // Call the callback after success (e.g., to reset form)
+      onSuccess?.()
     } else {
       setErrorMessage(result.error)
       setShowErrorDialog(true)

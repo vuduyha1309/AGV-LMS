@@ -2,7 +2,7 @@ import { QUESTION_TYPE } from "@/lib/constants"
 import { useState } from "react"
 
 export function useQuizOptions() {
-  const [selectedQuizType, setSelectedQuizType] = useState(QUESTION_TYPE.MULTIPLE_CHOICE)
+  const [selectedQuizType, setSelectedQuizType] = useState(QUESTION_TYPE.SINGLE_CHOICE)
   const [quizOptions, setQuizOptions] = useState<string[]>(["", ""])
   const [correctAnswers, setCorrectAnswers] = useState<string | string[]>("")
 
@@ -23,7 +23,14 @@ export function useQuizOptions() {
   const resetOptions = () => {
     setQuizOptions(["", ""])
     setCorrectAnswers("")
-    setSelectedQuizType(QUESTION_TYPE.MULTIPLE_CHOICE)
+    setSelectedQuizType(QUESTION_TYPE.SINGLE_CHOICE)
+  }
+
+  const getCorrectAnswerDisplay = () => {
+    if (selectedQuizType === QUESTION_TYPE.SINGLE_CHOICE && typeof correctAnswers === "string") {
+      return String.fromCharCode(65 + quizOptions.indexOf(correctAnswers))
+    }
+    return ""
   }
 
   return {
@@ -36,5 +43,6 @@ export function useQuizOptions() {
     addOption,
     removeOption,
     resetOptions,
+    getCorrectAnswerDisplay,
   }
 }

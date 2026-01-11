@@ -3,9 +3,7 @@
 import { ASSIGNMENT_PAGE_ICONS, QUESTION_TYPE } from "@/lib/constants"
 import type {
   AssignmentQuestion,
-  EssayQuestion,
   FillBlankQuestion,
-  MultipleChoiceQuestion,
   SingleChoiceQuestion,
 } from "@/lib/types/assignment.types"
 import type { AssignmentType } from "@prisma/client"
@@ -17,20 +15,13 @@ interface QuestionListItemProps {
   assignmentType?: AssignmentType
 }
 
-type ContentType =
-  | EssayQuestion["content"]
-  | FillBlankQuestion["content"]
-  | MultipleChoiceQuestion["content"]
-  | SingleChoiceQuestion["content"]
+type ContentType = FillBlankQuestion["content"] | SingleChoiceQuestion["content"]
 
 function renderContent(content: ContentType | null): string {
   if (!content) return ""
   if (typeof content === "string") return content
   if (typeof content === "object") {
-    if (
-      content.type === QUESTION_TYPE.MULTIPLE_CHOICE ||
-      content.type === QUESTION_TYPE.SINGLE_CHOICE
-    ) {
+    if (content.type === QUESTION_TYPE.SINGLE_CHOICE) {
       const options = content.options
         ?.map((opt: string, i: number) => `${String.fromCharCode(65 + i)}: ${opt}`)
         .join(", ")
@@ -41,16 +32,10 @@ function renderContent(content: ContentType | null): string {
 }
 
 function renderAnswer(question: AssignmentQuestion): string {
-  if (question.type === QUESTION_TYPE.ESSAY) {
-    return "Tự luận"
-  }
   if (question.type === QUESTION_TYPE.FILL_BLANK) {
     return `Đáp án: ${question.answer}`
   }
-  if (question.type === QUESTION_TYPE.MULTIPLE_CHOICE) {
-    const answers = Array.isArray(question.answer) ? question.answer : [question.answer]
-    return `Đáp án đúng: ${answers.join(", ")}`
-  }
+
   if (question.type === QUESTION_TYPE.SINGLE_CHOICE) {
     return `Đáp án đúng: ${question.answer}`
   }
@@ -65,13 +50,7 @@ export function QuestionListItem({ question: q, index, onRemove }: QuestionListI
           <div className="flex items-center gap-2">
             <span className="font-semibold text-gray-900">Câu {index + 1}</span>
             <span className="text-xs px-2 py-1 bg-blue-100 text-blue-700 rounded-full">
-              {q.type === QUESTION_TYPE.ESSAY
-                ? "Tự luận"
-                : q.type === QUESTION_TYPE.FILL_BLANK
-                ? "Điền vào chỗ trống"
-                : q.type === QUESTION_TYPE.MULTIPLE_CHOICE
-                ? "Chọn nhiều đáp án"
-                : "Chọn 1 đáp án"}
+              {q.type === QUESTION_TYPE.FILL_BLANK ? "Điền vào chỗ trống" : "Chọn 1 đáp án"}
             </span>
           </div>
 

@@ -3,7 +3,7 @@
 import { QuestionForm, QuizOptions } from "@/app/(dashboard)/components/assignment/form-cards"
 import { QUESTION_TYPE } from "@/lib/constants"
 interface QuestionFormSectionProps {
-  isEssay: boolean
+  isFillInBlank: boolean
   isQuiz: boolean
   selectedQuizType: string
   questionText: string
@@ -24,7 +24,7 @@ interface QuestionFormSectionProps {
 }
 
 export function QuestionFormSection({
-  isEssay,
+  isFillInBlank,
   isQuiz,
   selectedQuizType,
   questionText,
@@ -46,7 +46,7 @@ export function QuestionFormSection({
   return (
     <div className="space-y-4">
       <QuestionForm
-        isEssay={isEssay}
+        isFillInBlank={isFillInBlank}
         isQuiz={isQuiz}
         selectedQuizType={selectedQuizType}
         questionText={questionText}

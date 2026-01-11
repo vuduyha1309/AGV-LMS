@@ -1,15 +1,36 @@
-import { useQuestionBuilder } from "@/app/hooks/assignment/useQuestionBuilder"
-import { useQuestionForm } from "@/app/hooks/assignment/useQuestionForm"
-import { useQuestionManagement } from "@/app/hooks/assignment/useQuestionManagement"
-import { useQuizOptions } from "@/app/hooks/assignment/useQuizOptions"
-import type { AssignmentQuestion } from "@/lib/types/assignment.types"
-import { AssignmentType } from "@prisma/client"
+import {
+  useQuestionForm,
+  useQuestionManagement,
+  useQuestionsCache,
+  useQuestionValidation,
+  useQuizOptions,
+} from "@/app/hooks/assignment/"
+import type { AssignmentQuestion as AppAssignmentQuestion } from "@/lib/types/assignment.types"
+import { AssignmentQuestion, AssignmentType } from "@prisma/client"
 
 export function useQuestionsCardState(
   assignmentType: AssignmentType,
-  initialQuestions: AssignmentQuestion[]
+  initialQuestions: (AssignmentQuestion | AppAssignmentQuestion)[]
 ) {
-  const { questions, addQuestion, removeQuestion } = useQuestionManagement(initialQuestions)
+  const { clearCache, useSyncCache } = useQuestionsCache()
+
+  const { questions, addQuestion, removeQuestion, setQuestions } = useQuestionManagement(
+    initialQuestions as AppAssignmentQuestion[]
+  )
+
+  useSyncCache(assignmentType, questions, setQuestions)
+
+  const {
+    questionText,
+    setQuestionText,
+    contentText,
+    setContentText,
+    fillBlankAnswer,
+    setFillBlankAnswer,
+    resetForm: resetFormFields,
+    isFormValid,
+    buildQuestion,
+  } = useQuestionForm(assignmentType)
 
   const {
     selectedQuizType,
@@ -23,31 +44,18 @@ export function useQuestionsCardState(
     resetOptions,
   } = useQuizOptions()
 
-  const {
-    questionText,
-    setQuestionText,
-    contentText,
-    setContentText,
-    fillBlankAnswer,
-    setFillBlankAnswer,
-    resetForm: resetFormFields,
-    isFormValid,
-  } = useQuestionForm()
-
-  const { buildQuestion } = useQuestionBuilder(
+  const isQuizFormValid = useQuestionValidation(
     assignmentType,
-    selectedQuizType,
-    questionText,
     contentText,
     quizOptions,
     correctAnswers,
-    fillBlankAnswer
+    isFormValid
   )
 
   const addNewQuestion = () => {
-    if (!isFormValid) return null
+    if (!isQuizFormValid) return null
 
-    const newQuestion = buildQuestion()
+    const newQuestion = buildQuestion(selectedQuizType, quizOptions, correctAnswers)
     if (newQuestion) {
       addQuestion(newQuestion)
       resetFormFields()
@@ -59,6 +67,10 @@ export function useQuestionsCardState(
 
   const removeQuestionByIndex = (index: number) => {
     removeQuestion(index)
+  }
+
+  const clearQuestionsCache = () => {
+    clearCache()
   }
 
   return {
@@ -77,8 +89,9 @@ export function useQuestionsCardState(
     setContentText,
     fillBlankAnswer,
     setFillBlankAnswer,
-    isFormValid,
+    isFormValid: isQuizFormValid,
     addNewQuestion,
     removeQuestionByIndex,
+    clearQuestionsCache,
   }
 }

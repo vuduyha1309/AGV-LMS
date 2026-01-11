@@ -28,7 +28,7 @@ export const CreateAssignmentSchema = z
     questions: z
       .array(
         z.object({
-          question: z.string().min(1, "Câu hỏi không được để trống"),
+          question: z.string().optional(),
           content: z.any().optional(),
           answer: z.any().optional(),
         })
