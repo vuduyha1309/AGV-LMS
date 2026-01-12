@@ -1,146 +1,187 @@
 import {
-  CategoryType,
-  CourseLevel,
-  CourseStatus,
-  LessonType,
+  AssignmentStatus,
+  AssignmentType,
   PrismaClient,
+  SubmissionStatus,
   UserRole,
 } from "@prisma/client"
-
 const prisma = new PrismaClient()
-
 // eslint-disable-next-line max-lines-per-function
-async function main() {
-  console.log("🌱 Starting seeding...")
+const seed = async () => {
+  // 1. Clean up old data
+  await prisma.submission.deleteMany()
+  await prisma.assignment.deleteMany()
+  await prisma.enrollment.deleteMany()
+  await prisma.lesson.deleteMany()
+  await prisma.module.deleteMany()
+  await prisma.course.deleteMany()
+  await prisma.user.deleteMany()
 
-  const teacher = await prisma.user.upsert({
-    where: { email: "teacher@example.com" },
-    update: {},
-    create: {
-      email: "teacher@example.com",
-      name: "Nguyen Van Teacher",
+  // 2. Create hashed password
+  const hashedPassword =
+    "JGFyZ29uMmlkJHY9MTkkbT02NTUzNix0PTIscD0xJHFBaU8rRHA0MmZCUGVZV3d2RnVBdHckSnhmZTR1NTc1amxkTkY3Y2RNaWloVlFNQ1F2eDVNVXk0cEpQR0Nta0Z4WQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+  // 3. Create Teacher
+  const teacher = await prisma.user.create({
+    data: {
+      email: "teacher@gmail.com",
+      hashedPassword,
       role: UserRole.TEACHER,
-      bio: "Giảng viên có 10 năm kinh nghiệm trong ngành công nghệ.",
-      image: "https://i.pravatar.cc/150?u=teacher",
+      name: "Teacher Demo",
+      bio: "Giảng viên lập trình Fullstack",
     },
   })
 
-  console.log(`👤 Teacher created: ${teacher.name} (${teacher.id})`)
-
-  const course1 = await prisma.course.create({
+  // 4. Create Course
+  const course = await prisma.course.create({
     data: {
-      title: "Fullstack Next.js 14 Ultimate Course",
-      description:
-        "Khóa học toàn diện từ cơ bản đến nâng cao về Next.js, Prisma, TailwindCSS và PostgreSQL.",
-      imageUrl: "https://picsum.photos/seed/nextjs/800/600",
-      price: 199.0,
-      duration: 240,
-      maxStudents: 500,
-      status: CourseStatus.PUBLISHED,
-      categoryType: CategoryType.PROGRAMMING,
-      level: CourseLevel.INTERMEDIATE,
-      isAutoEnroll: true,
-      hasCertificate: true,
+      title: "Next.js Fullstack (AGV)",
+      description: "Khóa học đào tạo từ cơ bản đến nâng cao.",
       teacherId: teacher.id,
-      modules: {
-        create: [
-          {
-            title: "Chương 1: Giới thiệu & Cài đặt",
-            position: 1,
-            isPublished: true,
-            lessons: {
-              create: [
-                {
-                  title: "Cài đặt môi trường",
-                  position: 1,
-                  type: LessonType.VIDEO,
-                  isPublished: true,
-                  duration: 10,
-                },
-                {
-                  title: "Cấu trúc thư mục",
-                  position: 2,
-                  type: LessonType.TEXT,
-                  isPublished: true,
-                },
-              ],
-            },
-          },
-          {
-            title: "Chương 2: Routing & Server Actions",
-            position: 2,
-            isPublished: true,
-            lessons: {
-              create: [
-                {
-                  title: "App Router cơ bản",
-                  position: 1,
-                  type: LessonType.VIDEO,
-                  isPublished: true,
-                },
-              ],
-            },
-          },
-        ],
-      },
-    },
-  })
-  console.log(`📚 Course 1 created: ${course1.title}`)
-
-  const course2 = await prisma.course.create({
-    data: {
-      title: "Figma Mastery: UI/UX Design",
-      description:
-        "Học cách thiết kế giao diện người dùng chuyên nghiệp với Figma. Tư duy màu sắc và Typography.",
-      imageUrl: "https://picsum.photos/seed/figma/800/600",
       price: 0,
-      duration: 60,
-      maxStudents: 1000,
-      status: CourseStatus.DRAFT,
-      categoryType: CategoryType.DESIGN,
-      level: CourseLevel.BEGINNER,
-      teacherId: teacher.id,
-      modules: {
-        create: [
-          {
-            title: "Làm quen với Figma",
-            position: 1,
-            isPublished: false,
-            lessons: {
-              create: [
-                {
-                  title: "Công cụ cơ bản",
-                  position: 1,
-                  type: LessonType.VIDEO,
-                  isPublished: false,
-                },
-              ],
-            },
-          },
-        ],
-      },
+      imageUrl: "https://i.ytimg.com/vi/b7NrCvUFPAI/maxresdefault.jpg",
+      status: "PUBLISHED",
     },
   })
-  console.log(`📚 Course 2 created: ${course2.title}`)
 
-  const course3 = await prisma.course.create({
+  // 5. Create 5 Assignments (shared, independent)
+  const assignmentData = [
+    { title: "Build a HOC for Analytics", type: AssignmentType.ESSAY, duration: 120 },
+    { title: "Custom Hook Implementation", type: AssignmentType.ESSAY, duration: 90 },
+    { title: "React Context Quiz", type: AssignmentType.QUIZ, duration: 30 },
+    { title: "State Management Practice", type: AssignmentType.ESSAY, duration: 60 },
+    { title: "API Integration Test", type: AssignmentType.QUIZ, duration: 45 },
+  ]
+
+  const assignments = await Promise.all(
+    assignmentData.map((data) =>
+      prisma.assignment.create({
+        data: {
+          title: data.title,
+          description: `Mô tả cho bài tập: ${data.title}`,
+          duration: data.duration,
+          maxScore: 100,
+          assignmentType: data.type,
+          assignmentStatus: AssignmentStatus.PUBLISHED,
+          tags: ["React", "Next.js"],
+        },
+      })
+    )
+  )
+
+  // 6. Create Module with Lessons (linked to assignments)
+  // eslint-disable-next-line @next/next/no-assign-module-variable
+  const module = await prisma.module.create({
     data: {
-      title: "Chiến lược quản trị doanh nghiệp 4.0",
-      description: "Dành cho cấp quản lý và CEO. Phân tích dữ liệu và ra quyết định dựa trên AI.",
-      imageUrl: "https://picsum.photos/seed/business/800/600",
-      price: 599.0,
-      status: CourseStatus.ARCHIVED,
-      categoryType: CategoryType.BUSINESS,
-      level: CourseLevel.ADVANCED,
-      teacherId: teacher.id,
+      title: "Module 1: React Patterns",
+      courseId: course.id,
+      position: 1,
+      isPublished: true,
     },
   })
-  console.log(`📚 Course 3 created: ${course3.title}`)
 
-  console.log("✅ Seeding finished.")
+  // Create lessons linked to assignments
+  const lessons = await Promise.all(
+    assignments.map((assignment, index) =>
+      prisma.lesson.create({
+        data: {
+          title: assignment.title,
+          moduleId: module.id,
+          position: index + 1,
+          isPublished: true,
+          type: assignment.assignmentType === AssignmentType.QUIZ ? "QUIZ" : "ASSIGNMENT",
+          assignmentId: assignment.id,
+        },
+      })
+    )
+  )
+
+  // 7. Create Student list
+  const studentNames = [
+    "Nguyen Van An",
+    "Tran Thi Bich",
+    "Le Hoang Nam",
+    "Pham Minh Tuan",
+    "Do Thuy Hang",
+    "Vu Thanh Tung",
+    "Ngo Bao Chau",
+    "Ly Tieu Long",
+    "Mai Phuong Thuy",
+    "Bui Anh Tuan",
+  ]
+
+  const students: { id: string }[] = []
+
+  // 8. Loop to create Students & Enrollments
+  for (const name of studentNames) {
+    const student = await prisma.user.create({
+      data: {
+        email: `student_${Math.floor(Math.random() * 10000)}@gmail.com`,
+        hashedPassword,
+        role: UserRole.STUDENT,
+        name: name,
+        image: `https://api.dicebear.com/7.x/avataaars/svg?seed=${name.replace(/ /g, "")}`,
+      },
+    })
+
+    students.push(student)
+
+    const randomProgress = Math.floor(Math.random() * 101)
+    const randomDate = new Date()
+    randomDate.setDate(randomDate.getDate() - Math.floor(Math.random() * 30))
+
+    await prisma.enrollment.create({
+      data: {
+        studentId: student.id,
+        courseId: course.id,
+        progress: randomProgress,
+        enrollmentDate: new Date(2023, 9, 1),
+        lastActiveAt: randomDate,
+      },
+    })
+  }
+
+  // 9. Create Submissions for gradebook
+  const submissionStatuses = [
+    SubmissionStatus.SUBMITTED,
+    SubmissionStatus.GRADED,
+    SubmissionStatus.PENDING,
+  ]
+
+  for (const lesson of lessons) {
+    // Each lesson gets submissions from random students
+    const randomStudentCount = Math.floor(Math.random() * 8) + 3 // 3-10 submissions
+
+    for (let i = 0; i < randomStudentCount && i < students.length; i++) {
+      const student = students[i]!
+      const status = submissionStatuses[Math.floor(Math.random() * submissionStatuses.length)]!
+      const score = status === SubmissionStatus.GRADED ? Math.floor(Math.random() * 40) + 60 : null // 60-100
+
+      await prisma.submission.create({
+        data: {
+          assignmentId: lesson.assignmentId!,
+          studentId: student.id,
+          lessonId: lesson.id,
+          status,
+          score,
+          feedback: score ? "Làm tốt lắm!" : null,
+          submittedAt: new Date(),
+          gradedAt: score ? new Date() : null,
+        },
+      })
+    }
+  }
+
+  console.log("✅ Seed completed!")
+  console.log(`- 1 Teacher`)
+  console.log(`- ${students.length} Students`)
+  console.log(`- 1 Course with ${lessons.length} assignment lessons`)
+  console.log(`- ${assignments.length} Assignments`)
+  console.log(`- Submissions created for gradebook testing`)
 }
 
-main()
+export default seed
+
+seed()
   .catch((e) => {
     console.error(e)
     process.exit(1)

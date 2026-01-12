@@ -11,9 +11,9 @@ export function DiscussionThreadHeader() {
   return (
     <div className="flex items-center gap-3">
       <Button
-        variant="ghost"
+        variant="secondary"
         size="icon"
-        className="rounded-full hover:bg-ring/10 hover:text-foreground"
+        className="bg-transparent rounded-full"
         onClick={() => router.back()}
       >
         <ChevronLeft className="h-5 w-5" />

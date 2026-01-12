@@ -1,9 +1,8 @@
 "use client"
 
-import { CourseDetailData } from "@/app/(dashboard)/data/schema"
 import { useLessonComplete } from "@/app/hooks/lesson/useLessonComplete"
 import { STUDENT_ROUTES } from "@/lib/constants"
-import { Lesson } from "@prisma/client"
+import { CourseDetailData, LessonDetail } from "@/lib/types/course"
 import { Route } from "next"
 import { useRouter } from "next/navigation"
 import { useCallback, useMemo, useState } from "react"
@@ -12,7 +11,7 @@ interface UseLessonViewerProps {
   course: CourseDetailData | null
   courseId: string
   lessonId: string
-  setSelectedLesson: (lesson: Lesson | null) => void
+  setSelectedLesson: (lesson: LessonDetail | null) => void
 }
 
 export function useLessonViewer({

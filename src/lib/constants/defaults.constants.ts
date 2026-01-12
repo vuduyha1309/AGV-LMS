@@ -16,6 +16,8 @@ export const DEFAULT_VALUES = {
   IS_PUBLISHED: false,
 } as const
 
+export const ALL_VALUE = "ALL" as const
+
 export const SUBMISSION_STATUS: Record<string, string> = {
   GRADED: "Graded",
   SUBMITTED: "Submitted",

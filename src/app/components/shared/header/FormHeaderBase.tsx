@@ -68,12 +68,17 @@ export function FormHeaderBase({
     >
       <div className={`flex ${showBackButtonText ? "items-start" : "items-center"} gap-3`}>
         {showBackButton && BackIcon && (
-          <Button variant="ghost" size="icon" className={backButtonClassName} onClick={handleBack}>
+          <Button
+            variant="secondary"
+            size="icon"
+            className={backButtonClassName}
+            onClick={handleBack}
+          >
             <BackIcon className="h-5 w-5" />
           </Button>
         )}
         {showBackButtonText && BackIcon && (
-          <Button variant="ghost" onClick={handleBack} className="px-3 py-1 text-sm">
+          <Button variant="secondary" onClick={handleBack} className="px-3 py-1 text-sm">
             <BackIcon className="h-4 w-4 mr-2" />
             {backButtonText}
           </Button>

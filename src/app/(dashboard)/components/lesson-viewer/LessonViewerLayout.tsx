@@ -6,8 +6,8 @@ import { LessonViewerHeader } from "@/app/(dashboard)/components/lesson-viewer/L
 import { LessonViewerSidebar } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerSidebar"
 import { TextLessonContent } from "@/app/(dashboard)/components/lesson-viewer/TextLessonContent"
 import { VideoLessonContent } from "@/app/(dashboard)/components/lesson-viewer/VideoLessonContent"
-import { LessonDetail } from "@/app/(dashboard)/data/schema"
 import { useLessonViewer } from "@/app/hooks"
+import { LessonDetail } from "@/lib/types/course"
 import { LessonType } from "@prisma/client"
 
 interface LessonViewerLayoutProps {

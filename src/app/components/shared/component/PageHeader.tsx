@@ -43,9 +43,9 @@ export function PageHeader({
       <div className="flex items-center gap-3">
         {showBackButton && (
           <Button
-            variant="ghost"
+            variant="secondary"
             size="icon"
-            className="rounded-full size-9 hover:bg-border"
+            className="bg-transparent rounded-full siz-9"
             onClick={() => router.back()}
             type="button"
           >

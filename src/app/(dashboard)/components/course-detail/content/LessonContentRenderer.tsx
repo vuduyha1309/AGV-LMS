@@ -1,7 +1,6 @@
 "use client"
 
 import { useCourseDetailContext } from "@/app/(dashboard)/components/course-detail/context/course-detail.context"
-import { LessonDetail } from "@/app/(dashboard)/data/schema"
 import { Button } from "@/app/components/ui/button"
 import {
   LESSON_TYPE_CONTENT_LABELS,
@@ -9,6 +8,7 @@ import {
   LESSON_VIEWER_LABELS,
   STUDENT_ROUTES,
 } from "@/lib/constants"
+import { LessonDetail } from "@/lib/types/course"
 import { LessonType } from "@prisma/client"
 import { Route } from "next"
 import { useRouter } from "next/navigation"

@@ -1,8 +1,8 @@
 "use client"
 
 import getCourseDetail from "@/app/(dashboard)/data/queries/get-course-detail.query"
-import { CourseDetailData, LessonDetail } from "@/app/(dashboard)/data/schema"
 import { COURSE_DETAIL_TABS } from "@/lib/constants"
+import { CourseDetailData, LessonDetail } from "@/lib/types/course"
 import { useQuery } from "@blitzjs/rpc"
 import { useSearchParams } from "next/navigation"
 import { useEffect, useMemo, useState } from "react"

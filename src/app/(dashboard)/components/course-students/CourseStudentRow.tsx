@@ -1,9 +1,9 @@
 "use client"
 
-import { CourseStudentResult, DerivedEnrollmentStatus } from "@/app/(dashboard)/data/schema"
 import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar"
 import { Badge } from "@/app/components/ui/badge"
 import { ENROLLMENT_STATUS } from "@/lib/constants"
+import { CourseStudentResult, DerivedEnrollmentStatus } from "@/lib/types/course"
 
 interface CourseStudentRowProps {
   student: CourseStudentResult

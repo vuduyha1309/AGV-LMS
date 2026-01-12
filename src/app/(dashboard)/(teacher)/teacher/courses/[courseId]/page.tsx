@@ -39,6 +39,10 @@ function CourseDetailPageContent() {
     router.push(TEACHER_ROUTES.COURSES.STUDENTS(courseId) as Route)
   }
 
+  const handleGradebookClick = () => {
+    router.push(TEACHER_ROUTES.COURSES.GRADEBOOK(courseId) as Route)
+  }
+
   if (isLoading) {
     return (
       <div className="space-y-6 px-4 lg:px-6">
@@ -64,6 +68,7 @@ function CourseDetailPageContent() {
         status={course.status}
         onEditClick={handleEditClick}
         onStudentsClick={handleStudentsClick}
+        onGradebookClick={handleGradebookClick}
       />
 
       {/* Tabs */}
