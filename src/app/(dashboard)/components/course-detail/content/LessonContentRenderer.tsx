@@ -1,24 +1,21 @@
 "use client"
 
-import { useCourseDetailContext } from "@/app/(dashboard)/components/course-detail/context/course-detail.context"
-import { LessonDetail } from "@/app/(dashboard)/data/schema"
 import { Button } from "@/app/components/ui/button"
 import {
   LESSON_TYPE_CONTENT_LABELS,
   LESSON_TYPE_ICONS,
   LESSON_VIEWER_LABELS,
-  STUDENT_ROUTES,
 } from "@/lib/constants"
+import { LessonDetail } from "@/lib/types/course"
 import { LessonType } from "@prisma/client"
-import { Route } from "next"
-import { useRouter } from "next/navigation"
 import { useState } from "react"
 
 interface LessonContentRendererProps {
   lesson: LessonDetail | null
+  onLessonClick?: () => void
 }
 
-export function LessonContentRenderer({ lesson }: LessonContentRendererProps) {
+export function LessonContentRenderer({ lesson, onLessonClick }: LessonContentRendererProps) {
   if (!lesson) {
     return (
       <div className="aspect-video w-full bg-muted rounded-2xl flex items-center justify-center text-muted-foreground">
@@ -27,20 +24,19 @@ export function LessonContentRenderer({ lesson }: LessonContentRendererProps) {
     )
   }
 
-  return <LessonContent lesson={lesson} />
+  return <LessonContent lesson={lesson} onLessonClick={onLessonClick} />
 }
 
 interface ContentProps {
   lesson: LessonDetail
+  onLessonClick?: () => void
 }
 
-function LessonContent({ lesson }: ContentProps) {
+function LessonContent({ lesson, onLessonClick }: ContentProps) {
   const [isHovered, setIsHovered] = useState(false)
-  const router = useRouter()
-  const { courseId } = useCourseDetailContext()
 
   const handleContinue = () => {
-    router.push(STUDENT_ROUTES.LESSONS.VIEW(courseId, lesson.id) as Route)
+    onLessonClick?.()
   }
 
   // Get icon and label based on lesson type

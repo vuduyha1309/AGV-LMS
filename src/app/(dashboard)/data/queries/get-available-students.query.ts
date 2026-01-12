@@ -1,4 +1,5 @@
-import { AvailableStudentResult, GetAvailableStudentsSchema } from "@/app/(dashboard)/data/schema"
+import { GetAvailableStudentsSchema } from "@/app/(dashboard)/data/schema"
+import { AvailableStudentResult } from "@/lib/types/course"
 import { resolver } from "@blitzjs/rpc"
 import db, { UserRole } from "db"
 

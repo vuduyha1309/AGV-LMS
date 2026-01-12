@@ -1,13 +1,5 @@
 import { z } from "zod"
 
-// Available student result
-export interface AvailableStudentResult {
-  id: string
-  name: string | null
-  email: string
-  image: string | null
-  studentCode: string
-}
 // Get available students input
 export const GetAvailableStudentsSchema = z.object({
   courseId: z.string(),
