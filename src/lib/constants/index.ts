@@ -1,4 +1,5 @@
 // Re-export all constants from individual files
+export * from "./assignment-validation"
 export * from "./breadcrumb.constants"
 export * from "./course-detail.constants"
 export * from "./course-edit.constants"

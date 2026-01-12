@@ -1,0 +1,48 @@
+"use client"
+
+import {
+  AttachmentsCard,
+  InstructionsCard,
+  QuestionsCard,
+  RubricCard,
+} from "@/app/(dashboard)/components/assignment/form-cards"
+import { TabsBar } from "@/app/(dashboard)/components/assignment/list"
+import type { FormData } from "@/app/hooks/assignment/useCreateAssignmentForm"
+import { CREATE_ASSIGNMENT_TABS, CREATE_ASSIGNMENT_TABS_ARRAY } from "@/lib/constants"
+import { useState } from "react"
+
+interface FormTabsProps {
+  formData: FormData
+  onFormChange: (key: keyof FormData, value: FormData[keyof FormData]) => void
+}
+
+export function FormTabs({ formData, onFormChange }: FormTabsProps) {
+  const [activeTab, setActiveTab] = useState(CREATE_ASSIGNMENT_TABS.QUESTION)
+
+  const tabsArray = CREATE_ASSIGNMENT_TABS_ARRAY
+
+  return (
+    <div className="mt-6">
+      <TabsBar
+        tabs={tabsArray}
+        defaultTab={CREATE_ASSIGNMENT_TABS.QUESTION}
+        onTabChange={setActiveTab}
+      >
+        <div className="mt-4">
+          {activeTab === CREATE_ASSIGNMENT_TABS.QUESTION && (
+            <QuestionsCard formData={formData} onFormChange={onFormChange} />
+          )}
+          {activeTab === CREATE_ASSIGNMENT_TABS.INSTRUCTIONS && (
+            <InstructionsCard formData={formData} onFormChange={onFormChange} />
+          )}
+          {activeTab === CREATE_ASSIGNMENT_TABS.RUBRIC && (
+            <RubricCard formData={formData} onFormChange={onFormChange} />
+          )}
+          {activeTab === CREATE_ASSIGNMENT_TABS.ATTACHMENTS && (
+            <AttachmentsCard formData={formData} onFormChange={onFormChange} />
+          )}
+        </div>
+      </TabsBar>
+    </div>
+  )
+}

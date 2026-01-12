@@ -1,41 +1,53 @@
-import { AssignmentFormCard } from "@/app/(dashboard)/components/assignment/form-input/AssignmentFormCard"
-import { AssignmentInput } from "@/app/(dashboard)/components/assignment/form-input/AssignmentInput"
-import { AssignmentSelect } from "@/app/(dashboard)/components/assignment/form-input/AssignmentSelect"
-import { AssignmentTextarea } from "@/app/(dashboard)/components/assignment/form-input/AssignmentTextarea"
+import {
+  AssignmentFormCard,
+  AssignmentInput,
+  AssignmentSelect,
+  AssignmentTextarea,
+} from "@/app/(dashboard)/components/assignment/form-input"
+
 import type { FormData } from "@/app/hooks/assignment/useCreateAssignmentForm"
 import { ASSIGNMENT_PAGE_ICONS, ASSIGNMENT_STATUS, ASSIGNMENT_TYPE_OPTIONS } from "@/lib/constants"
-import { formatDateToInputValue, parseInputValueToDate } from "@/lib/helpers"
-import type { AssignmentStatus, AssignmentType, Course } from "@prisma/client"
+import type { AssignmentStatus, AssignmentType } from "@prisma/client"
+
+const handleTagsChange = (input: string): string[] => {
+  return input
+    .split(",")
+    .map((tag) => tag.trim())
+    .filter((tag) => tag.length > 0)
+}
+
+const formatTags = (tags: string[] | undefined): string => {
+  return tags?.join(", ") ?? ""
+}
 interface BasicInfoCardProps {
-  courses: Pick<Course, "id" | "title">[] | undefined
   isLoading: boolean
   formData: FormData
   onFormChange: (key: keyof FormData, value: FormData[keyof FormData]) => void
 }
 
-export function BasicInfoCard({ courses, isLoading, formData, onFormChange }: BasicInfoCardProps) {
+export function BasicInfoCard({ formData, onFormChange }: BasicInfoCardProps) {
   return (
     <AssignmentFormCard icon={ASSIGNMENT_PAGE_ICONS.FILE_TEXT} title="Thông tin cơ bản">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-        <AssignmentInput
-          label="Tiêu đề bài tập"
-          placeholder="Nhập tiêu đề bài tập"
-          value={formData.title ?? ""}
-          onChange={(e) => onFormChange("title", e.target.value)}
-        />
-        <div className="w-1/4">
-          <AssignmentSelect
-            label="Khóa học"
-            options={(courses ?? []).map((course) => ({
-              value: course.id,
-              label: course.title,
-            }))}
-            disabled={isLoading}
-            value={formData.courseId ?? ""}
-            onChange={(e) => onFormChange("courseId", e.target.value)}
+      <div className="grid grid-cols-1 md:grid-cols-6 gap-4 mb-4">
+        <div className="md:col-span-2">
+          <AssignmentInput
+            label="Tiêu đề bài tập"
+            placeholder="Nhập tiêu đề bài tập"
+            value={formData.title ?? ""}
+            onChange={(e) => onFormChange("title", e.target.value)}
           />
         </div>
-        <div className="w-1/3">
+        <div className="md:col-span-2">
+          <AssignmentInput
+            label="Tags"
+            placeholder="Nhập tags (cách nhau bằng dấu phẩy)"
+            value={formatTags(formData.tags)}
+            onChange={(e) => {
+              onFormChange("tags", handleTagsChange(e.target.value))
+            }}
+          />
+        </div>
+        <div className="md:col-span-2">
           <AssignmentSelect
             label="Trạng thái"
             options={[
@@ -77,13 +89,12 @@ export function BasicInfoCard({ courses, isLoading, formData, onFormChange }: Ba
           />
         </div>
         <AssignmentInput
-          label="Hạn nộp"
-          type="date"
-          value={formatDateToInputValue(formData.deadline)}
-          onChange={(e) => {
-            const date = parseInputValueToDate(e.target.value)
-            if (date) onFormChange("deadline", date)
-          }}
+          label="Thời lượng (phút)"
+          type="number"
+          value={String(formData.duration ?? "")}
+          onChange={(e) =>
+            onFormChange("duration", e.target.value ? parseInt(e.target.value, 10) : 0)
+          }
         />
         <AssignmentInput
           label="Điểm tối đa"

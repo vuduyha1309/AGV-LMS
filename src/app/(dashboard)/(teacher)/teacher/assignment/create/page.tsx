@@ -7,18 +7,23 @@ import {
   useCreateAssignmentMutation,
   useTeacherCourses,
 } from "@/app/hooks"
+import { useQuestionsCache } from "@/app/hooks/assignment"
 import { ASSIGNMENT_PAGE_ICONS, FORM_HEADER_ICONS } from "@/lib/constants"
 
-import { AttachmentsCard } from "@/app/(dashboard)/components/assignment/form-cards/AttachmentsCard"
-import { BasicInfoCard } from "@/app/(dashboard)/components/assignment/form-cards/BasicInfoCard"
-import { InstructionsCard } from "@/app/(dashboard)/components/assignment/form-cards/InstructionsCard"
-import { RubricCard } from "@/app/(dashboard)/components/assignment/form-cards/RubricCard"
-import { SubmissionSettingsCard } from "@/app/(dashboard)/components/assignment/form-cards/SubmissionSettingsCard"
+import {
+  BasicInfoCard,
+  FormTabs,
+  SubmissionSettingsCard,
+} from "@/app/(dashboard)/components/assignment/form-cards"
 
 export default function CreateAssignmentPage() {
-  const { formData, rubricItems, setRubricItems, files, setFiles, handleFormChange } =
-    useCreateAssignmentForm()
-  const { courses, isLoading: isLoadingCourses } = useTeacherCourses()
+  const { clearCache } = useQuestionsCache()
+  const { formData, rubricItems, files, handleFormChange, resetForm } = useCreateAssignmentForm(
+    () => {
+      clearCache()
+    }
+  )
+  const { isLoading } = useTeacherCourses()
   const {
     isSubmitting,
     handleSubmit,
@@ -31,7 +36,7 @@ export default function CreateAssignmentPage() {
   } = useCreateAssignmentMutation()
 
   const onSubmit = async () => {
-    await handleSubmit(formData, rubricItems, files)
+    await handleSubmit(formData, rubricItems, files, resetForm)
   }
 
   return (
@@ -57,24 +62,14 @@ export default function CreateAssignmentPage() {
           {mounted && (
             <>
               <BasicInfoCard
-                courses={courses || []}
-                isLoading={isLoadingCourses}
+                isLoading={isLoading}
                 formData={formData}
                 onFormChange={handleFormChange}
               />
-              <InstructionsCard
-                instructions={formData.instructions}
-                onInstructionsChange={(value) => handleFormChange("instructions", value)}
-              />
-              <RubricCard
-                items={rubricItems}
-                onAdd={(item) => setRubricItems([...rubricItems, item])}
-                onRemove={(id) => setRubricItems(rubricItems.filter((item) => item.id !== id))}
-              />
-              <AttachmentsCard files={files} onFilesChange={setFiles} isLoading={isSubmitting} />
+              <FormTabs formData={formData} onFormChange={handleFormChange} />
               <SubmissionSettingsCard
-                canSubmitLate={formData.canSubmitLate}
-                shouldRequireFileUpload={formData.shouldRequireFileUpload}
+                canSubmitLate={formData.canSubmitLate ?? false}
+                shouldRequireFileUpload={formData.shouldRequireFileUpload ?? false}
                 onCanSubmitLateChange={(value) => handleFormChange("canSubmitLate", value)}
                 onShouldRequireFileUploadChange={(value) =>
                   handleFormChange("shouldRequireFileUpload", value)

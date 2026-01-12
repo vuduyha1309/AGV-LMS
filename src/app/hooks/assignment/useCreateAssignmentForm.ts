@@ -1,4 +1,5 @@
 import { ASSIGNMENT_TYPE_OPTIONS } from "@/lib/constants"
+import type { AssignmentQuestion } from "@/lib/types/assignment.types"
 import {
   AssignmentStatus,
   type Assignment,
@@ -24,35 +25,38 @@ export type AssignmentFileInput = Pick<
 export type FormData = Pick<
   Assignment,
   | "title"
-  | "courseId"
   | "description"
-  | "deadline"
+  | "instructions"
+  | "duration"
   | "maxScore"
   | "assignmentType"
   | "assignmentStatus"
   | "canSubmitLate"
   | "shouldRequireFileUpload"
 > & {
-  assignmentType: AssignmentType
-  instructions: string
-  deadline: Date
-  description: string
+  tags?: string[]
+  questions?: AssignmentQuestion[]
+  rubric?: RubricItem[]
+  attachments?: AssignmentFileInput[]
 }
 
 const INITIAL_FORM_DATA: FormData = {
   title: "",
-  courseId: "",
   description: "",
   instructions: "",
-  deadline: new Date(),
+  duration: 60,
   maxScore: 100,
   assignmentType: Object.keys(ASSIGNMENT_TYPE_OPTIONS)[0] as AssignmentType,
   assignmentStatus: AssignmentStatus.DRAFT,
   canSubmitLate: false,
   shouldRequireFileUpload: true,
+  tags: [],
+  questions: [],
+  rubric: [],
+  attachments: [],
 }
 
-export function useCreateAssignmentForm() {
+export function useCreateAssignmentForm(onResetCallback?: () => void) {
   const [formData, setFormData] = useState<FormData>(INITIAL_FORM_DATA)
   const [rubricItems, setRubricItems] = useState<RubricItem[]>([])
   const [files, setFiles] = useState<AssignmentFileInput[]>([])
@@ -65,6 +69,7 @@ export function useCreateAssignmentForm() {
     setFormData(INITIAL_FORM_DATA)
     setRubricItems([])
     setFiles([])
+    onResetCallback?.()
   }
 
   return {
