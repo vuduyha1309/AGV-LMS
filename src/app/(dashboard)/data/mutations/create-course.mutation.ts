@@ -84,7 +84,9 @@ export default resolver.pipe(
         },
       },
     })
-    await logActivity({
+
+    // Log activity
+    logActivity({
       actorId: userId,
       action: LogAction.CREATE,
       entityType: EntityType.COURSE,
@@ -93,6 +95,8 @@ export default resolver.pipe(
         id: course.id,
         title: course.title,
       },
+    }).catch((err) => {
+      console.error("Failed to write activity log", err)
     })
 
     return course

@@ -103,6 +103,11 @@ enum LogAction {
   GRADE
   EXPORT
   VIEW_SENSITIVE
+  ENROLL
+  UNENROLL
+  COMPLETE
+  PUBLISH
+  ARCHIVE
 }
 
 enum EntityType {

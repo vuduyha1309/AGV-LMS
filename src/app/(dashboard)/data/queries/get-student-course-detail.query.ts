@@ -69,7 +69,7 @@ export default resolver.pipe(
     const progress =
       allLessons.length > ARRAY_LENGTH.HAS_ITEMS
         ? Math.round((completedLessons.length / allLessons.length) * 100)
-        : 0
+        : ARRAY_LENGTH.EMPTY
 
     return {
       ...course,
