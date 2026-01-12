@@ -3,6 +3,7 @@ export const ARRAY_LENGTH = {
   EMPTY: 0,
   HAS_ITEMS: 0,
   LOADING: 3,
+  COMPLETED: 100,
 } as const
 
 export const POSITION = {
@@ -15,6 +16,15 @@ export const DEFAULT_VALUES = {
   PRICE: 0,
   IS_PUBLISHED: false,
 } as const
+
+export const ALL_VALUE = "ALL" as const
+
+export const FORM_MODE = {
+  CREATE: "create",
+  EDIT: "edit",
+} as const
+
+export type FormMode = (typeof FORM_MODE)[keyof typeof FORM_MODE]
 
 export const SUBMISSION_STATUS: Record<string, string> = {
   GRADED: "Graded",

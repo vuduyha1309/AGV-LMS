@@ -90,16 +90,15 @@ function StatItem({
   isPercent = false,
 }: StatItemProps) {
   return (
-    // CARD: Bo góc 22px, Padding 24px (p-6)
     <Card className="rounded-[22px] p-6 border-none shadow-sm flex flex-col justify-between h-full bg-card">
-      {/* Header: Label + Icon Box */}
+      {/* Header */}
       <div className="flex items-start justify-between mb-4">
-        {/* Label: Size 14px (text-sm), Font Medium 500 */}
+        {/* Label */}
         <span className="text-sm font-medium text-muted-foreground leading-tight mt-1">
           {label}
         </span>
 
-        {/* ICON BOX: 32px (h-8 w-8), Bo góc 14px, Border 0.8px */}
+        {/* ICON BOX */}
         <div className="flex h-8 w-8 min-w-8 items-center justify-center rounded-[14px] border-[0.8px] border-border bg-muted/20">
           <Icon className={`h-4 w-4 ${iconColor}`} />
         </div>
@@ -107,12 +106,12 @@ function StatItem({
 
       {/* Content */}
       <div>
-        {/* Value: Size 30px (text-3xl), Font Bold 700 */}
+        {/* Value */}
         <div className="text-3xl font-bold tracking-tight text-foreground mb-1">
           {typeof value === "number" ? value.toLocaleString() : value}
         </div>
 
-        {/* Growth Text: Size 12px (text-xs), Font Medium */}
+        {/* Growth Text */}
         <p className={`text-xs font-medium flex items-center gap-1 ${growthClass}`}>
           {growth > 0 ? "+" : ""}
           {growth}

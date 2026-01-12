@@ -1,8 +1,46 @@
 "use server"
 import { CompleteLessonSchema } from "@/app/(dashboard)/data/schema/lesson-viewer.schema"
+import { ARRAY_LENGTH } from "@/lib/constants"
 import { resolver } from "@blitzjs/rpc"
 import { Ctx } from "blitz"
 import db from "db"
+
+// enrollment progress
+async function updateEnrollmentProgress(userId: string, courseId: string) {
+  const totalLessons = await db.lesson.count({
+    where: {
+      module: { courseId },
+    },
+  })
+
+  if (totalLessons === ARRAY_LENGTH.EMPTY) return
+
+  // Count completed lessons
+  const completedLessons = await db.userProgress.count({
+    where: {
+      studentId: userId,
+      isCompleted: true,
+      lesson: {
+        module: { courseId },
+      },
+    },
+  })
+
+  const progress = Math.round((completedLessons / totalLessons) * 100)
+
+  // Update enrollment
+  await db.enrollment.updateMany({
+    where: {
+      studentId: userId,
+      courseId,
+    },
+    data: {
+      progress,
+      lastActiveAt: new Date(),
+      ...(progress === 100 ? { completedAt: new Date() } : {}),
+    },
+  })
+}
 
 export default resolver.pipe(
   resolver.zod(CompleteLessonSchema),
@@ -28,6 +66,20 @@ export default resolver.pipe(
       return existingProgress
     }
 
+    // Get lesson with course info
+    const lesson = await db.lesson.findUnique({
+      where: { id: lessonId },
+      select: {
+        module: {
+          select: { courseId: true },
+        },
+      },
+    })
+
+    if (!lesson) {
+      throw new Error("Không tìm thấy bài học")
+    }
+
     // Create or update progress
     const progress = await db.userProgress.upsert({
       where: {
@@ -47,6 +99,9 @@ export default resolver.pipe(
         completedAt: new Date(),
       },
     })
+
+    // Update enrollment progress
+    await updateEnrollmentProgress(userId, lesson.module.courseId)
 
     return progress
   }

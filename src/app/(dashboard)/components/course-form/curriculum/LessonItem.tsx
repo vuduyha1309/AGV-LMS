@@ -58,10 +58,11 @@ export function LessonItem({ lesson, onDelete, onUpdate }: LessonItemProps) {
 
       {/* Actions */}
       <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-        <Button variant="secondary" size="icon" onClick={enableEditing}>
+        <Button type="button" variant="secondary" size="icon" onClick={enableEditing}>
           <Pencil className="w-3.5 h-3.5" />
         </Button>
         <Button
+          type="button"
           variant="secondary"
           size="icon"
           onClick={onDelete}

@@ -9,9 +9,10 @@ import {
   Users,
 } from "lucide-react"
 
-export const SIDEBAR_ITEMS = {
+// Teacher Sidebar Items
+export const TEACHER_SIDEBAR_ITEMS = {
   platform: [
-    { title: "Bảng điều khiển", url: "/dashboard", icon: LayoutDashboard },
+    { title: "Bảng điều khiển", url: "/teacher", icon: LayoutDashboard },
     {
       title: "Khóa học",
       icon: BookOpen,
@@ -29,47 +30,19 @@ export const SIDEBAR_ITEMS = {
     { title: "Cài đặt", url: "/teacher/settings", icon: Settings },
   ],
 }
+
+// Student Sidebar Items
 export const STUDENT_SIDEBAR_ITEMS = {
   platform: [
-    {
-      title: "Bảng điều khiển",
-      url: "/student",
-      icon: LayoutDashboard,
-    },
-    {
-      title: "Khóa học của tôi",
-      url: "/student/my-courses",
-      icon: BookOpen,
-    },
-    {
-      title: "Bài tập",
-      url: "/student/assignments",
-      icon: FileText,
-      badge: "3",
-    },
-    {
-      title: "Tiến độ học tập",
-      url: "/student/progress",
-      icon: GraduationCap,
-    },
-    {
-      title: "Lịch trình",
-      url: "/student/schedule",
-      icon: Calendar,
-    },
+    { title: "Bảng điều khiển", url: "/student", icon: LayoutDashboard },
+    { title: "Khóa học của tôi", url: "/student/courses", icon: BookOpen },
+    { title: "Bài tập", url: "/student/assignments", icon: FileText, badge: "3" },
+    { title: "Tiến độ học tập", url: "/student/progress", icon: GraduationCap },
+    { title: "Lịch trình", url: "/student/schedule", icon: Calendar },
   ],
   system: [
-    {
-      title: "Thông báo",
-      url: "/student/notifications",
-      icon: Bell,
-      badge: "3",
-    },
-    {
-      title: "Cài đặt",
-      url: "/student/settings",
-      icon: Settings,
-    },
+    { title: "Thông báo", url: "/student/notifications", icon: Bell, badge: "3" },
+    { title: "Cài đặt", url: "/student/settings", icon: Settings },
   ],
 }
 
