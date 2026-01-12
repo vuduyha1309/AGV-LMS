@@ -63,7 +63,7 @@ enum AssignmentStatus {
 
 enum AssignmentType {
   QUIZ
-  ESSAY
+  FILL_IN_BLANK
 }
 
 enum SubmissionStatus {
@@ -338,7 +338,7 @@ model Assignment {
   instructions            String?              @db.Text
   duration                Int
   maxScore                Float                @default(100)
-  assignmentType          AssignmentType       @default(ESSAY)
+  assignmentType          AssignmentType       @default(QUIZ)
   assignmentStatus        AssignmentStatus     @default(DRAFT)
   rubric                  Json?
   tags                    String[]             @default([]) //example: ["Javascript 1", "Web Development"]

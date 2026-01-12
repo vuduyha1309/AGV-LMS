@@ -16,7 +16,7 @@ interface RubricListProps {
   onRemove: (id: string) => void
 }
 
-export function RubricList({ items, totalPoints = 0, onAdd, onRemove }: RubricListProps) {
+export function RubricList({ items = [], totalPoints = 0, onAdd, onRemove }: RubricListProps) {
   const [formData, setFormData] = useState({ title: "", description: "", points: 0 as number })
 
   const handleAdd = () => {
@@ -32,7 +32,7 @@ export function RubricList({ items, totalPoints = 0, onAdd, onRemove }: RubricLi
   return (
     <div className="space-y-4">
       <div className="text-sm font-medium text-gray-600">
-        Tổng điểm: {totalPoints}/{items.reduce((sum, item) => sum + item.points, 0)}
+        Tổng điểm: {totalPoints}/{(items || []).reduce((sum, item) => sum + item.points, 0)}
       </div>
 
       <div className="space-y-3">

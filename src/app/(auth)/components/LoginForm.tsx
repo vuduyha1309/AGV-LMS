@@ -42,9 +42,9 @@ export const LoginForm = () => {
 
       // Chuyển hướng dựa trên vai trò
       if (role === UserRole.TEACHER) {
-        safeRouter.push("/dashboard/teacher")
+        safeRouter.push("/teacher")
       } else {
-        safeRouter.push("/dashboard/student")
+        safeRouter.push("/student")
       }
     } catch (error: unknown) {
       console.error("Login failed", error)

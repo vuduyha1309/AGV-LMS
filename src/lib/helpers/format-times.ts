@@ -52,3 +52,17 @@ export function formatDurationText(minutes: number): string {
   }
   return formatDuration(minutes)
 }
+export const formatDurationToHours = (durationInMinutes: number | null): string => {
+  if (!durationInMinutes) return "Không có"
+
+  const hours = Math.floor(durationInMinutes / 60)
+  const minutes = durationInMinutes % 60
+
+  if (hours === 0) {
+    return `${minutes}p`
+  }
+  if (minutes === 0) {
+    return `${hours}h`
+  }
+  return `${hours}h${minutes}p`
+}

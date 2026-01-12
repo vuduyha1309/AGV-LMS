@@ -8,6 +8,9 @@ const nextConfig = {
   images: {
     domains: ["picsum.photos"],
   },
+  blitz: {
+    resolverPath: "root",
+  },
 }
 
 module.exports = withBlitz(nextConfig)

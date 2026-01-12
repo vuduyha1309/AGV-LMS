@@ -20,10 +20,10 @@ CREATE TYPE "Timezone" AS ENUM ('ASIA_HO_CHI_MINH', 'ASIA_SINGAPORE', 'EUROPE_LO
 CREATE TYPE "LessonType" AS ENUM ('VIDEO', 'TEXT', 'QUIZ', 'ASSIGNMENT');
 
 -- CreateEnum
-CREATE TYPE "AssignmentType" AS ENUM ('ESSAY', 'MULTIPLE_CHOICE');
+CREATE TYPE "AssignmentStatus" AS ENUM ('DRAFT', 'PUBLISHED');
 
 -- CreateEnum
-CREATE TYPE "AssignmentStatus" AS ENUM ('PENDING', 'UNDER_REVIEW');
+CREATE TYPE "AssignmentType" AS ENUM ('QUIZ', 'ESSAY');
 
 -- CreateEnum
 CREATE TYPE "SubmissionStatus" AS ENUM ('PENDING', 'SUBMITTED', 'GRADED', 'LATE');
@@ -42,6 +42,9 @@ CREATE TYPE "LogAction" AS ENUM ('CREATE', 'UPDATE', 'DELETE', 'LOGIN', 'LOGOUT'
 
 -- CreateEnum
 CREATE TYPE "EntityType" AS ENUM ('USER', 'COURSE', 'LESSON', 'EXAM', 'SUBMISSION', 'SYSTEM');
+
+-- CreateEnum
+CREATE TYPE "NotificationType" AS ENUM ('COURSE_UPDATE', 'DISCUSSION_REPLY', 'ASSIGNMENT_DEADLINE', 'NEW_ENROLLMENT', 'ASSIGNMENT_SUBMITTED', 'ASSIGNMENT_GRADED', 'SYSTEM');
 
 -- CreateTable
 CREATE TABLE "users" (
@@ -97,7 +100,7 @@ CREATE TABLE "courses" (
     "description" TEXT,
     "imageUrl" TEXT,
     "price" DOUBLE PRECISION NOT NULL DEFAULT 0,
-    "duration" TEXT,
+    "duration" INTEGER,
     "maxStudents" INTEGER DEFAULT 100,
     "status" "CourseStatus" NOT NULL DEFAULT 'DRAFT',
     "categoryType" "CategoryType" NOT NULL DEFAULT 'OTHER',
@@ -142,7 +145,7 @@ CREATE TABLE "lessons" (
     "isPublished" BOOLEAN NOT NULL DEFAULT false,
     "type" "LessonType" NOT NULL DEFAULT 'VIDEO',
     "videoUrl" TEXT,
-    "duration" TEXT,
+    "duration" INTEGER,
     "content" TEXT,
 
     CONSTRAINT "lessons_pkey" PRIMARY KEY ("id")
@@ -187,14 +190,29 @@ CREATE TABLE "assignments" (
     "id" TEXT NOT NULL,
     "title" TEXT NOT NULL,
     "description" TEXT,
-    "courseId" TEXT NOT NULL,
-    "deadline" TIMESTAMP(3),
+    "instructions" TEXT,
+    "duration" INTEGER NOT NULL,
     "maxScore" DOUBLE PRECISION NOT NULL DEFAULT 100,
-    "assignmentStatus" "AssignmentStatus" NOT NULL DEFAULT 'PENDING',
-    "assignmentType" "AssignmentType" NOT NULL,
+    "assignmentType" "AssignmentType" NOT NULL DEFAULT 'ESSAY',
+    "assignmentStatus" "AssignmentStatus" NOT NULL DEFAULT 'DRAFT',
     "rubric" JSONB,
+    "tags" TEXT[] DEFAULT ARRAY[]::TEXT[],
+    "canSubmitLate" BOOLEAN NOT NULL DEFAULT false,
+    "shouldRequireFileUpload" BOOLEAN DEFAULT true,
 
     CONSTRAINT "assignments_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "assignment_questions" (
+    "id" TEXT NOT NULL,
+    "assignmentId" TEXT NOT NULL,
+    "question" TEXT NOT NULL,
+    "content" JSONB,
+    "answer" JSONB,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "assignment_questions_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -202,7 +220,6 @@ CREATE TABLE "submissions" (
     "id" TEXT NOT NULL,
     "assignmentId" TEXT NOT NULL,
     "studentId" TEXT NOT NULL,
-    "content" TEXT,
     "score" DOUBLE PRECISION,
     "feedback" TEXT,
     "status" "SubmissionStatus" NOT NULL DEFAULT 'SUBMITTED',
@@ -213,16 +230,39 @@ CREATE TABLE "submissions" (
 );
 
 -- CreateTable
+CREATE TABLE "submission_answers" (
+    "id" TEXT NOT NULL,
+    "submissionId" TEXT NOT NULL,
+    "assignmentQuestionId" TEXT NOT NULL,
+    "answer" JSONB,
+
+    CONSTRAINT "submission_answers_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
 CREATE TABLE "submission_files" (
     "id" TEXT NOT NULL,
     "submissionId" TEXT NOT NULL,
     "fileName" TEXT NOT NULL,
-    "fileUrl" TEXT NOT NULL,
+    "objectKey" TEXT NOT NULL,
     "fileSize" INTEGER,
     "fileType" TEXT,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT "submission_files_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "assignment_files" (
+    "id" TEXT NOT NULL,
+    "assignmentId" TEXT NOT NULL,
+    "fileName" TEXT NOT NULL,
+    "objectKey" TEXT NOT NULL,
+    "fileSize" INTEGER,
+    "fileType" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "assignment_files_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -287,9 +327,25 @@ CREATE TABLE "attendances" (
 );
 
 -- CreateTable
+CREATE TABLE "notification_settings" (
+    "id" TEXT NOT NULL,
+    "userId" TEXT NOT NULL,
+    "courseUpdates" BOOLEAN NOT NULL DEFAULT true,
+    "discussionReplies" BOOLEAN NOT NULL DEFAULT true,
+    "assignmentDeadlines" BOOLEAN NOT NULL DEFAULT true,
+    "newEnrollments" BOOLEAN NOT NULL DEFAULT true,
+
+    CONSTRAINT "notification_settings_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
 CREATE TABLE "notifications" (
     "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
+    "senderId" TEXT,
+    "courseId" TEXT,
+    "submissionId" TEXT,
+    "type" "NotificationType" NOT NULL,
     "title" TEXT NOT NULL,
     "message" TEXT NOT NULL,
     "isRead" BOOLEAN NOT NULL DEFAULT false,
@@ -304,7 +360,7 @@ CREATE TABLE "comments" (
     "id" TEXT NOT NULL,
     "content" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
-    "lessonId" TEXT NOT NULL,
+    "moduleId" TEXT NOT NULL,
     "parentId" TEXT,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
@@ -369,7 +425,7 @@ CREATE INDEX "user_progress_studentId_idx" ON "user_progress"("studentId");
 CREATE UNIQUE INDEX "user_progress_studentId_lessonId_key" ON "user_progress"("studentId", "lessonId");
 
 -- CreateIndex
-CREATE INDEX "assignments_courseId_idx" ON "assignments"("courseId");
+CREATE INDEX "assignment_questions_assignmentId_idx" ON "assignment_questions"("assignmentId");
 
 -- CreateIndex
 CREATE INDEX "submissions_assignmentId_idx" ON "submissions"("assignmentId");
@@ -378,7 +434,16 @@ CREATE INDEX "submissions_assignmentId_idx" ON "submissions"("assignmentId");
 CREATE INDEX "submissions_studentId_idx" ON "submissions"("studentId");
 
 -- CreateIndex
+CREATE UNIQUE INDEX "submission_files_objectKey_key" ON "submission_files"("objectKey");
+
+-- CreateIndex
 CREATE INDEX "submission_files_submissionId_idx" ON "submission_files"("submissionId");
+
+-- CreateIndex
+CREATE INDEX "assignment_files_assignmentId_idx" ON "assignment_files"("assignmentId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "assignment_files_assignmentId_objectKey_key" ON "assignment_files"("assignmentId", "objectKey");
 
 -- CreateIndex
 CREATE INDEX "rubric_item_grades_submissionId_idx" ON "rubric_item_grades"("submissionId");
@@ -402,10 +467,19 @@ CREATE UNIQUE INDEX "attendances_userId_classSessionId_key" ON "attendances"("us
 CREATE UNIQUE INDEX "attendances_userId_examSessionId_key" ON "attendances"("userId", "examSessionId");
 
 -- CreateIndex
+CREATE UNIQUE INDEX "notification_settings_userId_key" ON "notification_settings"("userId");
+
+-- CreateIndex
 CREATE INDEX "notifications_userId_idx" ON "notifications"("userId");
 
 -- CreateIndex
-CREATE INDEX "comments_lessonId_idx" ON "comments"("lessonId");
+CREATE INDEX "notifications_courseId_idx" ON "notifications"("courseId");
+
+-- CreateIndex
+CREATE INDEX "notifications_submissionId_idx" ON "notifications"("submissionId");
+
+-- CreateIndex
+CREATE INDEX "comments_moduleId_idx" ON "comments"("moduleId");
 
 -- CreateIndex
 CREATE INDEX "comment_likes_commentId_idx" ON "comment_likes"("commentId");
@@ -456,7 +530,7 @@ ALTER TABLE "user_progress" ADD CONSTRAINT "user_progress_studentId_fkey" FOREIG
 ALTER TABLE "user_progress" ADD CONSTRAINT "user_progress_lessonId_fkey" FOREIGN KEY ("lessonId") REFERENCES "lessons"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "assignments" ADD CONSTRAINT "assignments_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "courses"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "assignment_questions" ADD CONSTRAINT "assignment_questions_assignmentId_fkey" FOREIGN KEY ("assignmentId") REFERENCES "assignments"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "submissions" ADD CONSTRAINT "submissions_assignmentId_fkey" FOREIGN KEY ("assignmentId") REFERENCES "assignments"("id") ON DELETE CASCADE ON UPDATE CASCADE;
@@ -465,7 +539,16 @@ ALTER TABLE "submissions" ADD CONSTRAINT "submissions_assignmentId_fkey" FOREIGN
 ALTER TABLE "submissions" ADD CONSTRAINT "submissions_studentId_fkey" FOREIGN KEY ("studentId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE "submission_answers" ADD CONSTRAINT "submission_answers_submissionId_fkey" FOREIGN KEY ("submissionId") REFERENCES "submissions"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "submission_answers" ADD CONSTRAINT "submission_answers_assignmentQuestionId_fkey" FOREIGN KEY ("assignmentQuestionId") REFERENCES "assignment_questions"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE "submission_files" ADD CONSTRAINT "submission_files_submissionId_fkey" FOREIGN KEY ("submissionId") REFERENCES "submissions"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "assignment_files" ADD CONSTRAINT "assignment_files_assignmentId_fkey" FOREIGN KEY ("assignmentId") REFERENCES "assignments"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "rubric_item_grades" ADD CONSTRAINT "rubric_item_grades_submissionId_fkey" FOREIGN KEY ("submissionId") REFERENCES "submissions"("id") ON DELETE CASCADE ON UPDATE CASCADE;
@@ -489,13 +572,25 @@ ALTER TABLE "attendances" ADD CONSTRAINT "attendances_classSessionId_fkey" FOREI
 ALTER TABLE "attendances" ADD CONSTRAINT "attendances_examSessionId_fkey" FOREIGN KEY ("examSessionId") REFERENCES "exam_sessions"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE "notification_settings" ADD CONSTRAINT "notification_settings_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE "notifications" ADD CONSTRAINT "notifications_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "notifications" ADD CONSTRAINT "notifications_senderId_fkey" FOREIGN KEY ("senderId") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "notifications" ADD CONSTRAINT "notifications_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "courses"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "notifications" ADD CONSTRAINT "notifications_submissionId_fkey" FOREIGN KEY ("submissionId") REFERENCES "submissions"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "comments" ADD CONSTRAINT "comments_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "comments" ADD CONSTRAINT "comments_lessonId_fkey" FOREIGN KEY ("lessonId") REFERENCES "lessons"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "comments" ADD CONSTRAINT "comments_moduleId_fkey" FOREIGN KEY ("moduleId") REFERENCES "modules"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "comments" ADD CONSTRAINT "comments_parentId_fkey" FOREIGN KEY ("parentId") REFERENCES "comments"("id") ON DELETE CASCADE ON UPDATE CASCADE;

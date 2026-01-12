@@ -7,9 +7,7 @@ import db from "db"
 interface TeacherAssignmentResult {
   id: string
   title: string
-  courseName: string
-  deadline: Date | null
-  courseId: string
+  duration: number | null
   assignmentStatus: AssignmentStatusType
 }
 
@@ -21,7 +19,6 @@ interface AssignmentStats {
 }
 
 interface GetTeacherAssignmentsParams {
-  teacherId: string
   status?: AssignmentStatusType | "all"
 }
 
@@ -29,21 +26,9 @@ export default async function getTeacherAssignments(
   params: GetTeacherAssignmentsParams
 ): Promise<AssignmentStats> {
   try {
-    const { teacherId, status } = params
+    const { status } = params
 
-    const allAssignments = await db.assignment.findMany({
-      where: {
-        course: {
-          teacherId,
-        },
-      },
-      include: {
-        course: true,
-      },
-      orderBy: {
-        deadline: "desc",
-      },
-    })
+    const allAssignments = await db.assignment.findMany()
 
     const stats = {
       all: allAssignments.length,
@@ -60,9 +45,7 @@ export default async function getTeacherAssignments(
     const assignmentResults = filteredAssignments.map((assignment) => ({
       id: assignment.id,
       title: assignment.title,
-      courseName: assignment.course.title,
-      deadline: assignment.deadline,
-      courseId: assignment.course.id,
+      duration: assignment.duration,
       assignmentStatus: assignment.assignmentStatus,
     }))
 
