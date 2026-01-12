@@ -1,22 +1,33 @@
-import { AssignmentFormCard } from "@/app/(dashboard)/components/assignment/form-input/AssignmentFormCard"
-import { RubricList } from "@/app/(dashboard)/components/assignment/form-input/RubricList"
+import { AssignmentFormCard, RubricList } from "@/app/(dashboard)/components/assignment/form-input"
+import type { FormData, RubricItem } from "@/app/hooks/assignment/useCreateAssignmentForm"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
 
 interface RubricCardProps {
-  items: Array<{
-    id: string
-    title: string
-    description: string
-    points: number
-  }>
-  onAdd: (item: { id: string; title: string; description: string; points: number }) => void
-  onRemove: (id: string) => void
+  formData: FormData
+  onFormChange: (key: keyof FormData, value: FormData[keyof FormData]) => void
 }
 
-export function RubricCard({ items, onAdd, onRemove }: RubricCardProps) {
+export function RubricCard({ formData, onFormChange }: RubricCardProps) {
+  const rubricItems = formData.rubric || []
+
+  const handleAddRubric = (item: RubricItem) => {
+    const updated = [...rubricItems, item]
+    onFormChange("rubric", updated as FormData["rubric"])
+  }
+
+  const handleRemoveRubric = (id: string) => {
+    const updated = rubricItems.filter((item) => item.id !== id)
+    onFormChange("rubric", updated as FormData["rubric"])
+  }
+
   return (
     <AssignmentFormCard icon={ASSIGNMENT_PAGE_ICONS.TRIPLE_CIRCLE} title="Bảng đánh giá (Rubric)">
-      <RubricList items={items} totalPoints={100} onAdd={onAdd} onRemove={onRemove} />
+      <RubricList
+        items={rubricItems}
+        totalPoints={formData.maxScore || 100}
+        onAdd={handleAddRubric}
+        onRemove={handleRemoveRubric}
+      />
     </AssignmentFormCard>
   )
 }

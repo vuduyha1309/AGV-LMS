@@ -3,18 +3,36 @@ import { useEffect, useState } from "react"
 
 import createAssignmentMutation from "@/app/(dashboard)/data/mutations/create-assignment.mutation"
 import uploadAssignmentFileMutation from "@/app/(dashboard)/data/mutations/upload-assignment-file.mutation"
+import { validateAssignment } from "@/app/hooks/assignment/useAssignmentValidation"
 import type {
   AssignmentFileInput,
   FormData,
   RubricItem,
 } from "@/app/hooks/assignment/useCreateAssignmentForm"
-import { validateAssignment } from "@/app/hooks/useAssignmentValidation"
-import { formatDateToISOString } from "@/lib/helpers"
+import { QUESTION_TYPE } from "@/lib/constants"
 import { uploadAssignmentFiles } from "@/lib/helpers/upload-assignment-files"
+import { AssignmentType } from "@prisma/client"
 
 interface SubmitResult {
   success: boolean
   error: string
+}
+
+const filterQuestionsByType = (
+  questions: FormData["questions"],
+  assignmentType: AssignmentType
+) => {
+  if (!questions?.length) return []
+
+  return questions.filter((q) => {
+    if (assignmentType === AssignmentType.FILL_IN_BLANK) {
+      return q.type === QUESTION_TYPE.FILL_BLANK
+    }
+    if (assignmentType === AssignmentType.QUIZ) {
+      return q.type === QUESTION_TYPE.SINGLE_CHOICE
+    }
+    return false
+  })
 }
 
 export function useCreateAssignmentMutation() {
@@ -42,11 +60,6 @@ export function useCreateAssignmentMutation() {
 
     setIsSubmitting(true)
     try {
-      const deadlineString = formatDateToISOString(formData.deadline)
-      if (!deadlineString) {
-        return { success: false, error: "Ngày hết hạn không hợp lệ" }
-      }
-
       const uploadedFiles = files.length > 0 ? await uploadAssignmentFiles(files, uploadFile) : []
       const validatedFiles = uploadedFiles.filter(
         (
@@ -57,15 +70,17 @@ export function useCreateAssignmentMutation() {
 
       await createAssignment({
         title: formData.title,
-        courseId: formData.courseId,
-        description: formData.description,
-        instructions: formData.instructions,
-        deadline: deadlineString,
+        description: formData.description ?? undefined,
+        instructions: formData.instructions ?? undefined,
+        duration: formData.duration,
         maxScore: formData.maxScore,
         assignmentType: formData.assignmentType,
+        assignmentStatus: formData.assignmentStatus,
+        tags: formData.tags || [],
         rubric: rubricItems,
+        questions: filterQuestionsByType(formData.questions, formData.assignmentType),
         canSubmitLate: formData.canSubmitLate,
-        shouldRequireFileUpload: formData.shouldRequireFileUpload,
+        shouldRequireFileUpload: formData.shouldRequireFileUpload ?? false,
         files: validatedFiles,
       })
       return { success: true, error: "" }
@@ -82,11 +97,13 @@ export function useCreateAssignmentMutation() {
   const handleSubmit = async (
     formData: FormData,
     rubricItems: RubricItem[],
-    files: AssignmentFileInput[] = []
+    files: AssignmentFileInput[] = [],
+    onSuccess?: () => void
   ) => {
     const result = await submit(formData, rubricItems, files)
     if (result.success) {
       setShowSuccessDialog(true)
+      onSuccess?.()
     } else {
       setErrorMessage(result.error)
       setShowErrorDialog(true)

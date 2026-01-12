@@ -1,15 +1,19 @@
-import { AssignmentFormCard } from "@/app/(dashboard)/components/assignment/form-input/AssignmentFormCard"
-import { DocumentUpload } from "@/app/(dashboard)/components/assignment/form-input/DocumentUpload"
-import { AssignmentFileInput } from "@/app/hooks/assignment/useCreateAssignmentForm"
+import {
+  AssignmentFormCard,
+  DocumentUpload,
+} from "@/app/(dashboard)/components/assignment/form-input"
+import type { AssignmentFileInput, FormData } from "@/app/hooks/assignment/useCreateAssignmentForm"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
 
 interface AttachmentsCardProps {
-  files: AssignmentFileInput[]
-  onFilesChange: (files: AssignmentFileInput[]) => void
+  formData: FormData
+  onFormChange: (key: keyof FormData, value: FormData[keyof FormData]) => void
   isLoading?: boolean
 }
 
-export function AttachmentsCard({ files, onFilesChange, isLoading }: AttachmentsCardProps) {
+export function AttachmentsCard({ formData, onFormChange, isLoading }: AttachmentsCardProps) {
+  const files = formData.attachments || []
+
   const handleFileSelect = async (selectedFiles: FileList | null) => {
     if (!selectedFiles) return
 
@@ -21,7 +25,8 @@ export function AttachmentsCard({ files, onFilesChange, isLoading }: Attachments
       file,
     }))
 
-    onFilesChange([...files, ...newFiles])
+    const updated = [...files, ...newFiles]
+    onFormChange("attachments", updated as FormData["attachments"])
   }
 
   return (

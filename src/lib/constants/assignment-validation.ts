@@ -1,10 +1,14 @@
 export const ASSIGNMENT_VALIDATION_ERRORS = {
-  title: "Vui lòng nhập tiêu đề bài tập",
-  description: "Vui lòng nhập mô tả ngắn",
-  courseId: "Vui lòng chọn khóa học",
-  assignmentType: "Vui lòng chọn loại bài tập",
-  assignmentStatus: "Vui lòng chọn trạng thái",
-  deadline: "Vui lòng chọn hạn nộp",
-  instructions: "Vui lòng nhập hướng dẫn chi tiết",
-  maxScore: "Điểm tối đa phải lớn hơn 0",
+  titleRequired: "Tiêu đề không được để trống",
+  descriptionRequired: "Mô tả không được để trống khi công khai",
+  instructionsRequired: "Hướng dẫn không được để trống khi công khai",
+  durationRequired: "Thời lượng phải lớn hơn 0 khi công khai",
+  maxScoreRequired: "Điểm tối đa phải lớn hơn 0 khi công khai",
+  assignmentTypeRequired: "Loại bài tập không được để trống khi công khai",
+  tagsRequired: "Phải thêm ít nhất một tag khi công khai",
+  rubricRequired: "Phải thêm ít nhất một tiêu chí đánh giá khi công khai",
+  questionsRequired: "Phải thêm ít nhất một câu hỏi khi công khai",
+  statusInvalid: "Vui lòng chọn trạng thái",
+  publishedValidation:
+    "Khi công khai, phải điền đầy đủ: Mô tả, Hướng dẫn, Thời lượng, Điểm, Loại, Tags, Tiêu chí, Câu hỏi",
 }
