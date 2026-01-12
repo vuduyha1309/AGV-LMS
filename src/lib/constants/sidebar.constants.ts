@@ -12,7 +12,7 @@ import {
 // Teacher Sidebar Items
 export const TEACHER_SIDEBAR_ITEMS = {
   platform: [
-    { title: "Bảng điều khiển", url: "/teacher/dashboard", icon: LayoutDashboard },
+    { title: "Bảng điều khiển", url: "/teacher", icon: LayoutDashboard },
     {
       title: "Khóa học",
       icon: BookOpen,
@@ -34,7 +34,7 @@ export const TEACHER_SIDEBAR_ITEMS = {
 // Student Sidebar Items
 export const STUDENT_SIDEBAR_ITEMS = {
   platform: [
-    { title: "Bảng điều khiển", url: "/student/dashboard", icon: LayoutDashboard },
+    { title: "Bảng điều khiển", url: "/student", icon: LayoutDashboard },
     { title: "Khóa học của tôi", url: "/student/courses", icon: BookOpen },
     { title: "Bài tập", url: "/student/assignments", icon: FileText, badge: "3" },
     { title: "Tiến độ học tập", url: "/student/progress", icon: GraduationCap },

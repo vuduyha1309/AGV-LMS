@@ -2,7 +2,7 @@
 
 import { useQuery } from "@blitzjs/rpc"
 import { useMemo } from "react"
-import getTeacherDashboard from "@/app/(dashboard)/data/queries/dashboard/get-teacherdashboard.query"
+import getTeacherDashboard from "@/app/(dashboard)/data/queries/dashboard/get-teacher-dashboard.query"
 import { SubmissionStatus } from "@prisma/client"
 
 export const useTeacherDashboard = () => {
