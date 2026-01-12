@@ -17,7 +17,6 @@ export const EnrollmentChart = ({
   legend = "Học viên",
 }: EnrollmentChartProps) => {
   return (
-    // p-5 thay vì p-6
     <Card className="col-span-4 lg:col-span-4 rounded-xl p-5 border-none shadow-sm bg-card flex flex-col justify-between">
       <div className="flex items-start justify-between mb-6">
         <div className="space-y-0.5">

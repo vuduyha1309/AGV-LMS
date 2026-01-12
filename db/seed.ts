@@ -143,6 +143,31 @@ async function main() {
   console.log(`📚 Course 3 created: ${course3.title}`)
 
   console.log("✅ Seeding finished.")
+
+  const student = await prisma.user.upsert({
+    where: { email: "student@example.com" },
+    update: {
+      hashedPassword,
+    },
+    create: {
+      email: "student@example.com",
+      name: "Sinh Viên Demo",
+      role: UserRole.STUDENT,
+      hashedPassword,
+      image: "https://i.pravatar.cc/150?u=student",
+    },
+  })
+  console.log(`👤 Student created: ${student.email}`)
+
+  await prisma.enrollment.create({
+    data: {
+      studentId: student.id,
+      courseId: course1.id,
+      progress: 0,
+      enrollmentDate: new Date(),
+      lastActiveAt: new Date(),
+    },
+  })
 }
 
 main()

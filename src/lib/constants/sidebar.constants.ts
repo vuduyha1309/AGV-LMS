@@ -33,7 +33,7 @@ export const STUDENT_SIDEBAR_ITEMS = {
   platform: [
     {
       title: "Bảng điều khiển",
-      url: "/student/dashboard",
+      url: "/student",
       icon: LayoutDashboard,
     },
     {

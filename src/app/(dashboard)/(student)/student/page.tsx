@@ -28,11 +28,10 @@ export default function StudentDashboardPage() {
     )
   }
 
-  // Lấy 2 khóa học active cho phần Quick Access (Truy cập nhanh)
-  const quickAccessCourses = activeCourses.slice(0, 2)
+  const quickAccessCourses = (activeCourses || []).slice(0, 2)
 
   return (
-    <div className="flex-1 space-y-8 px-4 lg:px-6 py-6 font-sans text-foreground">
+    <div className="flex-1 space-y-6 px-4 lg:px-6 py-6 font-sans text-foreground">
       {/* 1. Header */}
       <PageHeader
         title="Bảng điều khiển"
@@ -47,24 +46,22 @@ export default function StudentDashboardPage() {
         }}
       />
 
-      {/* 2. Stats Cards (4 thẻ thống kê) */}
+      {/* 2. Stats Cards */}
       <StudentStatsCards stats={stats} />
 
       {/* 3. Main Content Grid */}
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-7">
-        {/* Cột trái: Biểu đồ & Tiếp tục học */}
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
         <div className="col-span-4">
           <EnrollmentChart
-            data={chartData}
+            data={chartData || []}
             title="Hoạt động học tập"
             subtitle="Số giờ học mỗi ngày trong tuần"
             legend="Giờ"
           />
-          <ContinueLearningList courses={activeCourses} />
+          <ContinueLearningList courses={activeCourses || []} />
         </div>
 
-        {/* Cột phải: Hoạt động gần đây & Truy cập nhanh */}
-        <RightPanel activities={recentActivities} quickCourses={quickAccessCourses} />
+        <RightPanel activities={recentActivities || []} quickCourses={quickAccessCourses} />
       </div>
     </div>
   )
