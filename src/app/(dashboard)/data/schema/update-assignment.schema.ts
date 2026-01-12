@@ -1,10 +1,11 @@
+import { ASSIGNMENT_VALIDATION_ERRORS } from "@/lib/constants"
 import { AssignmentStatus } from "@prisma/client"
 import { z } from "zod"
 
 export const UpdateAssignmentSchema = z
   .object({
-    id: z.string().min(1, "Assignment ID is required"),
-    title: z.string().min(1, "Tiêu đề không được để trống").optional(),
+    id: z.string().min(1, ASSIGNMENT_VALIDATION_ERRORS.ID_REQUIRED),
+    title: z.string().min(1, ASSIGNMENT_VALIDATION_ERRORS.titleRequired),
     instructions: z.string().optional(),
     description: z.string().optional(),
     duration: z.number().optional(),
@@ -42,49 +43,49 @@ export const UpdateAssignmentSchema = z
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["title"],
-          message: "Tiêu đề không được để trống khi công khai bài tập",
+          message: ASSIGNMENT_VALIDATION_ERRORS.titleRequired,
         })
       }
       if (!data.description || data.description.trim().length === 0) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["description"],
-          message: "Mô tả ngắn không được để trống khi công khai bài tập",
+          message: ASSIGNMENT_VALIDATION_ERRORS.descriptionRequired,
         })
       }
       if (!data.instructions || data.instructions.trim().length === 0) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["instructions"],
-          message: "Hướng dẫn không được để trống khi công khai bài tập",
+          message: ASSIGNMENT_VALIDATION_ERRORS.instructionsRequired,
         })
       }
       if (!data.duration || data.duration <= 0) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["duration"],
-          message: "Thời lượng phải lớn hơn 0 khi công khai bài tập",
+          message: ASSIGNMENT_VALIDATION_ERRORS.durationRequired,
         })
       }
       if (!data.maxScore || data.maxScore <= 0) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["maxScore"],
-          message: "Điểm tối đa phải lớn hơn 0 khi công khai bài tập",
+          message: ASSIGNMENT_VALIDATION_ERRORS.maxScoreRequired,
         })
       }
       if (!data.questions || data.questions.length === 0) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["questions"],
-          message: "Phải có ít nhất một câu hỏi khi công khai bài tập",
+          message: ASSIGNMENT_VALIDATION_ERRORS.questionsRequired,
         })
       }
       if (!data.rubric || (Array.isArray(data.rubric) && data.rubric.length === 0)) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["rubric"],
-          message: "Phải có ít nhất một tiêu chí chấm điểm khi công khai bài tập",
+          message: ASSIGNMENT_VALIDATION_ERRORS.rubricRequired,
         })
       }
     }

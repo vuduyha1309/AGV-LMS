@@ -4,13 +4,37 @@ import type {
   FormData,
   RubricItem,
 } from "@/app/hooks/assignment/useCreateAssignmentForm"
+import type { AssignmentQuestion } from "@/lib/types/assignment.types"
 import { useMutation } from "@blitzjs/rpc"
+import { AssignmentStatus } from "@prisma/client"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 
 interface SubmitResult {
   success: boolean
   error: string
+}
+
+interface UpdateAssignmentData {
+  id: string
+  title: string
+  description?: string
+  instructions?: string
+  duration?: number
+  maxScore?: number
+  assignmentStatus?: AssignmentStatus
+  tags?: string[]
+  rubric?: RubricItem[]
+  canSubmitLate?: boolean
+  shouldRequireFileUpload?: boolean
+  questions?: AssignmentQuestion[]
+  files?: Array<{
+    id: string
+    fileName: string
+    objectKey: string
+    fileSize: number | null
+    fileType?: string
+  }>
 }
 
 interface UseUpdateAssignmentMutationReturn {
@@ -52,39 +76,40 @@ export function useUpdateAssignmentMutation(
   ): Promise<SubmitResult> => {
     setIsSubmitting(true)
     try {
-      const result = await updateAssignment({
+      const updateData: UpdateAssignmentData = {
         id: assignmentId,
-        ...(formData.title && { title: formData.title }),
-        ...(formData.description !== undefined && { description: formData.description }),
-        ...(formData.instructions !== undefined && { instructions: formData.instructions }),
-        ...(formData.duration !== undefined && { duration: formData.duration }),
-        ...(formData.maxScore !== undefined && { maxScore: formData.maxScore }),
-        ...(formData.assignmentStatus && { assignmentStatus: formData.assignmentStatus }),
-        ...(formData.tags && formData.tags.length > 0 && { tags: formData.tags }),
-        ...(formData.rubric !== undefined && { rubric: formData.rubric }),
-        ...(formData.canSubmitLate !== undefined && { canSubmitLate: formData.canSubmitLate }),
-        ...(formData.shouldRequireFileUpload !== undefined && {
-          shouldRequireFileUpload: formData.shouldRequireFileUpload,
-        }),
-        ...(formData.questions &&
-          formData.questions.length > 0 && { questions: formData.questions }),
-        ...(files &&
-          files.length > 0 &&
-          files.some((f) => (f as unknown as Record<string, unknown>).objectKey) && {
-            files: files
-              .filter((f) => (f as unknown as Record<string, unknown>).objectKey)
-              .map((f) => {
-                const fileData = f as unknown as Record<string, unknown>
-                return {
-                  id: f.id,
-                  fileName: f.fileName,
-                  objectKey: String(fileData.objectKey || ""),
-                  fileSize: f.fileSize,
-                  fileType: f.fileType || undefined,
-                }
-              }),
-          }),
-      })
+        title: formData.title,
+      }
+
+      if (formData.description != null) updateData.description = formData.description
+      if (formData.instructions != null) updateData.instructions = formData.instructions
+      if (formData.duration != null) updateData.duration = formData.duration
+      if (formData.maxScore != null) updateData.maxScore = formData.maxScore
+      if (formData.assignmentStatus) updateData.assignmentStatus = formData.assignmentStatus
+      if (formData.tags?.length) updateData.tags = formData.tags
+      if (formData.rubric != null) updateData.rubric = formData.rubric
+      if (formData.canSubmitLate != null) updateData.canSubmitLate = formData.canSubmitLate
+      if (formData.shouldRequireFileUpload != null)
+        updateData.shouldRequireFileUpload = formData.shouldRequireFileUpload
+      if (formData.questions?.length) updateData.questions = formData.questions
+
+      if (files?.length > 0) {
+        const validFiles = files.filter((f) => (f as unknown as Record<string, unknown>).objectKey)
+        if (validFiles.length > 0) {
+          updateData.files = validFiles.map((f) => {
+            const fileData = f as unknown as Record<string, unknown>
+            return {
+              id: f.id,
+              fileName: f.fileName,
+              objectKey: String(fileData.objectKey || ""),
+              fileSize: f.fileSize,
+              fileType: f.fileType || undefined,
+            }
+          })
+        }
+      }
+
+      const result = await updateAssignment(updateData)
 
       if (result) {
         return { success: true, error: "" }

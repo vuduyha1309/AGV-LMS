@@ -1,5 +1,6 @@
 "use server"
 
+import { QUESTION_TYPE } from "@/lib/constants"
 import type { QuizQuestion } from "@/lib/types/assignment.types"
 import db from "db"
 
@@ -35,15 +36,15 @@ export default async function getAssignmentForEdit(assignmentId: string) {
     })),
 
     questions: assignment.AssignmentQuestion.map((q) => {
-      let type: "fill-blank" | "single-choice" = "fill-blank"
+      let type: string = QUESTION_TYPE.FILL_BLANK
       if (q.content && typeof q.content === "object" && "type" in q.content) {
-        type = "single-choice"
+        type = QUESTION_TYPE.SINGLE_CHOICE
       }
 
       return {
         id: q.id,
         question: q.question,
-        content: type === "single-choice" ? q.content : String(q.content || ""),
+        content: type === QUESTION_TYPE.SINGLE_CHOICE ? q.content : String(q.content || ""),
         answer: String(q.answer || ""),
         type,
       } as const

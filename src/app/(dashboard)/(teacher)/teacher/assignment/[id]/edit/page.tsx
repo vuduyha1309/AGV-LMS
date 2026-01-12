@@ -79,8 +79,8 @@ export default function EditAssignmentPage({ params }: EditAssignmentPageProps) 
               />
               <FormTabs formData={formData} onFormChange={handleFormChange} />
               <SubmissionSettingsCard
-                canSubmitLate={formData.canSubmitLate}
-                shouldRequireFileUpload={formData.shouldRequireFileUpload}
+                canSubmitLate={formData.canSubmitLate ?? false}
+                shouldRequireFileUpload={formData.shouldRequireFileUpload ?? false}
                 onCanSubmitLateChange={(value) => handleFormChange("canSubmitLate", value)}
                 onShouldRequireFileUploadChange={(value) =>
                   handleFormChange("shouldRequireFileUpload", value)

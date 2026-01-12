@@ -1,4 +1,5 @@
 export const ASSIGNMENT_VALIDATION_ERRORS = {
+  ID_REQUIRED: "Yêu cầu ID bài tập",
   titleRequired: "Tiêu đề không được để trống",
   descriptionRequired: "Mô tả không được để trống khi công khai",
   instructionsRequired: "Hướng dẫn không được để trống khi công khai",

@@ -7,7 +7,9 @@ import type {
   FormData,
   RubricItem,
 } from "@/app/hooks/assignment/useCreateAssignmentForm"
+import { DEFAULT_VALUES } from "@/lib/constants"
 import { useQuery } from "@blitzjs/rpc"
+import { AssignmentStatus, AssignmentType } from "@prisma/client"
 import { useEffect, useState } from "react"
 
 interface UseUpdateAssignmentFormReturn {
@@ -37,10 +39,10 @@ export function useUpdateAssignmentForm(assignmentId: string): UseUpdateAssignme
     title: "",
     description: "",
     instructions: "",
-    duration: 60,
-    maxScore: 100,
-    assignmentType: "FILL_IN_BLANK",
-    assignmentStatus: "DRAFT",
+    duration: DEFAULT_VALUES.DEFAULT_DURATION,
+    maxScore: DEFAULT_VALUES.DEFAULT_MAX_SCORE,
+    assignmentType: AssignmentType.FILL_IN_BLANK,
+    assignmentStatus: AssignmentStatus.DRAFT,
     canSubmitLate: false,
     shouldRequireFileUpload: true,
     tags: [],
@@ -64,8 +66,8 @@ export function useUpdateAssignmentForm(assignmentId: string): UseUpdateAssignme
         title: assignmentData.title || "",
         description: assignmentData.description || "",
         instructions: assignmentData.instructions || "",
-        duration: assignmentData.duration || 60,
-        maxScore: assignmentData.maxScore || 100,
+        duration: assignmentData.duration || DEFAULT_VALUES.DEFAULT_DURATION,
+        maxScore: assignmentData.maxScore || DEFAULT_VALUES.DEFAULT_MAX_SCORE,
         assignmentType: assignmentData.assignmentType,
         assignmentStatus: assignmentData.assignmentStatus,
         canSubmitLate: assignmentData.canSubmitLate || false,
