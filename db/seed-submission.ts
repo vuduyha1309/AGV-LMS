@@ -5,7 +5,7 @@ const prisma = new PrismaClient()
 async function main() {
   console.log("🌱 Starting seeding submissions...")
 
-  const assignmentId = "f26dcb42-911f-454d-99e7-dbcf3931bdc5"
+  const assignmentId = "f9dcab1d-8a94-4ec8-be3c-da2631c0d8e0"
 
   // Create students
   const student1 = await prisma.user.upsert({
