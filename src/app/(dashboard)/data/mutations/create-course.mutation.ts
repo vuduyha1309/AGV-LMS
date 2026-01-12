@@ -12,7 +12,7 @@ import db, { EntityType, LogAction, Prisma } from "db"
 const transformLesson = (
   lesson: LessonInput,
   index: number
-): Prisma.LessonCreateWithoutModuleInput => ({
+): Prisma.LessonUncheckedCreateWithoutModuleInput => ({
   title: lesson.title,
   type: lesson.type,
   position: index + POSITION.START_POSITION,
@@ -20,6 +20,7 @@ const transformLesson = (
   videoUrl: lesson.videoUrl || null,
   duration: lesson.duration || null,
   isPublished: DEFAULT_VALUES.IS_PUBLISHED,
+  assignmentId: lesson.assignmentId || null,
 })
 
 const transformModule = (

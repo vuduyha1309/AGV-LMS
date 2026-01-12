@@ -10,6 +10,7 @@ export const LessonInputSchema = z
     duration: z.coerce.number().optional(),
     content: z.string().optional(),
     videoUrl: z.string().optional(),
+    assignmentId: z.string().optional(),
   })
   .superRefine((data, ctx) => {
     if (!data.duration || data.duration <= 0) {

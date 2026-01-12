@@ -1,6 +1,5 @@
 "use client"
 
-import { useCourseDetailContext } from "@/app/(dashboard)/components/course-detail/context/course-detail.context"
 import { Button } from "@/app/components/ui/button"
 import { LESSON_VIEWER_LABELS } from "@/lib/constants"
 import { List, X } from "lucide-react"
@@ -10,6 +9,7 @@ interface LessonViewerHeaderProps {
   completionPercent: number
   onToggleSidebar: () => void
   isSidebarOpen: boolean
+  onClose: () => void
 }
 
 export function LessonViewerHeader({
@@ -17,9 +17,8 @@ export function LessonViewerHeader({
   completionPercent,
   onToggleSidebar,
   isSidebarOpen,
+  onClose,
 }: LessonViewerHeaderProps) {
-  const { viewCourseDetail } = useCourseDetailContext()
-
   return (
     <header className="h-14 border-b border-border px-4 flex items-center justify-between bg-foreground text-background shrink-0">
       {/* Left Section */}
@@ -28,7 +27,7 @@ export function LessonViewerHeader({
           variant="ghost"
           size="icon"
           className="p-1.5 hover:bg-background/10 rounded-lg transition-colors text-muted-foreground hover:text-background"
-          onClick={viewCourseDetail}
+          onClick={onClose}
         >
           <X className="h-5 w-5" />
         </Button>

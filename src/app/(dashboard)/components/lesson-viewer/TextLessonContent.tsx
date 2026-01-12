@@ -1,6 +1,5 @@
 "use client"
 
-import { useCourseDetailContext } from "@/app/(dashboard)/components/course-detail/context/course-detail.context"
 import { Badge } from "@/app/components/ui/badge"
 import { Button } from "@/app/components/ui/button"
 import { LESSON_TYPE_ICONS, LESSON_VIEWER_LABELS } from "@/lib/constants"
@@ -13,6 +12,7 @@ interface TextLessonContentProps {
   totalLessons: number
   onComplete: () => void
   isCompleting: boolean
+  onViewDiscussion: () => void
 }
 
 export function TextLessonContent({
@@ -21,8 +21,8 @@ export function TextLessonContent({
   totalLessons,
   onComplete,
   isCompleting,
+  onViewDiscussion,
 }: TextLessonContentProps) {
-  const { viewDiscussionOut } = useCourseDetailContext()
   const isCompleted = lesson.userProgress?.[0]?.isCompleted
 
   return (
@@ -69,7 +69,7 @@ export function TextLessonContent({
           <Button
             variant="secondary"
             className="flex-1 sm:flex-none h-11 rounded-xl font-bold bg-card"
-            onClick={viewDiscussionOut}
+            onClick={onViewDiscussion}
           >
             <MessageSquare className="h-4 w-4 mr-2" />
             {LESSON_VIEWER_LABELS.ACTIONS.DISCUSSION}

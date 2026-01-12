@@ -1,18 +1,21 @@
 "use client"
 
-import { useCourseDetailContext } from "@/app/(dashboard)/components/course-detail/context/course-detail.context"
 import { LessonItem } from "@/app/(dashboard)/components/course-detail/curriculum/LessonItem"
 import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card"
 import { COURSE_DETAIL_LABELS } from "@/lib/constants"
-import { ModuleDetail } from "@/lib/types/course"
+import { LessonDetail, ModuleDetail } from "@/lib/types/course"
 
 interface CourseCurriculumProps {
   modules: ModuleDetail[]
+  selectedLesson: LessonDetail | null
+  onLessonSelect: (lesson: LessonDetail) => void
 }
 
-export function CourseCurriculum({ modules }: CourseCurriculumProps) {
-  const { selectedLesson, setSelectedLesson } = useCourseDetailContext()
-
+export function CourseCurriculum({
+  modules,
+  selectedLesson,
+  onLessonSelect,
+}: CourseCurriculumProps) {
   return (
     <Card className="ring-foreground/10 bg-card text-card-foreground gap-6 rounded-2xl py-6 text-sm ring-1 flex flex-col shadow-sm">
       <CardHeader className="gap-2 rounded-t-xl px-6 pb-4 border-b">
@@ -36,7 +39,7 @@ export function CourseCurriculum({ modules }: CourseCurriculumProps) {
                     key={lesson.id}
                     lesson={lesson}
                     isSelected={selectedLesson?.id === lesson.id}
-                    onClick={setSelectedLesson}
+                    onClick={onLessonSelect}
                   />
                 ))}
               </div>

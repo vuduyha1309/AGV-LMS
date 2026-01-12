@@ -52,3 +52,29 @@ export const COURSE_STATUS_ACTIONS = {
   PUBLISHED: { showStudents: true, showGradebook: true, showEdit: true },
   ARCHIVED: { showStudents: true, showGradebook: true, showEdit: false },
 } as const
+
+// Student Course Detail Labels
+export const STUDENT_COURSE_DETAIL_LABELS = {
+  FOCUS_MODE_BUTTON: "Chế độ tập trung",
+  CONTINUE_LEARNING: "Tiếp tục học",
+  MARK_COMPLETE: "Đánh dấu hoàn thành",
+  COMPLETED: "Đã hoàn thành",
+  DISCUSSION: "Discussion",
+  COMPLETE_LESSON: "Complete Lesson",
+  NEXT_LESSON: "Next Lesson",
+  PREVIOUS: "Previous",
+  LESSON_OF: "Lesson",
+  OF: "of",
+} as const
+
+// Focus Mode Labels
+export const FOCUS_MODE_LABELS = {
+  HEADER_LABEL: "Course Content",
+  SIDEBAR_TITLE: "Course Index",
+  CURRICULUM_EXPLORER: "Curriculum Explorer",
+  MODULES_SUFFIX: "Modules",
+  COMPLETION: "Completion",
+  VIDEO_STREAM: "Video Stream:",
+  DOWNLOAD: "Download",
+  HELP: "Help",
+} as const

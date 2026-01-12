@@ -1,19 +1,22 @@
 "use client"
 
-import { useCourseDetailContext } from "@/app/(dashboard)/components/course-detail/context/course-detail.context"
 import { Button } from "@/app/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card"
 import { Textarea } from "@/app/components/ui/textarea"
 import { DISCUSSION_LABELS } from "@/lib/constants"
 import { useState } from "react"
 
-export function DiscussionCreateCard() {
-  const { createTopic, isCreating } = useCourseDetailContext()
+interface DiscussionCreateCardProps {
+  onCreateTopic: (content: string) => Promise<void>
+  isCreating: boolean
+}
+
+export function DiscussionCreateCard({ onCreateTopic, isCreating }: DiscussionCreateCardProps) {
   const [content, setContent] = useState("")
 
   const handleSubmit = async () => {
     if (content.trim()) {
-      await createTopic(content.trim())
+      await onCreateTopic(content.trim())
       setContent("")
     }
   }
