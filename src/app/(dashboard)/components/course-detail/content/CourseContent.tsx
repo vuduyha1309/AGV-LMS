@@ -10,6 +10,7 @@ interface CourseContentProps {
   description?: string
   onLessonClick?: () => void
   onRefetch?: () => void
+  onStartAssignment?: () => void
 }
 
 export function CourseContent({
@@ -17,6 +18,7 @@ export function CourseContent({
   description,
   onLessonClick,
   onRefetch,
+  onStartAssignment,
 }: CourseContentProps) {
   const showLessonInfo = selectedLesson?.type
 
@@ -24,7 +26,12 @@ export function CourseContent({
     <Card className="flex flex-col border shadow-sm bg-transparent gap-6 p-0">
       <LessonContentRenderer lesson={selectedLesson} onLessonClick={onLessonClick} />
       {showLessonInfo && (
-        <CourseLessonInfo lesson={selectedLesson} description={description} onRefetch={onRefetch} />
+        <CourseLessonInfo
+          lesson={selectedLesson}
+          description={description}
+          onRefetch={onRefetch}
+          onStartAssignment={onStartAssignment}
+        />
       )}
     </Card>
   )

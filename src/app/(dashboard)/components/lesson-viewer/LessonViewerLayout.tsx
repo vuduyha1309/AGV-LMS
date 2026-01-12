@@ -1,13 +1,11 @@
 "use client"
 
+import { LessonContent } from "@/app/(dashboard)/components/lesson-viewer/LessonContent"
 import { LessonViewerFooter } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerFooter"
 import { LessonViewerHeader } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerHeader"
 import { LessonViewerSidebar } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerSidebar"
-import { TextLessonContent } from "@/app/(dashboard)/components/lesson-viewer/TextLessonContent"
-import { VideoLessonContent } from "@/app/(dashboard)/components/lesson-viewer/VideoLessonContent"
 import { useLessonViewer } from "@/app/hooks"
 import { CourseDetailData, LessonDetail } from "@/lib/types/course"
-import { LessonType } from "@prisma/client"
 
 interface LessonViewerLayoutProps {
   lessonId: string
@@ -16,6 +14,7 @@ interface LessonViewerLayoutProps {
   onClose: () => void
   onViewDiscussion: () => void
   onNavigateToLesson: (lessonId: string) => void
+  onStartAssignment?: (lessonId: string) => void
 }
 
 export function LessonViewerLayout({
@@ -25,6 +24,7 @@ export function LessonViewerLayout({
   onClose,
   onViewDiscussion,
   onNavigateToLesson,
+  onStartAssignment,
 }: LessonViewerLayoutProps) {
   const {
     isSidebarOpen,
@@ -45,6 +45,12 @@ export function LessonViewerLayout({
     setSelectedLesson,
     onNavigateToLesson,
   })
+
+  const handleStartAssignment = () => {
+    if (currentLesson && onStartAssignment) {
+      onStartAssignment(currentLesson.id)
+    }
+  }
 
   if (!course || !currentLesson) {
     return (
@@ -77,6 +83,7 @@ export function LessonViewerLayout({
               onComplete={handleComplete}
               isCompleting={isCompleting}
               onViewDiscussion={onViewDiscussion}
+              onStartAssignment={handleStartAssignment}
             />
           </div>
 
@@ -100,57 +107,4 @@ export function LessonViewerLayout({
       </div>
     </div>
   )
-}
-
-// Content Renderer
-function LessonContent({
-  lesson,
-  lessonIndex,
-  totalLessons,
-  onComplete,
-  isCompleting,
-  onViewDiscussion,
-}: {
-  lesson: LessonDetail
-  lessonIndex: number
-  totalLessons: number
-  onComplete: () => void
-  isCompleting: boolean
-  onViewDiscussion: () => void
-}) {
-  switch (lesson.type) {
-    case LessonType.VIDEO:
-      return (
-        <VideoLessonContent
-          lesson={lesson}
-          lessonIndex={lessonIndex}
-          totalLessons={totalLessons}
-          onComplete={onComplete}
-          isCompleting={isCompleting}
-          onViewDiscussion={onViewDiscussion}
-        />
-      )
-    case LessonType.TEXT:
-      return (
-        <TextLessonContent
-          lesson={lesson}
-          lessonIndex={lessonIndex}
-          totalLessons={totalLessons}
-          onComplete={onComplete}
-          isCompleting={isCompleting}
-          onViewDiscussion={onViewDiscussion}
-        />
-      )
-    default:
-      return (
-        <VideoLessonContent
-          lesson={lesson}
-          lessonIndex={lessonIndex}
-          totalLessons={totalLessons}
-          onComplete={onComplete}
-          isCompleting={isCompleting}
-          onViewDiscussion={onViewDiscussion}
-        />
-      )
-  }
 }

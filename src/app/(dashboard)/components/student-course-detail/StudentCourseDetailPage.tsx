@@ -50,6 +50,13 @@ function StudentCourseDetailContent({ courseId }: { courseId: string }) {
     }
   }
 
+  const handleStartAssignment = () => {
+    // TODO: Navigate to assignment page when available
+    if (selectedLesson) {
+      console.log("Start assignment:", selectedLesson.id)
+    }
+  }
+
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-12">
@@ -82,6 +89,7 @@ function StudentCourseDetailContent({ courseId }: { courseId: string }) {
                 description={course.description || undefined}
                 onLessonClick={handleFocusModeClick}
                 onRefetch={refetch}
+                onStartAssignment={handleStartAssignment}
               />
             </div>
 
