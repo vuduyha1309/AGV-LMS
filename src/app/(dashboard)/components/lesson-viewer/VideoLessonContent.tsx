@@ -1,10 +1,9 @@
 "use client"
 
-import { useCourseDetailContext } from "@/app/(dashboard)/components/course-detail/context/course-detail.context"
-import { LessonDetail } from "@/app/(dashboard)/data/schema"
 import { Button } from "@/app/components/ui/button"
 import { LESSON_TYPE_ICONS, LESSON_VIEWER_LABELS } from "@/lib/constants"
 import { getEmbedUrl } from "@/lib/helpers/video-embed"
+import { LessonDetail } from "@/lib/types/course"
 import { MessageSquare } from "lucide-react"
 
 interface VideoLessonContentProps {
@@ -13,6 +12,7 @@ interface VideoLessonContentProps {
   totalLessons: number
   onComplete: () => void
   isCompleting: boolean
+  onViewDiscussion: () => void
 }
 
 export function VideoLessonContent({
@@ -21,8 +21,8 @@ export function VideoLessonContent({
   totalLessons,
   onComplete,
   isCompleting,
+  onViewDiscussion,
 }: VideoLessonContentProps) {
-  const { viewDiscussionOut } = useCourseDetailContext()
   const isCompleted = lesson.userProgress?.[0]?.isCompleted
 
   const embedInfo = lesson.videoUrl ? getEmbedUrl(lesson.videoUrl) : null
@@ -74,7 +74,7 @@ export function VideoLessonContent({
           <Button
             variant="secondary"
             className="flex-1 sm:flex-none h-11 rounded-xl font-bold bg-card"
-            onClick={viewDiscussionOut}
+            onClick={onViewDiscussion}
           >
             <MessageSquare className="h-4 w-4 mr-2" />
             {LESSON_VIEWER_LABELS.ACTIONS.DISCUSSION}

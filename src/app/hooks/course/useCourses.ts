@@ -2,6 +2,7 @@
 
 import getCourses from "@/app/(dashboard)/data/queries/list-courses.query"
 import { CourseWithCounts } from "@/app/(dashboard)/data/schema"
+import { ALL_VALUE } from "@/lib/constants"
 import { FilterStatus } from "@/lib/types/course"
 import { useQuery } from "@blitzjs/rpc"
 import { useCallback, useDeferredValue, useState } from "react"
@@ -19,13 +20,13 @@ interface UseCourses {
 
 export function useCourses(): UseCourses {
   const [search, setSearch] = useState("")
-  const [status, setStatus] = useState<FilterStatus>("ALL")
+  const [status, setStatus] = useState<FilterStatus>(ALL_VALUE)
 
   const deferredSearch = useDeferredValue(search)
 
   const queryParams = {
     search: deferredSearch || undefined,
-    status: status === "ALL" ? undefined : status,
+    status: status === ALL_VALUE ? undefined : status,
   }
 
   const [data, { isLoading, error, refetch }] = useQuery(getCourses, queryParams, {

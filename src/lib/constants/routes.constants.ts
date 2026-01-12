@@ -6,28 +6,40 @@ export const TEACHER_ROUTES = {
     EDIT: (id: string) => `/teacher/courses/${id}/edit`,
     VIEW: (id: string) => `/teacher/courses/${id}`,
     STUDENTS: (id: string) => `/teacher/courses/${id}/students`,
+    GRADEBOOK: (id: string) => `/teacher/courses/${id}/gradebook`,
     DISCUSSION: (courseId: string, discussionId: string) =>
       `/teacher/courses/${courseId}/discussions/${discussionId}`,
+  },
+  LESSONS: {
+    VIEW: (courseId: string, lessonId: string) =>
+      `/teacher/courses/${courseId}/lessons/${lessonId}/view`,
   },
   DASHBOARD: "/teacher/dashboard",
 } as const
 
 export const STUDENT_ROUTES = {
   COURSES: {
-    LIST: "/courses",
-    VIEW: (id: string) => `/courses/${id}`,
-    LEARN: (id: string) => `/courses/${id}/learn`,
-    DISCUSSION: (id: string) => `/courses/${id}/discussions`,
+    LIST: "/student/courses",
+    VIEW: (id: string) => `/student/courses/${id}`,
+    LEARN: (id: string) => `/student/courses/${id}/learn`,
+    DISCUSSION: (id: string) => `/student/courses/${id}/discussions`,
   },
   LESSONS: {
     VIEW: (courseId: string, lessonId: string) =>
-      `/teacher/courses/${courseId}/lessons/${lessonId}/view`,
+      `/student/courses/${courseId}/lessons/${lessonId}/view`,
   },
-  DASHBOARD: "/dashboard",
+  DASHBOARD: "/student/dashboard",
 } as const
 
 export const AUTH_ROUTES = {
   LOGIN: "/login",
   REGISTER: "/register",
   FORGOT_PASSWORD: "/forgot-password",
+} as const
+
+export const ROLE_ROUTES = {
+  TEACHER: "/teacher",
+  STUDENT: "/student",
+  TEACHER_SIDEBAR_ITEMS: "/teacher/dashboard",
+  STUDENT_SIDEBAR_ITEMS: "/student/dashboard",
 } as const

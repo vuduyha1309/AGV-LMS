@@ -70,8 +70,8 @@ export function useCreateAssignmentMutation() {
 
       await createAssignment({
         title: formData.title,
-        description: formData.description,
-        instructions: formData.instructions,
+        description: formData.description ?? undefined,
+        instructions: formData.instructions ?? undefined,
         duration: formData.duration,
         maxScore: formData.maxScore,
         assignmentType: formData.assignmentType,
@@ -80,7 +80,7 @@ export function useCreateAssignmentMutation() {
         rubric: rubricItems,
         questions: filterQuestionsByType(formData.questions, formData.assignmentType),
         canSubmitLate: formData.canSubmitLate,
-        shouldRequireFileUpload: formData.shouldRequireFileUpload,
+        shouldRequireFileUpload: formData.shouldRequireFileUpload ?? false,
         files: validatedFiles,
       })
       return { success: true, error: "" }

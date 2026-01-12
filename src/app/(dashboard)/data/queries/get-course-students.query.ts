@@ -1,10 +1,9 @@
+import { CourseStudentsInputSchema, deriveEnrollmentStatus } from "@/app/(dashboard)/data/schema"
 import {
   CourseStudentResult,
-  CourseStudentsInputSchema,
   CourseStudentsStats,
   DerivedEnrollmentStatus,
-  deriveEnrollmentStatus,
-} from "@/app/(dashboard)/data/schema"
+} from "@/lib/types/course"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
 

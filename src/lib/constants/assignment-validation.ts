@@ -8,4 +8,7 @@ export const ASSIGNMENT_VALIDATION_ERRORS = {
   tagsRequired: "Phải thêm ít nhất một tag khi công khai",
   rubricRequired: "Phải thêm ít nhất một tiêu chí đánh giá khi công khai",
   questionsRequired: "Phải thêm ít nhất một câu hỏi khi công khai",
+  statusInvalid: "Vui lòng chọn trạng thái",
+  publishedValidation:
+    "Khi công khai, phải điền đầy đủ: Mô tả, Hướng dẫn, Thời lượng, Điểm, Loại, Tags, Tiêu chí, Câu hỏi",
 }

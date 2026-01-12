@@ -1,7 +1,8 @@
 "use client"
 
 import getCourseStudents from "@/app/(dashboard)/data/queries/get-course-students.query"
-import { DerivedEnrollmentStatus } from "@/app/(dashboard)/data/schema/course-students.schema"
+import { ARRAY_LENGTH } from "@/lib/constants"
+import { DerivedEnrollmentStatus } from "@/lib/types/course"
 import { useQuery } from "@blitzjs/rpc"
 import { useMemo, useState } from "react"
 
@@ -35,8 +36,8 @@ export function useCourseStudents({ courseId }: UseCourseStudentsProps) {
     )
   }, [data?.students, searchTerm])
 
-  const isEmpty = (data?.stats.total ?? 0) === 0
-  const isNotFound = !isEmpty && filteredStudents.length === 0
+  const isEmpty = (data?.stats.total ?? ARRAY_LENGTH.EMPTY) === ARRAY_LENGTH.EMPTY
+  const isNotFound = !isEmpty && filteredStudents.length === ARRAY_LENGTH.EMPTY
 
   return {
     students: filteredStudents,

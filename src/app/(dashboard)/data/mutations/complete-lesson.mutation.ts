@@ -1,5 +1,6 @@
 "use server"
 import { CompleteLessonSchema } from "@/app/(dashboard)/data/schema/lesson-viewer.schema"
+import { ARRAY_LENGTH } from "@/lib/constants"
 import { resolver } from "@blitzjs/rpc"
 import { Ctx } from "blitz"
 import db from "db"
@@ -12,7 +13,7 @@ async function updateEnrollmentProgress(userId: string, courseId: string) {
     },
   })
 
-  if (totalLessons === 0) return
+  if (totalLessons === ARRAY_LENGTH.EMPTY) return
 
   // Count completed lessons
   const completedLessons = await db.userProgress.count({

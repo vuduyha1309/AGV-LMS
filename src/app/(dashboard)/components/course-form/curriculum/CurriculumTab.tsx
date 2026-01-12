@@ -43,7 +43,7 @@ export function CurriculumTab() {
               <ModuleItem
                 key={module.id}
                 module={module}
-                isFirst={index === 0}
+                isFirst={index === ARRAY_LENGTH.EMPTY}
                 isLast={index === modules.length - 1}
               />
             ))}

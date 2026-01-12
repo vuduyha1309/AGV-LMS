@@ -1,6 +1,11 @@
 import { ASSIGNMENT_TYPE_OPTIONS } from "@/lib/constants"
 import type { AssignmentQuestion } from "@/lib/types/assignment.types"
-import { AssignmentStatus, type AssignmentFile, type AssignmentType } from "@prisma/client"
+import {
+  AssignmentStatus,
+  type Assignment,
+  type AssignmentFile,
+  type AssignmentType,
+} from "@prisma/client"
 import { useState } from "react"
 
 export type RubricItem = {
@@ -17,16 +22,18 @@ export type AssignmentFileInput = Pick<
   file: File
 }
 
-export type FormData = {
-  title: string
-  description: string
-  instructions: string
-  duration: number
-  maxScore: number
-  assignmentType: AssignmentType
-  assignmentStatus: AssignmentStatus
-  canSubmitLate: boolean
-  shouldRequireFileUpload: boolean
+export type FormData = Pick<
+  Assignment,
+  | "title"
+  | "description"
+  | "instructions"
+  | "duration"
+  | "maxScore"
+  | "assignmentType"
+  | "assignmentStatus"
+  | "canSubmitLate"
+  | "shouldRequireFileUpload"
+> & {
   tags?: string[]
   questions?: AssignmentQuestion[]
   rubric?: RubricItem[]

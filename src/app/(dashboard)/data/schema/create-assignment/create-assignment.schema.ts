@@ -1,9 +1,11 @@
+import { DEFAULT_VALUES } from "@/lib/constants"
+import { ASSIGNMENT_VALIDATION_ERRORS } from "@/lib/constants/assignment-validation"
 import { AssignmentStatus, AssignmentType } from "@prisma/client"
 import { z } from "zod"
 
 export const CreateAssignmentSchema = z
   .object({
-    title: z.string().min(1, "Tiêu đề không được để trống"),
+    title: z.string().min(1, ASSIGNMENT_VALIDATION_ERRORS.titleRequired),
     description: z.string().optional(),
     instructions: z.string().optional(),
     duration: z.number().optional(),
@@ -11,7 +13,7 @@ export const CreateAssignmentSchema = z
     assignmentType: z.nativeEnum(AssignmentType).optional(),
     assignmentStatus: z
       .nativeEnum(AssignmentStatus, {
-        errorMap: () => ({ message: "Vui lòng chọn trạng thái" }),
+        errorMap: () => ({ message: ASSIGNMENT_VALIDATION_ERRORS.statusInvalid }),
       })
       .default(AssignmentStatus.DRAFT),
     tags: z.array(z.string()).optional(),
@@ -54,9 +56,9 @@ export const CreateAssignmentSchema = z
           data.description?.trim() &&
           data.instructions?.trim() &&
           data.duration &&
-          data.duration > 0 &&
+          data.duration > DEFAULT_VALUES.MIN_DURATION &&
           data.maxScore &&
-          data.maxScore > 0 &&
+          data.maxScore > DEFAULT_VALUES.MIN_SCORE &&
           data.assignmentType &&
           data.tags?.length &&
           data.rubric?.length &&
@@ -66,8 +68,7 @@ export const CreateAssignmentSchema = z
       return true
     },
     {
-      message:
-        "Khi công khai, phải điền đầy đủ: Mô tả, Hướng dẫn, Thời lượng, Điểm, Loại, Tags, Tiêu chí, Câu hỏi",
+      message: ASSIGNMENT_VALIDATION_ERRORS.publishedValidation,
       path: ["assignmentStatus"],
     }
   )
