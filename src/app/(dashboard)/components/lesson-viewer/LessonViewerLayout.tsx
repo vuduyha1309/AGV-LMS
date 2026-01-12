@@ -1,29 +1,37 @@
 "use client"
 
-import { useCourseDetailContext } from "@/app/(dashboard)/components/course-detail/context/course-detail.context"
+import { LessonContent } from "@/app/(dashboard)/components/lesson-viewer/LessonContent"
 import { LessonViewerFooter } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerFooter"
 import { LessonViewerHeader } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerHeader"
 import { LessonViewerSidebar } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerSidebar"
-import { TextLessonContent } from "@/app/(dashboard)/components/lesson-viewer/TextLessonContent"
-import { VideoLessonContent } from "@/app/(dashboard)/components/lesson-viewer/VideoLessonContent"
-import { LessonDetail } from "@/app/(dashboard)/data/schema"
 import { useLessonViewer } from "@/app/hooks"
-import { LessonType } from "@prisma/client"
+import { CourseDetailData, LessonDetail } from "@/lib/types/course"
 
 interface LessonViewerLayoutProps {
   lessonId: string
+  course: CourseDetailData | null
+  setSelectedLesson: (lesson: LessonDetail | null) => void
+  onClose: () => void
+  onViewDiscussion: () => void
+  onNavigateToLesson: (lessonId: string) => void
+  onStartAssignment?: (lessonId: string) => void
 }
 
-export function LessonViewerLayout({ lessonId }: LessonViewerLayoutProps) {
-  const { course, courseId, setSelectedLesson } = useCourseDetailContext()
-
+export function LessonViewerLayout({
+  lessonId,
+  course,
+  setSelectedLesson,
+  onClose,
+  onViewDiscussion,
+  onNavigateToLesson,
+  onStartAssignment,
+}: LessonViewerLayoutProps) {
   const {
     isSidebarOpen,
     isCompleting,
     currentLesson,
     currentIndex,
     totalLessons,
-    completionPercent,
     hasPrevious,
     hasNext,
     handlePrevious,
@@ -33,10 +41,16 @@ export function LessonViewerLayout({ lessonId }: LessonViewerLayoutProps) {
     toggleSidebar,
   } = useLessonViewer({
     course,
-    courseId,
     lessonId,
     setSelectedLesson,
+    onNavigateToLesson,
   })
+
+  const handleStartAssignment = () => {
+    if (currentLesson && onStartAssignment) {
+      onStartAssignment(currentLesson.id)
+    }
+  }
 
   if (!course || !currentLesson) {
     return (
@@ -51,9 +65,10 @@ export function LessonViewerLayout({ lessonId }: LessonViewerLayoutProps) {
       {/* Header */}
       <LessonViewerHeader
         courseTitle={course.title}
-        completionPercent={completionPercent}
+        completionPercent={course.enrollment?.progress ?? 0}
         onToggleSidebar={toggleSidebar}
         isSidebarOpen={isSidebarOpen}
+        onClose={onClose}
       />
 
       {/* Main Content Area */}
@@ -67,6 +82,8 @@ export function LessonViewerLayout({ lessonId }: LessonViewerLayoutProps) {
               totalLessons={totalLessons}
               onComplete={handleComplete}
               isCompleting={isCompleting}
+              onViewDiscussion={onViewDiscussion}
+              onStartAssignment={handleStartAssignment}
             />
           </div>
 
@@ -82,7 +99,6 @@ export function LessonViewerLayout({ lessonId }: LessonViewerLayoutProps) {
         {/* Sidebar */}
         {isSidebarOpen && (
           <LessonViewerSidebar
-            courseId={courseId}
             modules={course.modules}
             currentLessonId={lessonId}
             onSelectLesson={handleSelectLesson}
@@ -91,52 +107,4 @@ export function LessonViewerLayout({ lessonId }: LessonViewerLayoutProps) {
       </div>
     </div>
   )
-}
-
-// Content Renderer
-function LessonContent({
-  lesson,
-  lessonIndex,
-  totalLessons,
-  onComplete,
-  isCompleting,
-}: {
-  lesson: LessonDetail
-  lessonIndex: number
-  totalLessons: number
-  onComplete: () => void
-  isCompleting: boolean
-}) {
-  switch (lesson.type) {
-    case LessonType.VIDEO:
-      return (
-        <VideoLessonContent
-          lesson={lesson}
-          lessonIndex={lessonIndex}
-          totalLessons={totalLessons}
-          onComplete={onComplete}
-          isCompleting={isCompleting}
-        />
-      )
-    case LessonType.TEXT:
-      return (
-        <TextLessonContent
-          lesson={lesson}
-          lessonIndex={lessonIndex}
-          totalLessons={totalLessons}
-          onComplete={onComplete}
-          isCompleting={isCompleting}
-        />
-      )
-    default:
-      return (
-        <VideoLessonContent
-          lesson={lesson}
-          lessonIndex={lessonIndex}
-          totalLessons={totalLessons}
-          onComplete={onComplete}
-          isCompleting={isCompleting}
-        />
-      )
-  }
 }

@@ -270,9 +270,14 @@ model Lesson {
 
   content String? @db.Text
 
+  assignmentId String?
+  assignment   Assignment? @relation(fields: [assignmentId], references: [id])
+
   userProgress UserProgress[]
+  submissions  Submission[]
 
   @@index([moduleId])
+  @@index([assignmentId])
   @@map("lessons")
 }
 
@@ -337,6 +342,7 @@ model Assignment {
   submissions             Submission[]
   attachments             AssignmentFile[]
   AssignmentQuestion      AssignmentQuestion[]
+  lessons                 Lesson[]
 
   @@map("assignments")
 }
@@ -365,6 +371,9 @@ model Submission {
   attachments   SubmissionFile[]
   notifications Notification[]
 
+  lessonId String?
+  lesson   Lesson? @relation(fields: [lessonId], references: [id])
+
   score    Float?
   feedback String?          @db.Text
   status   SubmissionStatus @default(SUBMITTED)
@@ -376,6 +385,7 @@ model Submission {
 
   @@index([assignmentId])
   @@index([studentId])
+  @@index([lessonId])
   @@map("submissions")
 }
 

@@ -1,8 +1,8 @@
 "use client"
 
 import getCourseDetail from "@/app/(dashboard)/data/queries/get-course-detail.query"
-import { CourseDetailData, LessonDetail } from "@/app/(dashboard)/data/schema"
-import { COURSE_DETAIL_TABS } from "@/lib/constants"
+import { ARRAY_LENGTH, COURSE_DETAIL_TABS } from "@/lib/constants"
+import { CourseDetailData, LessonDetail } from "@/lib/types/course"
 import { useQuery } from "@blitzjs/rpc"
 import { useSearchParams } from "next/navigation"
 import { useEffect, useMemo, useState } from "react"
@@ -10,7 +10,7 @@ import { useEffect, useMemo, useState } from "react"
 export type CourseDetailTab = (typeof COURSE_DETAIL_TABS)[keyof typeof COURSE_DETAIL_TABS]["value"]
 
 interface UseCourseDetail {
-  course: CourseDetailData | null
+  course: Omit<CourseDetailData, "enrollment"> | null
   isLoading: boolean
   error: Error | null
   selectedLesson: LessonDetail | null
@@ -49,7 +49,11 @@ export function useCourseDetail(courseId: string): UseCourseDetail {
 
   // Initialize selectedLessonId on first load
   useEffect(() => {
-    if (data && data.modules.length > 0 && data.modules[0].lessons.length > 0) {
+    if (
+      data &&
+      data.modules.length > ARRAY_LENGTH.HAS_ITEMS &&
+      data.modules[0].lessons.length > ARRAY_LENGTH.HAS_ITEMS
+    ) {
       if (!selectedLessonId) {
         setSelectedLessonId(data.modules[0].lessons[0].id)
       }
