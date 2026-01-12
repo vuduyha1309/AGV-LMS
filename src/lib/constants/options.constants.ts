@@ -77,3 +77,8 @@ export const STUDENT_COURSE_FILTER_OPTIONS: Record<StudentCourseFilterStatus, st
   IN_PROGRESS: "Đang học",
   COMPLETED: "Hoàn thành",
 } as const
+export const ASSIGNMENT_TABS = [
+  { id: "all", label: `Tất cả` },
+  { id: ASSIGNMENT_STATUS.DRAFT, label: `Bản nháp` },
+  { id: ASSIGNMENT_STATUS.PUBLISHED, label: `Công khai` },
+]

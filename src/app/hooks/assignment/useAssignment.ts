@@ -2,7 +2,7 @@ import { useQuery } from "@blitzjs/rpc"
 import { useState } from "react"
 
 import getTeacherAssignments from "@/app/(dashboard)/data/queries/assigment/assignment.query"
-import { ASSIGNMENT_STATUS } from "@/lib/constants"
+import { ASSIGNMENT_TABS } from "@/lib/constants"
 import { AssignmentStatusType } from "@/types"
 
 export function useAssignment() {
@@ -15,11 +15,7 @@ export function useAssignment() {
     assignment.title.toLowerCase().includes(searchQuery.toLowerCase())
   )
 
-  const tabs = [
-    { id: "all", label: `Tất cả` },
-    { id: ASSIGNMENT_STATUS.DRAFT, label: `Bản nháp` },
-    { id: ASSIGNMENT_STATUS.PUBLISHED, label: `Công khai` },
-  ]
+  const tabs = ASSIGNMENT_TABS
 
   return {
     stats,
