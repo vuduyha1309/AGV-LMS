@@ -1,29 +1,37 @@
 "use client"
 
-import { useCourseDetailContext } from "@/app/(dashboard)/components/course-detail/context/course-detail.context"
 import { LessonViewerFooter } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerFooter"
 import { LessonViewerHeader } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerHeader"
 import { LessonViewerSidebar } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerSidebar"
 import { TextLessonContent } from "@/app/(dashboard)/components/lesson-viewer/TextLessonContent"
 import { VideoLessonContent } from "@/app/(dashboard)/components/lesson-viewer/VideoLessonContent"
 import { useLessonViewer } from "@/app/hooks"
-import { LessonDetail } from "@/lib/types/course"
+import { CourseDetailData, LessonDetail } from "@/lib/types/course"
 import { LessonType } from "@prisma/client"
 
 interface LessonViewerLayoutProps {
   lessonId: string
+  course: CourseDetailData | null
+  setSelectedLesson: (lesson: LessonDetail | null) => void
+  onClose: () => void
+  onViewDiscussion: () => void
+  onNavigateToLesson: (lessonId: string) => void
 }
 
-export function LessonViewerLayout({ lessonId }: LessonViewerLayoutProps) {
-  const { course, courseId, setSelectedLesson } = useCourseDetailContext()
-
+export function LessonViewerLayout({
+  lessonId,
+  course,
+  setSelectedLesson,
+  onClose,
+  onViewDiscussion,
+  onNavigateToLesson,
+}: LessonViewerLayoutProps) {
   const {
     isSidebarOpen,
     isCompleting,
     currentLesson,
     currentIndex,
     totalLessons,
-    completionPercent,
     hasPrevious,
     hasNext,
     handlePrevious,
@@ -33,9 +41,9 @@ export function LessonViewerLayout({ lessonId }: LessonViewerLayoutProps) {
     toggleSidebar,
   } = useLessonViewer({
     course,
-    courseId,
     lessonId,
     setSelectedLesson,
+    onNavigateToLesson,
   })
 
   if (!course || !currentLesson) {
@@ -51,9 +59,10 @@ export function LessonViewerLayout({ lessonId }: LessonViewerLayoutProps) {
       {/* Header */}
       <LessonViewerHeader
         courseTitle={course.title}
-        completionPercent={completionPercent}
+        completionPercent={course.enrollment?.progress ?? 0}
         onToggleSidebar={toggleSidebar}
         isSidebarOpen={isSidebarOpen}
+        onClose={onClose}
       />
 
       {/* Main Content Area */}
@@ -67,6 +76,7 @@ export function LessonViewerLayout({ lessonId }: LessonViewerLayoutProps) {
               totalLessons={totalLessons}
               onComplete={handleComplete}
               isCompleting={isCompleting}
+              onViewDiscussion={onViewDiscussion}
             />
           </div>
 
@@ -82,7 +92,6 @@ export function LessonViewerLayout({ lessonId }: LessonViewerLayoutProps) {
         {/* Sidebar */}
         {isSidebarOpen && (
           <LessonViewerSidebar
-            courseId={courseId}
             modules={course.modules}
             currentLessonId={lessonId}
             onSelectLesson={handleSelectLesson}
@@ -100,12 +109,14 @@ function LessonContent({
   totalLessons,
   onComplete,
   isCompleting,
+  onViewDiscussion,
 }: {
   lesson: LessonDetail
   lessonIndex: number
   totalLessons: number
   onComplete: () => void
   isCompleting: boolean
+  onViewDiscussion: () => void
 }) {
   switch (lesson.type) {
     case LessonType.VIDEO:
@@ -116,6 +127,7 @@ function LessonContent({
           totalLessons={totalLessons}
           onComplete={onComplete}
           isCompleting={isCompleting}
+          onViewDiscussion={onViewDiscussion}
         />
       )
     case LessonType.TEXT:
@@ -126,6 +138,7 @@ function LessonContent({
           totalLessons={totalLessons}
           onComplete={onComplete}
           isCompleting={isCompleting}
+          onViewDiscussion={onViewDiscussion}
         />
       )
     default:
@@ -136,6 +149,7 @@ function LessonContent({
           totalLessons={totalLessons}
           onComplete={onComplete}
           isCompleting={isCompleting}
+          onViewDiscussion={onViewDiscussion}
         />
       )
   }

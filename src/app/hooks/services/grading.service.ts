@@ -1,3 +1,4 @@
+import { ARRAY_LENGTH } from "@/lib/constants"
 import { GradebookAssignmentResult, GradebookStats } from "@/lib/types/course"
 import { LessonWithGradebookData } from "@/lib/types/prisma.types"
 import { SubmissionStatus } from "@prisma/client"
@@ -41,7 +42,8 @@ export function calculateGradebookStats(
         }
       })
 
-      const avgScore = currentGradedCount > 0 ? currentGradedSum / currentGradedCount : null
+      const avgScore =
+        currentGradedCount > ARRAY_LENGTH.HAS_ITEMS ? currentGradedSum / currentGradedCount : null
 
       return {
         lessonId: lesson.id,

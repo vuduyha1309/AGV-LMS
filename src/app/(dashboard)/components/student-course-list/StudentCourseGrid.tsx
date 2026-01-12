@@ -5,14 +5,13 @@ import { EnrolledCourse } from "@/lib/types/course"
 
 interface StudentCourseGridProps {
   courses: EnrolledCourse[]
-  onCourseClick?: (courseId: string) => void
 }
 
-export function StudentCourseGrid({ courses, onCourseClick }: StudentCourseGridProps) {
+export function StudentCourseGrid({ courses }: StudentCourseGridProps) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       {courses.map((course) => (
-        <StudentCourseCard key={course.id} course={course} onClick={onCourseClick} />
+        <StudentCourseCard key={course.id} course={course} />
       ))}
     </div>
   )

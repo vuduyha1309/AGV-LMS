@@ -7,19 +7,23 @@ import { formatTimeAgo } from "@/lib/helpers/time-format"
 import { EnrolledCourse } from "@/lib/types/course"
 import { Clock, PlayCircle } from "lucide-react"
 import Image from "next/image"
+import { useRouter } from "next/navigation"
 
 interface StudentCourseCardProps {
   course: EnrolledCourse
-  onClick?: (courseId: string) => void
 }
 
-export function StudentCourseCard({ course, onClick }: StudentCourseCardProps) {
+export function StudentCourseCard({ course }: StudentCourseCardProps) {
+  const router = useRouter()
   const imageUrl = course.imageUrl || "https://picsum.photos/400/225?random=1"
+  const handleClick = () => {
+    router.push(`/student/courses/${course.courseId}`)
+  }
 
   return (
     <Card
       className="group overflow-hidden flex flex-col hover:shadow-xl transition-all duration-300 cursor-pointer py-0"
-      onClick={() => onClick?.(course.courseId)}
+      onClick={handleClick}
     >
       {/* Image Section */}
       <div className="aspect-video w-full relative">

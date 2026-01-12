@@ -34,6 +34,11 @@ export type CourseDetailData = Course & {
     enrollments: number
     modules: number
   }
+  enrollment: {
+    progress: number
+    lastActiveAt: Date | null
+    completedAt: Date | null
+  } | null
 }
 
 export enum DerivedEnrollmentStatus {

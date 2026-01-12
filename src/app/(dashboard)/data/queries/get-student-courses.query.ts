@@ -1,6 +1,7 @@
 "use server"
 
 import { GetStudentCoursesSchema } from "@/app/(dashboard)/data/schema/student-courses.schema"
+import { ARRAY_LENGTH } from "@/lib/constants"
 import { EnrolledCourse, StudentCourseFilterStatus } from "@/lib/types/course"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
@@ -73,9 +74,11 @@ export default resolver.pipe(
 
     // Filter by status
     if (status === StudentCourseFilterStatus.IN_PROGRESS) {
-      courses = courses.filter((c) => c.progress > 0 && c.progress < 100)
+      courses = courses.filter(
+        (c) => c.progress > ARRAY_LENGTH.HAS_ITEMS && c.progress < ARRAY_LENGTH.COMPLETED
+      )
     } else if (status === StudentCourseFilterStatus.COMPLETED) {
-      courses = courses.filter((c) => c.progress === 100)
+      courses = courses.filter((c) => c.progress === ARRAY_LENGTH.COMPLETED)
     }
 
     return courses

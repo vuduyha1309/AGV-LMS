@@ -2,7 +2,7 @@
 
 import enrollStudents from "@/app/(dashboard)/data/mutations/enroll-students.mutation"
 import getAvailableStudents from "@/app/(dashboard)/data/queries/get-available-students.query"
-import { ADD_STUDENT_MODAL } from "@/lib/constants"
+import { ADD_STUDENT_MODAL, ARRAY_LENGTH } from "@/lib/constants"
 import { useMutation, useQuery } from "@blitzjs/rpc"
 import { useCallback, useMemo, useState } from "react"
 import { toast } from "sonner"
@@ -44,7 +44,7 @@ export function useEnrollStudents({ courseId, onSuccess }: UseEnrollStudentsProp
   }, [])
 
   const handleEnroll = useCallback(async () => {
-    if (selectedIds.size === 0) return
+    if (selectedIds.size === ARRAY_LENGTH.EMPTY) return
 
     try {
       const result = await enrollMutation({

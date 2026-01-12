@@ -10,10 +10,16 @@ import { ArrowRight, ThumbsUp } from "lucide-react"
 
 interface DiscussionItemProps {
   discussion: DiscussionSummary
+  onLike: (discussionId: string) => Promise<void>
+  onJoin: (discussionId: string) => void
 }
 
-export function DiscussionItem({ discussion }: DiscussionItemProps) {
-  const { authorInitials, timeAgo, handleLike, handleJoin } = useDiscussionItem(discussion)
+export function DiscussionItem({ discussion, onLike, onJoin }: DiscussionItemProps) {
+  const { authorInitials, timeAgo, handleLike, handleJoin } = useDiscussionItem({
+    discussion,
+    onLike,
+    onJoin,
+  })
 
   return (
     <Card className="hover:shadow-lg transition-all cursor-pointer group">

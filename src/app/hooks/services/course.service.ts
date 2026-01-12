@@ -1,4 +1,5 @@
 import { ModuleInput } from "@/app/(dashboard)/data/schema"
+import { ARRAY_LENGTH } from "@/lib/constants"
 import { PrismaClient } from "@prisma/client"
 
 type TransactionClient = Omit<
@@ -12,7 +13,7 @@ export async function syncCourseModulesAndLessons(
   modulesInput: ModuleInput[] | undefined
 ): Promise<void> {
   // Delete all modules and lessons if no modules provided
-  if (!modulesInput || modulesInput.length === 0) {
+  if (!modulesInput || modulesInput.length === ARRAY_LENGTH.EMPTY) {
     await tx.module.deleteMany({ where: { courseId } })
     return
   }

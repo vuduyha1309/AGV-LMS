@@ -10,21 +10,25 @@ export const TEACHER_ROUTES = {
     DISCUSSION: (courseId: string, discussionId: string) =>
       `/teacher/courses/${courseId}/discussions/${discussionId}`,
   },
+  LESSONS: {
+    VIEW: (courseId: string, lessonId: string) =>
+      `/teacher/courses/${courseId}/lessons/${lessonId}/view`,
+  },
   DASHBOARD: "/teacher/dashboard",
 } as const
 
 export const STUDENT_ROUTES = {
   COURSES: {
-    LIST: "/courses",
-    VIEW: (id: string) => `/courses/${id}`,
-    LEARN: (id: string) => `/courses/${id}/learn`,
-    DISCUSSION: (id: string) => `/courses/${id}/discussions`,
+    LIST: "/student/courses",
+    VIEW: (id: string) => `/student/courses/${id}`,
+    LEARN: (id: string) => `/student/courses/${id}/learn`,
+    DISCUSSION: (id: string) => `/student/courses/${id}/discussions`,
   },
   LESSONS: {
     VIEW: (courseId: string, lessonId: string) =>
-      `/teacher/courses/${courseId}/lessons/${lessonId}/view`,
+      `/student/courses/${courseId}/lessons/${lessonId}/view`,
   },
-  DASHBOARD: "/dashboard",
+  DASHBOARD: "/student/dashboard",
 } as const
 
 export const AUTH_ROUTES = {

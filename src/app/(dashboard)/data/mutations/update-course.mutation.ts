@@ -1,5 +1,5 @@
 import { UpdateCourseSchema } from "@/app/(dashboard)/data/schema"
-import { syncCourseModulesAndLessons } from "@/lib/services/course.service"
+import { syncCourseModulesAndLessons } from "@/app/hooks/services/course.service"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
 

@@ -1,4 +1,5 @@
 import { Button } from "@/app/components/ui/button"
+import { ARRAY_LENGTH } from "@/lib/constants"
 import { LucideIcon } from "lucide-react"
 import { useRouter } from "next/navigation"
 
@@ -91,7 +92,7 @@ export function FormHeaderBase({
         </div>
       </div>
 
-      {actions.length > 0 && (
+      {actions.length > ARRAY_LENGTH.HAS_ITEMS && (
         <div className="flex items-center gap-2">
           {actions.map((action, index) => {
             const Icon = action.icon

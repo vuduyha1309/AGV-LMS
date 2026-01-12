@@ -1,7 +1,7 @@
 "use client"
 
 import getCourseGradebook from "@/app/(dashboard)/data/queries/get-course-gradebook.query"
-import { DEFAULT_STATS } from "@/lib/constants"
+import { ARRAY_LENGTH, DEFAULT_STATS } from "@/lib/constants"
 import { useQuery } from "@blitzjs/rpc"
 import { useDeferredValue, useState } from "react"
 
@@ -19,8 +19,11 @@ export function useCourseGradebook({ courseId }: UseCourseGradebookProps) {
     { suspense: false, staleTime: 0 }
   )
 
-  const isEmpty = (data?.assignments.length ?? 0) === 0 && !deferredSearch
-  const isNotFound = deferredSearch.length > 0 && (data?.assignments.length ?? 0) === 0
+  const isEmpty =
+    (data?.assignments.length ?? ARRAY_LENGTH.EMPTY) === ARRAY_LENGTH.EMPTY && !deferredSearch
+  const isNotFound =
+    deferredSearch.length > ARRAY_LENGTH.HAS_ITEMS &&
+    (data?.assignments.length ?? ARRAY_LENGTH.EMPTY) === ARRAY_LENGTH.EMPTY
 
   return {
     assignments: data?.assignments ?? [],

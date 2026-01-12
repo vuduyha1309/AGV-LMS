@@ -1,29 +1,22 @@
 "use client"
 
 import { Button } from "@/app/components/ui/button"
-import { LESSON_TYPE_ICONS, LESSON_VIEWER_LABELS, STUDENT_ROUTES } from "@/lib/constants"
+import { LESSON_TYPE_ICONS, LESSON_VIEWER_LABELS } from "@/lib/constants"
 import { ModuleDetail } from "@/lib/types/course"
-import { Route } from "next"
-import { useRouter } from "next/navigation"
 
 interface LessonViewerSidebarProps {
-  courseId: string
   modules: ModuleDetail[]
   currentLessonId: string
   onSelectLesson: (lessonId: string) => void
 }
 
 export function LessonViewerSidebar({
-  courseId,
   modules,
   currentLessonId,
   onSelectLesson,
 }: LessonViewerSidebarProps) {
-  const router = useRouter()
-
   const handleLessonClick = (lessonId: string) => {
     onSelectLesson(lessonId)
-    router.push(STUDENT_ROUTES.LESSONS.VIEW(courseId, lessonId) as Route)
   }
 
   return (

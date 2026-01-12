@@ -33,7 +33,11 @@ export function StudentSidebar() {
             <SidebarMenu>
               {STUDENT_SIDEBAR_ITEMS.platform.map((item) => (
                 <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild tooltip={item.title} isActive={pathname === item.url}>
+                  <SidebarMenuButton
+                    asChild
+                    tooltip={item.title}
+                    isActive={pathname.startsWith(item.url)}
+                  >
                     <Link href={item.url as Route}>
                       {item.icon && <item.icon />}
                       <span>{item.title}</span>
@@ -55,7 +59,11 @@ export function StudentSidebar() {
             <SidebarMenu>
               {STUDENT_SIDEBAR_ITEMS.system.map((item) => (
                 <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild tooltip={item.title} isActive={pathname === item.url}>
+                  <SidebarMenuButton
+                    asChild
+                    tooltip={item.title}
+                    isActive={pathname.startsWith(item.url)}
+                  >
                     <Link href={item.url as Route}>
                       <item.icon />
                       <span>{item.title}</span>

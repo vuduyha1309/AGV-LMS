@@ -1,4 +1,4 @@
-import { DynamicBreadcrumb } from "@/app/components/shared/breadcrumb/DynamicBreadcrumb"
+import { DynamicBreadcrumb } from "@/app/components/shared/breadcrumb/DynamicBreadCrumb"
 import { StudentSidebar } from "@/app/components/shared/sidebar/StudentSidebar"
 import { Separator } from "@/app/components/ui/separator"
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/app/components/ui/sidebar"

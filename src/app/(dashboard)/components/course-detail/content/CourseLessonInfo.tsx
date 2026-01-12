@@ -1,6 +1,5 @@
 "use client"
 
-import { useCourseDetailContext } from "@/app/(dashboard)/components/course-detail/context/course-detail.context"
 import { Badge } from "@/app/components/ui/badge"
 import { Button } from "@/app/components/ui/button"
 import { useLessonComplete } from "@/app/hooks"
@@ -11,14 +10,13 @@ import { LessonDetail } from "@/lib/types/course"
 interface CourseLessonInfoProps {
   lesson: LessonDetail | null
   description?: string
+  onRefetch?: () => void
 }
 
-export function CourseLessonInfo({ lesson, description }: CourseLessonInfoProps) {
-  const { refetch } = useCourseDetailContext()
-
+export function CourseLessonInfo({ lesson, description, onRefetch }: CourseLessonInfoProps) {
   const { handleComplete, isCompleting } = useLessonComplete({
     lessonId: lesson?.id ?? "",
-    onSuccess: refetch,
+    onSuccess: onRefetch,
   })
 
   if (!lesson) return null
