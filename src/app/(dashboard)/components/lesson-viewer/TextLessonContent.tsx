@@ -1,10 +1,10 @@
 "use client"
 
 import { useCourseDetailContext } from "@/app/(dashboard)/components/course-detail/context/course-detail.context"
-import { LessonDetail } from "@/app/(dashboard)/data/schema"
 import { Badge } from "@/app/components/ui/badge"
 import { Button } from "@/app/components/ui/button"
 import { LESSON_TYPE_ICONS, LESSON_VIEWER_LABELS } from "@/lib/constants"
+import { LessonDetail } from "@/lib/types/course"
 import { MessageSquare } from "lucide-react"
 
 interface TextLessonContentProps {

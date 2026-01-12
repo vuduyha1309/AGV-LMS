@@ -5,6 +5,8 @@ export const TEACHER_ROUTES = {
     CREATE: "/teacher/courses/create",
     EDIT: (id: string) => `/teacher/courses/${id}/edit`,
     VIEW: (id: string) => `/teacher/courses/${id}`,
+    STUDENTS: (id: string) => `/teacher/courses/${id}/students`,
+    GRADEBOOK: (id: string) => `/teacher/courses/${id}/gradebook`,
     DISCUSSION: (courseId: string, discussionId: string) =>
       `/teacher/courses/${courseId}/discussions/${discussionId}`,
   },

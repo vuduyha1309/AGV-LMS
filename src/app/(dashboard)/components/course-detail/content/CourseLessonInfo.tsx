@@ -1,12 +1,12 @@
 "use client"
 
 import { useCourseDetailContext } from "@/app/(dashboard)/components/course-detail/context/course-detail.context"
-import { LessonDetail } from "@/app/(dashboard)/data/schema"
 import { Badge } from "@/app/components/ui/badge"
 import { Button } from "@/app/components/ui/button"
 import { useLessonComplete } from "@/app/hooks"
 import { COURSE_DETAIL_LABELS, LESSON_TYPE_OPTIONS } from "@/lib/constants"
 import { formatDuration } from "@/lib/helpers/format-times"
+import { LessonDetail } from "@/lib/types/course"
 
 interface CourseLessonInfoProps {
   lesson: LessonDetail | null
