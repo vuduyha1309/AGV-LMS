@@ -1,11 +1,14 @@
 import { PrismaClient, SubmissionStatus, UserRole } from "@prisma/client"
+import { hash } from "bcryptjs"
 
 const prisma = new PrismaClient()
 
 async function main() {
   console.log("🌱 Starting seeding submissions...")
 
-  const assignmentId = "f26dcb42-911f-454d-99e7-dbcf3931bdc5"
+  const assignmentId = "f9dcab1d-8a94-4ec8-be3c-da2631c0d8e0"
+  const defaultPassword = "Duyha123"
+  const hashedPassword = await hash(defaultPassword, 10)
 
   // Create students
   const student1 = await prisma.user.upsert({
@@ -16,6 +19,7 @@ async function main() {
       name: "Sinh viên 1",
       role: UserRole.STUDENT,
       image: "https://i.pravatar.cc/150?u=student1",
+      hashedPassword,
     },
   })
 
@@ -27,10 +31,12 @@ async function main() {
       name: "Sinh viên 2",
       role: UserRole.STUDENT,
       image: "https://i.pravatar.cc/150?u=student2",
+      hashedPassword,
     },
   })
 
   console.log(`👤 Students created: ${student1.name}, ${student2.name}`)
+  console.log(`🔐 Default password: ${defaultPassword}`)
 
   // Get assignment questions
   const questions = await prisma.assignmentQuestion.findMany({
