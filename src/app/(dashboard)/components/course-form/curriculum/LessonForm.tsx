@@ -27,6 +27,7 @@ import {
 } from "@/app/components/ui/select"
 import { Textarea } from "@/app/components/ui/textarea"
 import { useLessonForm } from "@/app/hooks"
+import { ARRAY_LENGTH } from "@/lib/constants"
 
 interface LessonFormProps {
   defaultType?: LessonType
@@ -42,7 +43,15 @@ export function LessonForm({
   onCancel,
   onSave,
 }: LessonFormProps) {
-  const { form, currentType, handleSaveClick, isSubmitting } = useLessonForm({
+  const {
+    form,
+    currentType,
+    handleSaveClick,
+    isSubmitting,
+    assignmentOptions,
+    handleAssignmentSelect,
+    isLoadingAssignments,
+  } = useLessonForm({
     defaultType,
     defaultValues,
     onSave,
@@ -157,13 +166,31 @@ export function LessonForm({
               <Label className="text-xs font-bold text-muted-foreground uppercase">
                 {currentType === LessonType.QUIZ ? "Chọn bài kiểm tra *" : "Chọn bài tập *"}
               </Label>
-              <Select>
+              <Select onValueChange={handleAssignmentSelect}>
                 <SelectTrigger className="h-11 bg-input/30 border-input rounded-2xl">
-                  <SelectValue placeholder="Chọn từ thư viện" />
+                  <SelectValue
+                    placeholder={isLoadingAssignments ? "Đang tải..." : "Chọn từ thư viện"}
+                  />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="1">Bài kiểm tra số 1</SelectItem>
-                  <SelectItem value="2">Bài tập cuối khóa</SelectItem>
+                  {assignmentOptions.length === ARRAY_LENGTH.EMPTY ? (
+                    <SelectItem value="empty" disabled>
+                      Không có bài tập nào
+                    </SelectItem>
+                  ) : (
+                    assignmentOptions.map((assignment) => (
+                      <SelectItem key={assignment.id} value={assignment.id}>
+                        <div className="flex items-center gap-2">
+                          <span>{assignment.title}</span>
+                          {assignment.tags.length > ARRAY_LENGTH.HAS_ITEMS && (
+                            <span className="text-xs text-muted-foreground">
+                              [{assignment.tags[0]}]
+                            </span>
+                          )}
+                        </div>
+                      </SelectItem>
+                    ))
+                  )}
                 </SelectContent>
               </Select>
             </div>
@@ -173,17 +200,26 @@ export function LessonForm({
           <FormField
             control={form.control}
             name="duration"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="text-xs font-bold text-muted-foreground uppercase">
-                  Thời lượng *
-                </FormLabel>
-                <FormControl>
-                  <Input {...field} placeholder="VD: 45 min, 1 hour" className="bg-input/30" />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
+            render={({ field }) => {
+              const isAssignmentType =
+                currentType === LessonType.QUIZ || currentType === LessonType.ASSIGNMENT
+              return (
+                <FormItem>
+                  <FormLabel className="text-xs font-bold text-muted-foreground uppercase">
+                    Thời lượng {!isAssignmentType && "*"}
+                  </FormLabel>
+                  <FormControl>
+                    <Input
+                      {...field}
+                      className="bg-input/30"
+                      disabled={isAssignmentType}
+                      readOnly={isAssignmentType}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )
+            }}
           />
 
           {/* Footer Actions */}
@@ -214,7 +250,6 @@ export function LessonForm({
             >
               Hủy
             </Button>
-            {/* Dùng onClick thay vì type="submit" */}
             <Button
               type="button"
               onClick={handleSaveClick}

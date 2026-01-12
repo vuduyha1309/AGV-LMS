@@ -33,7 +33,16 @@ module.exports = {
         ring: "oklch(from var(--ring) l c h / <alpha-value>)",
         background: "oklch(from var(--background) l c h / <alpha-value>)",
         foreground: "oklch(from var(--foreground) l c h / <alpha-value>)",
-
+        chart: {
+          1: "var(--chart-1)",
+          2: "var(--chart-2)",
+          3: "var(--chart-3)",
+          4: "var(--chart-4)",
+          5: "var(--chart-5)",
+          6: "var(--chart-6)",
+          7: "var(--chart-7)",
+          8: "var(--chart-8)",
+        },
         primary: {
           DEFAULT: "oklch(from var(--primary) l c h / <alpha-value>)",
           foreground: "oklch(from var(--primary-foreground) l c h / <alpha-value>)",
@@ -73,6 +82,7 @@ module.exports = {
           border: "oklch(from var(--sidebar-border) l c h / <alpha-value>)",
           ring: "oklch(from var(--sidebar-ring) l c h / <alpha-value>)",
         },
+        completed: "oklch(from var(--completed) l c h / <alpha-value>)",
         "search-bg": "oklch(0.922 0 0 / 0.3)",
         "search-border": "oklch(0.922 0 0)",
         "search-text": "oklch(0.145 0 0)",

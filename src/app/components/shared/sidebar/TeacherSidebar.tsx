@@ -20,16 +20,16 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/app/components/ui/sidebar"
-import { TEACHER_SIDEBAR_ITEMS } from "@/lib/constants"
+import { TEACHER_SIDEBAR_ITEMS } from "@/lib/constants/sidebar.constants"
 import { ChevronRight } from "lucide-react"
 import { Route } from "next"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
+// eslint-disable-next-line max-lines-per-function
 export function TeacherSidebar() {
   const pathname = usePathname()
 
-  // Gán vào biến items cho gọn code và đồng nhất với TEACHER_SIDEBAR_ITEMS
   const items = TEACHER_SIDEBAR_ITEMS
 
   return (
@@ -44,7 +44,6 @@ export function TeacherSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               {items.platform.map((item) => {
-                // Logic từ develop: Dùng startsWith để check active cho cả route con
                 const isGroupActive = item.items?.some((sub) => pathname.startsWith(sub.url))
 
                 return item.items ? (

@@ -1,57 +1,68 @@
 "use client"
 
 import getCourseDetail from "@/app/(dashboard)/data/queries/get-course-detail.query"
-import { CourseDetailData } from "@/app/(dashboard)/data/schema"
-import { COURSE_DETAIL_TABS } from "@/lib/constants"
+import { ARRAY_LENGTH, COURSE_DETAIL_TABS } from "@/lib/constants"
+import { CourseDetailData, LessonDetail } from "@/lib/types/course"
 import { useQuery } from "@blitzjs/rpc"
-import { Lesson } from "@prisma/client"
-import { useCallback, useEffect, useState } from "react"
+import { useSearchParams } from "next/navigation"
+import { useEffect, useMemo, useState } from "react"
 
 export type CourseDetailTab = (typeof COURSE_DETAIL_TABS)[keyof typeof COURSE_DETAIL_TABS]["value"]
 
 interface UseCourseDetail {
-  course: CourseDetailData | null
+  course: Omit<CourseDetailData, "enrollment"> | null
   isLoading: boolean
   error: Error | null
-  selectedLesson: Lesson | null
+  selectedLesson: LessonDetail | null
   activeTab: CourseDetailTab
-  setSelectedLesson: (lesson: Lesson | null) => void
+  setSelectedLesson: (lesson: LessonDetail | null) => void
   setActiveTab: (tab: CourseDetailTab) => void
   refetch: () => void
 }
 
 export function useCourseDetail(courseId: string): UseCourseDetail {
-  const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null)
-  const [activeTab, setActiveTab] = useState<CourseDetailTab>(COURSE_DETAIL_TABS.CONTENT.value)
+  const searchParams = useSearchParams()
+  const tabFromUrl = searchParams.get("tab") as CourseDetailTab | null
+
+  const [selectedLessonId, setSelectedLessonId] = useState<string | null>(null)
+  const [activeTab, setActiveTab] = useState<CourseDetailTab>(
+    tabFromUrl || COURSE_DETAIL_TABS.CONTENT.value
+  )
 
   const [data, { isLoading, error, refetch }] = useQuery(
     getCourseDetail,
     { courseId },
     {
       suspense: false,
-      staleTime: 5000,
+      staleTime: 1000,
     }
   )
 
+  const allLessons = useMemo(() => {
+    return data?.modules.flatMap((m) => m.lessons) || []
+  }, [data])
+
+  const selectedLesson = useMemo(() => {
+    if (!selectedLessonId) return null
+    return allLessons.find((l) => l.id === selectedLessonId) || null
+  }, [allLessons, selectedLessonId])
+
+  // Initialize selectedLessonId on first load
   useEffect(() => {
-    if (data && data.modules.length > 0 && data.modules[0].lessons.length > 0) {
-      if (!selectedLesson) {
-        setSelectedLesson(data.modules[0].lessons[0])
+    if (
+      data &&
+      data.modules.length > ARRAY_LENGTH.HAS_ITEMS &&
+      data.modules[0].lessons.length > ARRAY_LENGTH.HAS_ITEMS
+    ) {
+      if (!selectedLessonId) {
+        setSelectedLessonId(data.modules[0].lessons[0].id)
       }
     }
-  }, [data, selectedLesson])
+  }, [data, selectedLessonId])
 
-  const handleSetSelectedLesson = useCallback((lesson: Lesson | null) => {
-    setSelectedLesson(lesson)
-  }, [])
-
-  const handleSetActiveTab = useCallback((tab: CourseDetailTab) => {
-    setActiveTab(tab)
-  }, [])
-
-  const handleRefetch = useCallback(() => {
-    void refetch()
-  }, [refetch])
+  const handleSetSelectedLesson = (lesson: LessonDetail | null) => {
+    setSelectedLessonId(lesson?.id || null)
+  }
 
   return {
     course: data ?? null,
@@ -60,7 +71,7 @@ export function useCourseDetail(courseId: string): UseCourseDetail {
     selectedLesson,
     activeTab,
     setSelectedLesson: handleSetSelectedLesson,
-    setActiveTab: handleSetActiveTab,
-    refetch: handleRefetch,
+    setActiveTab,
+    refetch: () => void refetch(),
   }
 }

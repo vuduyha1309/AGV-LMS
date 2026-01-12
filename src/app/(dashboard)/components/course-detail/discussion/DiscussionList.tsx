@@ -1,14 +1,31 @@
 "use client"
 
 import { DiscussionItem } from "@/app/(dashboard)/components/course-detail/discussion/DiscussionItem"
-import { useDiscussionList } from "@/app/hooks/discussion"
-import { DISCUSSION_LABELS } from "@/lib/constants"
+import { ARRAY_LENGTH, DISCUSSION_LABELS } from "@/lib/constants"
+import { DiscussionSummary, DiscussionTopicWithAuthor } from "@/lib/types/discussion"
 import { MessageCircle } from "lucide-react"
 
-export function DiscussionList() {
-  const { discussions, isEmpty } = useDiscussionList()
+interface DiscussionListProps {
+  discussions: DiscussionTopicWithAuthor[]
+  onLike: (discussionId: string) => Promise<void>
+  onJoin: (discussionId: string) => void
+}
 
-  if (isEmpty) {
+export function DiscussionList({ discussions, onLike, onJoin }: DiscussionListProps) {
+  const mappedDiscussions: DiscussionSummary[] = discussions.map((d) => ({
+    id: d.id,
+    content: d.content,
+    createdAt: d.createdAt,
+    likeCount: d.likeCount,
+    replyCount: d.replyCount,
+    author: {
+      id: d.author.id,
+      name: d.author.name ?? DISCUSSION_LABELS.UNKNOWN_AUTHOR,
+      imageUrl: d.author.imageUrl ?? null,
+    },
+  }))
+
+  if (mappedDiscussions.length === ARRAY_LENGTH.EMPTY) {
     return (
       <div className="discussion-empty-state">
         <MessageCircle className="discussion-empty-icon" />
@@ -23,8 +40,13 @@ export function DiscussionList() {
       <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground pl-4">
         {DISCUSSION_LABELS.RECENT_DISCUSSIONS}
       </h3>
-      {discussions.map((discussion) => (
-        <DiscussionItem key={discussion.id} discussion={discussion} />
+      {mappedDiscussions.map((discussion) => (
+        <DiscussionItem
+          key={discussion.id}
+          discussion={discussion}
+          onLike={onLike}
+          onJoin={onJoin}
+        />
       ))}
     </div>
   )

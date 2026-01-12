@@ -8,25 +8,20 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/app/components/ui/breadcrumb"
+import { BREADCRUMB_BASE_PATH, BREADCRUMB_SKIP_PATHS, ROUTE_NAME_MAP } from "@/lib/constants/index"
+import { UserRole } from "@prisma/client"
 import { Route } from "next"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import React from "react"
 
-const ROUTE_NAME_MAP: Record<string, string> = {
-  dashboard: "Dashboard",
-  teacher: "Teacher",
-  courses: "Courses",
-  create: "Create",
-  students: "Students",
-  settings: "Settings",
-  assignments: "Assignments",
-  schedule: "Schedule",
-  notifications: "Notifications",
+interface DynamicBreadcrumbProps {
+  role: UserRole
 }
 
-export function DynamicBreadcrumb() {
+export function DynamicBreadcrumb({ role }: DynamicBreadcrumbProps) {
   const pathname = usePathname()
+  const basePath = BREADCRUMB_BASE_PATH[role]
 
   const paths = pathname.split("/").filter((path) => path)
 
@@ -35,12 +30,13 @@ export function DynamicBreadcrumb() {
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink asChild>
-            <Link href={"/dashboard" as Route}>Dashboard</Link>
+            <Link href={basePath as Route}>Dashboard</Link>
           </BreadcrumbLink>
         </BreadcrumbItem>
 
         {paths.map((path, index) => {
-          if (path === "teacher" || path === "dashboard") return null
+          // Skip role prefixes and dashboard
+          if (BREADCRUMB_SKIP_PATHS.includes(path)) return null
 
           const isLast = index === paths.length - 1
           const href = `/${paths.slice(0, index + 1).join("/")}`

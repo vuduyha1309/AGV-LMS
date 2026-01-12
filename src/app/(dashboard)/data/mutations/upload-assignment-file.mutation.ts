@@ -1,4 +1,4 @@
-import { MINIO_BUCKET, uploadFile } from "@/lib/services/minio"
+import { MINIO_BUCKET, uploadFile } from "@/app/hooks/services/minio"
 import { resolver } from "@blitzjs/rpc"
 import { z } from "zod"
 

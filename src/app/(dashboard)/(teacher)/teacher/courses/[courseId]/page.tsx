@@ -10,8 +10,10 @@ import { CourseDetailTabs } from "@/app/(dashboard)/components/course-detail/Cou
 import { CourseNeedHelp } from "@/app/(dashboard)/components/course-detail/CourseNeedHelp"
 import { CourseCurriculum } from "@/app/(dashboard)/components/course-detail/curriculum/CourseCurriculum"
 import { CourseDiscussion } from "@/app/(dashboard)/components/course-detail/discussion/CourseDiscussion"
+import { CourseOverview } from "@/app/(dashboard)/components/course-detail/overview/CourseOverview"
 import { Skeleton } from "@/app/components/ui/skeleton"
 import { TEACHER_ROUTES } from "@/lib/constants"
+import { CourseDetailData } from "@/lib/types/course"
 import { Route } from "next"
 import { useParams, useRouter } from "next/navigation"
 
@@ -28,10 +30,42 @@ export default function CourseDetailPage() {
 
 function CourseDetailPageContent() {
   const router = useRouter()
-  const { course, isLoading, courseId } = useCourseDetailContext()
+  const {
+    course,
+    isLoading,
+    courseId,
+    selectedLesson,
+    setSelectedLesson,
+    viewDiscussion,
+    refetch,
+    // Discussion props
+    discussions,
+    createTopic,
+    isCreating,
+    like,
+    joinDiscussion,
+  } = useCourseDetailContext()
+  const courseData = {
+    ...course,
+    enrollment: null,
+  } as CourseDetailData
+
+  const handleLessonClick = () => {
+    if (selectedLesson) {
+      router.push(TEACHER_ROUTES.LESSONS.VIEW(courseId, selectedLesson.id) as Route)
+    }
+  }
 
   const handleEditClick = () => {
     router.push(TEACHER_ROUTES.COURSES.EDIT(courseId) as Route)
+  }
+
+  const handleStudentsClick = () => {
+    router.push(TEACHER_ROUTES.COURSES.STUDENTS(courseId) as Route)
+  }
+
+  const handleGradebookClick = () => {
+    router.push(TEACHER_ROUTES.COURSES.GRADEBOOK(courseId) as Route)
   }
 
   if (isLoading) {
@@ -54,7 +88,13 @@ function CourseDetailPageContent() {
   return (
     <div className="space-y-6 px-4 lg:px-6">
       {/* Header */}
-      <CourseDetailHeader title={course.title} onEditClick={handleEditClick} />
+      <CourseDetailHeader
+        title={course.title}
+        status={course.status}
+        onEditClick={handleEditClick}
+        onStudentsClick={handleStudentsClick}
+        onGradebookClick={handleGradebookClick}
+      />
 
       {/* Tabs */}
       <CourseDetailTabs
@@ -62,17 +102,35 @@ function CourseDetailPageContent() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Main Content - 2/3 */}
             <div className="lg:col-span-2 space-y-6">
-              <CourseContent description={course.description ?? undefined} />
+              <CourseContent
+                selectedLesson={selectedLesson}
+                description={course.description ?? undefined}
+                onLessonClick={handleLessonClick}
+                onRefetch={refetch}
+              />
             </div>
 
             {/* Sidebar - 1/3 */}
             <div className="space-y-6 px-6">
-              <CourseCurriculum modules={course.modules} />
-              <CourseNeedHelp />
+              <CourseCurriculum
+                modules={course.modules}
+                selectedLesson={selectedLesson}
+                onLessonSelect={setSelectedLesson}
+              />
+              <CourseNeedHelp onViewDiscussion={viewDiscussion} />
             </div>
           </div>
         }
-        discussionSlot={<CourseDiscussion />}
+        discussionSlot={
+          <CourseDiscussion
+            discussions={discussions}
+            onCreateTopic={createTopic}
+            isCreating={isCreating}
+            onLike={like}
+            onJoin={joinDiscussion}
+          />
+        }
+        infoSlot={<CourseOverview course={courseData} />}
       />
     </div>
   )

@@ -30,7 +30,10 @@ export function CourseTableRow({ course, onEdit, onView }: CourseTableRowProps) 
             />
           </div>
           <div className="min-w-0">
-            <p className="font-bold truncate group-hover:text-primary transition-colors cursor-pointer">
+            <p
+              className="font-bold truncate group-hover:text-primary transition-colors cursor-pointer"
+              onClick={() => onView?.(course.id)}
+            >
               {course.title}
             </p>
             <p className="text-xs text-muted-foreground line-clamp-1">
@@ -62,7 +65,7 @@ export function CourseTableRow({ course, onEdit, onView }: CourseTableRowProps) 
       </TableCell>
 
       {/* Actions */}
-      <TableCell className="text-right">
+      <TableCell className="whitespace-nowrap text-right">
         <div className="flex justify-end gap-1">
           <Button
             variant="ghost"

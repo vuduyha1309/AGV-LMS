@@ -4,6 +4,8 @@ import { CourseWithCounts } from "@/app/(dashboard)/data/schema"
 import { DashboardCard } from "@/app/components/shared/component/DashboardCard"
 import { Skeleton } from "@/app/components/ui/skeleton"
 import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/app/components/ui/table"
+import { ARRAY_LENGTH } from "@/lib/constants"
+import { COURSE_LIST_LABELS } from "@/lib/constants/course-list.constants"
 
 interface CourseTableProps {
   courses: CourseWithCounts[]
@@ -14,30 +16,40 @@ interface CourseTableProps {
 
 export function CourseTable({ courses, isLoading, onEdit, onView }: CourseTableProps) {
   return (
-    <DashboardCard className="w-full">
-      <Table>
+    <DashboardCard className="w-full !overflow-x-auto">
+      <Table className="w-full caption-bottom text-sm">
         <TableHeader>
           <TableRow>
-            <TableHead className="w-[40%]">Nội dung khóa học</TableHead>
-            <TableHead>Trạng thái</TableHead>
-            <TableHead>Số người đăng ký</TableHead>
-            <TableHead>Bài học</TableHead>
-            <TableHead className="text-right">Thao tác</TableHead>
+            <TableHead className="text-foreground whitespace-nowrap w-full">
+              {COURSE_LIST_LABELS.TABLE_HEAD_COURSE}
+            </TableHead>
+            <TableHead className="text-foreground  whitespace-nowrap">
+              {COURSE_LIST_LABELS.TABLE_HEAD_STATUS}
+            </TableHead>
+            <TableHead className="text-foreground  whitespace-nowrap">
+              {COURSE_LIST_LABELS.TABLE_HEAD_ENROLLED}
+            </TableHead>
+            <TableHead className="text-foreground  whitespace-nowrap">
+              {COURSE_LIST_LABELS.TABLE_HEAD_LESSONS}
+            </TableHead>
+            <TableHead className="text-foreground  whitespace-nowrap text-right">
+              {COURSE_LIST_LABELS.TABLE_HEAD_ACTIONS}
+            </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {isLoading ? (
-            Array.from({ length: 3 }).map((_, i) => (
+            Array.from({ length: ARRAY_LENGTH.LOADING }).map((_, i) => (
               <TableRow key={i}>
                 <td colSpan={5} className="p-4">
                   <Skeleton className="h-12 w-full" />
                 </td>
               </TableRow>
             ))
-          ) : courses.length === 0 ? (
+          ) : courses.length === ARRAY_LENGTH.EMPTY ? (
             <TableRow>
               <td colSpan={5} className="p-8 text-center text-muted-foreground">
-                Chưa có khóa học nào. Hãy tạo khóa học đầu tiên!
+                {COURSE_LIST_LABELS.NO_COURSES_MESSAGE}
               </td>
             </TableRow>
           ) : (

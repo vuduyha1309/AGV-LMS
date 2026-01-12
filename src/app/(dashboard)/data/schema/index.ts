@@ -6,9 +6,9 @@ export type { CreateAssignmentInput } from "./create-assignment/create-assignmen
 export { CreateCourseSchema, LessonInputSchema, ModuleInputSchema } from "./create-course.schema"
 export type { CreateCourseInput, LessonInput, ModuleInput } from "./create-course.schema"
 
-// // Update Course
-// export { UpdateCourseSchema } from "./update-course.schema"
-// export type { UpdateCourseInput } from "./update-course.schema"
+// Update Course
+export { UpdateCourseSchema } from "./update-course.schema"
+export type { UpdateCourseInput } from "./update-course.schema"
 
 // Get Courses (list)
 export { GetCoursesSchema } from "./list-courses.schema"
@@ -16,7 +16,7 @@ export type { CourseWithCounts, GetCoursesInput } from "./list-courses.schema"
 
 // Get Course Detail
 export { GetCourseDetailSchema } from "./course-detail.schema"
-export type { CourseDetailData, GetCourseDetailInput, ModuleDetail } from "./course-detail.schema"
+export type { GetCourseDetailInput } from "./course-detail.schema"
 
 // Update Assignment
 export { UpdateAssignmentSchema } from "./update-assignment.schema"
@@ -37,3 +37,16 @@ export type {
   GetDiscussionDetailInput,
   ToggleLikeInput,
 } from "./discussion.schema"
+
+// Course Students
+export { CourseStudentsInputSchema, deriveEnrollmentStatus } from "./course-students.schema"
+export type { CourseStudentsInput } from "./course-students.schema"
+export { EnrollStudentsSchema, GetAvailableStudentsSchema } from "./enroll-students.schema"
+export type { EnrollStudentsInput } from "./enroll-students.schema"
+
+export { GetCourseGradebookSchema } from "./gradebook.schema"
+export type { GetCourseGradebookInput } from "./gradebook.schema"
+
+// Student Courses
+export { GetStudentCoursesSchema } from "./student-courses.schema"
+export type { GetStudentCoursesInput } from "./student-courses.schema"

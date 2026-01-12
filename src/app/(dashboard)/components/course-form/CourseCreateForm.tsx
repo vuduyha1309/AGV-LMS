@@ -4,6 +4,7 @@ import { Eye, Save } from "lucide-react"
 
 import { BasicInfoTab } from "@/app/(dashboard)/components/course-form/BasicInfoTab"
 import CourseFormTabsList from "@/app/(dashboard)/components/course-form/CourseFormTabsList"
+import { CurriculumProvider } from "@/app/(dashboard)/components/course-form/curriculum/context/curriculum.context"
 import { CurriculumTab } from "@/app/(dashboard)/components/course-form/curriculum/CurriculumTab"
 import { SettingsTab } from "@/app/(dashboard)/components/course-form/settings/SettingsTab"
 import { PageHeader } from "@/app/components/shared/component/PageHeader"
@@ -11,7 +12,7 @@ import { Form } from "@/app/components/ui/form"
 import { Tabs, TabsContent } from "@/app/components/ui/tabs"
 import { useCourseForm } from "@/app/hooks"
 
-export function CourseCreateForm() {
+function CourseCreateFormContent() {
   const { form, isSubmitting, onSubmit } = useCourseForm()
 
   return (
@@ -72,5 +73,13 @@ export function CourseCreateForm() {
         </form>
       </Form>
     </div>
+  )
+}
+
+export function CourseCreateForm() {
+  return (
+    <CurriculumProvider>
+      <CourseCreateFormContent />
+    </CurriculumProvider>
   )
 }

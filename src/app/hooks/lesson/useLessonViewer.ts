@@ -1,0 +1,108 @@
+"use client"
+
+import { useLessonComplete } from "@/app/hooks/lesson/useLessonComplete"
+import { ARRAY_LENGTH } from "@/lib/constants"
+import { CourseDetailData, LessonDetail } from "@/lib/types/course"
+import { useCallback, useMemo, useState } from "react"
+
+interface UseLessonViewerProps {
+  course: CourseDetailData | null
+  lessonId: string
+  setSelectedLesson: (lesson: LessonDetail | null) => void
+  onNavigateToLesson: (lessonId: string) => void
+}
+
+export function useLessonViewer({
+  course,
+  lessonId,
+  setSelectedLesson,
+  onNavigateToLesson,
+}: UseLessonViewerProps) {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true)
+
+  // Flatten all lessons
+  const allLessons = useMemo(() => {
+    if (!course || !course.modules) return []
+
+    return course.modules.flatMap((m) => m.lessons)
+  }, [course])
+
+  // Find current lesson
+  const currentLesson = useMemo(() => {
+    return allLessons.find((l) => l.id === lessonId) ?? null
+  }, [allLessons, lessonId])
+
+  // Current index
+  const currentIndex = useMemo(() => {
+    return allLessons.findIndex((l) => l.id === lessonId)
+  }, [allLessons, lessonId])
+
+  const totalLessons = allLessons.length
+  const hasPrevious = currentIndex > ARRAY_LENGTH.HAS_ITEMS
+  const hasNext = currentIndex < totalLessons - 1
+
+  // Completion percentage
+  const completionPercent = useMemo(() => {
+    if (totalLessons === ARRAY_LENGTH.EMPTY) return ARRAY_LENGTH.EMPTY
+    return Math.round(((currentIndex + 1) / totalLessons) * 100)
+  }, [currentIndex, totalLessons])
+
+  // Navigation: Previous
+  const handlePrevious = useCallback(() => {
+    if (hasPrevious) {
+      const prevLesson = allLessons[currentIndex - 1]
+      setSelectedLesson(prevLesson)
+      onNavigateToLesson(prevLesson.id)
+    }
+  }, [hasPrevious, allLessons, currentIndex, setSelectedLesson, onNavigateToLesson])
+
+  // Navigation: Next
+  const handleNext = useCallback(() => {
+    if (hasNext) {
+      const nextLesson = allLessons[currentIndex + 1]
+      setSelectedLesson(nextLesson)
+      onNavigateToLesson(nextLesson.id)
+    }
+  }, [hasNext, allLessons, currentIndex, setSelectedLesson, onNavigateToLesson])
+
+  // Select lesson from sidebar
+  const handleSelectLesson = useCallback(
+    (selectedLessonId: string) => {
+      const lesson = allLessons.find((l) => l.id === selectedLessonId)
+      if (lesson) {
+        setSelectedLesson(lesson)
+        onNavigateToLesson(selectedLessonId)
+      }
+    },
+    [allLessons, setSelectedLesson, onNavigateToLesson]
+  )
+
+  // Complete lesson - use shared hook
+  const { handleComplete, isCompleting } = useLessonComplete({
+    lessonId,
+    onSuccess: hasNext ? handleNext : undefined,
+  })
+
+  // Toggle sidebar
+  const toggleSidebar = useCallback(() => {
+    setIsSidebarOpen((prev) => !prev)
+  }, [])
+
+  return {
+    // State
+    isSidebarOpen,
+    isCompleting,
+    currentLesson,
+    currentIndex,
+    totalLessons,
+    completionPercent,
+    hasPrevious,
+    hasNext,
+    // Actions
+    handlePrevious,
+    handleNext,
+    handleSelectLesson,
+    handleComplete,
+    toggleSidebar,
+  }
+}

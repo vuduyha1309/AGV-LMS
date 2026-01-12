@@ -1,6 +1,7 @@
 "use client"
 
 import { StudentRow } from "@/app/(dashboard)/components/students/StudentRow"
+
 import type { StudentListResult } from "@/students/students.schemas"
 
 interface StudentTableProps {

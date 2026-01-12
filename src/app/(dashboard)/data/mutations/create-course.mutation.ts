@@ -5,13 +5,14 @@ import {
   ModuleInput,
 } from "@/app/(dashboard)/data/schema/create-course.schema"
 import { ARRAY_LENGTH, DEFAULT_VALUES, POSITION } from "@/lib/constants"
+import { logActivity } from "@/lib/helpers/activity-log"
 import { resolver } from "@blitzjs/rpc"
-import db, { Prisma } from "db"
+import db, { EntityType, LogAction, Prisma } from "db"
 
 const transformLesson = (
   lesson: LessonInput,
   index: number
-): Prisma.LessonCreateWithoutModuleInput => ({
+): Prisma.LessonUncheckedCreateWithoutModuleInput => ({
   title: lesson.title,
   type: lesson.type,
   position: index + POSITION.START_POSITION,
@@ -19,6 +20,7 @@ const transformLesson = (
   videoUrl: lesson.videoUrl || null,
   duration: lesson.duration || null,
   isPublished: DEFAULT_VALUES.IS_PUBLISHED,
+  assignmentId: lesson.assignmentId || null,
 })
 
 const transformModule = (
@@ -80,6 +82,16 @@ export default resolver.pipe(
             },
           },
         },
+      },
+    })
+    await logActivity({
+      actorId: userId,
+      action: LogAction.CREATE,
+      entityType: EntityType.COURSE,
+      entityId: course.id,
+      metadata: {
+        id: course.id,
+        title: course.title,
       },
     })
 

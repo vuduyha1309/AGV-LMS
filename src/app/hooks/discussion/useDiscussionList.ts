@@ -1,13 +1,27 @@
 "use client"
 
-import { useCourseDetailContext } from "@/app/(dashboard)/components/course-detail/context/course-detail.context"
 import { ARRAY_LENGTH, DISCUSSION_LABELS } from "@/lib/constants"
-import { DiscussionSummary } from "@/lib/types/discussion"
+import { DiscussionTopicWithAuthor } from "@/lib/types/discussion"
 import { useMemo } from "react"
 
-export function useDiscussionList() {
-  const { discussions } = useCourseDetailContext()
+interface DiscussionSummary {
+  id: string
+  content: string
+  createdAt: Date
+  likeCount: number
+  replyCount: number
+  author: {
+    id: string
+    name: string
+    imageUrl: string | null
+  }
+}
 
+interface UseDiscussionListProps {
+  discussions: DiscussionTopicWithAuthor[]
+}
+
+export function useDiscussionList({ discussions }: UseDiscussionListProps) {
   const mappedDiscussions: DiscussionSummary[] = useMemo(() => {
     return discussions.map((d) => ({
       id: d.id,

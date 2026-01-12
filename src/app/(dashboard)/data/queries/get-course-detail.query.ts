@@ -1,9 +1,7 @@
 "use server"
 
-import {
-  CourseDetailData,
-  GetCourseDetailSchema,
-} from "@/app/(dashboard)/data/schema/course-detail.schema"
+import { GetCourseDetailSchema } from "@/app/(dashboard)/data/schema/course-detail.schema"
+// import { CourseWithFullDetail } from "@/lib/types/prisma.types"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
 
@@ -11,8 +9,9 @@ export default resolver.pipe(
   resolver.zod(GetCourseDetailSchema),
   resolver.authorize(),
 
-  async (input): Promise<CourseDetailData | null> => {
+  async (input, ctx) => {
     const { courseId } = input
+    const userId = ctx.session.userId
 
     const course = await db.course.findUnique({
       where: { id: courseId },
@@ -30,6 +29,12 @@ export default resolver.pipe(
           include: {
             lessons: {
               orderBy: { position: "asc" },
+              include: {
+                userProgress: {
+                  where: { studentId: userId ?? undefined },
+                  select: { isCompleted: true },
+                },
+              },
             },
           },
         },
