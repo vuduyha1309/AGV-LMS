@@ -1,20 +1,28 @@
 "use client"
 
-import { ASSIGNMENT_TABLE_ICONS } from "@/lib/constants"
-import { formatAssignmentId, formatDateToInputValue } from "@/lib/helpers"
+import { ASSIGNMENT_STATUS, ASSIGNMENT_TABLE_ICONS } from "@/lib/constants"
+import { formatAssignmentId } from "@/lib/helpers"
+import { formatDurationToHours } from "@/lib/helpers/format-times"
 import { useRouter } from "next/navigation"
 
 interface Assignment {
   id: string
   title: string
-  courseName: string
-  deadline: Date | null
-  courseId: string
+  duration: number | null
+  assignmentStatus: string
 }
 
 interface AssignmentTableProps {
   assignments: Assignment[]
   loading: boolean
+}
+
+const getStatusLabel = (status: string): string => {
+  const statusMap: Record<string, string> = {
+    [ASSIGNMENT_STATUS.DRAFT]: "Bản nháp",
+    [ASSIGNMENT_STATUS.PUBLISHED]: "Công khai",
+  }
+  return statusMap[status] || status
 }
 
 export function AssignmentTable({ assignments, loading }: AssignmentTableProps) {
@@ -35,10 +43,9 @@ export function AssignmentTable({ assignments, loading }: AssignmentTableProps) 
         style={{ columnGap: "32px" }}
       >
         <div className="col-span-4 text-sm font-medium text-gray-900 pr-16">Tên bài tập</div>
-        <div className="col-span-3 text-sm font-medium text-gray-900 pr-4">Khóa học</div>
-        <div className="col-span-2 text-sm font-medium text-gray-900 pr-2">Hạn chót</div>
-        <div className="col-span-2 text-sm font-medium text-gray-900">Bài làm của sinh viên</div>
-        <div className="col-span-1 text-sm font-medium text-gray-900 text-right">Thao tác</div>
+        <div className="col-span-4 text-sm font-medium text-gray-900 pr-4">Thời Lượng</div>
+        <div className="col-span-2 text-sm font-medium text-gray-900 pr-2">Trạng thái</div>
+        <div className="col-span-2 text-sm font-medium text-gray-900 text-right">Thao tác</div>
       </div>
 
       {assignments.map((assignment, index) => (
@@ -59,20 +66,13 @@ export function AssignmentTable({ assignments, loading }: AssignmentTableProps) 
               <p className="text-xs text-gray-500">ID: {formatAssignmentId(index)}</p>
             </div>
           </div>
-
-          <div className="col-span-3 flex items-center pr-4">
+          <div className="col-span-4 flex items-center text-xs text-gray-600 pr-2 font-medium">
+            {formatDurationToHours(assignment.duration)}
+          </div>
+          <div className="col-span-2 flex items-center pr-4">
             <span className="inline-block px-3 py-1 bg-gray-100 text-gray-700 text-[11px] font-semibold rounded-full">
-              {assignment.courseName}
+              {getStatusLabel(assignment.assignmentStatus)}
             </span>
-          </div>
-
-          <div className="col-span-2 flex items-center text-xs text-gray-600 pr-2 font-medium">
-            <ASSIGNMENT_TABLE_ICONS.CALENDAR className="w-4 h-4 text-gray-400" strokeWidth={1.5} />
-            {assignment.deadline ? formatDateToInputValue(assignment.deadline) : "Không có"}
-          </div>
-
-          <div className="col-span-1 flex items-center gap-3 ">
-            <ASSIGNMENT_TABLE_ICONS.USERS className="w-6 h-6 text-black" strokeWidth={1.5} />
           </div>
 
           <div className="col-span-2 flex justify-end">
