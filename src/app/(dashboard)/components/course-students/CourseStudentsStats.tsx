@@ -1,8 +1,8 @@
 "use client"
 
-import { CourseStudentsStats as StatsType } from "@/app/(dashboard)/data/schema"
 import { Card, CardContent } from "@/app/components/ui/card"
 import { COURSE_STUDENTS_STATS } from "@/lib/constants"
+import { CourseStudentsStats as StatsType } from "@/lib/types/course"
 
 interface CourseStudentsStatsProps {
   stats: StatsType

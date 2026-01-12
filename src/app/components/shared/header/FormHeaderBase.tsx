@@ -1,4 +1,5 @@
 import { Button } from "@/app/components/ui/button"
+import { ARRAY_LENGTH } from "@/lib/constants"
 import { LucideIcon } from "lucide-react"
 import { useRouter } from "next/navigation"
 
@@ -68,12 +69,17 @@ export function FormHeaderBase({
     >
       <div className={`flex ${showBackButtonText ? "items-start" : "items-center"} gap-3`}>
         {showBackButton && BackIcon && (
-          <Button variant="ghost" size="icon" className={backButtonClassName} onClick={handleBack}>
+          <Button
+            variant="secondary"
+            size="icon"
+            className={backButtonClassName}
+            onClick={handleBack}
+          >
             <BackIcon className="h-5 w-5" />
           </Button>
         )}
         {showBackButtonText && BackIcon && (
-          <Button variant="ghost" onClick={handleBack} className="px-3 py-1 text-sm">
+          <Button variant="secondary" onClick={handleBack} className="px-3 py-1 text-sm">
             <BackIcon className="h-4 w-4 mr-2" />
             {backButtonText}
           </Button>
@@ -86,7 +92,7 @@ export function FormHeaderBase({
         </div>
       </div>
 
-      {actions.length > 0 && (
+      {actions.length > ARRAY_LENGTH.HAS_ITEMS && (
         <div className="flex items-center gap-2">
           {actions.map((action, index) => {
             const Icon = action.icon

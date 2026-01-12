@@ -1,10 +1,10 @@
 "use client"
 
 import { CourseStudentRow } from "@/app/(dashboard)/components/course-students/CourseStudentRow"
-import { CourseStudentResult } from "@/app/(dashboard)/data/schema"
 import { Card, CardContent, CardHeader } from "@/app/components/ui/card"
 import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/app/components/ui/table"
 import { COURSE_STUDENTS_LABELS, COURSE_STUDENTS_TABLE_HEADERS } from "@/lib/constants"
+import { CourseStudentResult } from "@/lib/types/course"
 
 interface CourseStudentsTableProps {
   students: CourseStudentResult[]
@@ -24,7 +24,7 @@ export function CourseStudentsTable({
       {toolbar && (
         <CardHeader className="gap-2 rounded-t-xl px-6 pb-6 border-b">{toolbar}</CardHeader>
       )}
-      <CardContent className="p-0 ">
+      <CardContent className="p-0">
         <Table>
           <TableHeader>
             <TableRow>

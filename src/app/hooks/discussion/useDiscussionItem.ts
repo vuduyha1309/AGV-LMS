@@ -1,14 +1,17 @@
 "use client"
 
-import { useCourseDetailContext } from "@/app/(dashboard)/components/course-detail/context/course-detail.context"
 import { DISCUSSION_LABELS } from "@/lib/constants"
 import { formatTimeAgo } from "@/lib/helpers/time-format"
 import { DiscussionSummary } from "@/lib/types/discussion"
 import { useCallback, useMemo } from "react"
 
-export function useDiscussionItem(discussion: DiscussionSummary) {
-  const { joinDiscussion, like } = useCourseDetailContext()
+interface UseDiscussionItemProps {
+  discussion: DiscussionSummary
+  onLike: (discussionId: string) => Promise<void>
+  onJoin: (discussionId: string) => void
+}
 
+export function useDiscussionItem({ discussion, onLike, onJoin }: UseDiscussionItemProps) {
   const authorInitials = useMemo(() => {
     return (discussion.author.name ?? DISCUSSION_LABELS.UNKNOWN_AUTHOR)
       .split(" ")
@@ -23,17 +26,17 @@ export function useDiscussionItem(discussion: DiscussionSummary) {
   const handleLike = useCallback(
     (e: React.MouseEvent) => {
       e.stopPropagation()
-      void like(discussion.id)
+      void onLike(discussion.id)
     },
-    [discussion.id, like]
+    [discussion.id, onLike]
   )
 
   const handleJoin = useCallback(
     (e: React.MouseEvent) => {
       e.stopPropagation()
-      joinDiscussion(discussion.id)
+      onJoin(discussion.id)
     },
-    [discussion.id, joinDiscussion]
+    [discussion.id, onJoin]
   )
 
   return {

@@ -8,6 +8,7 @@ import { ModuleInput } from "@/app/(dashboard)/data/schema/create-course.schema"
 import { Button } from "@/app/components/ui/button"
 import { Input } from "@/app/components/ui/input"
 import { useModuleItem } from "@/app/hooks"
+import { ARRAY_LENGTH } from "@/lib/constants"
 import { ArrowDown, ArrowUp, Trash2 } from "lucide-react"
 
 interface ModuleItemProps {
@@ -94,7 +95,7 @@ export function ModuleItem({ module, isFirst, isLast }: ModuleItemProps) {
         ) : (
           <div className="flex flex-col">
             {/* Lesson List */}
-            {module.lessons.length > 0 ? (
+            {module.lessons.length > ARRAY_LENGTH.HAS_ITEMS ? (
               <div className="divide-y divide-border/40">
                 {module.lessons.map((lesson) => (
                   <LessonItem

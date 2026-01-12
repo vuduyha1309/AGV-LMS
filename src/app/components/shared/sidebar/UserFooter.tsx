@@ -7,6 +7,7 @@ import {
   SidebarMenuItem,
 } from "@/app/components/ui/sidebar"
 import { useCurrentUser } from "@/app/users/hooks/useCurrentUser"
+import { AUTH_ROUTES } from "@/lib/constants"
 import { useMutation } from "@blitzjs/rpc"
 import { ChevronsUpDown, LogOut } from "lucide-react"
 import { useRouter } from "next/navigation"
@@ -18,7 +19,7 @@ export function UserFooter() {
 
   const handleLogout = async () => {
     await logoutMutation()
-    router.push("/login")
+    router.push(AUTH_ROUTES.LOGIN)
   }
 
   const userInitials = currentUser?.name

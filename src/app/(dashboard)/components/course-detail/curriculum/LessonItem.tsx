@@ -1,6 +1,6 @@
-import { LessonDetail } from "@/app/(dashboard)/data/schema"
 import { LESSON_TYPE_ICONS, LESSON_TYPE_OPTIONS } from "@/lib/constants"
 import { formatDurationText } from "@/lib/helpers/format-times"
+import { LessonDetail } from "@/lib/types/course"
 import { cn } from "@/lib/utils"
 import { Circle } from "lucide-react"
 

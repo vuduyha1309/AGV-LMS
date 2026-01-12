@@ -20,7 +20,7 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/app/components/ui/sidebar"
-import { SIDEBAR_ITEMS } from "@/lib/constants"
+import { TEACHER_SIDEBAR_ITEMS } from "@/lib/constants"
 import { ChevronRight } from "lucide-react"
 import { Route } from "next"
 import Link from "next/link"
@@ -39,7 +39,7 @@ export function TeacherSidebar() {
           <SidebarGroupLabel>Nền tảng</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {SIDEBAR_ITEMS.platform.map((item) => {
+              {TEACHER_SIDEBAR_ITEMS.platform.map((item) => {
                 // Check if any sub item is active (using startsWith for nested routes)
                 const isGroupActive = item.items?.some((sub) => pathname.startsWith(sub.url))
                 return item.items ? (
@@ -104,7 +104,7 @@ export function TeacherSidebar() {
           <SidebarGroupLabel>Hệ thống</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {SIDEBAR_ITEMS.system.map((item) => (
+              {TEACHER_SIDEBAR_ITEMS.system.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild tooltip={item.title} isActive={pathname === item.url}>
                     <Link href={item.url as Route}>
