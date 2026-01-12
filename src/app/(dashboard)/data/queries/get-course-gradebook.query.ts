@@ -1,5 +1,5 @@
 import { GetCourseGradebookSchema } from "@/app/(dashboard)/data/schema"
-import { calculateGradebookStats } from "@/lib/services/grading.service"
+import { calculateGradebookStats } from "@/app/hooks/services/grading.service"
 import { resolver } from "@blitzjs/rpc"
 import db, { LessonType } from "db"
 
