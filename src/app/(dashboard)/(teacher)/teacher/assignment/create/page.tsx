@@ -11,8 +11,11 @@ import {
   SubmissionSettingsCard,
 } from "@/app/(dashboard)/components/assignment/form-cards"
 import { useTeacherCourses } from "@/app/hooks"
+import type { FormData } from "@/app/hooks/assignment/useCreateAssignmentForm"
+import { useRouter } from "next/navigation"
 
 export default function CreateAssignmentPage() {
+  const router = useRouter()
   const { formData, rubricItems, files, handleFormChange, resetForm } = useCreateAssignmentForm()
   const { isLoading } = useTeacherCourses()
   const {
@@ -24,7 +27,24 @@ export default function CreateAssignmentPage() {
     showSuccessDialog,
     setShowSuccessDialog,
     assignmentId,
+    setIsDirty,
+    isDirty,
   } = useCreateAssignmentMutation()
+
+  const handleFormChangeWithDirty = (key: keyof FormData, value: FormData[keyof FormData]) => {
+    handleFormChange(key, value)
+    setIsDirty(true)
+  }
+
+  const handleBack = () => {
+    if (isDirty) {
+      const shouldProceed = window.confirm(
+        "Nếu thoát bây giờ, bài tập sẽ không được lưu. Bạn có chắc chắn muốn thoát?"
+      )
+      if (!shouldProceed) return
+    }
+    router.back()
+  }
 
   const onSubmit = async () => {
     await handleSubmit(formData, rubricItems, files, resetForm, assignmentId)
@@ -38,6 +58,7 @@ export default function CreateAssignmentPage() {
         showBackButton={false}
         showBackButtonText={true}
         backButtonIcon={FORM_HEADER_ICONS.ARROW_LEFT}
+        onBack={handleBack}
         actions={[
           {
             icon: ASSIGNMENT_PAGE_ICONS.SAVE,
@@ -55,16 +76,18 @@ export default function CreateAssignmentPage() {
               <BasicInfoCard
                 isLoading={isLoading}
                 formData={formData}
-                onFormChange={handleFormChange}
+                onFormChange={handleFormChangeWithDirty}
               />
-              <FormTabs formData={formData} onFormChange={handleFormChange} />
+              <FormTabs formData={formData} onFormChange={handleFormChangeWithDirty} />
               <SubmissionSettingsCard
                 canSubmitLate={formData.canSubmitLate ?? false}
                 shouldRequireFileUpload={formData.shouldRequireFileUpload ?? false}
-                onCanSubmitLateChange={(value) => handleFormChange("canSubmitLate", value)}
-                onShouldRequireFileUploadChange={(value) =>
-                  handleFormChange("shouldRequireFileUpload", value)
-                }
+                onCanSubmitLateChange={(value) => {
+                  handleFormChangeWithDirty("canSubmitLate", value)
+                }}
+                onShouldRequireFileUploadChange={(value) => {
+                  handleFormChangeWithDirty("shouldRequireFileUpload", value)
+                }}
               />
             </>
           )}

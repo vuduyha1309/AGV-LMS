@@ -5,9 +5,11 @@ import { resolver } from "@blitzjs/rpc"
 import db from "db"
 import { z } from "zod"
 
-const UpdateCompleteAssignmentSchema = CreateAssignmentSchema.extend({
-  id: z.string(),
-})
+const UpdateCompleteAssignmentSchema = CreateAssignmentSchema.and(
+  z.object({
+    id: z.string(),
+  })
+)
 
 export default resolver.pipe(
   resolver.zod(UpdateCompleteAssignmentSchema),
@@ -50,17 +52,17 @@ export default resolver.pipe(
       },
     })
 
-    if (input.questions && input.questions.length > 0) {
-      await db.assignmentQuestion.createMany({
-        data: input.questions.map((q, index) => ({
-          assignmentId: input.id,
-          question: q.question,
-          content: q.content,
-          answer: q.answer,
-          position: index,
-        })),
-      })
-    }
+    // if (input.questions && input.questions.length > 0) {
+    //   await db.assignmentQuestion.createMany({
+    //     data: input.questions.map((q, index) => ({
+    //       assignmentId: input.id,
+    //       question: q.question,
+    //       content: q.content,
+    //       answer: q.answer,
+    //       position: index,
+    //     })),
+    //   })
+    // }
 
     if (input.files && input.files.length > 0) {
       await db.assignmentFile.createMany({

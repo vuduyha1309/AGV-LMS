@@ -1,5 +1,8 @@
-import createEmptyAssignmentMutation from "@/app/(dashboard)/data/mutations/create-empty-assignment.mutation"
+import deleteAssignmentMutation from "@/app/(dashboard)/data/mutations/delete-assignment.mutation"
 import updateCompleteAssignmentMutation from "@/app/(dashboard)/data/mutations/update-complete-assignment.mutation"
+import { useAssignmentBeforeUnload } from "@/app/hooks/assignment/useAssignmentBeforeUnload"
+import { useAssignmentCleanup } from "@/app/hooks/assignment/useAssignmentCleanup"
+import { useAssignmentInit } from "@/app/hooks/assignment/useAssignmentInit"
 import type {
   AssignmentFileInput,
   FormData,
@@ -7,7 +10,7 @@ import type {
 } from "@/app/hooks/assignment/useCreateAssignmentForm"
 import { useMutation } from "@blitzjs/rpc"
 import { useRouter } from "next/navigation"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 export function useCreateAssignmentMutation() {
   const router = useRouter()
@@ -16,31 +19,43 @@ export function useCreateAssignmentMutation() {
   const [showErrorDialog, setShowErrorDialog] = useState(false)
   const [errorMessage, setErrorMessage] = useState("")
   const [showSuccessDialog, setShowSuccessDialog] = useState(false)
+  const [isDirty, setIsDirty] = useState(false)
 
-  const [createEmptyAssignment] = useMutation(createEmptyAssignmentMutation)
   const [updateCompleteAssignment] = useMutation(updateCompleteAssignmentMutation)
 
+  const assignmentIdRef = useRef<string | null>(null)
+  const [deleteAssignment] = useMutation(deleteAssignmentMutation)
+
+  // Restore isDirty from sessionStorage on mount
   useEffect(() => {
-    const initializeAssignment = async () => {
-      try {
-        const storedId = sessionStorage.getItem("createAssignmentId")
-        if (storedId) {
-          setAssignmentId(storedId)
-          return
-        }
-
-        const result = await createEmptyAssignment()
-        setAssignmentId(result.id)
-        sessionStorage.setItem("createAssignmentId", result.id)
-      } catch (error) {
-        console.error("Failed to create empty assignment:", error)
-        setErrorMessage("Không thể tạo bài tập rỗng")
-        setShowErrorDialog(true)
-      }
+    const hasChanges = sessionStorage.getItem("assignment_has_changes") === "true"
+    if (hasChanges) {
+      setIsDirty(true)
     }
-
-    initializeAssignment()
   }, [])
+
+  // Initialize assignment FIRST, before cleanup
+  useAssignmentInit({ setAssignmentId, setErrorMessage, setShowErrorDialog, assignmentIdRef })
+
+  // Track isDirty in sessionStorage for reload cleanup
+  useEffect(() => {
+    sessionStorage.setItem("assignment_has_changes", isDirty ? "true" : "false")
+  }, [isDirty])
+
+  // Cleanup pending assignment on reload if not edited
+  useEffect(() => {
+    const pendingId = localStorage.getItem("pending_assignment_id")
+    const hasChanges = sessionStorage.getItem("assignment_has_changes") === "true"
+
+    if (pendingId && !hasChanges) {
+      deleteAssignment({ id: pendingId }).catch(() => {})
+      localStorage.removeItem("pending_assignment_id")
+      sessionStorage.removeItem("assignment_has_changes")
+    }
+  }, [deleteAssignment])
+
+  useAssignmentBeforeUnload(isDirty)
+  useAssignmentCleanup(assignmentId, isDirty, assignmentIdRef)
 
   const handleSubmit = async (
     formData: FormData,
@@ -78,7 +93,11 @@ export function useCreateAssignmentMutation() {
 
       setShowSuccessDialog(true)
       resetForm()
-      sessionStorage.removeItem("createAssignmentId")
+      setIsDirty(false)
+      // Clear so cleanup won't delete it
+      assignmentIdRef.current = null
+      localStorage.removeItem("pending_assignment_id")
+      sessionStorage.removeItem("assignment_has_changes")
       router.push("/teacher/assignment")
     } catch (error) {
       const message = error instanceof Error ? error.message : "Có lỗi xảy ra khi tạo bài tập"
@@ -99,5 +118,7 @@ export function useCreateAssignmentMutation() {
     errorMessage,
     showSuccessDialog,
     setShowSuccessDialog,
+    isDirty,
+    setIsDirty,
   }
 }
