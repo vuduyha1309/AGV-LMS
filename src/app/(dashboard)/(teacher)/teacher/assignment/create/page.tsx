@@ -2,12 +2,7 @@
 
 import { ErrorDialog, SuccessDialog } from "@/app/(dashboard)/components/assignment/dialogs"
 import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
-import {
-  useCreateAssignmentForm,
-  useCreateAssignmentMutation,
-  useTeacherCourses,
-} from "@/app/hooks"
-import { useQuestionsCache } from "@/app/hooks/assignment"
+import { useCreateAssignmentForm, useCreateAssignmentMutation } from "@/app/hooks/assignment"
 import { ASSIGNMENT_PAGE_ICONS, FORM_HEADER_ICONS } from "@/lib/constants"
 
 import {
@@ -15,14 +10,10 @@ import {
   FormTabs,
   SubmissionSettingsCard,
 } from "@/app/(dashboard)/components/assignment/form-cards"
+import { useTeacherCourses } from "@/app/hooks"
 
 export default function CreateAssignmentPage() {
-  const { clearCache } = useQuestionsCache()
-  const { formData, rubricItems, files, handleFormChange, resetForm } = useCreateAssignmentForm(
-    () => {
-      clearCache()
-    }
-  )
+  const { formData, rubricItems, files, handleFormChange, resetForm } = useCreateAssignmentForm()
   const { isLoading } = useTeacherCourses()
   const {
     isSubmitting,
@@ -32,11 +23,11 @@ export default function CreateAssignmentPage() {
     errorMessage,
     showSuccessDialog,
     setShowSuccessDialog,
-    mounted,
+    assignmentId,
   } = useCreateAssignmentMutation()
 
   const onSubmit = async () => {
-    await handleSubmit(formData, rubricItems, files, resetForm)
+    await handleSubmit(formData, rubricItems, files, resetForm, assignmentId)
   }
 
   return (
@@ -59,7 +50,7 @@ export default function CreateAssignmentPage() {
       />
       <div className="border-t px-4 lg:px-6 py-8">
         <div className="space-y-6">
-          {mounted && (
+          {assignmentId && (
             <>
               <BasicInfoCard
                 isLoading={isLoading}

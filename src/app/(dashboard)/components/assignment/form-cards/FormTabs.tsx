@@ -3,7 +3,7 @@
 import {
   AttachmentsCard,
   InstructionsCard,
-  QuestionsCard,
+  // QuestionsCard,
   RubricCard,
 } from "@/app/(dashboard)/components/assignment/form-cards"
 import { TabsBar } from "@/app/(dashboard)/components/assignment/list"
@@ -29,9 +29,9 @@ export function FormTabs({ formData, onFormChange }: FormTabsProps) {
         onTabChange={setActiveTab}
       >
         <div className="mt-4">
-          {activeTab === CREATE_ASSIGNMENT_TABS.QUESTION && (
+          {/* {activeTab === CREATE_ASSIGNMENT_TABS.QUESTION && (
             <QuestionsCard formData={formData} onFormChange={onFormChange} />
-          )}
+          )} */}
           {activeTab === CREATE_ASSIGNMENT_TABS.INSTRUCTIONS && (
             <InstructionsCard formData={formData} onFormChange={onFormChange} />
           )}

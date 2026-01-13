@@ -333,7 +333,6 @@ model Assignment {
   instructions            String?              @db.Text
   duration                Int
   maxScore                Float                @default(100)
-  assignmentType          AssignmentType       @default(QUIZ)
   assignmentStatus        AssignmentStatus     @default(DRAFT)
   rubric                  Json?
   tags                    String[]             @default([]) //example: ["Javascript 1", "Web Development"]
@@ -343,6 +342,9 @@ model Assignment {
   attachments             AssignmentFile[]
   AssignmentQuestion      AssignmentQuestion[]
   lessons                 Lesson[]
+  createBy                String //user id of creator
+  createdAt               DateTime             @default(now())
+  updatedAt               DateTime             @updatedAt
 
   @@map("assignments")
 }
