@@ -6,7 +6,7 @@ const nextConfig = {
     typedRoutes: true,
   },
   images: {
-    domains: ["picsum.photos"],
+    domains: ["picsum.photos", "localhost:9000"],
   },
   blitz: {
     resolverPath: "root",

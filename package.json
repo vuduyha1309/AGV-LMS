@@ -80,6 +80,7 @@
     "@types/preview-email": "2.0.1",
     "@types/pug": "2.0.10",
     "@types/react": "19.0.0",
+    "@types/uuid": "10.0.0",
     "@typescript-eslint/eslint-plugin": "5.42.1",
     "@vitejs/plugin-react": "2.2.0",
     "ajv": "^7.0.0",
