@@ -60,7 +60,7 @@ export default resolver.pipe(
 
   async (input, ctx) => {
     const userId = ctx.session.userId
-    const { modules, imageUrl, autoEnroll, prerequisites, ...courseData } = input
+    const { modules, imageUrl, ...courseData } = input
     const modulesInput = buildModulesInput(modules)
 
     // Create course with nested modules and lessons
@@ -69,8 +69,6 @@ export default resolver.pipe(
         ...courseData,
         teacherId: userId,
         imageUrl: imageUrl || null,
-        isAutoEnroll: autoEnroll,
-        hasCertificate: prerequisites,
         modules: modulesInput,
       },
       include: {
@@ -84,7 +82,9 @@ export default resolver.pipe(
         },
       },
     })
-    await logActivity({
+
+    // Log activity
+    logActivity({
       actorId: userId,
       action: LogAction.CREATE,
       entityType: EntityType.COURSE,
@@ -93,6 +93,8 @@ export default resolver.pipe(
         id: course.id,
         title: course.title,
       },
+    }).catch((err) => {
+      console.error("Failed to write activity log", err)
     })
 
     return course

@@ -22,15 +22,9 @@ function toDiscussionSummary(d: CommentWithUser): DiscussionSummary {
 export default resolver.pipe(
   resolver.zod(GetCourseDiscussionsSchema),
   async ({ courseId }): Promise<DiscussionSummary[]> => {
-    const modules = await db.module.findMany({
-      where: { courseId },
-      select: { id: true },
-    })
-    const moduleIds = modules.map((m) => m.id)
-
     const discussions = await db.comment.findMany({
       where: {
-        moduleId: { in: moduleIds },
+        module: { courseId: courseId },
         parentId: null,
       },
       include: {

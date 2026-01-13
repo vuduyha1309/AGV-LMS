@@ -37,7 +37,7 @@ async function updateEnrollmentProgress(userId: string, courseId: string) {
     data: {
       progress,
       lastActiveAt: new Date(),
-      ...(progress === 100 ? { completedAt: new Date() } : {}),
+      ...(progress === ARRAY_LENGTH.COMPLETED ? { completedAt: new Date() } : {}),
     },
   })
 }

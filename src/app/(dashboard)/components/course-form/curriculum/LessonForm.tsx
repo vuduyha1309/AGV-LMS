@@ -161,10 +161,10 @@ export function LessonForm({
           )}
 
           {/* QUIZ / ASSIGNMENT */}
-          {(currentType === LessonType.QUIZ || currentType === LessonType.ASSIGNMENT) && (
+          {currentType === LessonType.ASSIGNMENT && (
             <div className="space-y-2">
               <Label className="text-xs font-bold text-muted-foreground uppercase">
-                {currentType === LessonType.QUIZ ? "Chọn bài kiểm tra *" : "Chọn bài tập *"}
+                Chọn bài tập *
               </Label>
               <Select onValueChange={handleAssignmentSelect}>
                 <SelectTrigger className="h-11 bg-input/30 border-input rounded-2xl">
@@ -201,8 +201,7 @@ export function LessonForm({
             control={form.control}
             name="duration"
             render={({ field }) => {
-              const isAssignmentType =
-                currentType === LessonType.QUIZ || currentType === LessonType.ASSIGNMENT
+              const isAssignmentType = currentType === LessonType.ASSIGNMENT
               return (
                 <FormItem>
                   <FormLabel className="text-xs font-bold text-muted-foreground uppercase">

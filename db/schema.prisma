@@ -52,7 +52,6 @@ enum Timezone {
 enum LessonType {
   VIDEO
   TEXT
-  QUIZ
   ASSIGNMENT
 }
 
@@ -103,6 +102,11 @@ enum LogAction {
   GRADE
   EXPORT
   VIEW_SENSITIVE
+  ENROLL
+  UNENROLL
+  COMPLETE
+  PUBLISH
+  ARCHIVE
 }
 
 enum EntityType {

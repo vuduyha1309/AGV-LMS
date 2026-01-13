@@ -72,10 +72,7 @@ export const CreateCourseSchema = z.object({
   // Settings
   duration: z.coerce.number().optional(),
   maxStudents: z.coerce.number().min(1, "Phải có ít nhất 1 sinh viên").optional().default(100),
-  price: z.coerce.number().min(0, "Giá không được âm").optional().default(0),
-  imageUrl: z.string().url("URL không hợp lệ").optional().or(z.literal("")),
-  autoEnroll: z.boolean().default(true),
-  prerequisites: z.boolean().default(false),
+  imageUrl: z.string().optional().or(z.literal("")),
 })
 
 export type CreateCourseInput = z.infer<typeof CreateCourseSchema>
