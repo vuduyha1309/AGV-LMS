@@ -1,6 +1,6 @@
 import { FilterStatus, StudentCourseFilterStatus } from "@/lib/types/course"
 import { AssignmentType, CategoryType, CourseLevel, CourseStatus, LessonType } from "@prisma/client"
-import { FileText, HelpCircle, LucideIcon, SquarePen, Video } from "lucide-react"
+import { FileText, LucideIcon, SquarePen, Video } from "lucide-react"
 
 export const CATEGORY_OPTIONS: Record<CategoryType, string> = {
   PROGRAMMING: "Lập Trình",
@@ -25,8 +25,7 @@ export const STATUS_OPTIONS: Record<CourseStatus, string> = {
 
 export const LESSON_TYPE_OPTIONS: Record<LessonType, { label: string; icon: LucideIcon }> = {
   VIDEO: { label: "Video", icon: Video },
-  TEXT: { label: "Text", icon: FileText },
-  QUIZ: { label: "Quiz", icon: HelpCircle },
+  TEXT: { label: "Văn bản", icon: FileText },
   ASSIGNMENT: { label: "Bài tập", icon: SquarePen },
 }
 

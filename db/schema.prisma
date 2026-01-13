@@ -52,7 +52,6 @@ enum Timezone {
 enum LessonType {
   VIDEO
   TEXT
-  QUIZ
   ASSIGNMENT
 }
 

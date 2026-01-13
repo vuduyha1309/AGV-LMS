@@ -18,7 +18,7 @@ export const GradingService = {
         where: {
           module: { courseId },
           assignmentId: { not: null },
-          type: { in: [LessonType.QUIZ, LessonType.ASSIGNMENT] },
+          type: LessonType.ASSIGNMENT,
           ...(search && {
             OR: [
               { title: { contains: search, mode: "insensitive" } },
