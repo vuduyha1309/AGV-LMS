@@ -22,7 +22,8 @@ export const STUDENT_ROUTES = {
     LIST: "/student/courses",
     VIEW: (id: string) => `/student/courses/${id}`,
     LEARN: (id: string) => `/student/courses/${id}/learn`,
-    DISCUSSION: (id: string) => `/student/courses/${id}/discussions`,
+    DISCUSSION: (courseId: string, discussionId: string) =>
+      `/student/courses/${courseId}/discussions/${discussionId}`,
   },
   LESSONS: {
     VIEW: (courseId: string, lessonId: string) =>

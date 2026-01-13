@@ -21,6 +21,7 @@ export type FilterStatus = CourseStatus | typeof ALL_VALUE
 
 export type LessonDetail = Lesson & {
   userProgress: Pick<UserProgress, "isCompleted">[]
+  isLocked?: boolean
 }
 
 export type ModuleDetail = Module & {

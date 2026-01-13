@@ -1,6 +1,7 @@
 import {
   AssignmentStatus,
   AssignmentType,
+  LessonType,
   PrismaClient,
   SubmissionStatus,
   UserRole,
@@ -45,10 +46,10 @@ const seed = async () => {
 
   // 5. Create 5 Assignments (shared, independent)
   const assignmentData = [
-    { title: "Build a HOC for Analytics", type: AssignmentType.ESSAY, duration: 120 },
-    { title: "Custom Hook Implementation", type: AssignmentType.ESSAY, duration: 90 },
+    { title: "Build a HOC for Analytics", type: AssignmentType.FILL_IN_BLANK, duration: 120 },
+    { title: "Custom Hook Implementation", type: AssignmentType.FILL_IN_BLANK, duration: 90 },
     { title: "React Context Quiz", type: AssignmentType.QUIZ, duration: 30 },
-    { title: "State Management Practice", type: AssignmentType.ESSAY, duration: 60 },
+    { title: "State Management Practice", type: AssignmentType.FILL_IN_BLANK, duration: 60 },
     { title: "API Integration Test", type: AssignmentType.QUIZ, duration: 45 },
   ]
 
@@ -88,7 +89,7 @@ const seed = async () => {
           moduleId: module.id,
           position: index + 1,
           isPublished: true,
-          type: assignment.assignmentType === AssignmentType.QUIZ ? "QUIZ" : "ASSIGNMENT",
+          type: LessonType.ASSIGNMENT,
           assignmentId: assignment.id,
         },
       })

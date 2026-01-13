@@ -8,4 +8,9 @@ export const NOTIFICATION_MESSAGES = {
   ENROLLMENT_TITLE: "Bạn đã được đăng ký vào khóa học mới",
   ENROLLMENT_MESSAGE: (courseName: string) =>
     `Bạn đã được đăng ký vào khóa học "${courseName}". Hãy bắt đầu học ngay!`,
+
+  // Course update notifications
+  COURSE_UPDATE_TITLE: "Khóa học đã được cập nhật",
+  COURSE_UPDATE_MESSAGE: (courseName: string) =>
+    `Khóa học "${courseName}" đã được cập nhật. Hãy kiểm tra nội dung mới!`,
 } as const

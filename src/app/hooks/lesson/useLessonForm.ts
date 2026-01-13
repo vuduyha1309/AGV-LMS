@@ -2,7 +2,7 @@
 
 import { useQuery } from "@blitzjs/rpc"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { AssignmentType, LessonType } from "@prisma/client"
+import { LessonType } from "@prisma/client"
 import { useCallback, useMemo } from "react"
 import { useForm } from "react-hook-form"
 
@@ -13,12 +13,6 @@ interface UseLessonFormLogicProps {
   defaultType: LessonType
   defaultValues?: Partial<LessonInput>
   onSave: (data: Omit<LessonInput, "id">) => void
-}
-
-// Map LessonType to AssignmentType
-const LESSON_TO_ASSIGNMENT_TYPE: Partial<Record<LessonType, AssignmentType>> = {
-  [LessonType.QUIZ]: AssignmentType.QUIZ,
-  [LessonType.ASSIGNMENT]: AssignmentType.ESSAY,
 }
 
 export function useLessonForm({ defaultType, defaultValues, onSave }: UseLessonFormLogicProps) {
@@ -37,16 +31,16 @@ export function useLessonForm({ defaultType, defaultValues, onSave }: UseLessonF
 
   const currentType = form.watch("type")
 
-  // Get assignment type for current lesson type
-  const assignmentType = LESSON_TO_ASSIGNMENT_TYPE[currentType]
+  // Check if current type is assignment
+  const isAssignment = currentType === LessonType.ASSIGNMENT
 
-  // Fetch assignments based on type
+  // Fetch assignments when type is ASSIGNMENT
   const [assignments] = useQuery(
     getAssignments,
-    { type: assignmentType },
+    {},
     {
       suspense: false,
-      enabled: !!assignmentType,
+      enabled: isAssignment,
     }
   )
 
@@ -96,9 +90,10 @@ export function useLessonForm({ defaultType, defaultValues, onSave }: UseLessonF
     currentType,
     handleSaveClick,
     isSubmitting: form.formState.isSubmitting,
-    // New: assignment related
+    // Assignment related
+    isAssignment,
     assignmentOptions,
     handleAssignmentSelect,
-    isLoadingAssignments: !assignments && !!assignmentType,
+    isLoadingAssignments: !assignments && isAssignment,
   }
 }

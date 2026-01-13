@@ -60,8 +60,8 @@ export const SETTINGS_CONFIG = {
     placeholder: "0",
   },
   imageUrl: {
-    label: "URL HÌNH THU NHỎ",
-    placeholder: "https://picsum.photos/400/225",
+    label: "HÌNH THU NHỎ",
+    placeholder: "Kéo thả hoặc click để chọn ảnh",
   },
   autoEnroll: {
     label: "Tự động đăng ký",

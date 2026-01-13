@@ -1,6 +1,9 @@
 import { UpdateCourseSchema } from "@/app/(dashboard)/data/schema"
 import { syncCourseModulesAndLessons } from "@/app/hooks/services/course.service"
+import { NotificationService } from "@/app/hooks/services/notification.service"
+import { logActivity } from "@/lib/helpers/activity-log"
 import { resolver } from "@blitzjs/rpc"
+import { EntityType, LogAction } from "@prisma/client"
 import db from "db"
 
 export default resolver.pipe(
@@ -13,7 +16,7 @@ export default resolver.pipe(
 
     const existingCourse = await db.course.findUnique({
       where: { id, teacherId: userId },
-      select: { id: true },
+      select: { id: true, title: true },
     })
 
     if (!existingCourse) {
@@ -40,6 +43,18 @@ export default resolver.pipe(
 
       return updatedCourse
     })
+
+    // Log activity
+    Promise.allSettled([
+      logActivity({
+        actorId: userId,
+        action: LogAction.UPDATE,
+        entityType: EntityType.COURSE,
+        entityId: id,
+        metadata: { title: result.title },
+      }),
+      NotificationService.notifyCourseUpdate(id, result.title, userId),
+    ])
 
     return result
   }
