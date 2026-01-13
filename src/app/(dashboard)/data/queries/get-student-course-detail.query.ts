@@ -1,6 +1,7 @@
 "use server"
 
 import { GetCourseDetailSchema } from "@/app/(dashboard)/data/schema/course-detail.schema"
+import { ProgressService } from "@/app/hooks/services/progress.service"
 import { ARRAY_LENGTH } from "@/lib/constants"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
@@ -22,7 +23,7 @@ export default resolver.pipe(
     })
 
     if (!enrollment) {
-      throw new Error("You are not enrolled in this course")
+      throw new Error("Bạn chưa đăng ký khóa học này")
     }
 
     const course = await db.course.findUnique({
@@ -43,7 +44,7 @@ export default resolver.pipe(
               orderBy: { position: "asc" },
               include: {
                 userProgress: {
-                  where: { studentId: userId ?? undefined },
+                  where: { studentId: userId },
                   select: { isCompleted: true },
                 },
               },
@@ -59,11 +60,22 @@ export default resolver.pipe(
       },
     })
 
-    if (!course) {
-      throw new Error("Course not found")
+    if (!course || !userId) {
+      throw new Error("Không tìm thấy khóa học")
     }
 
-    // Calculate progress
+    const lockStatusMap = ProgressService.computeLockStatus(course.modules)
+
+    // Add isLocked to each lesson
+    const modulesWithLock = course.modules.map((module) => ({
+      ...module,
+      lessons: module.lessons.map((lesson) => ({
+        ...lesson,
+        isLocked: lockStatusMap.get(lesson.id)?.isLocked ?? false,
+      })),
+    }))
+
+    // 5. Calculate Progress
     const allLessons = course.modules.flatMap((m) => m.lessons)
     const completedLessons = allLessons.filter((l) => l.userProgress?.[0]?.isCompleted)
     const progress =
@@ -73,6 +85,7 @@ export default resolver.pipe(
 
     return {
       ...course,
+      modules: modulesWithLock,
       enrollment: {
         progress,
         lastActiveAt: enrollment.lastActiveAt,

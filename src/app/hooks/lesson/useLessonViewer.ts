@@ -39,7 +39,10 @@ export function useLessonViewer({
 
   const totalLessons = allLessons.length
   const hasPrevious = currentIndex > ARRAY_LENGTH.HAS_ITEMS
-  const hasNext = currentIndex < totalLessons - 1
+
+  // Check if next lesson exists AND is not locked
+  const nextLesson = currentIndex < totalLessons - 1 ? allLessons[currentIndex + 1] : null
+  const hasNext = nextLesson !== null && !nextLesson.isLocked
 
   // Completion percentage
   const completionPercent = useMemo(() => {
@@ -58,18 +61,17 @@ export function useLessonViewer({
 
   // Navigation: Next
   const handleNext = useCallback(() => {
-    if (hasNext) {
-      const nextLesson = allLessons[currentIndex + 1]
+    if (hasNext && nextLesson) {
       setSelectedLesson(nextLesson)
       onNavigateToLesson(nextLesson.id)
     }
-  }, [hasNext, allLessons, currentIndex, setSelectedLesson, onNavigateToLesson])
+  }, [hasNext, nextLesson, setSelectedLesson, onNavigateToLesson])
 
   // Select lesson from sidebar
   const handleSelectLesson = useCallback(
     (selectedLessonId: string) => {
       const lesson = allLessons.find((l) => l.id === selectedLessonId)
-      if (lesson) {
+      if (lesson && !lesson.isLocked) {
         setSelectedLesson(lesson)
         onNavigateToLesson(selectedLessonId)
       }
