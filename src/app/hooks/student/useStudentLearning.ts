@@ -1,36 +1,41 @@
 "use client"
 
-import { useParam } from "@blitzjs/next"
+import { useParams } from "next/navigation"
 import { useQuery } from "@blitzjs/rpc"
 import getStudentLearningDetails from "@/students/queries/get-studentlearningdetails.query"
 
 export const useStudentLearning = () => {
-  const studentId = useParam("studentId", "string")
+  const params = useParams()
+  const studentId = typeof params?.studentId === "string" ? params.studentId : ""
 
   const [data, { error, isLoading }] = useQuery(
     getStudentLearningDetails,
-    { studentId: studentId || "" },
+    { studentId },
     {
       retry: false,
       refetchOnWindowFocus: false,
       enabled: !!studentId,
-      suspense: false, // 👈 QUAN TRỌNG: Thêm dòng này để chặn lỗi crash màn hình
+      suspense: false,
     }
   )
 
-  // Khi tắt suspense, ta cần tự check loading
   const isGlobalLoading = isLoading || !studentId
-
-  // Logic xác định lỗi
   const isNotFound = !!error || (!isGlobalLoading && !data)
 
-  const isEmpty = !isNotFound && (!data?.courses || data.courses.length === 0)
-  const currentCourse = data?.courses?.[0] || null
+  const courses = data?.courses || []
+
+  const hasCourse = courses.length > 0
+  const isEmpty = !isNotFound && !hasCourse
+
+  const currentCourse = hasCourse ? courses[0] : null
   const student = data?.student || null
 
   return {
     student,
+    courses,
     currentCourse,
+    modules: currentCourse?.modules || [],
+    assignments: currentCourse?.assignments || [],
     isNotFound,
     isEmpty,
     isLoading: isGlobalLoading,

@@ -7,6 +7,17 @@ const GetStudentLearningDetailsSchema = z.object({
   studentId: z.string(),
 })
 
+interface AssignmentResult {
+  id: string
+  title: string
+  maxScore: number
+  deadline: Date | null
+  score: number | null
+  status: string
+  feedback: string | null
+  submittedAt: Date | null
+}
+
 export default resolver.pipe(
   resolver.authorize(),
   resolver.zod(GetStudentLearningDetailsSchema),
@@ -23,16 +34,16 @@ export default resolver.pipe(
                     lessons: {
                       include: {
                         userProgress: { where: { studentId } },
+                        assignment: {
+                          include: {
+                            submissions: { where: { studentId } },
+                          },
+                        },
                       },
                       orderBy: { position: "asc" },
                     },
                   },
                   orderBy: { position: "asc" },
-                },
-                assignments: {
-                  include: {
-                    submissions: { where: { studentId } },
-                  },
                 },
               },
             },
@@ -43,21 +54,39 @@ export default resolver.pipe(
 
     if (!student) throw new NotFoundError("Student not found")
 
-    // 2. Transform dữ liệu
     const coursesData = student.enrollments.map((enrollment) => {
       const course = enrollment.course
-      // Tính toán tiến độ
       let courseTotalLessons = 0
       let courseCompletedLessons = 0
 
+      const allAssignments: AssignmentResult[] = []
+
       const modules = course.modules.map((module) => {
         const totalLessons = module.lessons.length
+
         const completedLessons = module.lessons.filter(
           (lesson) => lesson.userProgress.length > 0 && lesson.userProgress[0]?.isCompleted
         ).length
 
         courseTotalLessons += totalLessons
         courseCompletedLessons += completedLessons
+
+        module.lessons.forEach((lesson) => {
+          if (lesson.assignment) {
+            const submission = lesson.assignment.submissions[0]
+
+            allAssignments.push({
+              id: lesson.assignment.id,
+              title: lesson.assignment.title,
+              maxScore: lesson.assignment.maxScore,
+              deadline: null,
+              score: submission?.score || null,
+              status: submission?.status || "PENDING",
+              feedback: submission?.feedback || null,
+              submittedAt: submission?.submittedAt || null,
+            })
+          }
+        })
 
         return {
           id: module.id,
@@ -72,21 +101,6 @@ export default resolver.pipe(
       const calculatedTotalProgress =
         courseTotalLessons > 0 ? Math.round((courseCompletedLessons / courseTotalLessons) * 100) : 0
 
-      // Xử lý Assignment
-      const assignments = course.assignments.map((assignment) => {
-        const submission = assignment.submissions[0]
-        return {
-          id: assignment.id,
-          title: assignment.title,
-          maxScore: assignment.maxScore,
-          deadline: assignment.deadline,
-          score: submission?.score || null,
-          status: submission?.status || "PENDING",
-          feedback: submission?.feedback,
-          submittedAt: submission?.submittedAt,
-        }
-      })
-
       return {
         id: course.id,
         title: course.title,
@@ -94,11 +108,11 @@ export default resolver.pipe(
         lastActiveAt: enrollment.lastActiveAt,
         totalProgress: calculatedTotalProgress,
         modules,
-        assignments,
+        assignments: allAssignments,
         stats: {
           totalModules: modules.length,
           completedModules: modules.filter((m) => m.progress === 100).length,
-          avgScore: 0, // Tạm tính đơn giản
+          avgScore: 0,
         },
       }
     })
