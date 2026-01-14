@@ -19,6 +19,7 @@ export default function DiscussionDetailPage() {
     isReplying,
     setReplyContent,
     submitReply,
+    submitNestedReply,
     like,
     getInitials,
   } = useDiscussionDetail(discussionId)
@@ -38,7 +39,12 @@ export default function DiscussionDetailPage() {
 
       <DiscussionMainPost discussion={discussion} onLike={like} getInitials={getInitials} />
 
-      <DiscussionReplyList replies={discussion.replies} onLike={like} getInitials={getInitials} />
+      <DiscussionReplyList
+        replies={discussion.replies}
+        onLike={like}
+        onReply={submitNestedReply}
+        getInitials={getInitials}
+      />
 
       <DiscussionReplyInput
         value={replyContent}
@@ -49,3 +55,4 @@ export default function DiscussionDetailPage() {
     </div>
   )
 }
+
