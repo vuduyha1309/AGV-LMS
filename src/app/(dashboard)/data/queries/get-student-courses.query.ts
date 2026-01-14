@@ -2,7 +2,7 @@
 
 import { GetStudentCoursesSchema } from "@/app/(dashboard)/data/schema/student-courses.schema"
 import { ARRAY_LENGTH } from "@/lib/constants"
-import { EnrolledCourse, StudentCourseFilterStatus } from "@/lib/types/course"
+import { EnrolledCourse, StudentCourseFilterStatus } from "@/lib/types/course.types"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
 

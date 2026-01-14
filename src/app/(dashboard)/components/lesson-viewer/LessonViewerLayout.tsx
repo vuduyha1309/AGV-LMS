@@ -5,7 +5,7 @@ import { LessonViewerFooter } from "@/app/(dashboard)/components/lesson-viewer/L
 import { LessonViewerHeader } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerHeader"
 import { LessonViewerSidebar } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerSidebar"
 import { useLessonViewer } from "@/app/hooks"
-import { CourseDetailData, LessonDetail } from "@/lib/types/course"
+import { CourseDetailData, LessonDetail } from "@/lib/types/course.types"
 
 interface LessonViewerLayoutProps {
   lessonId: string

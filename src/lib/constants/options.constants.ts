@@ -1,6 +1,7 @@
-import { FilterStatus, StudentCourseFilterStatus } from "@/lib/types/course"
+import { FilterStatus, StudentCourseFilterStatus } from "@/lib/types/course.types"
 import { AssignmentType, CategoryType, CourseLevel, CourseStatus, LessonType } from "@prisma/client"
 import { FileText, LucideIcon, SquarePen, Video } from "lucide-react"
+import { SaveStatus } from "../types/autosave.types"
 
 export const CATEGORY_OPTIONS: Record<CategoryType, string> = {
   PROGRAMMING: "Lập Trình",
@@ -82,3 +83,9 @@ export const ASSIGNMENT_TABS = [
   { id: ASSIGNMENT_STATUS.DRAFT, label: `Bản nháp` },
   { id: ASSIGNMENT_STATUS.PUBLISHED, label: `Công khai` },
 ]
+export const SAVE_STATUS_OPTIONS: Record<SaveStatus, string> = {
+  idle: "idle",
+  saving: "saving",
+  saved: "saved",
+  error: "error",
+}

@@ -1,5 +1,5 @@
+import { CreateCourseSchema } from "@/app/(dashboard)/data/schema/create-course.schema"
 import { z } from "zod"
-import { CreateCourseSchema } from "./create-course.schema"
 
 export const UpdateCourseSchema = CreateCourseSchema.extend({
   id: z.string(),

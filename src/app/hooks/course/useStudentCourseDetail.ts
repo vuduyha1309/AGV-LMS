@@ -3,7 +3,7 @@
 import getStudentCourseDetail from "@/app/(dashboard)/data/queries/get-student-course-detail.query"
 import { CourseDetailTab } from "@/app/hooks/course/useCourseDetail"
 import { ARRAY_LENGTH, COURSE_DETAIL_TABS } from "@/lib/constants"
-import { CourseDetailData, LessonDetail } from "@/lib/types/course"
+import { CourseDetailData, LessonDetail } from "@/lib/types/course.types"
 import { useQuery } from "@blitzjs/rpc"
 import { useSearchParams } from "next/navigation"
 import { useCallback, useMemo, useState } from "react"

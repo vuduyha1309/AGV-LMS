@@ -2,7 +2,7 @@
 
 import { DiscussionCreateCard } from "@/app/(dashboard)/components/course-detail/discussion/DiscussionCreateCard"
 import { DiscussionList } from "@/app/(dashboard)/components/course-detail/discussion/DiscussionList"
-import { DiscussionTopicWithAuthor } from "@/lib/types/discussion"
+import { DiscussionTopicWithAuthor } from "@/lib/types/discussion.types"
 
 interface CourseDiscussionProps {
   discussions: DiscussionTopicWithAuthor[]

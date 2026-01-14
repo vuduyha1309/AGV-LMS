@@ -2,7 +2,7 @@
 
 import getCourseDetail from "@/app/(dashboard)/data/queries/get-course-detail.query"
 import { ARRAY_LENGTH, COURSE_DETAIL_TABS } from "@/lib/constants"
-import { CourseDetailData, LessonDetail } from "@/lib/types/course"
+import { CourseDetailData, LessonDetail } from "@/lib/types/course.types"
 import { useQuery } from "@blitzjs/rpc"
 import { useSearchParams } from "next/navigation"
 import { useEffect, useMemo, useState } from "react"

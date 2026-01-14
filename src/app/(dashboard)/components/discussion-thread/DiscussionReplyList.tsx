@@ -2,7 +2,7 @@
 
 import { DiscussionReplyItem } from "@/app/(dashboard)/components/discussion-thread/DiscussionReplyItem"
 import { ARRAY_LENGTH, DISCUSSION_THREAD_LABELS } from "@/lib/constants"
-import { ReplyData } from "@/lib/types/discussion"
+import { ReplyData } from "@/lib/types/discussion.types"
 import { MessageSquare } from "lucide-react"
 
 interface DiscussionReplyListProps {

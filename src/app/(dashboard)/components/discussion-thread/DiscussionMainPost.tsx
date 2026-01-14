@@ -5,7 +5,7 @@ import { Button } from "@/app/components/ui/button"
 import { Card, CardContent, CardHeader } from "@/app/components/ui/card"
 import { DISCUSSION_THREAD_LABELS } from "@/lib/constants"
 import { formatTimeAgo } from "@/lib/helpers/time-format"
-import { DiscussionDetail } from "@/lib/types/discussion"
+import { DiscussionDetail } from "@/lib/types/discussion.types"
 import { MessageSquare, MoreVertical, ThumbsUp } from "lucide-react"
 
 interface DiscussionMainPostProps {

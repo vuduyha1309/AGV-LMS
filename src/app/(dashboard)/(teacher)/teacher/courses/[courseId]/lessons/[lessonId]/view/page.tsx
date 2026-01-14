@@ -6,7 +6,7 @@ import {
 } from "@/app/(dashboard)/components/course-detail/context/course-detail.context"
 import { LessonViewerLayout } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerLayout"
 import { TEACHER_ROUTES } from "@/lib/constants"
-import { CourseDetailData } from "@/lib/types/course"
+import { CourseDetailData } from "@/lib/types/course.types"
 import { Route } from "next"
 import { useParams, useRouter } from "next/navigation"
 

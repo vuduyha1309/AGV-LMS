@@ -4,7 +4,7 @@ import createDiscussion from "@/app/(dashboard)/data/mutations/create-discussion
 import toggleLike from "@/app/(dashboard)/data/mutations/toggle-like.mutation"
 import getCourseDiscussions from "@/app/(dashboard)/data/queries/get-course-discussions.query"
 import { TEACHER_ROUTES } from "@/lib/constants"
-import { DiscussionSummary } from "@/lib/types/discussion"
+import { DiscussionSummary } from "@/lib/types/discussion.types"
 import { useMutation, useQuery } from "@blitzjs/rpc"
 import { Route } from "next"
 import { useRouter } from "next/navigation"
