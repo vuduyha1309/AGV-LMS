@@ -1,6 +1,24 @@
 "use server"
 
+import type { Submission, User } from "@prisma/client"
 import db from "db"
+
+interface SubmissionWithStudent extends Submission {
+  student: Pick<User, "id" | "name" | "email">
+}
+
+function mapSubmissionToDetail(submission: SubmissionWithStudent) {
+  return {
+    id: submission.id,
+    studentId: submission.studentId,
+    studentName: submission.student.name,
+    studentEmail: submission.student.email,
+    submittedAt: submission.submittedAt,
+    status: submission.status,
+    grade: submission.score,
+    feedback: submission.feedback,
+  }
+}
 
 export default async function getAssignmentDetail(assignmentId: string) {
   const assignment = await db.assignment.findUniqueOrThrow({
@@ -33,16 +51,7 @@ export default async function getAssignmentDetail(assignmentId: string) {
     canSubmitLate: assignment.canSubmitLate,
     shouldRequireFileUpload: assignment.shouldRequireFileUpload,
 
-    submissions: assignment.submissions.map((submission) => ({
-      id: submission.id,
-      studentId: submission.studentId,
-      studentName: submission.student.name,
-      studentEmail: submission.student.email,
-      submittedAt: submission.submittedAt,
-      status: submission.status,
-      grade: submission.score,
-      feedback: submission.feedback,
-    })),
+    submissions: assignment.submissions.map(mapSubmissionToDetail),
   }
 }
 
