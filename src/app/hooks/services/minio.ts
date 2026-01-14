@@ -80,6 +80,16 @@ export async function uploadToPublicBucket(
   }
 }
 
+// Upload file (wrapper for assignment uploads - uses private bucket)
+export async function uploadFile(
+  fileName: string,
+  fileBuffer: Buffer,
+  contentType: string,
+  filePath = "assignments"
+): Promise<string> {
+  return uploadToPrivateBucket(fileName, fileBuffer, contentType, filePath)
+}
+
 // Upload file to private bucket (for assignments, videos)
 export async function uploadToPrivateBucket(
   fileName: string,

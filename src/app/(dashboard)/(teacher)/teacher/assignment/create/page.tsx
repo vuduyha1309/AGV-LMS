@@ -1,43 +1,58 @@
 "use client"
 
 import { ErrorDialog, SuccessDialog } from "@/app/(dashboard)/components/assignment/dialogs"
+import { AssignmentForm } from "@/app/(dashboard)/components/assignment/form-cards/AssignmentForm"
 import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
+import { useCreateAssignmentMutation } from "@/app/hooks/assignment"
+import { useAssignmentAutosave } from "@/app/hooks/assignment/useAssignmentAutosave"
 import {
   useCreateAssignmentForm,
-  useCreateAssignmentMutation,
-  useTeacherCourses,
-} from "@/app/hooks"
-import { useQuestionsCache } from "@/app/hooks/assignment"
+  type FormData,
+} from "@/app/hooks/assignment/useCreateAssignmentForm"
+import { useLoadAssignment } from "@/app/hooks/assignment/useLoadAssignment"
+import { usePublishAssignment } from "@/app/hooks/assignment/usePublishAssignment"
 import { ASSIGNMENT_PAGE_ICONS, FORM_HEADER_ICONS } from "@/lib/constants"
-
-import {
-  BasicInfoCard,
-  FormTabs,
-  SubmissionSettingsCard,
-} from "@/app/(dashboard)/components/assignment/form-cards"
+import { useRouter } from "next/navigation"
+import { useCallback } from "react"
 
 export default function CreateAssignmentPage() {
-  const { clearCache } = useQuestionsCache()
-  const { formData, rubricItems, files, handleFormChange, resetForm } = useCreateAssignmentForm(
-    () => {
-      clearCache()
-    }
-  )
-  const { isLoading } = useTeacherCourses()
+  const router = useRouter()
+  const { formData, handleFormChange, setFormData } = useCreateAssignmentForm()
   const {
-    isSubmitting,
-    handleSubmit,
-    showErrorDialog,
-    setShowErrorDialog,
-    errorMessage,
-    showSuccessDialog,
-    setShowSuccessDialog,
-    mounted,
+    assignmentId,
+    autosaveAssignment,
+    showErrorDialog: showCreateErrorDialog,
+    setShowErrorDialog: setShowCreateErrorDialog,
+    errorMessage: createErrorMessage,
   } = useCreateAssignmentMutation()
 
-  const onSubmit = async () => {
-    await handleSubmit(formData, rubricItems, files, resetForm)
-  }
+  const {
+    isSubmitting,
+    handlePublish,
+    showErrorDialog: showPublishErrorDialog,
+    setShowErrorDialog: setShowPublishErrorDialog,
+    errorMessage: publishErrorMessage,
+    showSuccessDialog,
+    setShowSuccessDialog,
+  } = usePublishAssignment({ assignmentId })
+
+  useLoadAssignment({
+    assignmentId,
+    setFormData,
+  })
+
+  useAssignmentAutosave({
+    formData,
+    assignmentId,
+    autosaveAssignment,
+  })
+
+  const handleFormChangeWithDebounce = useCallback(
+    (key: keyof FormData, value: FormData[keyof FormData]) => {
+      handleFormChange(key, value)
+    },
+    [handleFormChange]
+  )
 
   return (
     <div className="space-y-6">
@@ -47,43 +62,36 @@ export default function CreateAssignmentPage() {
         showBackButton={false}
         showBackButtonText={true}
         backButtonIcon={FORM_HEADER_ICONS.ARROW_LEFT}
+        onBack={() => router.back()}
         actions={[
           {
             icon: ASSIGNMENT_PAGE_ICONS.SAVE,
             label: "Tạo bài tập",
-            onClick: onSubmit,
+            onClick: async () => {
+              await handlePublish(formData)
+            },
             isLoading: isSubmitting,
-            loadingText: "Đang tạo...",
+            loadingText: "Đang lưu...",
           },
         ]}
       />
       <div className="border-t px-4 lg:px-6 py-8">
         <div className="space-y-6">
-          {mounted && (
-            <>
-              <BasicInfoCard
-                isLoading={isLoading}
-                formData={formData}
-                onFormChange={handleFormChange}
-              />
-              <FormTabs formData={formData} onFormChange={handleFormChange} />
-              <SubmissionSettingsCard
-                canSubmitLate={formData.canSubmitLate ?? false}
-                shouldRequireFileUpload={formData.shouldRequireFileUpload ?? false}
-                onCanSubmitLateChange={(value) => handleFormChange("canSubmitLate", value)}
-                onShouldRequireFileUploadChange={(value) =>
-                  handleFormChange("shouldRequireFileUpload", value)
-                }
-              />
-            </>
-          )}
+          <AssignmentForm
+            formData={formData}
+            onFormChange={handleFormChangeWithDebounce}
+            assignmentId={assignmentId}
+          />
         </div>
       </div>
 
       <ErrorDialog
-        open={showErrorDialog}
-        onOpenChange={setShowErrorDialog}
-        message={errorMessage}
+        open={showCreateErrorDialog || showPublishErrorDialog}
+        onOpenChange={(open) => {
+          setShowCreateErrorDialog(open)
+          setShowPublishErrorDialog(open)
+        }}
+        message={createErrorMessage || publishErrorMessage}
       />
 
       <SuccessDialog open={showSuccessDialog} onOpenChange={setShowSuccessDialog} />
