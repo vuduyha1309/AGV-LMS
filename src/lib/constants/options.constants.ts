@@ -57,7 +57,8 @@ export const QUIZ_TYPES = [{ value: "single-choice", label: "Một lựa chọn"
 export const QUESTION_TYPE = {
   SINGLE_CHOICE: "single-choice",
   FILL_BLANK: "fill-blank",
-}
+} as const
+
 export const CREATE_ASSIGNMENT_TABS = {
   QUESTION: "questions",
   INSTRUCTIONS: "instructions",

@@ -1,6 +1,6 @@
 import { DEFAULT_VALUES } from "@/lib/constants"
 import { ASSIGNMENT_VALIDATION_ERRORS } from "@/lib/constants/assignment-validation"
-import { AssignmentStatus, AssignmentType } from "@prisma/client"
+import { AssignmentStatus } from "@prisma/client"
 import { z } from "zod"
 
 export const CreateAssignmentSchema = z
@@ -10,7 +10,6 @@ export const CreateAssignmentSchema = z
     instructions: z.string().optional(),
     duration: z.number().optional(),
     maxScore: z.number().optional(),
-    assignmentType: z.nativeEnum(AssignmentType).optional(),
     assignmentStatus: z
       .nativeEnum(AssignmentStatus, {
         errorMap: () => ({ message: ASSIGNMENT_VALIDATION_ERRORS.statusInvalid }),
@@ -48,6 +47,7 @@ export const CreateAssignmentSchema = z
       .optional(),
     canSubmitLate: z.boolean().default(false),
     shouldRequireFileUpload: z.boolean().default(true),
+    createBy: z.string().optional(),
   })
   .refine(
     (data) => {
@@ -59,7 +59,6 @@ export const CreateAssignmentSchema = z
           data.duration > DEFAULT_VALUES.MIN_DURATION &&
           data.maxScore &&
           data.maxScore > DEFAULT_VALUES.MIN_SCORE &&
-          data.assignmentType &&
           data.tags?.length &&
           data.rubric?.length &&
           data.questions?.length

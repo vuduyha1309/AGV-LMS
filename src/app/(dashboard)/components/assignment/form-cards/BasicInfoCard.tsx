@@ -6,8 +6,8 @@ import {
 } from "@/app/(dashboard)/components/assignment/form-input"
 
 import type { FormData } from "@/app/hooks/assignment/useCreateAssignmentForm"
-import { ASSIGNMENT_PAGE_ICONS, ASSIGNMENT_STATUS, ASSIGNMENT_TYPE_OPTIONS } from "@/lib/constants"
-import type { AssignmentStatus, AssignmentType } from "@prisma/client"
+import { ASSIGNMENT_PAGE_ICONS, ASSIGNMENT_STATUS } from "@/lib/constants"
+import type { AssignmentStatus } from "@prisma/client"
 
 const handleTagsChange = (input: string): string[] => {
   return input
@@ -73,21 +73,7 @@ export function BasicInfoCard({ formData, onFormChange }: BasicInfoCardProps) {
         />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="w-1/3">
-          <AssignmentSelect
-            label="Loại bài tập"
-            options={Object.entries(ASSIGNMENT_TYPE_OPTIONS).map(([value, label]) => ({
-              value,
-              label,
-            }))}
-            value={(formData.assignmentType ?? "") as string}
-            onChange={(e) => {
-              const value = e.target.value
-              onFormChange("assignmentType", value as AssignmentType)
-            }}
-          />
-        </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <AssignmentInput
           label="Thời lượng (phút)"
           type="number"
