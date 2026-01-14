@@ -3,6 +3,7 @@
 import { UpdateAssignmentSchema } from "@/app/(dashboard)/data/schema/update-assignment.schema"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
+import { LogAction, EntityType } from "@prisma/client"
 
 export default resolver.pipe(
   resolver.zod(UpdateAssignmentSchema),
@@ -54,6 +55,18 @@ export default resolver.pipe(
         id: input.id,
       },
       data: updateData,
+    })
+    await db.systemActivityLog.create({
+      data: {
+        actorId: userId,
+        action: LogAction.UPDATE,
+        entityType: EntityType.SYSTEM,
+        entityId: updatedAssignment.id,
+        metadata: {
+          title: updatedAssignment.title,
+          description: `Đã cập nhật bài tập: ${updatedAssignment.title}`,
+        },
+      },
     })
 
     return updatedAssignment

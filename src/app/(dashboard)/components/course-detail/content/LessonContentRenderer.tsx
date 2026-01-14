@@ -7,7 +7,6 @@ import {
   LESSON_VIEWER_LABELS,
 } from "@/lib/constants"
 import { LessonDetail } from "@/lib/types/course"
-import { LessonType } from "@prisma/client"
 import { useState } from "react"
 
 interface LessonContentRendererProps {
@@ -45,7 +44,7 @@ function LessonContent({ lesson, onLessonClick }: ContentProps) {
   const label =
     LESSON_TYPE_CONTENT_LABELS[lesson.type as keyof typeof LESSON_TYPE_CONTENT_LABELS] ||
     LESSON_TYPE_CONTENT_LABELS.VIDEO
-  const iconColor = lesson.type === LessonType.QUIZ ? "text-accent" : "text-primary"
+  const iconColor = "text-primary"
 
   return (
     <div

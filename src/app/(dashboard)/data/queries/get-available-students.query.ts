@@ -6,19 +6,11 @@ import db, { UserRole } from "db"
 export default resolver.pipe(
   resolver.zod(GetAvailableStudentsSchema),
   async ({ courseId, search }) => {
-    // Get students already enrolled in this course
-    const enrolledStudentIds = await db.enrollment.findMany({
-      where: { courseId },
-      select: { studentId: true },
-    })
-
-    const enrolledIds = enrolledStudentIds.map((e) => e.studentId)
-
     // Get all students not enrolled
     const students = await db.user.findMany({
       where: {
         role: UserRole.STUDENT,
-        id: { notIn: enrolledIds },
+        enrollments: { none: { courseId } },
         ...(search && {
           OR: [
             { name: { contains: search, mode: "insensitive" } },

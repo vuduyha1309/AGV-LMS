@@ -69,6 +69,23 @@ const courseWithFullDetail = Prisma.validator<Prisma.CourseDefaultArgs>()({
 })
 export type CourseWithFullDetail = Prisma.CourseGetPayload<typeof courseWithFullDetail>
 
+const moduleWithLessonsAndProgress = Prisma.validator<Prisma.ModuleDefaultArgs>()({
+  select: {
+    id: true,
+    lessons: {
+      select: {
+        id: true,
+        userProgress: {
+          where: { isCompleted: true },
+        },
+      },
+    },
+  },
+})
+export type ModuleWithLessonsAndProgress = Prisma.ModuleGetPayload<
+  typeof moduleWithLessonsAndProgress
+>
+
 // === DISCUSSIONS ===
 const commentWithUser = Prisma.validator<Prisma.CommentDefaultArgs>()({
   include: {

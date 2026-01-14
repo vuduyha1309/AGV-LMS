@@ -20,6 +20,7 @@ const DEFAULT_PASSWORD = "12345678"
 const seed = async () => {
   console.log("🌱 Starting Clean Seeding (Duration Fixed)...")
 
+  // 1. Clean Database
   await prisma.systemActivityLog.deleteMany().catch(() => null)
   await prisma.notification.deleteMany().catch(() => null)
   await prisma.commentLike.deleteMany().catch(() => null)
@@ -48,6 +49,8 @@ const seed = async () => {
   console.log("🧹 Database cleaned.")
 
   const hashedPassword = await SecurePassword.hash(DEFAULT_PASSWORD)
+
+  // 2. Create Users (Teacher & Students)
   const teacher = await prisma.user.create({
     data: {
       email: "teacher@gmail.com",
@@ -60,6 +63,29 @@ const seed = async () => {
     },
   })
 
+  const studentA = await prisma.user.create({
+    data: {
+      email: "nguyenvana@example.com",
+      hashedPassword,
+      role: UserRole.STUDENT,
+      name: "Nguyễn Văn A",
+      image: "https://api.dicebear.com/7.x/avataaars/svg?seed=NguyenVanA",
+      notificationSetting: { create: {} },
+    },
+  })
+
+  await prisma.user.create({
+    data: {
+      email: "student@example.com",
+      hashedPassword,
+      role: UserRole.STUDENT,
+      name: "Sinh Viên Demo",
+      image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Demo",
+      notificationSetting: { create: {} },
+    },
+  })
+
+  // 3. Create Next.js Course
   const courseNextJS = await prisma.course.create({
     data: {
       title: "Fullstack Next.js 14 Ultimate",
@@ -116,7 +142,7 @@ const seed = async () => {
     },
   })
 
-  const lessonAssignmentNextJS = await prisma.lesson.create({
+  await prisma.lesson.create({
     data: {
       title: "Nộp bài tập: Database Schema",
       moduleId: moduleExerciseNextJS.id,
@@ -127,28 +153,7 @@ const seed = async () => {
     },
   })
 
-  const studentA = await prisma.user.create({
-    data: {
-      email: "nguyenvana@example.com",
-      hashedPassword,
-      role: UserRole.STUDENT,
-      name: "Nguyễn Văn A",
-      image: "https://api.dicebear.com/7.x/avataaars/svg?seed=NguyenVanA",
-      notificationSetting: { create: {} },
-    },
-  })
-
-  await prisma.user.create({
-    data: {
-      email: "student@example.com",
-      hashedPassword,
-      role: UserRole.STUDENT,
-      name: "Sinh Viên Demo",
-      image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Demo",
-      notificationSetting: { create: {} },
-    },
-  })
-
+  // 4. Create React Course (Đưa lên trước khi tạo Module/Assignment của nó)
   console.log("Đang tạo khóa học React Advanced...")
 
   const reactCourse = await prisma.course.create({
@@ -165,6 +170,7 @@ const seed = async () => {
     },
   })
 
+  // Module 1: Hooks Cơ Bản
   const moduleReact1 = await prisma.module.create({
     data: {
       title: "Chương 1: Hooks Cơ Bản",
@@ -174,10 +180,7 @@ const seed = async () => {
     },
   })
 
-  const moduleReactExercises = await prisma.module.create({
-    data: { title: "Bài tập tổng hợp", courseId: reactCourse.id, position: 2, isPublished: true },
-  })
-
+  // Thêm 5 Video Lessons vào Module 1
   for (let i = 1; i <= 5; i++) {
     await prisma.lesson.create({
       data: {
@@ -191,16 +194,66 @@ const seed = async () => {
     })
   }
 
-  const assignmentsData = [
+  // Thêm 5 Assignments (Quiz/Fill-blank) vào Module 1 (Tiếp nối position)
+  const quizAssignmentData = [
+    { title: "Build a HOC for Analytics", type: AssignmentType.FILL_IN_BLANK, duration: 120 },
+    { title: "Custom Hook Implementation", type: AssignmentType.FILL_IN_BLANK, duration: 90 },
+    { title: "React Context Quiz", type: AssignmentType.QUIZ, duration: 30 },
+    { title: "State Management Practice", type: AssignmentType.FILL_IN_BLANK, duration: 60 },
+    { title: "API Integration Test", type: AssignmentType.QUIZ, duration: 45 },
+  ]
+
+  const quizAssignments = await Promise.all(
+    quizAssignmentData.map((data) =>
+      prisma.assignment.create({
+        data: {
+          title: data.title,
+          description: `Mô tả cho bài tập: ${data.title}`,
+          duration: data.duration,
+          maxScore: 100,
+          assignmentType: data.type,
+          assignmentStatus: AssignmentStatus.PUBLISHED,
+          tags: ["React", "Next.js"],
+        },
+      })
+    )
+  )
+
+  await Promise.all(
+    quizAssignments.map((assignment, index) =>
+      prisma.lesson.create({
+        data: {
+          title: assignment.title,
+          moduleId: moduleReact1.id,
+          position: 6 + index, // Bắt đầu từ 6 vì đã có 5 video
+          isPublished: true,
+          type: LessonType.ASSIGNMENT,
+          assignmentId: assignment.id,
+        },
+      })
+    )
+  )
+
+  // Module 2: Bài tập tổng hợp (Essays)
+  const moduleReactExercises = await prisma.module.create({
+    data: {
+      title: "Chương 2: Bài tập tổng hợp",
+      courseId: reactCourse.id,
+      position: 2,
+      isPublished: true,
+    },
+  })
+
+  const essayAssignmentsData = [
     { title: "Bài tập 1: React Basics", maxScore: 100, duration: 45 },
     { title: "Bài tập 2: State Management", maxScore: 100, duration: 60 },
     { title: "Bài tập 3: Component Lifecycle", maxScore: 100, duration: 30 },
   ]
 
-  const createdAssignmentIds: string[] = []
+  const createdEssayAssignmentIds: string[] = []
 
-  for (let i = 0; i < assignmentsData.length; i++) {
-    const assignData = assignmentsData[i]
+  for (let i = 0; i < essayAssignmentsData.length; i++) {
+    const assignData = essayAssignmentsData[i]
     if (!assignData) continue
 
     const newAssign = await prisma.assignment.create({
@@ -213,7 +266,7 @@ const seed = async () => {
         duration: assignData.duration,
       },
     })
-    createdAssignmentIds.push(newAssign.id)
+    createdEssayAssignmentIds.push(newAssign.id)
 
     await prisma.lesson.create({
       data: {
@@ -227,6 +280,7 @@ const seed = async () => {
     })
   }
 
+  // 5. Enrollments & Progress
   await prisma.enrollment.create({
     data: {
       studentId: studentA.id,
@@ -238,7 +292,7 @@ const seed = async () => {
   })
 
   const lessonsToComplete = await prisma.lesson.findMany({
-    where: { moduleId: moduleReact1.id },
+    where: { moduleId: moduleReact1.id, type: LessonType.VIDEO }, // Chỉ complete video lessons
     take: 3,
   })
 
@@ -253,17 +307,18 @@ const seed = async () => {
     })
   }
 
-  const firstAssignId = createdAssignmentIds[0]
-  if (firstAssignId) {
+  // Chấm điểm bài Essay đầu tiên
+  const firstEssayId = createdEssayAssignmentIds[0]
+  if (firstEssayId) {
     const lessonOfAssign1 = await prisma.lesson.findFirst({
-      where: { assignmentId: firstAssignId },
+      where: { assignmentId: firstEssayId },
     })
 
     if (lessonOfAssign1) {
       await prisma.submission.create({
         data: {
           studentId: studentA.id,
-          assignmentId: firstAssignId,
+          assignmentId: firstEssayId,
           lessonId: lessonOfAssign1.id,
           status: SubmissionStatus.GRADED,
           score: 85,
@@ -276,6 +331,7 @@ const seed = async () => {
   }
 
   console.log("✅ Seed completed successfully!")
+  console.log(`- Teacher: teacher@gmail.com / ${DEFAULT_PASSWORD}`)
   console.log(`- Student A: nguyenvana@example.com / ${DEFAULT_PASSWORD}`)
   console.log(`- Student Demo: student@example.com / ${DEFAULT_PASSWORD}`)
 }

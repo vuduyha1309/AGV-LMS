@@ -65,16 +65,17 @@ export default resolver.pipe(
     }
 
     // Log activity
-    await logActivity({
+    logActivity({
       actorId: ctx.session.userId ?? null,
-      action: LogAction.CREATE,
+      action: LogAction.UPDATE,
       entityType: EntityType.COURSE,
       entityId: courseId,
       metadata: {
-        type: "BULK_ENROLLMENT",
         studentCount: enrollments.count,
         studentIds,
       },
+    }).catch((err) => {
+      console.error("Failed to write activity log", err)
     })
 
     return {

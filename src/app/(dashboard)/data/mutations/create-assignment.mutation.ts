@@ -3,7 +3,7 @@
 import { CreateAssignmentInput, CreateAssignmentSchema } from "@/app/(dashboard)/data/schema"
 import { DEFAULT_VALUES } from "@/lib/constants/defaults.constants"
 import { resolver } from "@blitzjs/rpc"
-import { AssignmentStatus, AssignmentType } from "@prisma/client"
+import { AssignmentStatus, AssignmentType, LogAction, EntityType } from "@prisma/client"
 import db from "db"
 
 type Question = NonNullable<CreateAssignmentInput["questions"]>[number]
@@ -60,7 +60,8 @@ export default resolver.pipe(
   resolver.zod(CreateAssignmentSchema),
   resolver.authorize(),
 
-  async (input) => {
+  async (input, ctx) => {
+    const userId = ctx.session.userId
     const assignment = await db.assignment.create({
       data: {
         title: input.title,
@@ -83,6 +84,19 @@ export default resolver.pipe(
       include: {
         AssignmentQuestion: true,
         attachments: true,
+      },
+    })
+    await db.systemActivityLog.create({
+      data: {
+        actorId: userId,
+        action: LogAction.CREATE,
+        entityType: EntityType.SYSTEM,
+        entityId: assignment.id,
+        metadata: {
+          title: assignment.title,
+          type: "ASSIGNMENT",
+          description: `Đã tạo bài tập mới: ${assignment.title}`,
+        },
       },
     })
 
