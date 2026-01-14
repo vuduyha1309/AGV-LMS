@@ -2,7 +2,8 @@ import createQuestionMutation from "@/app/(dashboard)/data/mutations/create-ques
 import deleteQuestionMutation from "@/app/(dashboard)/data/mutations/delete-question.mutation"
 import updateQuestionMutation from "@/app/(dashboard)/data/mutations/update-question.mutation"
 import { useDebounce } from "@/app/hooks/assignment/useDebounce"
-import { QUESTION_TYPE, type QuestionType } from "@/lib/constants"
+import { QUESTION_TYPE } from "@/lib/constants"
+import { QuestionType } from "@/lib/types/question.types"
 import { useMutation } from "@blitzjs/rpc"
 import { useCallback, useState } from "react"
 

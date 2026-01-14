@@ -1,3 +1,5 @@
+import { QUESTION_TYPE } from "@/lib/constants"
+
 export interface SingleChoiceAnswer {
   value: string
   index: number
@@ -33,3 +35,4 @@ export function isFillBlankAnswer(answer: unknown): answer is FillBlankAnswer {
     typeof (answer as FillBlankAnswer).text === "string"
   )
 }
+export type QuestionType = (typeof QUESTION_TYPE)[keyof typeof QUESTION_TYPE]

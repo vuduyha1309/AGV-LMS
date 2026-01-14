@@ -1,9 +1,9 @@
-import type { QuestionAnswer } from "@/lib/types/question.types"
+import type { QuestionAnswer, QuestionType } from "@/lib/types/question.types"
 import { AssignmentStatus } from "@prisma/client"
 import { useState } from "react"
 
 export interface QuestionContent {
-  type: "single-choice" | "fill-blank"
+  type: QuestionType
   options?: string[]
   body?: string
 }
