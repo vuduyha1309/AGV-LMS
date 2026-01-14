@@ -79,7 +79,7 @@ function CourseCreateFormContent() {
               <BasicInfoTab form={form} />
             </TabsContent>
 
-            {/* Tab Curriculum - wrapped with AtomicCurriculumProvider */}
+            {/* Tab Curriculum */}
             <TabsContent
               value="curriculum"
               className="outline-none animate-in fade-in slide-in-from-bottom-2 duration-300"

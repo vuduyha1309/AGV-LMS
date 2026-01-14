@@ -4,10 +4,6 @@ import { DeleteLessonSchema } from "@/app/(dashboard)/data/schema"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
 
-/**
- * Delete a lesson (atomic operation).
- * Automatically reorders remaining lessons.
- */
 export default resolver.pipe(
   resolver.zod(DeleteLessonSchema),
   resolver.authorize(),
@@ -21,7 +17,7 @@ export default resolver.pipe(
 
     const { lessonId } = input
 
-    // Verify lesson ownership via module -> course
+    // Verify lesson ownership and existence
     const existingLesson = await db.lesson.findFirst({
       where: {
         id: lessonId,

@@ -4,9 +4,6 @@ import { UpdateLessonSchema } from "@/app/(dashboard)/data/schema"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
 
-/**
- * Update a lesson's fields (atomic operation).
- */
 export default resolver.pipe(
   resolver.zod(UpdateLessonSchema),
   resolver.authorize(),
@@ -20,7 +17,7 @@ export default resolver.pipe(
 
     const { lessonId, ...updateData } = input
 
-    // Verify lesson ownership via module -> course
+    // Verify lesson ownership
     const existingLesson = await db.lesson.findFirst({
       where: {
         id: lessonId,

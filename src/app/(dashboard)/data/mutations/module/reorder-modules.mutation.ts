@@ -4,10 +4,6 @@ import { ReorderModulesSchema } from "@/app/(dashboard)/data/schema"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
 
-/**
- * Reorder modules within a course (drag-drop support).
- * Updates position based on the order of moduleIds array.
- */
 export default resolver.pipe(
   resolver.zod(ReorderModulesSchema),
   resolver.authorize(),

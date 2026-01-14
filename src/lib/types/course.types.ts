@@ -28,6 +28,10 @@ export type ModuleDetail = Module & {
   lessons: LessonDetail[]
 }
 
+export interface ModuleWithLessons extends Module {
+  lessons: Lesson[]
+}
+
 export type CourseDetailData = Course & {
   teacher: Pick<User, "id" | "name" | "email" | "image">
   modules: ModuleDetail[]

@@ -18,10 +18,7 @@ interface UseAutoSaveReturn {
   error: Error | null
 }
 
-/**
- * Generic auto-save hook with debounce.
- * Automatically saves data after a delay when it changes.
- */
+// Auto-save hook with debouncing and save-on-unmount functionality
 export function useAutoSave<T>({
   data,
   onSave,

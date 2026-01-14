@@ -4,10 +4,6 @@ import { CreateLessonSchema } from "@/app/(dashboard)/data/schema"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
 
-/**
- * Create a new lesson for a module (atomic operation).
- * Automatically calculates position based on existing lessons.
- */
 export default resolver.pipe(
   resolver.zod(CreateLessonSchema),
   resolver.authorize(),

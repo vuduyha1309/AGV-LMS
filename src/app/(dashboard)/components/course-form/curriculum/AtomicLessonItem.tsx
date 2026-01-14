@@ -11,10 +11,6 @@ interface AtomicLessonItemProps {
   moduleId: string
 }
 
-/**
- * Lesson item using atomic operations.
- * All changes are persisted immediately to DB.
- */
 export function AtomicLessonItem({ lesson, moduleId }: AtomicLessonItemProps) {
   const { isDeleting, typeConfig, TypeIcon, handleDelete } = useAtomicLessonItem({
     lesson,

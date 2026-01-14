@@ -22,7 +22,12 @@ export function formatDateWithTime(date: Date | null | undefined): string {
     return ""
   }
 }
-
+export const formatTimeVN = (date: Date) => {
+  return date.toLocaleTimeString("vi-VN", {
+    hour: "2-digit",
+    minute: "2-digit",
+  })
+}
 export function parseInputValueToDate(dateString: string): Date | null {
   if (!dateString) return null
   return new Date(dateString)

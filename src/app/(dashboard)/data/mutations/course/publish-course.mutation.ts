@@ -7,12 +7,10 @@ import { resolver } from "@blitzjs/rpc"
 import { CourseStatus, EntityType, LogAction, Prisma } from "@prisma/client"
 import db from "db"
 
-/**
- * Publish a course:
- * 1. If draftMetadata exists, merge it into main columns
- * 2. Set status to PUBLISHED
- * 3. Clear draftMetadata
- */
+// Publish a course:
+// 1. If draftMetadata exists, merge it into main columns
+// 2. Set status to PUBLISHED
+// 3. Clear draftMetadata
 export default resolver.pipe(
   resolver.zod(PublishCourseSchema),
   resolver.authorize(),
@@ -41,7 +39,7 @@ export default resolver.pipe(
       throw new Error("Không tìm thấy khóa học hoặc bạn không có quyền chỉnh sửa")
     }
 
-    // Prepare update data - dùng targetStatus từ form, mặc định PUBLISHED
+    // Prepare update data
     const updateData: Prisma.CourseUpdateInput = {
       status: targetStatus ?? CourseStatus.PUBLISHED,
       draftMetadata: Prisma.DbNull,
@@ -74,7 +72,7 @@ export default resolver.pipe(
       },
     })
 
-    // Log activity and send notifications (non-blocking)
+    // Log activity and send notifications
     Promise.allSettled([
       logActivity({
         actorId: teacherId,

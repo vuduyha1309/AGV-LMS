@@ -12,7 +12,7 @@ import { CreateLessonInput, UpdateLessonInput } from "@/app/(dashboard)/data/sch
 import { ModuleWithLessons } from "@/lib/types/curriculum.types"
 import { useMutation } from "@blitzjs/rpc"
 import { Lesson, LessonType } from "@prisma/client"
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useState } from "react"
 import { toast } from "sonner"
 
 interface UseAtomicCurriculumOptions {
@@ -46,10 +46,6 @@ interface UseAtomicCurriculumReturn {
   setModules: React.Dispatch<React.SetStateAction<ModuleWithLessons[]>>
 }
 
-/**
- * Hook for atomic curriculum operations.
- * All changes are immediately persisted to the database.
- */
 // eslint-disable-next-line max-lines-per-function
 export function useAtomicCurriculum({
   courseId,
@@ -58,17 +54,16 @@ export function useAtomicCurriculum({
   const [modules, setModules] = useState<ModuleWithLessons[]>(initialModules)
   const [isLoading, setIsLoading] = useState(false)
 
-  // Sync modules when initialModules changes (e.g., after fetching draft data)
-  // Compare by length and first module ID to avoid unnecessary updates
-  const initialModulesKey =
-    initialModules.length > 0 ? `${initialModules.length}-${initialModules[0]?.id ?? ""}` : ""
+  // // Sync initial modules on course change
+  // const initialModulesKey =
+  //   initialModules.length > 0 ? `${initialModules.length}-${initialModules[0]?.id ?? ""}` : ""
 
-  useEffect(() => {
-    if (initialModules.length > 0) {
-      setModules(initialModules)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialModulesKey])
+  // useEffect(() => {
+  //   if (initialModules.length > 0) {
+  //     setModules(initialModules)
+  //   }
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [initialModulesKey])
 
   // Mutations
   const [createModule] = useMutation(createModuleMutation)

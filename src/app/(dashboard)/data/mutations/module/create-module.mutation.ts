@@ -4,10 +4,6 @@ import { CreateModuleSchema } from "@/app/(dashboard)/data/schema"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
 
-/**
- * Create a new module for a course (atomic operation).
- * Automatically calculates position based on existing modules.
- */
 export default resolver.pipe(
   resolver.zod(CreateModuleSchema),
   resolver.authorize(),
@@ -40,7 +36,7 @@ export default resolver.pipe(
     const newPosition = (maxPositionResult._max.position ?? -1) + 1
 
     // Create module
-    const module = await db.module.create({
+    const modulee = await db.module.create({
       data: {
         title,
         courseId,
@@ -65,6 +61,6 @@ export default resolver.pipe(
       },
     })
 
-    return module
+    return modulee
   }
 )

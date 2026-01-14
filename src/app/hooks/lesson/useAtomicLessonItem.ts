@@ -22,10 +22,6 @@ interface UseAtomicLessonItemReturn {
   handleDelete: () => Promise<void>
 }
 
-/**
- * Hook for atomic lesson item logic.
- * Tách frontend logic từ AtomicLessonItem component.
- */
 export function useAtomicLessonItem({
   lesson,
   moduleId,

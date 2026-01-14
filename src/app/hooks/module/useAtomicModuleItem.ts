@@ -33,10 +33,6 @@ interface UseAtomicModuleItemReturn {
   handleCancelLesson: () => void
 }
 
-/**
- * Hook for atomic module item logic.
- * Tách frontend logic từ AtomicModuleItem component.
- */
 export function useAtomicModuleItem({
   module,
 }: UseAtomicModuleItemOptions): UseAtomicModuleItemReturn {

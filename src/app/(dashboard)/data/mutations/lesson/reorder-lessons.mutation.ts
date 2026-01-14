@@ -4,10 +4,6 @@ import { ReorderLessonsSchema } from "@/app/(dashboard)/data/schema"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
 
-/**
- * Reorder lessons within a module (drag-drop support).
- * Updates position based on the order of lessonIds array.
- */
 export default resolver.pipe(
   resolver.zod(ReorderLessonsSchema),
   resolver.authorize(),
@@ -21,7 +17,7 @@ export default resolver.pipe(
 
     const { moduleId, lessonIds } = input
 
-    // Verify module ownership via course
+    // Verify module ownership
     const existingModule = await db.module.findFirst({
       where: {
         id: moduleId,

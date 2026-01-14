@@ -8,10 +8,6 @@ import { CardContent, CardDescription, CardHeader, CardTitle } from "@/app/compo
 import { ARRAY_LENGTH, CURRICULUM_LABELS } from "@/lib/constants"
 import { LayoutGrid, Loader2, Plus } from "lucide-react"
 
-/**
- * CurriculumTab using atomic operations.
- * All module/lesson changes are persisted immediately to DB.
- */
 export function CurriculumTab() {
   const { modules, addModule, isLoading } = useAtomicCurriculumContext()
   const hasModules = modules.length > ARRAY_LENGTH.EMPTY

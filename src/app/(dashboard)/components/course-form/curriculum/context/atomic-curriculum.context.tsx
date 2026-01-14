@@ -14,10 +14,6 @@ interface AtomicCurriculumProviderProps {
   initialModules?: ModuleWithLessons[]
 }
 
-/**
- * Provider for atomic curriculum operations.
- * All module/lesson changes are persisted immediately to DB.
- */
 export function AtomicCurriculumProvider({
   children,
   courseId,

@@ -2,6 +2,7 @@
 
 import { SaveStatus } from "@/app/hooks/common"
 import { AUTOSAVE_MESSAGES, SAVE_STATUS } from "@/lib/constants"
+import { formatTimeVN } from "@/lib/helpers/format-times"
 import { cn } from "@/lib/utils"
 import { AlertCircle, CheckCircle, Loader2 } from "lucide-react"
 
@@ -11,20 +12,11 @@ interface AutoSaveIndicatorProps {
   className?: string
 }
 
-/**
- * Component hiển thị trạng thái auto-save.
- */
+//Component to show auto-save status
 export function AutoSaveIndicator({ status, lastSavedAt, className }: AutoSaveIndicatorProps) {
   // Don't show anything when idle
   if (status === SAVE_STATUS.IDLE) {
     return null
-  }
-
-  const formatTime = (date: Date) => {
-    return date.toLocaleTimeString("vi-VN", {
-      hour: "2-digit",
-      minute: "2-digit",
-    })
   }
 
   return (
@@ -38,10 +30,10 @@ export function AutoSaveIndicator({ status, lastSavedAt, className }: AutoSaveIn
 
       {status === SAVE_STATUS.SAVED && (
         <>
-          <CheckCircle className="h-4 w-4 text-green-500" />
-          <span className="text-green-600">
+          <CheckCircle className="h-4 w-4 text-completed" />
+          <span className="text-completed">
             {lastSavedAt
-              ? AUTOSAVE_MESSAGES.SAVED_AT(formatTime(lastSavedAt))
+              ? AUTOSAVE_MESSAGES.SAVED_AT(formatTimeVN(lastSavedAt))
               : AUTOSAVE_MESSAGES.SAVED}
           </span>
         </>

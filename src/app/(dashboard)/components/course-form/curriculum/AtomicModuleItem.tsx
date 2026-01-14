@@ -15,10 +15,6 @@ interface AtomicModuleItemProps {
   isLast?: boolean
 }
 
-/**
- * Module item using atomic operations.
- * All changes are persisted immediately to DB.
- */
 // eslint-disable-next-line max-lines-per-function
 export function AtomicModuleItem({ module, isFirst, isLast }: AtomicModuleItemProps) {
   const {

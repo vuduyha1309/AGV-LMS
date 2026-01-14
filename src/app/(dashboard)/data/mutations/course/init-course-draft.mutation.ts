@@ -7,10 +7,7 @@ import { resolver } from "@blitzjs/rpc"
 import { CourseStatus, EntityType, LogAction } from "@prisma/client"
 import db from "db"
 
-/**
- * Initialize a silent draft course when user starts typing in the title field.
- * Creates a new course with DRAFT status.
- */
+// Mutation to initialize a new course draft
 export default resolver.pipe(
   resolver.zod(InitCourseDraftSchema),
   resolver.authorize(),
@@ -39,7 +36,7 @@ export default resolver.pipe(
       },
     })
 
-    // Log activity (non-blocking)
+    // Log activity
     logActivity({
       actorId: teacherId,
       action: LogAction.CREATE,

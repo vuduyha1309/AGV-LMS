@@ -5,11 +5,8 @@ import { resolver } from "@blitzjs/rpc"
 import { CourseStatus, Prisma } from "@prisma/client"
 import db from "db"
 
-/**
- * Hybrid auto-save mutation:
- * - DRAFT status: Update directly to main columns
- * - PUBLISHED status: Update to draftMetadata column (preserves live data)
- */
+// DRAFT status: Update directly to main columns
+// PUBLISHED status: Update to draftMetadata column
 export default resolver.pipe(
   resolver.zod(UpdateCourseDraftSchema),
   resolver.authorize(),
@@ -33,7 +30,6 @@ export default resolver.pipe(
       throw new Error("Không tìm thấy khóa học hoặc bạn không có quyền chỉnh sửa")
     }
 
-    // Hybrid logic based on status
     if (existingCourse.status === CourseStatus.DRAFT) {
       // DRAFT: Update directly to main columns
       const course = await db.course.update({
@@ -47,9 +43,7 @@ export default resolver.pipe(
           maxStudents: formData.maxStudents,
           price: formData.price,
           isAutoEnroll: formData.autoEnroll,
-          // Lưu status nếu có (chỉ gửi khi Submit)
           ...(formData.status && { status: formData.status }),
-          // Clear draftMetadata when updating DRAFT directly
           draftMetadata: Prisma.DbNull,
         },
         select: {

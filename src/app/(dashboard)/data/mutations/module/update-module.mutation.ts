@@ -4,9 +4,6 @@ import { UpdateModuleSchema } from "@/app/(dashboard)/data/schema"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
 
-/**
- * Update a module's title (atomic operation).
- */
 export default resolver.pipe(
   resolver.zod(UpdateModuleSchema),
   resolver.authorize(),
@@ -34,7 +31,7 @@ export default resolver.pipe(
     }
 
     // Update module
-    const module = await db.module.update({
+    const modulee = await db.module.update({
       where: { id: moduleId },
       data: { title },
       select: {
@@ -44,6 +41,6 @@ export default resolver.pipe(
       },
     })
 
-    return module
+    return modulee
   }
 )

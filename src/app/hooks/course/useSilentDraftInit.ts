@@ -16,10 +16,6 @@ interface UseSilentDraftInitReturn {
   initDraft: (title: string) => Promise<string | null>
 }
 
-/**
- * Hook to initialize a silent draft course when user starts typing.
- * Supports restoring from URL draftId.
- */
 export function useSilentDraftInit(
   options: UseSilentDraftInitOptions = {}
 ): UseSilentDraftInitReturn {

@@ -4,10 +4,6 @@ import { DeleteModuleSchema } from "@/app/(dashboard)/data/schema"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
 
-/**
- * Delete a module (atomic operation).
- * Cascade deletes all lessons within the module.
- */
 export default resolver.pipe(
   resolver.zod(DeleteModuleSchema),
   resolver.authorize(),
@@ -21,7 +17,7 @@ export default resolver.pipe(
 
     const { moduleId } = input
 
-    // Verify module ownership via course
+    // Verify module ownership
     const existingModule = await db.module.findFirst({
       where: {
         id: moduleId,
@@ -34,7 +30,7 @@ export default resolver.pipe(
       throw new Error("Không tìm thấy module hoặc bạn không có quyền xóa")
     }
 
-    // Delete module (cascade deletes lessons due to schema relation)
+    // Delete module also deletes lessons
     await db.module.delete({
       where: { id: moduleId },
     })
