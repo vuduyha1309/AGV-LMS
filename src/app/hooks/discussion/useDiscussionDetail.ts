@@ -14,6 +14,7 @@ interface UseDiscussionDetailReturn {
   isReplying: boolean
   setReplyContent: (content: string) => void
   submitReply: () => Promise<void>
+  submitNestedReply: (parentId: string, content: string) => Promise<void>
   like: (id: string) => Promise<void>
   getInitials: (name: string | null) => string
   refetch: () => void
@@ -32,6 +33,7 @@ export function useDiscussionDetail(discussionId: string): UseDiscussionDetailRe
   const [createReplyMutation, { isPending: isReplying }] = useMutation(createReply)
   const [toggleLikeMutation] = useMutation(toggleLike)
 
+  // Reply to topic (level 1)
   const submitReply = useCallback(async () => {
     if (!replyContent.trim()) return
 
@@ -46,6 +48,24 @@ export function useDiscussionDetail(discussionId: string): UseDiscussionDetailRe
       console.error("Failed to create reply:", error)
     }
   }, [replyContent, discussionId, createReplyMutation, refetch])
+
+  // Reply to any comment (nested)
+  const submitNestedReply = useCallback(
+    async (parentId: string, content: string) => {
+      if (!content.trim()) return
+
+      try {
+        await createReplyMutation({
+          parentId,
+          content: content.trim(),
+        })
+        await refetch()
+      } catch (error) {
+        console.error("Failed to create nested reply:", error)
+      }
+    },
+    [createReplyMutation, refetch]
+  )
 
   const like = useCallback(
     async (id: string) => {
@@ -80,6 +100,7 @@ export function useDiscussionDetail(discussionId: string): UseDiscussionDetailRe
     isReplying,
     setReplyContent,
     submitReply,
+    submitNestedReply,
     like,
     getInitials,
     refetch: handleRefetch,

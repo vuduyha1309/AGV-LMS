@@ -25,3 +25,17 @@ export const DISCUSSION_THREAD_LABELS = {
   NO_REPLIES: "Chưa có câu trả lời nào",
   NO_REPLIES_DESC: "Hãy là người đầu tiên trả lời!",
 } as const
+
+// NESTED COMMENTS CONFIG
+export const NESTED_COMMENT_CONFIG = {
+  MAX_VISIBLE_DEPTH: 1,
+  INDENT_PX: 24,
+} as const
+
+export const NESTED_COMMENT_LABELS = {
+  REPLY: "Trả lời",
+  VIEW_REPLIES: (count: number) => `Xem ${count} phản hồi`,
+  COLLAPSE: "Thu gọn",
+  REPLYING_TO: (name: string) => `Đang trả lời ${name}`,
+  CANCEL: "Hủy",
+} as const

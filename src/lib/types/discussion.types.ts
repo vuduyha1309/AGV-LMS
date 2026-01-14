@@ -12,6 +12,9 @@ export interface DiscussionSummary {
 }
 export interface ReplyData extends Omit<DiscussionSummary, "replyCount"> {
   isLikedByCurrentUser: boolean
+  depth: number
+  replyCount: number
+  replies: ReplyData[]
 }
 
 export interface DiscussionDetail extends DiscussionSummary, ReplyData {
@@ -29,4 +32,20 @@ export interface DiscussionTopicWithAuthor {
     name: string | null
     imageUrl: string | null
   }
+}
+export interface RawComment {
+  id: string
+  content: string
+  createdAt: Date
+  parentId: string | null
+  user: {
+    id: string
+    name: string | null
+    image: string | null
+  }
+  _count: {
+    likes: number
+    replies: number
+  }
+  likes: { id: string }[] | false
 }
