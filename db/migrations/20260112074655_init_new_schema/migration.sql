@@ -147,6 +147,7 @@ CREATE TABLE "lessons" (
     "videoUrl" TEXT,
     "duration" INTEGER,
     "content" TEXT,
+    "assignmentId" TEXT,
 
     CONSTRAINT "lessons_pkey" PRIMARY KEY ("id")
 );
@@ -220,6 +221,7 @@ CREATE TABLE "submissions" (
     "id" TEXT NOT NULL,
     "assignmentId" TEXT NOT NULL,
     "studentId" TEXT NOT NULL,
+    "lessonId" TEXT,
     "score" DOUBLE PRECISION,
     "feedback" TEXT,
     "status" "SubmissionStatus" NOT NULL DEFAULT 'SUBMITTED',
@@ -410,6 +412,9 @@ CREATE INDEX "modules_courseId_idx" ON "modules"("courseId");
 CREATE INDEX "lessons_moduleId_idx" ON "lessons"("moduleId");
 
 -- CreateIndex
+CREATE INDEX "lessons_assignmentId_idx" ON "lessons"("assignmentId");
+
+-- CreateIndex
 CREATE UNIQUE INDEX "MuxData_lessonId_key" ON "MuxData"("lessonId");
 
 -- CreateIndex
@@ -432,6 +437,9 @@ CREATE INDEX "submissions_assignmentId_idx" ON "submissions"("assignmentId");
 
 -- CreateIndex
 CREATE INDEX "submissions_studentId_idx" ON "submissions"("studentId");
+
+-- CreateIndex
+CREATE INDEX "submissions_lessonId_idx" ON "submissions"("lessonId");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "submission_files_objectKey_key" ON "submission_files"("objectKey");
@@ -515,6 +523,9 @@ ALTER TABLE "modules" ADD CONSTRAINT "modules_courseId_fkey" FOREIGN KEY ("cours
 ALTER TABLE "lessons" ADD CONSTRAINT "lessons_moduleId_fkey" FOREIGN KEY ("moduleId") REFERENCES "modules"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE "lessons" ADD CONSTRAINT "lessons_assignmentId_fkey" FOREIGN KEY ("assignmentId") REFERENCES "assignments"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE "MuxData" ADD CONSTRAINT "MuxData_lessonId_fkey" FOREIGN KEY ("lessonId") REFERENCES "lessons"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -537,6 +548,9 @@ ALTER TABLE "submissions" ADD CONSTRAINT "submissions_assignmentId_fkey" FOREIGN
 
 -- AddForeignKey
 ALTER TABLE "submissions" ADD CONSTRAINT "submissions_studentId_fkey" FOREIGN KEY ("studentId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "submissions" ADD CONSTRAINT "submissions_lessonId_fkey" FOREIGN KEY ("lessonId") REFERENCES "lessons"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "submission_answers" ADD CONSTRAINT "submission_answers_submissionId_fkey" FOREIGN KEY ("submissionId") REFERENCES "submissions"("id") ON DELETE CASCADE ON UPDATE CASCADE;

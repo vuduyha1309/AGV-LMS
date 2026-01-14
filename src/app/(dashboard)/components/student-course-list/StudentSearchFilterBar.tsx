@@ -3,7 +3,7 @@
 import { Badge } from "@/app/components/ui/badge"
 import { Input } from "@/app/components/ui/input"
 import { STUDENT_COURSE_FILTER_OPTIONS, STUDENT_COURSES_LABELS } from "@/lib/constants"
-import { StudentCourseFilterStatus } from "@/lib/types/course"
+import { StudentCourseFilterStatus } from "@/lib/types/course.types"
 import { cn } from "@/lib/utils"
 import { Search } from "lucide-react"
 

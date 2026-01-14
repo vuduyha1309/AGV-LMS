@@ -1,6 +1,6 @@
 import { GetDiscussionDetailSchema } from "@/app/(dashboard)/data/schema/discussion.schema"
 import { ARRAY_LENGTH } from "@/lib/constants"
-import { DiscussionDetail, ReplyData } from "@/lib/types/discussion"
+import { DiscussionDetail, ReplyData } from "@/lib/types/discussion.types"
 import { CommentWithReplies } from "@/lib/types/prisma.types"
 import { resolver } from "@blitzjs/rpc"
 import { Ctx } from "blitz"

@@ -8,7 +8,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/app/components/ui/breadcrumb"
-import { BREADCRUMB_BASE_PATH, BREADCRUMB_SKIP_PATHS, ROUTE_NAME_MAP } from "@/lib/constants"
+import { BREADCRUMB_BASE_PATH, BREADCRUMB_SKIP_PATHS, ROUTE_NAME_MAP } from "@/lib/constants/index"
 import { UserRole } from "@prisma/client"
 import { Route } from "next"
 import Link from "next/link"

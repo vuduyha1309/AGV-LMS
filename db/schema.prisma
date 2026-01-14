@@ -226,8 +226,12 @@ model Course {
   classSessions ClassSession[]
   examSessions  ExamSession[]
   notification  Notification[]
-  createdAt     DateTime       @default(now())
-  updatedAt     DateTime       @updatedAt
+
+  // Auto-save draft metadata
+  draftMetadata Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@map("courses")
 }

@@ -1,7 +1,7 @@
 "use client"
 
 import { StudentCourseCard } from "@/app/(dashboard)/components/student-course-list/StudentCourseCard"
-import { EnrolledCourse } from "@/lib/types/course"
+import { EnrolledCourse } from "@/lib/types/course.types"
 
 interface StudentCourseGridProps {
   courses: EnrolledCourse[]

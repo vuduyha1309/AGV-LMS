@@ -1,14 +1,16 @@
 "use client"
 
 import { useState } from "react"
-import { useMutation } from "@blitzjs/rpc"
+import { useMutation, useQuery } from "@blitzjs/rpc"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { toast } from "sonner"
 
 import createStudent from "@/app/(dashboard)/data/mutations/create-student.mutation"
+import searchUsersQuery from "@/students/queries/search-users.query"
 import { CreateStudentSchema } from "@/students/students.schemas"
+import { useDebounce } from "@/app/hooks/student/useDebounce"
 
 interface UseAddStudentProps {
   onSuccess?: () => void
@@ -16,7 +18,6 @@ interface UseAddStudentProps {
 
 export const useAddStudent = ({ onSuccess }: UseAddStudentProps = {}) => {
   const [isOpen, setIsOpen] = useState(false)
-
   const [createStudentMutation, { isPending }] = useMutation(createStudent)
 
   const form = useForm<z.infer<typeof CreateStudentSchema>>({
@@ -24,14 +25,44 @@ export const useAddStudent = ({ onSuccess }: UseAddStudentProps = {}) => {
     defaultValues: { email: "" },
   })
 
+  // 1.Get the value of the email being entered.
+  const emailValue = form.watch("email")
+
+  // 2. Debounce the email value (wait 500ms)
+  const debouncedEmail = useDebounce(emailValue, 500)
+
+  // 3. Call the search query (Live Search).
+  const [existingStudents] = useQuery(
+    searchUsersQuery,
+    { query: debouncedEmail },
+    {
+      suspense: false,
+      enabled: !!debouncedEmail && debouncedEmail.length >= 2,
+    }
+  )
+
   const handleSubmitForm = async (values: z.infer<typeof CreateStudentSchema>) => {
+    // 4. Validate Logic
+    const isDuplicate = existingStudents?.some(
+      (s) => s.email.toLowerCase() === values.email.toLowerCase().trim()
+    )
+
+    if (isDuplicate) {
+      toast.error("Sinh viên này đã tồn tại trong hệ thống!", {
+        description: "Vui lòng kiểm tra lại danh sách gợi ý bên dưới.",
+      })
+      form.setError("email", {
+        type: "manual",
+        message: "Email này đã tồn tại trong hệ thống.",
+      })
+      return
+    }
+
     try {
       await createStudentMutation(values)
       toast.success("Thêm sinh viên thành công!")
-
       setIsOpen(false)
       form.reset()
-
       if (onSuccess) onSuccess()
     } catch (error: unknown) {
       const errorMessage =
@@ -52,5 +83,6 @@ export const useAddStudent = ({ onSuccess }: UseAddStudentProps = {}) => {
     handleCreateStudent: form.handleSubmit(handleSubmitForm),
     handleCancel,
     isLoading: isPending,
+    existingStudents,
   }
 }

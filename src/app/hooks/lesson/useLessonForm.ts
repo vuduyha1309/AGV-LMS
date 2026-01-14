@@ -60,7 +60,7 @@ export function useLessonForm({ defaultType, defaultValues, onSave }: UseLessonF
     (assignmentId: string) => {
       const selected = assignments?.find((a) => a.id === assignmentId)
       if (selected) {
-        form.setValue("duration", selected.duration)
+        form.setValue("duration", selected.duration ?? undefined)
         form.setValue("assignmentId", selected.id)
       }
     },

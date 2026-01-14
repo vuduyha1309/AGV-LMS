@@ -4,6 +4,7 @@ import { NOTIFICATION_MESSAGES } from "@/lib/constants"
 import { resolver } from "@blitzjs/rpc"
 import { Ctx } from "blitz"
 import db from "db"
+import { LogAction, EntityType } from "@prisma/client"
 
 export default resolver.pipe(
   resolver.zod(CreateReplySchema),
@@ -68,6 +69,18 @@ export default resolver.pipe(
       parentAuthorRole: parentComment.user.role,
     }).catch((err) => {
       console.error("Failed to send reply notification", err)
+    })
+    await db.systemActivityLog.create({
+      data: {
+        actorId: userId,
+        action: LogAction.CREATE,
+        entityType: EntityType.LESSON,
+        entityId: reply.id,
+        metadata: {
+          type: "REPLY",
+          description: "Đã trả lời một bình luận",
+        },
+      },
     })
 
     return reply

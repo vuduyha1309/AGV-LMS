@@ -3,7 +3,7 @@
 import { FormLabelCaps } from "@/app/components/shared/component/FormLabelCaps"
 import { FormControl, FormField, FormItem, FormMessage } from "@/app/components/ui/form"
 import { Input } from "@/app/components/ui/input"
-import { BaseSettingsFieldProps } from "@/lib/types/course"
+import { BaseSettingsFieldProps } from "@/lib/types/course.types"
 
 interface SettingsInputProps extends BaseSettingsFieldProps {
   placeholder: string

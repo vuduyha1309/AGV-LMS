@@ -3,7 +3,7 @@ import {
   CourseStudentResult,
   CourseStudentsStats,
   DerivedEnrollmentStatus,
-} from "@/lib/types/course"
+} from "@/lib/types/course.types"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
 

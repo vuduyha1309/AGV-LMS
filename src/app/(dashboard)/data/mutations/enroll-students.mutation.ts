@@ -67,7 +67,7 @@ export default resolver.pipe(
     // Log activity
     logActivity({
       actorId: ctx.session.userId ?? null,
-      action: LogAction.ENROLL,
+      action: LogAction.UPDATE,
       entityType: EntityType.COURSE,
       entityId: courseId,
       metadata: {

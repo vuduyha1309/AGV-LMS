@@ -6,7 +6,16 @@ const nextConfig = {
     typedRoutes: true,
   },
   images: {
-    domains: ["picsum.photos", "localhost:9000", "api.dicebear.com"],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "**",
+      },
+      {
+        protocol: "http",
+        hostname: "**",
+      },
+    ],
   },
   blitz: {
     resolverPath: "root",

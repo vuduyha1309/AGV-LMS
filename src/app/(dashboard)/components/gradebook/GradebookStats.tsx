@@ -2,7 +2,7 @@
 
 import { Card, CardContent } from "@/app/components/ui/card"
 import { GRADEBOOK_ICONS, GRADEBOOK_STATS } from "@/lib/constants"
-import { GradebookStats as StatsType } from "@/lib/types/course"
+import { GradebookStats as StatsType } from "@/lib/types/course.types"
 
 interface GradebookStatsProps {
   stats: StatsType

@@ -1,10 +1,12 @@
 "use client"
 
-import { Eye, Save } from "lucide-react"
+import { Eye, Loader2, Save } from "lucide-react"
+import { Suspense } from "react"
 
+import { AutoSaveIndicator } from "@/app/(dashboard)/components/course-form/AutoSaveIndicator"
 import { BasicInfoTab } from "@/app/(dashboard)/components/course-form/BasicInfoTab"
 import CourseFormTabsList from "@/app/(dashboard)/components/course-form/CourseFormTabsList"
-import { CurriculumProvider } from "@/app/(dashboard)/components/course-form/curriculum/context/curriculum.context"
+import { AtomicCurriculumProvider } from "@/app/(dashboard)/components/course-form/curriculum/context/atomic-curriculum.context"
 import { CurriculumTab } from "@/app/(dashboard)/components/course-form/curriculum/CurriculumTab"
 import { SettingsTab } from "@/app/(dashboard)/components/course-form/settings/SettingsTab"
 import { PageHeader } from "@/app/components/shared/component/PageHeader"
@@ -13,7 +15,29 @@ import { Tabs, TabsContent } from "@/app/components/ui/tabs"
 import { useCourseForm } from "@/app/hooks"
 
 function CourseCreateFormContent() {
-  const { form, isSubmitting, onSubmit } = useCourseForm()
+  const {
+    form,
+    isSubmitting,
+    onSubmit,
+    courseId,
+    isDraftReady,
+    isLoadingDraft,
+    initialModules,
+    saveStatus,
+    lastSavedAt,
+  } = useCourseForm()
+
+  // Loading state when restoring draft from URL
+  if (isLoadingDraft) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <div className="flex flex-col items-center gap-4">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+          <p className="text-muted-foreground">Đang khôi phục bản nháp...</p>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="space-y-8 px-4 lg:px-6 pb-20">
@@ -24,11 +48,12 @@ function CourseCreateFormContent() {
             onSubmit()
           }}
         >
-          {/* Header */}
+          {/* Header with Auto-save indicator */}
           <PageHeader
             title="Tạo Khóa Học Mới"
             description="Thiết kế hành trình giáo dục của bạn từ đầu"
             showBackButton
+            rightContent={<AutoSaveIndicator status={saveStatus} lastSavedAt={lastSavedAt} />}
             secondaryAction={{
               label: "Xem trước",
               icon: <Eye className="h-4 w-4 mr-2" />,
@@ -38,7 +63,7 @@ function CourseCreateFormContent() {
               label: isSubmitting ? "Đang xử lý..." : "Tạo Khóa Học",
               icon: <Save className="h-4 w-4 mr-2" />,
               type: "submit",
-              disabled: isSubmitting,
+              disabled: isSubmitting || !isDraftReady,
             }}
           />
 
@@ -59,7 +84,9 @@ function CourseCreateFormContent() {
               value="curriculum"
               className="outline-none animate-in fade-in slide-in-from-bottom-2 duration-300"
             >
-              <CurriculumTab />
+              <AtomicCurriculumProvider courseId={courseId} initialModules={initialModules}>
+                <CurriculumTab />
+              </AtomicCurriculumProvider>
             </TabsContent>
 
             {/* Tab Settings */}
@@ -76,10 +103,19 @@ function CourseCreateFormContent() {
   )
 }
 
+// Suspense wrapper for useSearchParams
+function CourseCreateFormSuspenseFallback() {
+  return (
+    <div className="flex items-center justify-center min-h-[400px]">
+      <Loader2 className="h-8 w-8 animate-spin text-primary" />
+    </div>
+  )
+}
+
 export function CourseCreateForm() {
   return (
-    <CurriculumProvider>
+    <Suspense fallback={<CourseCreateFormSuspenseFallback />}>
       <CourseCreateFormContent />
-    </CurriculumProvider>
+    </Suspense>
   )
 }

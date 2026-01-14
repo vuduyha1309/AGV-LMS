@@ -50,3 +50,44 @@ export type { GetCourseGradebookInput } from "./gradebook.schema"
 // Student Courses
 export { GetStudentCoursesSchema } from "./student-courses.schema"
 export type { GetStudentCoursesInput } from "./student-courses.schema"
+
+// Course Draft (Silent Draft, Hybrid Auto-save)
+export {
+  InitCourseDraftSchema,
+  PublishCourseSchema,
+  UpdateCourseDraftSchema,
+} from "./course-draft.schema"
+export type {
+  CourseDraftMetadataType,
+  InitCourseDraftInput,
+  PublishCourseInput,
+  UpdateCourseDraftInput,
+} from "./course-draft.schema"
+
+// Module (Atomic Operations)
+export {
+  CreateModuleSchema,
+  DeleteModuleSchema,
+  ReorderModulesSchema,
+  UpdateModuleSchema,
+} from "./module.schema"
+export type {
+  CreateModuleInput,
+  DeleteModuleInput,
+  ReorderModulesInput,
+  UpdateModuleInput,
+} from "./module.schema"
+
+// Lesson (Atomic Operations)
+export {
+  CreateLessonSchema,
+  DeleteLessonSchema,
+  ReorderLessonsSchema,
+  UpdateLessonSchema,
+} from "./lesson.schema"
+export type {
+  CreateLessonInput,
+  DeleteLessonInput,
+  ReorderLessonsInput,
+  UpdateLessonInput,
+} from "./lesson.schema"

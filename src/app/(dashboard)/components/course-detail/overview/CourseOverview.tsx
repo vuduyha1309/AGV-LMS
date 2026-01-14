@@ -3,7 +3,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card"
 import { COURSE_OVERVIEW_LABELS } from "@/lib/constants"
 import { formatDate } from "@/lib/helpers/format-date"
-import { CourseDetailData } from "@/lib/types/course"
+import { CourseDetailData } from "@/lib/types/course.types"
 
 interface CourseInfoItemProps {
   label: string

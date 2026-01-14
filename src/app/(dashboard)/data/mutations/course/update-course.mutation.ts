@@ -34,8 +34,6 @@ export default resolver.pipe(
           status: courseData.status,
           imageUrl: courseData.imageUrl,
           maxStudents: courseData.maxStudents,
-          price: courseData.price,
-          isAutoEnroll: courseData.autoEnroll,
         },
       })
 

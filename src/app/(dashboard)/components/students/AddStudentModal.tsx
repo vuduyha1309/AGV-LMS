@@ -1,9 +1,8 @@
 "use client"
 
-import { useAddStudent } from "@/app/hooks"
-import { Loader2, Plus } from "lucide-react"
+import { useAddStudent } from "@/app/hooks/student/useAddStudent"
+import { Loader2, Plus } from "lucide-react" // Bỏ import AlertCircle vì không dùng nữa
 
-// Import UI Components
 import { Button } from "@/app/components/ui/button"
 import {
   Dialog,
@@ -23,15 +22,23 @@ import {
   FormMessage,
 } from "@/app/components/ui/form"
 import { Input } from "@/app/components/ui/input"
+import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar"
 
 interface AddStudentModalProps {
   onSuccess?: () => void
 }
 
+// eslint-disable-next-line max-lines-per-function
 export function AddStudentModal({ onSuccess }: AddStudentModalProps) {
-  const { isOpen, setIsOpen, form, handleCreateStudent, handleCancel, isLoading } = useAddStudent({
-    onSuccess,
-  })
+  const {
+    isOpen,
+    setIsOpen,
+    form,
+    handleCreateStudent,
+    handleCancel,
+    isLoading,
+    existingStudents,
+  } = useAddStudent({ onSuccess })
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -41,14 +48,13 @@ export function AddStudentModal({ onSuccess }: AddStudentModalProps) {
         </Button>
       </DialogTrigger>
 
-      <DialogContent className="sm:max-w-[500px] p-6 rounded-2xl border-none shadow-xl bg-background">
+      <DialogContent className="sm:max-w-[500px] p-6 rounded-2xl border-none shadow-xl bg-background transition-all">
         <DialogHeader className="mb-4 space-y-3">
           <DialogTitle className="text-xl font-bold text-foreground tracking-tight">
             Thêm sinh viên mới
           </DialogTitle>
           <DialogDescription className="text-muted-foreground text-sm leading-relaxed">
-            Nhập địa chỉ email sinh viên để tạo tài khoản mới. Mật khẩu ngẫu nhiên sẽ được tạo tự
-            động.
+            Nhập email sinh viên. Hệ thống sẽ tự động kiểm tra nếu sinh viên đã tồn tại.
           </DialogDescription>
         </DialogHeader>
 
@@ -66,6 +72,7 @@ export function AddStudentModal({ onSuccess }: AddStudentModalProps) {
                     <Input
                       {...field}
                       placeholder="sinhvien@example.com"
+                      autoComplete="off"
                       className="h-11 rounded-xl border-input bg-muted/20 focus:bg-background focus:border-ring focus:ring-4 focus:ring-ring/20 transition-all text-base"
                       disabled={isLoading}
                     />
@@ -74,6 +81,35 @@ export function AddStudentModal({ onSuccess }: AddStudentModalProps) {
                 </FormItem>
               )}
             />
+
+            {existingStudents && existingStudents.length > 0 && (
+              <div className="space-y-2 animate-in fade-in zoom-in-95 duration-300 pt-2">
+                <div className="space-y-2 max-h-[200px] overflow-y-auto pr-1 custom-scrollbar">
+                  {existingStudents.map((student) => (
+                    <div
+                      key={student.id}
+                      className="flex items-center gap-3 bg-card p-3 rounded-xl border border-border shadow-sm hover:shadow-md transition-all cursor-default"
+                    >
+                      <Avatar className="h-10 w-10 border border-border">
+                        <AvatarImage src={student.image || ""} />
+                        <AvatarFallback className="bg-muted text-muted-foreground text-xs font-bold">
+                          {student.name ? student.name.charAt(0).toUpperCase() : "SV"}
+                        </AvatarFallback>
+                      </Avatar>
+
+                      <div className="overflow-hidden flex-1">
+                        <p className="text-sm font-semibold text-foreground truncate leading-snug">
+                          {student.name || "Chưa đặt tên"}
+                        </p>
+                        <p className="text-xs text-muted-foreground truncate font-medium">
+                          {student.email}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <DialogFooter className="flex gap-3 sm:justify-end mt-6">
               <Button

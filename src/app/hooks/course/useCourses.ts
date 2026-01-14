@@ -3,7 +3,7 @@
 import getCourses from "@/app/(dashboard)/data/queries/list-courses.query"
 import { CourseWithCounts } from "@/app/(dashboard)/data/schema"
 import { ALL_VALUE } from "@/lib/constants"
-import { FilterStatus } from "@/lib/types/course"
+import { FilterStatus } from "@/lib/types/course.types"
 import { useQuery } from "@blitzjs/rpc"
 import { useCallback, useDeferredValue, useState } from "react"
 

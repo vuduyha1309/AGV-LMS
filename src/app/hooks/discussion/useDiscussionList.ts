@@ -1,7 +1,7 @@
 "use client"
 
 import { ARRAY_LENGTH, DISCUSSION_LABELS } from "@/lib/constants"
-import { DiscussionTopicWithAuthor } from "@/lib/types/discussion"
+import { DiscussionTopicWithAuthor } from "@/lib/types/discussion.types"
 import { useMemo } from "react"
 
 interface DiscussionSummary {

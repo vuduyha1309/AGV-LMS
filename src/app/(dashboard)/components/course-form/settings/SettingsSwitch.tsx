@@ -2,7 +2,7 @@
 
 import { FormControl, FormField, FormItem, FormLabel } from "@/app/components/ui/form"
 import { Switch } from "@/app/components/ui/switch"
-import { BaseSettingsFieldProps } from "@/lib/types/course"
+import { BaseSettingsFieldProps } from "@/lib/types/course.types"
 
 interface SettingsSwitchProps extends BaseSettingsFieldProps {
   description: string
