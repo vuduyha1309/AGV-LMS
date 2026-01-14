@@ -2,6 +2,7 @@
 
 import { UpdateAssignmentSchema } from "@/app/(dashboard)/data/schema/update-assignment.schema"
 import { resolver } from "@blitzjs/rpc"
+import { AssignmentStatus } from "@prisma/client"
 import db from "db"
 import { LogAction, EntityType } from "@prisma/client"
 
@@ -15,9 +16,7 @@ export default resolver.pipe(
     const assignment = await db.assignment.findFirst({
       where: {
         id: input.id,
-        course: {
-          teacherId: userId,
-        },
+        createdBy: userId,
       },
     })
 
@@ -25,30 +24,29 @@ export default resolver.pipe(
       throw new Error("Bạn không có quyền chỉnh sửa bài tập này")
     }
 
-    if (input.courseId) {
-      const course = await db.course.findFirst({
-        where: {
-          id: input.courseId,
-          teacherId: userId,
-        },
-      })
-
-      if (!course) {
-        throw new Error("Bạn không có quyền chỉnh sửa bài tập cho khóa học này")
-      }
-    }
-
     const updateData: Partial<{
       title: string
-      courseId: string
+      description: string
+      duration: number
       instructions: string
-      deadline: Date | null
+      maxScore: number
+      rubric: Array<{ id: string; title: string; description: string; points: number }>
+      tags: string[]
+      canSubmitLate: boolean
+      shouldRequireFileUpload: boolean
+      assignmentStatus: AssignmentStatus
     }> = {}
     if (input.title !== undefined) updateData.title = input.title
-    if (input.courseId !== undefined) updateData.courseId = input.courseId
+    if (input.description !== undefined) updateData.description = input.description
+    if (input.duration !== undefined) updateData.duration = input.duration
     if (input.instructions !== undefined) updateData.instructions = input.instructions
-    if (input.deadline !== undefined)
-      updateData.deadline = input.deadline ? new Date(input.deadline) : null
+    if (input.maxScore !== undefined) updateData.maxScore = input.maxScore
+    if (input.rubric !== undefined) updateData.rubric = input.rubric
+    if (input.tags !== undefined) updateData.tags = input.tags
+    if (input.canSubmitLate !== undefined) updateData.canSubmitLate = input.canSubmitLate
+    if (input.shouldRequireFileUpload !== undefined)
+      updateData.shouldRequireFileUpload = input.shouldRequireFileUpload
+    if (input.assignmentStatus !== undefined) updateData.assignmentStatus = input.assignmentStatus
 
     const updatedAssignment = await db.assignment.update({
       where: {

@@ -1,6 +1,6 @@
 import { AssignmentFormCard, RubricList } from "@/app/(dashboard)/components/assignment/form-input"
-import type { FormData, RubricItem } from "@/app/hooks/assignment/useCreateAssignmentForm"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
+import type { FormData, RubricItem } from "@/lib/types/assignment.types"
 
 interface RubricCardProps {
   formData: FormData

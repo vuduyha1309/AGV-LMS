@@ -1,20 +1,29 @@
 "use server"
 
+import type { Submission, User } from "@prisma/client"
 import db from "db"
+
+interface SubmissionWithStudent extends Submission {
+  student: Pick<User, "id" | "name" | "email">
+}
+
+function mapSubmissionToDetail(submission: SubmissionWithStudent) {
+  return {
+    id: submission.id,
+    studentId: submission.studentId,
+    studentName: submission.student.name,
+    studentEmail: submission.student.email,
+    submittedAt: submission.submittedAt,
+    status: submission.status,
+    grade: submission.score,
+    feedback: submission.feedback,
+  }
+}
 
 export default async function getAssignmentDetail(assignmentId: string) {
   const assignment = await db.assignment.findUniqueOrThrow({
     where: { id: assignmentId },
     include: {
-      course: {
-        select: {
-          id: true,
-          title: true,
-          _count: {
-            select: { enrollments: true },
-          },
-        },
-      },
       submissions: {
         include: {
           student: {
@@ -35,25 +44,14 @@ export default async function getAssignmentDetail(assignmentId: string) {
     assignmentName: assignment.title,
     description: assignment.description,
     instructions: assignment.instructions,
-    deadline: assignment.deadline,
+    duration: assignment.duration,
     maxScore: assignment.maxScore,
-    assignmentType: assignment.assignmentType,
+    rubric: assignment.rubric,
+    tags: assignment.tags,
+    canSubmitLate: assignment.canSubmitLate,
+    shouldRequireFileUpload: assignment.shouldRequireFileUpload,
 
-    courseId: assignment.course.id,
-    courseName: assignment.course.title,
-    totalEnrolledStudents: assignment.course._count.enrollments,
-
-    submissions: assignment.submissions.map((submission) => ({
-      id: submission.id,
-      studentId: submission.studentId,
-      studentName: submission.student.name,
-      studentEmail: submission.student.email,
-      submittedAt: submission.submittedAt,
-      status: submission.status,
-      grade: submission.score,
-      feedback: submission.feedback,
-      content: submission.content,
-    })),
+    submissions: assignment.submissions.map(mapSubmissionToDetail),
   }
 }
 

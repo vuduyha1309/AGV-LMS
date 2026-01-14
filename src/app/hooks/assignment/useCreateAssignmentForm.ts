@@ -1,47 +1,11 @@
-import type { QuestionAnswer, QuestionType } from "@/lib/types/question.types"
+import type {
+  AssignmentFileInput,
+  FormData,
+  Question,
+  RubricItem,
+} from "@/lib/types/assignment.types"
 import { AssignmentStatus } from "@prisma/client"
 import { useState } from "react"
-
-export interface QuestionContent {
-  type: QuestionType
-  options?: string[]
-  body?: string
-}
-
-export interface Question {
-  id?: string
-  question: string
-  content?: QuestionContent
-  answer?: QuestionAnswer
-}
-
-export interface FormData {
-  title: string
-  description?: string
-  instructions?: string
-  duration?: number
-  maxScore: number
-  assignmentStatus: AssignmentStatus
-  tags?: string[]
-  questions?: Question[]
-  assignmentType?: string
-  canSubmitLate?: boolean
-  shouldRequireFileUpload?: boolean
-}
-
-export interface RubricItem {
-  id: string
-  title: string
-  description: string
-  points: number
-}
-
-export interface AssignmentFileInput {
-  fileName: string
-  objectKey: string
-  fileSize: number
-  fileType: string
-}
 
 interface UseCreateAssignmentFormReturn {
   formData: FormData

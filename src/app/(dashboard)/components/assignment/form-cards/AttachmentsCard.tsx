@@ -3,7 +3,7 @@ import {
   DocumentUpload,
 } from "@/app/(dashboard)/components/assignment/form-input"
 import uploadAssignmentFileMutation from "@/app/(dashboard)/data/mutations/upload-assignment-file.mutation"
-import type { FormData } from "@/app/hooks/assignment/useCreateAssignmentForm"
+import type { FormData } from "@/lib/types/assignment.types"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
 import { uploadAssignmentFiles } from "@/lib/helpers/upload-assignment-files"
 import { useMutation } from "@blitzjs/rpc"

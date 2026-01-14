@@ -2,8 +2,8 @@ import {
   AssignmentFormCard,
   AssignmentTextarea,
 } from "@/app/(dashboard)/components/assignment/form-input"
-import type { FormData } from "@/app/hooks/assignment/useCreateAssignmentForm"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
+import type { FormData } from "@/lib/types/assignment.types"
 
 interface InstructionsCardProps {
   formData: FormData

@@ -1,6 +1,6 @@
 import createEmptyAssignmentMutation from "@/app/(dashboard)/data/mutations/create-empty-assignment.mutation"
 import updateAssignmentAutosaveMutation from "@/app/(dashboard)/data/mutations/update-assignment-autosave.mutation"
-import type { FormData } from "@/app/hooks/assignment/useCreateAssignmentForm"
+import type { FormData } from "@/lib/types/assignment.types"
 import { useMutation } from "@blitzjs/rpc"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
