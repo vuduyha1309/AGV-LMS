@@ -10,10 +10,14 @@ interface AssignmentStats {
 export function useAssignmentStats(submissions: Submission[]): AssignmentStats {
   const submittedCount = submissions.filter((s: Submission) => s.status !== "PENDING").length
 
+  // Chỉ tính điểm trung bình từ những submission đã được chấm (có điểm)
+  const gradedSubmissions = submissions.filter(
+    (s: Submission) => s.grade !== null && s.grade !== undefined
+  )
   const averageGrade =
-    submissions.length > 0
-      ? submissions.reduce((sum: number, s: Submission) => sum + (s.grade || 0), 0) /
-        submissions.length
+    gradedSubmissions.length > 0
+      ? gradedSubmissions.reduce((sum: number, s: Submission) => sum + (s.grade || 0), 0) /
+        gradedSubmissions.length
       : undefined
 
   return {
