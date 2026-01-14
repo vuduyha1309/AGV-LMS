@@ -1,36 +1,37 @@
-import type { AssignmentFileInput } from "@/app/hooks/assignment/useCreateAssignmentForm"
-
 interface FileUploadHelper {
   uploadFile: (input: {
     fileName: string
     fileBuffer: string
     contentType: string
     filePath: string
+    assignmentId: string
   }) => Promise<{ objectKey: string }>
 }
 
 export async function uploadAssignmentFiles(
-  files: AssignmentFileInput[],
-  uploadFileMutation: FileUploadHelper["uploadFile"]
+  files: File[],
+  uploadFileMutation: FileUploadHelper["uploadFile"],
+  assignmentId: string
 ) {
   const uploadedFiles = []
 
-  for (const fileInput of files) {
-    const fileBuffer = Buffer.from(await fileInput.file.arrayBuffer())
+  for (const file of files) {
+    const fileBuffer = Buffer.from(await file.arrayBuffer())
     const fileBufferBase64 = fileBuffer.toString("base64")
 
     const { objectKey } = await uploadFileMutation({
-      fileName: fileInput.fileName,
+      fileName: file.name,
       fileBuffer: fileBufferBase64,
-      contentType: fileInput.fileType || "application/octet-stream",
+      contentType: file.type || "application/octet-stream",
       filePath: "assignments",
+      assignmentId,
     })
 
     uploadedFiles.push({
-      fileName: fileInput.fileName,
+      fileName: file.name,
       objectKey,
-      fileSize: fileInput.fileSize,
-      fileType: fileInput.fileType,
+      fileSize: file.size,
+      fileType: file.type || "application/octet-stream",
     })
   }
 

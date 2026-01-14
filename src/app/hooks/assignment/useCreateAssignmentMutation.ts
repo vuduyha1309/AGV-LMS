@@ -1,124 +1,81 @@
+import createEmptyAssignmentMutation from "@/app/(dashboard)/data/mutations/create-empty-assignment.mutation"
+import updateAssignmentAutosaveMutation from "@/app/(dashboard)/data/mutations/update-assignment-autosave.mutation"
+import type { FormData } from "@/app/hooks/assignment/useCreateAssignmentForm"
 import { useMutation } from "@blitzjs/rpc"
-import { useEffect, useState } from "react"
+import { useRouter, useSearchParams } from "next/navigation"
+import { useEffect, useRef, useState } from "react"
 
-import createAssignmentMutation from "@/app/(dashboard)/data/mutations/create-assignment.mutation"
-import uploadAssignmentFileMutation from "@/app/(dashboard)/data/mutations/upload-assignment-file.mutation"
-import { validateAssignment } from "@/app/hooks/assignment/useAssignmentValidation"
-import type {
-  AssignmentFileInput,
-  FormData,
-  RubricItem,
-} from "@/app/hooks/assignment/useCreateAssignmentForm"
-import { QUESTION_TYPE } from "@/lib/constants"
-import { uploadAssignmentFiles } from "@/lib/helpers/upload-assignment-files"
-import { AssignmentType } from "@prisma/client"
-
-interface SubmitResult {
-  success: boolean
-  error: string
+interface UseCreateAssignmentMutationReturn {
+  assignmentId: string | null
+  autosaveAssignment: React.MutableRefObject<(data: Partial<FormData>) => Promise<void>>
+  showErrorDialog: boolean
+  setShowErrorDialog: (show: boolean) => void
+  errorMessage: string
 }
 
-const filterQuestionsByType = (
-  questions: FormData["questions"],
-  assignmentType: AssignmentType
-) => {
-  if (!questions?.length) return []
-
-  return questions.filter((q) => {
-    if (assignmentType === AssignmentType.FILL_IN_BLANK) {
-      return q.type === QUESTION_TYPE.FILL_BLANK
-    }
-    if (assignmentType === AssignmentType.QUIZ) {
-      return q.type === QUESTION_TYPE.SINGLE_CHOICE
-    }
-    return false
-  })
-}
-
-export function useCreateAssignmentMutation() {
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [createAssignment] = useMutation(createAssignmentMutation)
-  const [uploadFile] = useMutation(uploadAssignmentFileMutation)
+export function useCreateAssignmentMutation(): UseCreateAssignmentMutationReturn {
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const [assignmentId, setAssignmentId] = useState<string | null>(null)
   const [showErrorDialog, setShowErrorDialog] = useState(false)
   const [errorMessage, setErrorMessage] = useState("")
-  const [showSuccessDialog, setShowSuccessDialog] = useState(false)
-  const [mounted, setMounted] = useState(false)
+
+  const [createEmptyAssignment] = useMutation(createEmptyAssignmentMutation)
+  const [updateAssignmentAutosave] = useMutation(updateAssignmentAutosaveMutation)
+
+  const creatingRef = useRef(false)
 
   useEffect(() => {
-    setMounted(true)
+    if (creatingRef.current) return
+
+    const urlAssignmentId = searchParams.get("id")
+    if (urlAssignmentId) {
+      creatingRef.current = true
+      setAssignmentId(urlAssignmentId)
+      return
+    }
+
+    creatingRef.current = true
+    createEmptyAssignment()
+      .then((result) => {
+        setAssignmentId(result.id)
+        router.replace(`?id=${result.id}`, { scroll: false })
+      })
+      .catch((error) => {
+        const message = error instanceof Error ? error.message : "Lỗi tạo bài tập"
+        setErrorMessage(message)
+        setShowErrorDialog(true)
+      })
   }, [])
 
-  const submit = async (
-    formData: FormData,
-    rubricItems: RubricItem[],
-    files: AssignmentFileInput[] = []
-  ): Promise<SubmitResult> => {
-    const validationError = validateAssignment(formData, rubricItems)
-    if (validationError) {
-      return { success: false, error: validationError }
+  const autosaveAssignment = useRef<(data: Partial<FormData>) => Promise<void>>(
+    async (_data: Partial<FormData>) => {
+      // Placeholder, will be replaced in useEffect
     }
+  ) as React.MutableRefObject<(data: Partial<FormData>) => Promise<void>>
 
-    setIsSubmitting(true)
-    try {
-      const uploadedFiles = files.length > 0 ? await uploadAssignmentFiles(files, uploadFile) : []
-      const validatedFiles = uploadedFiles.filter(
-        (
-          file
-        ): file is { fileName: string; fileSize: number; fileType: string; objectKey: string } =>
-          file.fileSize !== null && file.fileType !== null
-      )
+  useEffect(() => {
+    autosaveAssignment.current = async (data: Partial<FormData>) => {
+      if (!assignmentId) {
+        return
+      }
 
-      await createAssignment({
-        title: formData.title,
-        description: formData.description ?? undefined,
-        instructions: formData.instructions ?? undefined,
-        duration: formData.duration,
-        maxScore: formData.maxScore,
-        assignmentType: formData.assignmentType,
-        assignmentStatus: formData.assignmentStatus,
-        tags: formData.tags || [],
-        rubric: rubricItems,
-        questions: filterQuestionsByType(formData.questions, formData.assignmentType),
-        canSubmitLate: formData.canSubmitLate,
-        shouldRequireFileUpload: formData.shouldRequireFileUpload ?? false,
-        files: validatedFiles,
-      })
-      return { success: true, error: "" }
-    } catch (error) {
-      const msg =
-        error instanceof Error ? error.message : "Không thể tạo bài tập. Vui lòng thử lại."
-      console.error("Failed to create assignment:", error)
-      return { success: false, error: msg }
-    } finally {
-      setIsSubmitting(false)
+      try {
+        await updateAssignmentAutosave({
+          id: assignmentId,
+          ...data,
+        })
+      } catch (error) {
+        console.error("Autosave error:", error)
+      }
     }
-  }
-
-  const handleSubmit = async (
-    formData: FormData,
-    rubricItems: RubricItem[],
-    files: AssignmentFileInput[] = [],
-    onSuccess?: () => void
-  ) => {
-    const result = await submit(formData, rubricItems, files)
-    if (result.success) {
-      setShowSuccessDialog(true)
-      onSuccess?.()
-    } else {
-      setErrorMessage(result.error)
-      setShowErrorDialog(true)
-    }
-  }
+  }, [assignmentId, updateAssignmentAutosave])
 
   return {
-    isSubmitting,
-    submit,
-    handleSubmit,
+    assignmentId,
+    autosaveAssignment,
     showErrorDialog,
     setShowErrorDialog,
     errorMessage,
-    showSuccessDialog,
-    setShowSuccessDialog,
-    mounted,
   }
 }

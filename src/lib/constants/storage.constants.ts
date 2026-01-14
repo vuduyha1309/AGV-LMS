@@ -2,6 +2,7 @@
 export const STORAGE_BUCKETS = {
   PUBLIC_ASSETS: "public-assets", // Avatar, Course Thumbnails - Public ReadOnly
   PRIVATE_FILES: "private-files", // Assignments, Videos - Private (Presigned URL)
+  ASSIGNMENT_FILES: "assignment-files", // Assignment submission files
 } as const
 
 // Upload Configuration
