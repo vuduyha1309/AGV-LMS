@@ -1,14 +1,14 @@
 "use server"
 
-import { ASSIGNMENT_STATUS } from "@/lib/constants"
 import { AssignmentStatusType } from "@/types"
+import { AssignmentStatus } from "@prisma/client"
 import db from "db"
 
 interface TeacherAssignmentResult {
   id: string
-  title: string
+  title: string | null
   duration: number | null
-  assignmentStatus: AssignmentStatusType
+  assignmentStatus: AssignmentStatus
 }
 
 interface AssignmentStats {
@@ -28,12 +28,18 @@ export default async function getTeacherAssignments(
   try {
     const { status } = params
 
-    const allAssignments = await db.assignment.findMany()
+    const allAssignments = await db.assignment.findMany({
+      where: {
+        assignmentStatus: {
+          in: [AssignmentStatus.DRAFT, AssignmentStatus.PUBLISHED],
+        },
+      },
+    })
 
     const stats = {
       all: allAssignments.length,
-      draft: allAssignments.filter((a) => a.assignmentStatus === ASSIGNMENT_STATUS.DRAFT).length,
-      published: allAssignments.filter((a) => a.assignmentStatus === ASSIGNMENT_STATUS.PUBLISHED)
+      draft: allAssignments.filter((a) => a.assignmentStatus === AssignmentStatus.DRAFT).length,
+      published: allAssignments.filter((a) => a.assignmentStatus === AssignmentStatus.PUBLISHED)
         .length,
     }
 
