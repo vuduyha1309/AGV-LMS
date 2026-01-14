@@ -1,14 +1,13 @@
 "use client"
 
-import {
-  FillBlankForm,
-  SingleChoiceForm,
-} from "@/app/(dashboard)/components/assignment/form-cards/questions"
+import { FillBlankForm } from "@/app/(dashboard)/components/assignment/form-cards/questions/FillBlankForm"
+import { SingleChoiceForm } from "@/app/(dashboard)/components/assignment/form-cards/questions/SingleChoiceForm"
 import { Button } from "@/app/components/ui/button"
 import { Textarea } from "@/app/components/ui/textarea"
 import type { Question } from "@/app/hooks/assignment/useQuestionsManagement"
-import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants/icons.constants"
-import { QUESTION_TYPE, type QuestionType } from "@/lib/constants/options.constants"
+import { QUESTION_TYPE } from "@/lib/constants/options.constants"
+import { QuestionType } from "@/lib/types/question.types"
+import { Trash2 } from "lucide-react"
 import { useState } from "react"
 
 interface QuestionFormProps {
@@ -37,7 +36,7 @@ export function QuestionForm({ question, onUpdate, onDelete }: QuestionFormProps
           size="sm"
           className="text-red-500 h-8 w-8 p-0 hover:bg-red-50"
         >
-          <ASSIGNMENT_PAGE_ICONS.TRASH className="h-4 w-4" />
+          <Trash2 className="h-4 w-4" />
         </Button>
       </div>
 
