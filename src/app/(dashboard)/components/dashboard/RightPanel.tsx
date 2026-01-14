@@ -1,29 +1,13 @@
 "use client"
 
 import { Card } from "@/app/components/ui/card"
-import { LogAction, EntityType } from "@prisma/client"
-import {
-  ArrowUpRight,
-  PlusCircle,
-  Edit3,
-  Trash2,
-  LogIn,
-  FileText,
-  CheckCircle2,
-  Activity,
-} from "lucide-react"
+import { Activity, ArrowUpRight } from "lucide-react"
 import Link from "next/link"
 import { Route } from "next"
 import * as React from "react"
 
-// --- TYPES ---
-interface ActivityLog {
-  id: string
-  action: LogAction
-  entityType: EntityType
-  createdAt: Date
-  metadata: unknown
-}
+import { getActivityConfig, ActivityLogItem } from "@/lib/helpers/activity-helper"
+import { ActivityHistoryModal } from "@/app/(dashboard)/components/dashboard/ActivityHistoryModal"
 
 interface QuickCourse {
   id: string
@@ -32,7 +16,7 @@ interface QuickCourse {
 }
 
 interface RightPanelProps {
-  activities: ActivityLog[]
+  activities: ActivityLogItem[]
   quickCourses: QuickCourse[]
 }
 
@@ -46,9 +30,8 @@ export const RightPanel = ({ activities, quickCourses }: RightPanelProps) => {
             <Activity className="w-4 h-4 text-primary" />
             <h3 className="text-base font-semibold text-foreground">Hoạt động gần đây</h3>
           </div>
-          <span className="text-xs text-muted-foreground cursor-pointer hover:text-primary transition-colors">
-            Lịch sử
-          </span>
+
+          <ActivityHistoryModal />
         </div>
 
         {/* Content List */}
@@ -61,6 +44,11 @@ export const RightPanel = ({ activities, quickCourses }: RightPanelProps) => {
 
           {activities.map((item, index) => {
             const { icon: Icon, color, label, desc } = getActivityConfig(item)
+
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            const meta = item.metadata as any
+            const detailText = meta?.description || desc
+
             const timeString = new Date(item.createdAt).toLocaleString("vi-VN", {
               hour: "2-digit",
               minute: "2-digit",
@@ -86,7 +74,7 @@ export const RightPanel = ({ activities, quickCourses }: RightPanelProps) => {
                 <div className="space-y-1 pt-0.5">
                   <p className="text-sm font-medium leading-none text-foreground">{label}</p>
                   <p className="text-xs text-muted-foreground">
-                    {desc} <span className="mx-1 text-border">•</span> {timeString}
+                    {detailText} <span className="mx-1 text-border">•</span> {timeString}
                   </p>
                 </div>
               </div>
@@ -95,9 +83,7 @@ export const RightPanel = ({ activities, quickCourses }: RightPanelProps) => {
         </div>
       </Card>
 
-      {/* --- 2. CARD: TRUY CẬP NHANH --- */}
       <div className="relative rounded-[22px] p-6 bg-[#0f172a] text-white shadow-lg overflow-hidden">
-        {/* Background Star Icon */}
         <div className="absolute -top-2 -right-4 opacity-5 pointer-events-none">
           <StarIcon width={120} height={120} />
         </div>
@@ -130,72 +116,6 @@ export const RightPanel = ({ activities, quickCourses }: RightPanelProps) => {
       </div>
     </div>
   )
-}
-
-function getActivityConfig(log: ActivityLog) {
-  const entityName =
-    {
-      COURSE: "Khóa học",
-      LESSON: "Bài học",
-      EXAM: "Bài kiểm tra",
-      SUBMISSION: "Bài nộp",
-      USER: "Tài khoản",
-      SYSTEM: "Hệ thống",
-    }[log.entityType] || "Mục"
-
-  const action = log.action.toString().toUpperCase()
-
-  switch (action) {
-    case "CREATE":
-      return {
-        icon: PlusCircle,
-        color: "border-green-200 text-green-600 bg-green-50",
-        label: `Đã tạo mới ${entityName}`,
-        desc: "Bạn đã thêm nội dung mới.",
-      }
-    case "UPDATE":
-      return {
-        icon: Edit3,
-        color: "border-blue-200 text-blue-600 bg-blue-50",
-        label: `Cập nhật ${entityName}`,
-        desc: "Nội dung đã được chỉnh sửa.",
-      }
-    case "DELETE":
-      return {
-        icon: Trash2,
-        color: "border-red-200 text-red-600 bg-red-50",
-        label: `Đã xóa ${entityName}`,
-        desc: "Dữ liệu đã bị xóa.",
-      }
-    case "LOGIN":
-      return {
-        icon: LogIn,
-        color: "border-purple-200 text-purple-600 bg-purple-50",
-        label: "Đăng nhập hệ thống",
-        desc: "Phiên làm việc mới bắt đầu.",
-      }
-    case "SUBMIT":
-      return {
-        icon: FileText,
-        color: "border-orange-200 text-orange-600 bg-orange-50",
-        label: "Nộp bài tập",
-        desc: "Sinh viên vừa nộp bài.",
-      }
-    case "GRADE":
-      return {
-        icon: CheckCircle2,
-        color: "border-indigo-200 text-indigo-600 bg-indigo-50",
-        label: "Đã chấm điểm",
-        desc: "Hoàn tất đánh giá.",
-      }
-    default:
-      return {
-        icon: Activity,
-        color: "border-gray-200 text-gray-600 bg-gray-50",
-        label: "Hoạt động khác",
-        desc: `Thao tác ${log.action} trên ${entityName}`,
-      }
-  }
 }
 
 function StarIcon(props: React.SVGProps<SVGSVGElement>) {

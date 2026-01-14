@@ -2,6 +2,7 @@ import { CreateDiscussionSchema } from "@/app/(dashboard)/data/schema/discussion
 import { resolver } from "@blitzjs/rpc"
 import { Ctx } from "blitz"
 import db from "db"
+import { LogAction, EntityType } from "@prisma/client"
 
 export default resolver.pipe(
   resolver.zod(CreateDiscussionSchema),
@@ -35,6 +36,19 @@ export default resolver.pipe(
             name: true,
             image: true,
           },
+        },
+      },
+    })
+    await db.systemActivityLog.create({
+      data: {
+        actorId: userId,
+        action: LogAction.CREATE,
+        entityType: EntityType.LESSON,
+        entityId: discussion.id,
+        metadata: {
+          type: "DISCUSSION",
+          contentSnippet: content.substring(0, 50),
+          description: "Đã tạo một chủ đề thảo luận mới",
         },
       },
     })

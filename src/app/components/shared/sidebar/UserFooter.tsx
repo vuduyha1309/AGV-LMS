@@ -7,7 +7,8 @@ import {
   SidebarMenuItem,
 } from "@/app/components/ui/sidebar"
 import { useCurrentUser } from "@/app/users/hooks/useCurrentUser"
-import { AUTH_ROUTES } from "@/lib/constants"
+import { AUTH_ROUTES } from "@/lib/constants/routes.constants"
+
 import { useMutation } from "@blitzjs/rpc"
 import { ChevronsUpDown, LogOut } from "lucide-react"
 import { useRouter } from "next/navigation"
