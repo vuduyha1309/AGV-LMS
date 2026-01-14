@@ -1,7 +1,0 @@
-export { default as createCourse } from "./create-course.mutation"
-// export { default as updateCourse } from "./update-course.mutation"
-export { default as createAssignmentMutation } from "./create-assignment.mutation"
-export { default as createDiscussion } from "./create-discussion.mutation"
-export { default as createReply } from "./create-reply.mutation"
-export { default as toggleLike } from "./toggle-like.mutation"
-export { default as uploadAssignmentFileMutation } from "./upload-assignment-file.mutation"

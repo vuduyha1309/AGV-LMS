@@ -8,3 +8,8 @@ export { useEditCourseForm } from "./useEditCourseForm"
 export { useStudentCourseDetail } from "./useStudentCourseDetail"
 export { useStudentCourses } from "./useStudentCourses"
 export { useTeacherCourses } from "./useTeacherCourses"
+
+// Atomic operations hooks
+export type { ModuleWithLessons } from "@/lib/types/curriculum.types"
+export { useAtomicCurriculum } from "./useAtomicCurriculum"
+export { useSilentDraftInit } from "./useSilentDraftInit"

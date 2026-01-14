@@ -3,7 +3,7 @@
 import { Badge } from "@/app/components/ui/badge"
 import { Button } from "@/app/components/ui/button"
 import { LESSON_TYPE_ICONS, LESSON_TYPE_OPTIONS, LESSON_VIEWER_LABELS } from "@/lib/constants"
-import { LessonDetail } from "@/lib/types/course"
+import { LessonDetail } from "@/lib/types/course.types"
 import { Clock, MessageSquare, PlayCircle } from "lucide-react"
 
 interface AssignmentLessonContentProps {

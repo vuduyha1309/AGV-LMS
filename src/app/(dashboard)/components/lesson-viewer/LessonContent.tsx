@@ -2,7 +2,7 @@ import { AssignmentLessonContent } from "@/app/(dashboard)/components/lesson-vie
 import { TextLessonContent } from "@/app/(dashboard)/components/lesson-viewer/TextLessonContent"
 import { VideoLessonContent } from "@/app/(dashboard)/components/lesson-viewer/VideoLessonContent"
 import { isAssignmentLesson } from "@/lib/helpers/lesson-type.helpers"
-import { LessonDetail } from "@/lib/types/course"
+import { LessonDetail } from "@/lib/types/course.types"
 import { LessonType } from "@prisma/client"
 
 export function LessonContent({

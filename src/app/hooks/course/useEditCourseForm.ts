@@ -9,7 +9,7 @@ import { useForm, UseFormReturn } from "react-hook-form"
 import { toast } from "sonner"
 
 import { useCurriculumContext } from "@/app/(dashboard)/components/course-form/curriculum/context/curriculum.context"
-import updateCourse from "@/app/(dashboard)/data/mutations/update-course.mutation"
+import updateCourse from "@/app/(dashboard)/data/mutations/course/update-course.mutation"
 import getCourseEdit from "@/app/(dashboard)/data/queries/get-course-edit.query"
 import { CreateCourseInput, CreateCourseSchema } from "@/app/(dashboard)/data/schema"
 import { COURSE_EDIT_MESSAGES } from "@/lib/constants"
@@ -44,9 +44,9 @@ export function useEditCourseForm(courseId: string): UseEditCourseFormReturn {
       categoryType: CategoryType.OTHER,
       modules: [],
       maxStudents: 100,
-      price: 0,
-      autoEnroll: true,
-      prerequisites: false,
+      // price: 0,
+      // autoEnroll: true,
+      // prerequisites: false,
     },
   })
 
@@ -61,9 +61,9 @@ export function useEditCourseForm(courseId: string): UseEditCourseFormReturn {
         level: courseData.level,
         categoryType: courseData.categoryType,
         maxStudents: courseData.maxStudents ?? 100,
-        price: courseData.price ?? 0,
-        autoEnroll: courseData.isAutoEnroll ?? true,
-        prerequisites: false,
+        // price: courseData.price ?? 0,
+        // autoEnroll: courseData.isAutoEnroll ?? true,
+        // prerequisites: false,
         modules: [],
       })
 

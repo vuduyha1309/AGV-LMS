@@ -20,6 +20,7 @@ interface PageHeaderProps {
   showBackButton?: boolean
   primaryAction?: PageHeaderAction
   secondaryAction?: PageHeaderAction
+  rightContent?: React.ReactNode
   className?: string
 }
 
@@ -29,6 +30,7 @@ export function PageHeader({
   showBackButton = false,
   primaryAction,
   secondaryAction,
+  rightContent,
   className,
 }: PageHeaderProps) {
   const router = useRouter()
@@ -61,8 +63,9 @@ export function PageHeader({
       </div>
 
       {/* Right side: Actions */}
-      {(primaryAction || secondaryAction) && (
+      {(primaryAction || secondaryAction || rightContent) && (
         <div className="flex items-center gap-2">
+          {rightContent}
           {secondaryAction && (
             <Button
               variant={secondaryAction.variant ?? "outline"}

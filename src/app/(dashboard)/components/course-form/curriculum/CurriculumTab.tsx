@@ -1,36 +1,49 @@
 "use client"
 
-import { useCurriculumContext } from "@/app/(dashboard)/components/course-form/curriculum/context/curriculum.context"
-import { ModuleItem } from "@/app/(dashboard)/components/course-form/curriculum/ModuleItem"
+import { AtomicModuleItem } from "@/app/(dashboard)/components/course-form/curriculum/AtomicModuleItem"
+import { useAtomicCurriculumContext } from "@/app/(dashboard)/components/course-form/curriculum/context/atomic-curriculum.context"
 import { DashboardCard } from "@/app/components/shared/component/DashboardCard"
 import { Button } from "@/app/components/ui/button"
 import { CardContent, CardDescription, CardHeader, CardTitle } from "@/app/components/ui/card"
-import { ARRAY_LENGTH } from "@/lib/constants"
-import { LayoutGrid, Plus } from "lucide-react"
+import { ARRAY_LENGTH, CURRICULUM_LABELS } from "@/lib/constants"
+import { LayoutGrid, Loader2, Plus } from "lucide-react"
 
+/**
+ * CurriculumTab using atomic operations.
+ * All module/lesson changes are persisted immediately to DB.
+ */
 export function CurriculumTab() {
-  const { modules, addModule } = useCurriculumContext()
+  const { modules, addModule, isLoading } = useAtomicCurriculumContext()
   const hasModules = modules.length > ARRAY_LENGTH.EMPTY
+
+  const handleAddModule = async () => {
+    await addModule()
+  }
 
   return (
     <DashboardCard>
       {/* Curriculum Header */}
       <CardHeader className="gap-2 rounded-t-xl bg-muted/30 border-b p-8 flex-row items-center justify-between space-y-0">
         <div>
-          <CardTitle className="font-medium text-xl">Cấu Trúc Nội Dung</CardTitle>
+          <CardTitle className="font-medium text-xl">{CURRICULUM_LABELS.TAB_TITLE}</CardTitle>
           <CardDescription className="text-muted-foreground font-medium">
-            Tổ chức chương trình học bằng cách thêm mô-đun và bài học.
+            {CURRICULUM_LABELS.TAB_DESCRIPTION}
           </CardDescription>
         </div>
         {hasModules && (
           <Button
             variant="outline"
             type="button"
-            onClick={addModule}
+            onClick={handleAddModule}
+            disabled={isLoading}
             className="h-10 rounded-xl px-5 border-dashed border-primary text-primary font-black text-[10px] uppercase tracking-widest gap-2 hover:text-foreground hover:bg-background"
           >
-            <Plus className="w-4 h-4" />
-            Thêm Mô-đun
+            {isLoading ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : (
+              <Plus className="w-4 h-4" />
+            )}
+            {CURRICULUM_LABELS.ADD_MODULE}
           </Button>
         )}
       </CardHeader>
@@ -40,7 +53,7 @@ export function CurriculumTab() {
         {hasModules ? (
           <div className="grid gap-8 animate-in fade-in zoom-in-95 duration-300">
             {modules.map((module, index) => (
-              <ModuleItem
+              <AtomicModuleItem
                 key={module.id}
                 module={module}
                 isFirst={index === ARRAY_LENGTH.EMPTY}
@@ -55,20 +68,25 @@ export function CurriculumTab() {
               <div className="h-16 w-16 bg-sidebar-border rounded-full flex items-center justify-center mx-auto">
                 <LayoutGrid className="w-8 h-8 text-primary" />
               </div>
-              <h3 className="font-bold text-xl text-foreground">
-                Bắt Đầu Xây Dựng Chương Trình Học
-              </h3>
+              <h3 className="font-bold text-xl text-foreground">{CURRICULUM_LABELS.EMPTY_TITLE}</h3>
               <p className="text-muted-foreground text-sm max-w-md mx-auto">
-                Sau khi tạo khóa học, bạn sẽ có thể thêm mô-đun và bài học để cấu trúc nội dung của
-                mình.
+                {CURRICULUM_LABELS.EMPTY_DESCRIPTION}
               </p>
               <Button
                 type="button"
                 variant="default"
                 className="rounded-full text-[13px]"
-                onClick={addModule}
+                onClick={handleAddModule}
+                disabled={isLoading}
               >
-                Hoàn Thành Thông Tin Cơ Bản Trước
+                {isLoading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                    {CURRICULUM_LABELS.CREATING}
+                  </>
+                ) : (
+                  CURRICULUM_LABELS.ADD_FIRST_MODULE
+                )}
               </Button>
             </div>
           </div>

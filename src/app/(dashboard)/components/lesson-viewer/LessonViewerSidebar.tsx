@@ -2,7 +2,7 @@
 
 import { Button } from "@/app/components/ui/button"
 import { LESSON_TYPE_ICONS, LESSON_VIEWER_LABELS } from "@/lib/constants"
-import { ModuleDetail } from "@/lib/types/course"
+import { ModuleDetail } from "@/lib/types/course.types"
 import { Lock } from "lucide-react"
 
 interface LessonViewerSidebarProps {

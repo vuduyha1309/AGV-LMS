@@ -6,7 +6,7 @@ import { useLessonComplete } from "@/app/hooks"
 import { COURSE_DETAIL_LABELS, LESSON_TYPE_OPTIONS, LESSON_VIEWER_LABELS } from "@/lib/constants"
 import { formatDuration } from "@/lib/helpers/format-times"
 import { isCompletableLesson } from "@/lib/helpers/lesson-type.helpers"
-import { LessonDetail } from "@/lib/types/course"
+import { LessonDetail } from "@/lib/types/course.types"
 import { PlayCircle } from "lucide-react"
 
 interface CourseLessonInfoProps {

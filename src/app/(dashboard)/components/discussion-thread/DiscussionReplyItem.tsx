@@ -5,7 +5,7 @@ import { Badge } from "@/app/components/ui/badge"
 import { Card, CardContent } from "@/app/components/ui/card"
 import { DISCUSSION_THREAD_LABELS } from "@/lib/constants"
 import { formatTimeAgo } from "@/lib/helpers/time-format"
-import { ReplyData } from "@/lib/types/discussion"
+import { ReplyData } from "@/lib/types/discussion.types"
 import { CornerDownRight } from "lucide-react"
 
 interface DiscussionReplyItemProps {

@@ -1,6 +1,6 @@
 import { LESSON_TYPE_ICONS, LESSON_TYPE_OPTIONS } from "@/lib/constants"
 import { formatDurationText } from "@/lib/helpers/format-times"
-import { LessonDetail } from "@/lib/types/course"
+import { LessonDetail } from "@/lib/types/course.types"
 import { cn } from "@/lib/utils"
 import { Circle, Lock } from "lucide-react"
 

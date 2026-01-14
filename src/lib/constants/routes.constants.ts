@@ -3,6 +3,7 @@ export const TEACHER_ROUTES = {
   COURSES: {
     LIST: "/teacher/courses",
     CREATE: "/teacher/courses/create",
+    CREATE_WITH_DRAFT: (draftId: string) => `/teacher/courses/create?draftId=${draftId}`,
     EDIT: (id: string) => `/teacher/courses/${id}/edit`,
     VIEW: (id: string) => `/teacher/courses/${id}`,
     STUDENTS: (id: string) => `/teacher/courses/${id}/students`,

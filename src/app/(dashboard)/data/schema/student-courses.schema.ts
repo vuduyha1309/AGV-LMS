@@ -1,4 +1,4 @@
-import { StudentCourseFilterStatus } from "@/lib/types/course"
+import { StudentCourseFilterStatus } from "@/lib/types/course.types"
 import { z } from "zod"
 
 // Schema cho query input

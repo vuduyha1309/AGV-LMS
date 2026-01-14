@@ -12,7 +12,7 @@ import {
 } from "@/app/components/ui/dialog"
 import { Input } from "@/app/components/ui/input"
 import { ADD_STUDENT_MODAL, COURSE_STUDENTS_ICONS } from "@/lib/constants"
-import { AvailableStudentResult } from "@/lib/types/course"
+import { AvailableStudentResult } from "@/lib/types/course.types"
 import { cn } from "@/lib/utils"
 import { Search } from "lucide-react"
 

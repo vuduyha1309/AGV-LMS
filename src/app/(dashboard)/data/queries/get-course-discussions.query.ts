@@ -1,5 +1,5 @@
 import { GetCourseDiscussionsSchema } from "@/app/(dashboard)/data/schema/discussion.schema"
-import { DiscussionSummary } from "@/lib/types/discussion"
+import { DiscussionSummary } from "@/lib/types/discussion.types"
 import { CommentWithUser } from "@/lib/types/prisma.types"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"

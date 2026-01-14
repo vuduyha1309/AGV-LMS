@@ -2,7 +2,7 @@
 
 import { DiscussionItem } from "@/app/(dashboard)/components/course-detail/discussion/DiscussionItem"
 import { ARRAY_LENGTH, DISCUSSION_LABELS } from "@/lib/constants"
-import { DiscussionSummary, DiscussionTopicWithAuthor } from "@/lib/types/discussion"
+import { DiscussionSummary, DiscussionTopicWithAuthor } from "@/lib/types/discussion.types"
 import { MessageCircle } from "lucide-react"
 
 interface DiscussionListProps {

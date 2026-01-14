@@ -1,4 +1,5 @@
 export * from "./assignment"
+export * from "./common"
 export * from "./course"
 export * from "./discussion"
 export * from "./enrollment"

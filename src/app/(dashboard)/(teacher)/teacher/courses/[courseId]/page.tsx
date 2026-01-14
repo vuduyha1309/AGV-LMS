@@ -13,7 +13,7 @@ import { CourseDiscussion } from "@/app/(dashboard)/components/course-detail/dis
 import { CourseOverview } from "@/app/(dashboard)/components/course-detail/overview/CourseOverview"
 import { Skeleton } from "@/app/components/ui/skeleton"
 import { TEACHER_ROUTES } from "@/lib/constants"
-import { CourseDetailData } from "@/lib/types/course"
+import { CourseDetailData } from "@/lib/types/course.types"
 import { Route } from "next"
 import { useParams, useRouter } from "next/navigation"
 

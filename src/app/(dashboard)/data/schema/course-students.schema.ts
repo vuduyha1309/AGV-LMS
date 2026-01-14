@@ -1,4 +1,4 @@
-import { DerivedEnrollmentStatus } from "@/lib/types/course"
+import { DerivedEnrollmentStatus } from "@/lib/types/course.types"
 import { z } from "zod"
 
 // Input schema for query

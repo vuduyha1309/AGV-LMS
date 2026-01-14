@@ -2,7 +2,7 @@
 
 import { useLessonComplete } from "@/app/hooks/lesson/useLessonComplete"
 import { ARRAY_LENGTH } from "@/lib/constants"
-import { CourseDetailData, LessonDetail } from "@/lib/types/course"
+import { CourseDetailData, LessonDetail } from "@/lib/types/course.types"
 import { useCallback, useMemo, useState } from "react"
 
 interface UseLessonViewerProps {
