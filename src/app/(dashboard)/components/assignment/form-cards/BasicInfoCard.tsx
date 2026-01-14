@@ -5,7 +5,7 @@ import {
   AssignmentTextarea,
 } from "@/app/(dashboard)/components/assignment/form-input"
 
-import type { FormData } from "@/app/hooks/assignment/useCreateAssignmentForm"
+import type { FormData } from "@/lib/types/assignment.types"
 import { ASSIGNMENT_PAGE_ICONS, ASSIGNMENT_STATUS } from "@/lib/constants"
 import type { AssignmentStatus } from "@prisma/client"
 

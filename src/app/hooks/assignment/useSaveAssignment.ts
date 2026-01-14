@@ -1,0 +1,72 @@
+"use client"
+
+import updateAssignmentMutation from "@/app/(dashboard)/data/mutations/update-assignment.mutation"
+import type { FormData } from "@/lib/types/assignment.types"
+import { validateAssignmentForPublish } from "@/lib/helpers/validate-assignment"
+import { useMutation } from "@blitzjs/rpc"
+import { useRouter } from "next/navigation"
+import { useState } from "react"
+
+interface UseSaveAssignmentProps {
+  assignmentId: string
+}
+
+export function useSaveAssignment({ assignmentId }: UseSaveAssignmentProps) {
+  const router = useRouter()
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [showErrorDialog, setShowErrorDialog] = useState(false)
+  const [errorMessage, setErrorMessage] = useState("")
+  const [showSuccessDialog, setShowSuccessDialog] = useState(false)
+
+  const [updateAssignment] = useMutation(updateAssignmentMutation)
+
+  const handleSave = async (formData: FormData | null) => {
+    if (!formData) return
+
+    const validation = validateAssignmentForPublish(formData)
+    if (!validation.valid) {
+      setErrorMessage(validation.message || "Validation failed")
+      setShowErrorDialog(true)
+      return
+    }
+
+    setIsSubmitting(true)
+    try {
+      await updateAssignment({
+        id: assignmentId,
+        title: formData.title,
+        description: formData.description,
+        instructions: formData.instructions,
+        duration: formData.duration,
+        maxScore: formData.maxScore,
+        tags: formData.tags,
+        rubric: formData.rubric,
+        canSubmitLate: formData.canSubmitLate,
+        shouldRequireFileUpload: formData.shouldRequireFileUpload,
+        assignmentStatus: formData.assignmentStatus,
+      })
+
+      setShowSuccessDialog(true)
+      setTimeout(() => {
+        router.push(`/teacher/assignment/${assignmentId}`)
+      }, 1500)
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Có lỗi xảy ra khi lưu bài tập"
+      setErrorMessage(message)
+      setShowErrorDialog(true)
+      console.error("Save error:", error)
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  return {
+    isSubmitting,
+    handleSave,
+    showErrorDialog,
+    setShowErrorDialog,
+    errorMessage,
+    showSuccessDialog,
+    setShowSuccessDialog,
+  }
+}

@@ -7,14 +7,15 @@ import {
   RubricCard,
 } from "@/app/(dashboard)/components/assignment/form-cards"
 import { TabsBar } from "@/app/(dashboard)/components/assignment/list"
-import type { FormData } from "@/app/hooks/assignment/useCreateAssignmentForm"
 import { CREATE_ASSIGNMENT_TABS, CREATE_ASSIGNMENT_TABS_ARRAY } from "@/lib/constants"
+import type { FormData } from "@/lib/types/assignment.types"
 import { useState } from "react"
 
 interface FormTabsProps {
   formData: FormData
   onFormChange: (key: keyof FormData, value: FormData[keyof FormData]) => void
   assignmentId: string | null
+  isEditing?: boolean
 }
 
 export function FormTabs({ formData, onFormChange, assignmentId }: FormTabsProps) {

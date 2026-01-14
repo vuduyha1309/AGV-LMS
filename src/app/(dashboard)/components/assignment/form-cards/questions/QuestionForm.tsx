@@ -8,7 +8,8 @@ import { Button } from "@/app/components/ui/button"
 import { Textarea } from "@/app/components/ui/textarea"
 import type { Question } from "@/app/hooks/assignment/useQuestionsManagement"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants/icons.constants"
-import { QUESTION_TYPE, type QuestionType } from "@/lib/constants/options.constants"
+import { QUESTION_TYPE } from "@/lib/constants/options.constants"
+import { QuestionType } from "@/lib/types/question.types"
 import { useState } from "react"
 
 interface QuestionFormProps {

@@ -1,7 +1,7 @@
 "use client"
 
 import getAssignmentByIdQuery from "@/app/(dashboard)/data/queries/get-assignment-by-id.query"
-import type { FormData, Question } from "@/app/hooks/assignment/useCreateAssignmentForm"
+import type { FormData, Question } from "@/lib/types/assignment.types"
 import { useQuery } from "@blitzjs/rpc"
 import type { Assignment } from "@prisma/client"
 import { useEffect, useRef } from "react"

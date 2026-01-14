@@ -1,10 +1,14 @@
 "use client"
 
-import { AssignmentUpdateCard } from "@/app/(dashboard)/components/assignment/form-cards/AssignmentUpdateCard"
+import { ErrorDialog, SuccessDialog } from "@/app/(dashboard)/components/assignment/dialogs"
+import { AssignmentForm } from "@/app/(dashboard)/components/assignment/form-cards/AssignmentForm"
 import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
-import { useUpdateAssignmentMutation } from "@/app/hooks"
-import { FORM_HEADER_ICONS } from "@/lib/constants"
-import { use } from "react"
+import { useEditAssignmentAutosave, useEditAssignmentForm } from "@/app/hooks/assignment"
+import { useSaveAssignment } from "@/app/hooks/assignment/useSaveAssignment"
+import { ASSIGNMENT_PAGE_ICONS, FORM_HEADER_ICONS } from "@/lib/constants"
+import type { FormData } from "@/lib/types/assignment.types"
+import { useRouter } from "next/navigation"
+import { use, useCallback } from "react"
 
 interface EditAssignmentPageProps {
   params: Promise<{
@@ -14,48 +18,83 @@ interface EditAssignmentPageProps {
 
 export default function EditAssignmentPage({ params }: EditAssignmentPageProps) {
   const { id: assignmentId } = use(params)
-  const {
-    assignmentData,
-    isLoadingAssignment,
-    courses,
-    isLoadingCourses,
-    formData,
-    onTitleChange,
-    onCourseChange,
-    onDueDateChange,
-    onInstructionsChange,
-    handleSave,
-  } = useUpdateAssignmentMutation(assignmentId)
+  const router = useRouter()
 
-  if (isLoadingAssignment || !assignmentData) {
-    return <div>Loading...</div>
+  const { formData, handleFormChange, isLoading } = useEditAssignmentForm({ assignmentId })
+
+  const {
+    isSubmitting,
+    handleSave,
+    showErrorDialog,
+    setShowErrorDialog,
+    errorMessage,
+    showSuccessDialog,
+    setShowSuccessDialog,
+  } = useSaveAssignment({ assignmentId })
+
+  useEditAssignmentAutosave({
+    formData,
+    assignmentId,
+  })
+
+  const handleFormChangeWithDebounce = useCallback(
+    (key: keyof FormData, value: FormData[keyof FormData]) => {
+      handleFormChange(key, value)
+    },
+    [handleFormChange]
+  )
+
+  const handleBack = () => {
+    router.push(`/teacher/assignment/${assignmentId}`)
+  }
+
+  if (isLoading) {
+    return <div className="flex items-center justify-center h-screen">Đang tải...</div>
+  }
+
+  if (!formData) {
+    return <div className="flex items-center justify-center h-screen">Không tìm thấy bài tập</div>
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <FormHeaderBase
-        title="Edit Assignment"
+        title="Chỉnh sửa bài tập"
+        description="Chỉnh sửa thông tin bài tập"
         showBackButton={false}
         showBackButtonText={true}
-        backButtonText="Back to assignments"
-        backButtonIcon={FORM_HEADER_ICONS.CHEVRON_LEFT}
+        backButtonIcon={FORM_HEADER_ICONS.ARROW_LEFT}
+        onBack={handleBack}
+        actions={[
+          {
+            icon: ASSIGNMENT_PAGE_ICONS.SAVE,
+            label: "Lưu bài tập",
+            onClick: async () => {
+              await handleSave(formData)
+            },
+            isLoading: isSubmitting,
+            loadingText: "Đang lưu...",
+          },
+        ]}
+      />
+      <div className="border-t px-4 lg:px-6 py-8">
+        <div className="space-y-6">
+          <AssignmentForm
+            formData={formData}
+            onFormChange={handleFormChangeWithDebounce}
+            assignmentId={assignmentId}
+            isEditing={true}
+          />
+        </div>
+      </div>
+
+      <ErrorDialog
+        open={showErrorDialog}
+        onOpenChange={setShowErrorDialog}
+        message={errorMessage}
       />
 
-      <div className="px-4 lg:px-6">
-        <AssignmentUpdateCard
-          courses={courses}
-          isLoading={isLoadingCourses}
-          title={formData.title}
-          courseId={formData.courseId}
-          dueDate={formData.dueDate}
-          instructions={formData.instructions}
-          onTitleChange={onTitleChange}
-          onCourseChange={onCourseChange}
-          onDueDateChange={onDueDateChange}
-          onInstructionsChange={onInstructionsChange}
-          onSave={handleSave}
-        />
-      </div>
+      <SuccessDialog open={showSuccessDialog} onOpenChange={setShowSuccessDialog} />
     </div>
   )
 }

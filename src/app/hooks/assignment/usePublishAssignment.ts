@@ -1,7 +1,8 @@
 "use client"
 
 import publishAssignmentMutation from "@/app/(dashboard)/data/mutations/publish-assignment.mutation"
-import type { FormData } from "@/app/hooks/assignment/useCreateAssignmentForm"
+import type { FormData } from "@/lib/types/assignment.types"
+import { validateAssignmentForPublish } from "@/lib/helpers/validate-assignment"
 import { useMutation } from "@blitzjs/rpc"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
@@ -26,15 +27,9 @@ export function usePublishAssignment({ assignmentId }: UsePublishAssignmentProps
         throw new Error("Assignment ID không tồn tại")
       }
 
-      const title = formData.title
-      const duration = formData.duration
-
-      if (!title || !title.trim()) {
-        throw new Error("Tiêu đề bài tập không được để trống")
-      }
-
-      if (!duration || duration <= 0) {
-        throw new Error("Thời gian làm bài phải lớn hơn 0")
+      const validation = validateAssignmentForPublish(formData)
+      if (!validation.valid) {
+        throw new Error(validation.message || "Validation failed")
       }
 
       await publishAssignment({

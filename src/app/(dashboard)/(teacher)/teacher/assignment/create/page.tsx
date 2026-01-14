@@ -5,13 +5,11 @@ import { AssignmentForm } from "@/app/(dashboard)/components/assignment/form-car
 import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
 import { useCreateAssignmentMutation } from "@/app/hooks/assignment"
 import { useAssignmentAutosave } from "@/app/hooks/assignment/useAssignmentAutosave"
-import {
-  useCreateAssignmentForm,
-  type FormData,
-} from "@/app/hooks/assignment/useCreateAssignmentForm"
+import { useCreateAssignmentForm } from "@/app/hooks/assignment/useCreateAssignmentForm"
 import { useLoadAssignment } from "@/app/hooks/assignment/useLoadAssignment"
 import { usePublishAssignment } from "@/app/hooks/assignment/usePublishAssignment"
 import { ASSIGNMENT_PAGE_ICONS, FORM_HEADER_ICONS } from "@/lib/constants"
+import type { FormData } from "@/lib/types/assignment.types"
 import { useRouter } from "next/navigation"
 import { useCallback } from "react"
 
