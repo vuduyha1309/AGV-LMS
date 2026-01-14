@@ -1,7 +1,7 @@
 "use client"
 
 import type { FormData } from "@/app/hooks/assignment/useCreateAssignmentForm"
-import { useDebounce } from "@/app/hooks/useDebounce"
+import { useDebounce } from "@/app/hooks/assignment/useDebounce"
 import { useEffect, useRef } from "react"
 
 interface UseAssignmentAutosaveProps {

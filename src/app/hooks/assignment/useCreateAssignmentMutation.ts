@@ -48,7 +48,6 @@ export function useCreateAssignmentMutation(): UseCreateAssignmentMutationReturn
       })
   }, [])
 
-  // eslint-disable-next-line @typescript-eslint/no-empty-function
   const autosaveAssignment = useRef<(data: Partial<FormData>) => Promise<void>>(
     async (_data: Partial<FormData>) => {
       // Placeholder, will be replaced in useEffect

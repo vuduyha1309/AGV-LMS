@@ -1,8 +1,8 @@
 import createQuestionMutation from "@/app/(dashboard)/data/mutations/create-question.mutation"
 import deleteQuestionMutation from "@/app/(dashboard)/data/mutations/delete-question.mutation"
 import updateQuestionMutation from "@/app/(dashboard)/data/mutations/update-question.mutation"
-import { useDebounce } from "@/app/hooks/useDebounce"
-import { QUESTION_TYPE } from "@/lib/constants"
+import { useDebounce } from "@/app/hooks/assignment/useDebounce"
+import { QUESTION_TYPE, type QuestionType } from "@/lib/constants"
 import { useMutation } from "@blitzjs/rpc"
 import { useCallback, useState } from "react"
 
@@ -10,7 +10,7 @@ export interface Question {
   id: string
   question: string
   content?: {
-    type: "single-choice" | "fill-blank"
+    type: QuestionType
     options?: string[]
     body?: string
     [key: string]: unknown
