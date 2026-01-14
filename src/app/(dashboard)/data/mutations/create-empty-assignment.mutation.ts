@@ -12,17 +12,17 @@ export default resolver.pipe(
 
     const assignment = await db.assignment.create({
       data: {
-        title: "Bài tập chưa có tiêu đề",
-        description: "",
-        instructions: "",
-        duration: 0,
+        title: "Bài tập không có tên",
+        description: null,
+        instructions: null,
+        duration: null,
         maxScore: 100,
-        assignmentStatus: AssignmentStatus.DRAFT,
+        assignmentStatus: AssignmentStatus.INITIAL,
         tags: [],
-        rubric: [],
+        rubric: undefined,
         canSubmitLate: false,
         shouldRequireFileUpload: true,
-        createBy: userId,
+        createdBy: userId,
       },
     })
 

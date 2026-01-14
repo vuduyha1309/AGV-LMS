@@ -1,16 +1,18 @@
+import type { QuestionAnswer } from "@/lib/types/question.types"
 import { AssignmentStatus } from "@prisma/client"
 import { useState } from "react"
 
 export interface QuestionContent {
-  type: "multiple_choice" | "fill_in_blank"
+  type: "single-choice" | "fill-blank"
   options?: string[]
-  text?: string
+  body?: string
 }
 
 export interface Question {
+  id?: string
   question: string
   content?: QuestionContent
-  answer?: string | string[] | Record<string, string>
+  answer?: QuestionAnswer
 }
 
 export interface FormData {
@@ -55,6 +57,7 @@ interface UseCreateAssignmentFormReturn {
   handleAddFile: (file: AssignmentFileInput) => void
   handleRemoveFile: (index: number) => void
   resetForm: () => void
+  setFormData: (data: FormData) => void
 }
 
 const defaultFormData: FormData = {
@@ -71,12 +74,16 @@ const defaultFormData: FormData = {
 }
 
 export function useCreateAssignmentForm(onFormChange?: () => void): UseCreateAssignmentFormReturn {
-  const [formData, setFormData] = useState<FormData>(defaultFormData)
+  const [formData, setFormDataState] = useState<FormData>(defaultFormData)
   const [rubricItems, setRubricItems] = useState<RubricItem[]>([])
   const [files, setFiles] = useState<AssignmentFileInput[]>([])
 
+  const setFormData = (data: FormData) => {
+    setFormDataState(data)
+  }
+
   const handleFormChange = (key: keyof FormData, value: FormData[keyof FormData]) => {
-    setFormData((prev) => ({
+    setFormDataState((prev) => ({
       ...prev,
       [key]: value,
     }))
@@ -96,21 +103,21 @@ export function useCreateAssignmentForm(onFormChange?: () => void): UseCreateAss
   }
 
   const handleAddQuestion = (question: Question) => {
-    setFormData((prev) => ({
+    setFormDataState((prev) => ({
       ...prev,
       questions: [...(prev.questions || []), question],
     }))
   }
 
   const handleRemoveQuestion = (index: number) => {
-    setFormData((prev) => ({
+    setFormDataState((prev) => ({
       ...prev,
       questions: prev.questions?.filter((_, i) => i !== index) || [],
     }))
   }
 
   const handleUpdateQuestion = (index: number, question: Question) => {
-    setFormData((prev) => ({
+    setFormDataState((prev) => ({
       ...prev,
       questions: prev.questions?.map((q, i) => (i === index ? question : q)) || [],
     }))
@@ -125,7 +132,7 @@ export function useCreateAssignmentForm(onFormChange?: () => void): UseCreateAss
   }
 
   const resetForm = () => {
-    setFormData(defaultFormData)
+    setFormDataState(defaultFormData)
     setRubricItems([])
     setFiles([])
   }
@@ -144,5 +151,6 @@ export function useCreateAssignmentForm(onFormChange?: () => void): UseCreateAss
     handleAddFile,
     handleRemoveFile,
     resetForm,
+    setFormData,
   }
 }
