@@ -2,7 +2,7 @@
 
 import { AssignmentUpdateCard } from "@/app/(dashboard)/components/assignment/form-cards/AssignmentUpdateCard"
 import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
-import { useUpdateAssignmentMutation } from "@/app/hooks"
+import { useUpdateAssignmentMutation } from "@/app/hooks/assignment/useUpdateAssignment"
 import { FORM_HEADER_ICONS } from "@/lib/constants"
 import { use } from "react"
 

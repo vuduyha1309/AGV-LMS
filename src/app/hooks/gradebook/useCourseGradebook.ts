@@ -20,15 +20,15 @@ export function useCourseGradebook({ courseId }: UseCourseGradebookProps) {
   )
 
   const isEmpty =
-    (data?.assignments.length ?? ARRAY_LENGTH.EMPTY) === ARRAY_LENGTH.EMPTY && !deferredSearch
+    (data?.gradebookData.assignments.length ?? ARRAY_LENGTH.EMPTY) === ARRAY_LENGTH.EMPTY &&
+    !deferredSearch
   const isNotFound =
     deferredSearch.length > ARRAY_LENGTH.HAS_ITEMS &&
-    (data?.assignments.length ?? ARRAY_LENGTH.EMPTY) === ARRAY_LENGTH.EMPTY
-
+    (data?.gradebookData.assignments.length ?? ARRAY_LENGTH.EMPTY) === ARRAY_LENGTH.EMPTY
   return {
-    assignments: data?.assignments ?? [],
-    stats: data?.stats ?? DEFAULT_STATS,
-    totalStudents: data?.totalStudents ?? 0,
+    assignments: data?.gradebookData.assignments ?? [],
+    stats: data?.gradebookData.stats ?? DEFAULT_STATS,
+    totalStudents: data?.gradebookData.totalStudents ?? 0,
     isLoading,
     error,
     isEmpty,
