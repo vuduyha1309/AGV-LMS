@@ -20,14 +20,18 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/app/components/ui/sidebar"
-import { TEACHER_SIDEBAR_ITEMS } from "@/lib/constants"
+import { TEACHER_SIDEBAR_ITEMS } from "@/lib/constants/sidebar.constants"
 import { ChevronRight } from "lucide-react"
 import { Route } from "next"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
+// eslint-disable-next-line max-lines-per-function
 export function TeacherSidebar() {
   const pathname = usePathname()
+
+  const items = TEACHER_SIDEBAR_ITEMS
+
   return (
     <Sidebar collapsible="icon" variant="inset">
       {/* --- HEADER: LOGO --- */}
@@ -39,9 +43,9 @@ export function TeacherSidebar() {
           <SidebarGroupLabel>Nền tảng</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {TEACHER_SIDEBAR_ITEMS.platform.map((item) => {
-                // Check if any sub item is active (using startsWith for nested routes)
+              {items.platform.map((item) => {
                 const isGroupActive = item.items?.some((sub) => pathname.startsWith(sub.url))
+
                 return item.items ? (
                   <Collapsible
                     key={item.title}
@@ -104,7 +108,7 @@ export function TeacherSidebar() {
           <SidebarGroupLabel>Hệ thống</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {TEACHER_SIDEBAR_ITEMS.system.map((item) => (
+              {items.system.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild tooltip={item.title} isActive={pathname === item.url}>
                     <Link href={item.url as Route}>

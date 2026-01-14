@@ -12,7 +12,8 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/app/components/ui/sidebar"
-import { STUDENT_SIDEBAR_ITEMS } from "@/lib/constants"
+import { STUDENT_SIDEBAR_ITEMS } from "@/lib/constants/sidebar.constants"
+
 import { Route } from "next"
 import Link from "next/link"
 import { usePathname } from "next/navigation"

@@ -11,7 +11,7 @@ export interface MailConfig {
   host: string
   port: number
   secure: boolean
-  auth: {
+  auth?: {
     user: string
     pass: string
   }
@@ -24,19 +24,26 @@ export interface MailConfig {
  * Get mail configuration based on environment
  */
 export function getMailConfig(): MailConfig {
-  // Development configuration using Mailpit
-  return {
+  const user = process.env.SMTP_USER
+  const pass = process.env.SMTP_PASS
+
+  const config: MailConfig = {
     host: process.env.SMTP_HOST || "localhost",
     port: parseInt(process.env.SMTP_PORT || "1025"),
     secure: process.env.SMTP_SECURE === "true",
-    auth: {
-      user: process.env.SMTP_USER || "",
-      pass: process.env.SMTP_PASS || "",
-    },
     from: process.env.EMAIL_FROM || "noreply@agvlms.com",
     fromName: process.env.EMAIL_FROM_NAME || "AGV LMS",
     enabled: process.env.EMAIL_ENABLED !== "false",
   }
+
+  if (user && user.trim() !== "") {
+    config.auth = {
+      user: user,
+      pass: pass || "",
+    }
+  }
+
+  return config
 }
 
 /**
@@ -50,28 +57,15 @@ export function createTransporter() {
     return null
   }
 
-  // Cấu hình cho Mailpit (localhost, không secure, không auth)
-  if (config.host === "localhost" && config.port === 1025) {
-    return nodemailer.createTransport({
-      host: config.host,
-      port: config.port,
-      secure: false, // Mailpit không dùng TLS
-      ignoreTLS: true, // Bỏ qua TLS hoàn toàn cho Mailpit
-      connectionTimeout: 10000,
-      greetingTimeout: 10000,
-      socketTimeout: 10000,
-    })
-  }
-
-  // Cấu hình cho production SMTP
   return nodemailer.createTransport({
     host: config.host,
     port: config.port,
     secure: config.secure,
-    auth: config.auth.user ? config.auth : undefined,
+    auth: config.auth,
+    tls: {
+      rejectUnauthorized: config.host !== "localhost",
+    },
     connectionTimeout: 10000,
-    greetingTimeout: 10000,
-    socketTimeout: 10000,
   })
 }
 
@@ -92,20 +86,23 @@ export async function sendEmail(options: {
     return
   }
 
-  const mailOptions = {
-    from: `"${config.fromName}" <${config.from}>`,
-    to: options.to,
-    subject: options.subject,
-    html: options.html,
-    text: options.text,
-  }
-
   try {
-    const result = await transporter.sendMail(mailOptions)
-    console.log(`Email sent successfully to ${options.to}`)
+    const result = await transporter.sendMail({
+      from: `"${config.fromName}" <${config.from}>`,
+      to: options.to,
+      subject: options.subject,
+      html: options.html,
+      text: options.text,
+    })
+
+    if (config.host === "localhost") {
+      console.log(`📨 [MAILPIT] Sent to ${options.to}. Check: http://localhost:8025`)
+    } else {
+      console.log(`✅ [SMTP] Email sent to ${options.to}`)
+    }
     return result
   } catch (error) {
-    console.error("Failed to send email:", error)
+    console.error("❌ Failed to send email:", error)
     throw error
   }
 }
@@ -115,7 +112,7 @@ export async function sendEmail(options: {
  */
 export function renderEmailTemplate(templateName: string, data: Record<string, unknown>): string {
   try {
-    const templatePath = path.join(process.cwd(), "mailers", "templates", `${templateName}.pug`)
+    const templatePath = path.join(process.cwd(), "integrations", `${templateName}.pug`)
     const html = pug.renderFile(templatePath, data)
     return html
   } catch (error) {

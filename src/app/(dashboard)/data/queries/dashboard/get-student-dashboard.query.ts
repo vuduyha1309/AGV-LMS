@@ -44,6 +44,11 @@ export default resolver.pipe(resolver.authorize(), async (_, ctx) => {
     select: {
       lessonId: true,
       completedAt: true,
+      lesson: {
+        select: {
+          duration: true,
+        },
+      },
     },
   })
 
