@@ -2,11 +2,10 @@
 
 import type { AssignmentDetail } from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
-import { formatDateToInputValue } from "@/lib/helpers"
 
 type AssignmentInfoCardProps = Pick<
   AssignmentDetail,
-  "assignmentName" | "instructions" | "deadline" | "courseName"
+  "assignmentName" | "instructions" | "duration"
 > & {
   onEdit?: () => void
 }
@@ -14,30 +13,23 @@ type AssignmentInfoCardProps = Pick<
 export function AssignmentInfoCard({
   assignmentName,
   instructions,
-  deadline,
-  courseName,
+  duration,
   onEdit,
 }: AssignmentInfoCardProps) {
   return (
     <div className="space-y-4">
       <div className="flex items-start justify-between">
         <div>
-          <div className="px-2 bg-blue-50 border border-blue-100 rounded-md inline-block mb-2">
-            <p className="text-xs font-semibold text-blue-700">{courseName}</p>
-          </div>
           <h2 className="text-3xl font-black text-foreground">{assignmentName}</h2>
 
-          {deadline && (
+          {duration && (
             <div
               className=" flex items-center gap-2 mt-6 text-sm text-muted-foreground
             py-2"
             >
               <ASSIGNMENT_PAGE_ICONS.CLOCK className="w-4 h-4" />
               <span>
-                Deadline:{" "}
-                <span className="font-bold text-foreground">
-                  {formatDateToInputValue(deadline)}
-                </span>
+                Duration: <span className="font-bold text-foreground">{duration} minutes</span>
               </span>
             </div>
           )}

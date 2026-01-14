@@ -40,8 +40,7 @@ export default function AssignmentDetailPage({ params }: AssignmentDetailPagePro
             <AssignmentInfoCard
               assignmentName={assignmentData.assignmentName}
               instructions={assignmentData.instructions}
-              deadline={assignmentData.deadline}
-              courseName={assignmentData.courseName}
+              duration={assignmentData.duration}
               onEdit={() => {
                 // edit logic
               }}

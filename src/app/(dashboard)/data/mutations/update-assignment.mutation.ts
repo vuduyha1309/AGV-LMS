@@ -2,9 +2,8 @@
 
 import { UpdateAssignmentSchema } from "@/app/(dashboard)/data/schema/update-assignment.schema"
 import { resolver } from "@blitzjs/rpc"
-import { AssignmentStatus } from "@prisma/client"
+import { AssignmentStatus, EntityType, LogAction } from "@prisma/client"
 import db from "db"
-import { LogAction, EntityType } from "@prisma/client"
 
 export default resolver.pipe(
   resolver.zod(UpdateAssignmentSchema),
