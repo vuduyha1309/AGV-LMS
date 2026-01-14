@@ -15,7 +15,7 @@ import { CreateCourseInput, CreateCourseSchema } from "@/app/(dashboard)/data/sc
 import { SaveStatus, useAutoSave } from "@/app/hooks/common"
 import { useSilentDraftInit } from "@/app/hooks/course"
 import { DRAFT_URL_PARAMS, TEACHER_ROUTES } from "@/lib/constants"
-import { ModuleWithLessons } from "@/lib/types/curriculum.types"
+import { ModuleWithLessons } from "@/lib/types/course.types"
 import { Route } from "next"
 
 interface UseCourseFormReturn {

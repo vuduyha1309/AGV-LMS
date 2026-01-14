@@ -1,10 +1,11 @@
 "use client"
 
-import { Eye, Save } from "lucide-react"
+import { Eye, Loader2, Save } from "lucide-react"
 
+import { AutoSaveIndicator } from "@/app/(dashboard)/components/course-form/AutoSaveIndicator"
 import { BasicInfoTab } from "@/app/(dashboard)/components/course-form/BasicInfoTab"
 import CourseFormTabsList from "@/app/(dashboard)/components/course-form/CourseFormTabsList"
-import { CurriculumProvider } from "@/app/(dashboard)/components/course-form/curriculum/context/curriculum.context"
+import { AtomicCurriculumProvider } from "@/app/(dashboard)/components/course-form/curriculum/context/atomic-curriculum.context"
 import { CurriculumTab } from "@/app/(dashboard)/components/course-form/curriculum/CurriculumTab"
 import { SettingsTab } from "@/app/(dashboard)/components/course-form/settings/SettingsTab"
 import { PageHeader } from "@/app/components/shared/component/PageHeader"
@@ -18,12 +19,24 @@ interface CourseEditFormContentProps {
 }
 
 function CourseEditFormContent({ courseId }: CourseEditFormContentProps) {
-  const { form, isSubmitting, isLoading, courseName, onSubmit } = useEditCourseForm(courseId)
+  const {
+    form,
+    isSubmitting,
+    isLoading,
+    courseName,
+    onSubmit,
+    saveStatus,
+    lastSavedAt,
+    initialModules,
+  } = useEditCourseForm(courseId)
 
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
+        <div className="flex flex-col items-center gap-4">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+          <p className="text-muted-foreground">Đang tải dữ liệu...</p>
+        </div>
       </div>
     )
   }
@@ -37,11 +50,12 @@ function CourseEditFormContent({ courseId }: CourseEditFormContentProps) {
             onSubmit()
           }}
         >
-          {/* Header */}
+          {/* Header with Auto-save indicator */}
           <PageHeader
             title={COURSE_EDIT_LABELS.PAGE_TITLE}
             description={`${COURSE_EDIT_LABELS.ACTIVE_PROJECT} ${courseName}`}
             showBackButton
+            rightContent={<AutoSaveIndicator status={saveStatus} lastSavedAt={lastSavedAt} />}
             secondaryAction={{
               label: COURSE_EDIT_LABELS.PREVIEW_BUTTON,
               icon: <Eye className="h-4 w-4 mr-2" />,
@@ -74,7 +88,9 @@ function CourseEditFormContent({ courseId }: CourseEditFormContentProps) {
               value="curriculum"
               className="outline-none animate-in fade-in slide-in-from-bottom-2 duration-300"
             >
-              <CurriculumTab />
+              <AtomicCurriculumProvider courseId={courseId} initialModules={initialModules}>
+                <CurriculumTab />
+              </AtomicCurriculumProvider>
             </TabsContent>
 
             {/* Tab Settings */}
@@ -96,9 +112,5 @@ interface CourseEditFormProps {
 }
 
 export function CourseEditForm({ courseId }: CourseEditFormProps) {
-  return (
-    <CurriculumProvider>
-      <CourseEditFormContent courseId={courseId} />
-    </CurriculumProvider>
-  )
+  return <CourseEditFormContent courseId={courseId} />
 }

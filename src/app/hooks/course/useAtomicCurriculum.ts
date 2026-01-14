@@ -9,7 +9,7 @@ import deleteModuleMutation from "@/app/(dashboard)/data/mutations/module/delete
 import reorderModulesMutation from "@/app/(dashboard)/data/mutations/module/reorder-modules.mutation"
 import updateModuleMutation from "@/app/(dashboard)/data/mutations/module/update-module.mutation"
 import { CreateLessonInput, UpdateLessonInput } from "@/app/(dashboard)/data/schema"
-import { ModuleWithLessons } from "@/lib/types/curriculum.types"
+import { ModuleWithLessons } from "@/lib/types/course.types"
 import { useMutation } from "@blitzjs/rpc"
 import { Lesson, LessonType } from "@prisma/client"
 import { useCallback, useState } from "react"

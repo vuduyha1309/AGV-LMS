@@ -8,11 +8,14 @@ import { useCallback, useEffect } from "react"
 import { useForm, UseFormReturn } from "react-hook-form"
 import { toast } from "sonner"
 
-import { useCurriculumContext } from "@/app/(dashboard)/components/course-form/curriculum/context/curriculum.context"
-import updateCourse from "@/app/(dashboard)/data/mutations/course/update-course.mutation"
+import publishCourse from "@/app/(dashboard)/data/mutations/course/publish-course.mutation"
+import updateCourseDraft from "@/app/(dashboard)/data/mutations/course/update-course-draft.mutation"
 import getCourseEdit from "@/app/(dashboard)/data/queries/get-course-edit.query"
 import { CreateCourseInput, CreateCourseSchema } from "@/app/(dashboard)/data/schema"
-import { COURSE_EDIT_MESSAGES } from "@/lib/constants"
+import { SaveStatus, useAutoSave } from "@/app/hooks/common"
+import { COURSE_EDIT_MESSAGES, TEACHER_ROUTES } from "@/lib/constants"
+import { ModuleWithLessons } from "@/lib/types/course.types"
+import { Route } from "next"
 
 interface UseEditCourseFormReturn {
   form: UseFormReturn<CreateCourseInput>
@@ -20,12 +23,18 @@ interface UseEditCourseFormReturn {
   isLoading: boolean
   courseName: string
   onSubmit: () => void
+  // Auto-save
+  saveStatus: SaveStatus
+  lastSavedAt: Date | null
+  // Initial modules for curriculum
+  initialModules: ModuleWithLessons[]
 }
 
+// eslint-disable-next-line max-lines-per-function
 export function useEditCourseForm(courseId: string): UseEditCourseFormReturn {
   const router = useRouter()
-  const [updateCourseMutation, { isPending }] = useMutation(updateCourse)
-  const { modules, setModules } = useCurriculumContext()
+  const [publishCourseMutation, { isPending: isPublishing }] = useMutation(publishCourse)
+  const [updateCourseDraftMutation] = useMutation(updateCourseDraft)
 
   const [courseData, { isLoading }] = useQuery(
     getCourseEdit,
@@ -44,9 +53,6 @@ export function useEditCourseForm(courseId: string): UseEditCourseFormReturn {
       categoryType: CategoryType.OTHER,
       modules: [],
       maxStudents: 100,
-      // price: 0,
-      // autoEnroll: true,
-      // prerequisites: false,
     },
   })
 
@@ -61,46 +67,59 @@ export function useEditCourseForm(courseId: string): UseEditCourseFormReturn {
         level: courseData.level,
         categoryType: courseData.categoryType,
         maxStudents: courseData.maxStudents ?? 100,
-        // price: courseData.price ?? 0,
-        // autoEnroll: courseData.isAutoEnroll ?? true,
-        // prerequisites: false,
         modules: [],
       })
-
-      // Populate curriculum context
-      const moduleData = courseData.modules.map((m, index) => ({
-        id: m.id,
-        index,
-        title: m.title,
-        lessons: m.lessons.map((l) => ({
-          id: l.id,
-          title: l.title,
-          type: l.type,
-          duration: l.duration ?? undefined,
-          content: l.content ?? undefined,
-          videoUrl: l.videoUrl ?? undefined,
-        })),
-      }))
-      setModules(moduleData)
     }
-  }, [courseData, form, setModules])
+  }, [courseData, form])
 
+  // Auto-save hook - debounce 3s
+  const { saveStatus, lastSavedAt } = useAutoSave({
+    data: form.watch(),
+    onSave: async (data) => {
+      await updateCourseDraftMutation({
+        courseId,
+        formData: {
+          title: data.title,
+          description: data.description,
+          categoryType: data.categoryType,
+          level: data.level,
+          imageUrl: data.imageUrl,
+          maxStudents: data.maxStudents,
+        },
+      })
+    },
+    enabled: !isLoading,
+  })
+
+  // Submit = Final save + publish
   const handleSubmit = useCallback(
     async (values: CreateCourseInput) => {
       try {
-        await updateCourseMutation({
-          id: courseId,
-          ...values,
-          modules: modules,
+        // Final update before publish
+        await updateCourseDraftMutation({
+          courseId,
+          formData: {
+            title: values.title,
+            description: values.description,
+            categoryType: values.categoryType,
+            level: values.level,
+            imageUrl: values.imageUrl,
+            maxStudents: values.maxStudents,
+            status: values.status,
+          },
         })
+
+        // Publish course với targetStatus từ form
+        await publishCourseMutation({ courseId, targetStatus: values.status })
+
         toast.success(COURSE_EDIT_MESSAGES.UPDATE_SUCCESS)
-        router.push(`/teacher/courses/${courseId}`)
+        router.push(TEACHER_ROUTES.COURSES.VIEW(courseId) as Route)
       } catch (error) {
         console.error("Update course error:", error)
         toast.error(COURSE_EDIT_MESSAGES.UPDATE_ERROR)
       }
     },
-    [updateCourseMutation, modules, router, courseId]
+    [updateCourseDraftMutation, publishCourseMutation, router, courseId]
   )
 
   const onSubmit = useCallback(() => {
@@ -109,9 +128,14 @@ export function useEditCourseForm(courseId: string): UseEditCourseFormReturn {
 
   return {
     form,
-    isSubmitting: isPending || form.formState.isSubmitting,
+    isSubmitting: isPublishing || form.formState.isSubmitting,
     isLoading,
     courseName: courseData?.title ?? "",
     onSubmit,
+    // Auto-save
+    saveStatus,
+    lastSavedAt,
+    // Initial modules for curriculum (from course data)
+    initialModules: (courseData?.modules ?? []) as ModuleWithLessons[],
   }
 }
