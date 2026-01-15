@@ -87,3 +87,22 @@ export const NOTIFICATION_ITEMS = [
     description: SETTINGS_LABELS.NOTIFICATIONS.ITEMS.NEW_ENROLLMENTS.DESCRIPTION,
   },
 ] as const
+
+// Student notification items - 3 items (không có newEnrollments)
+export const STUDENT_NOTIFICATION_ITEMS = [
+  {
+    key: "courseUpdates" as const,
+    label: SETTINGS_LABELS.NOTIFICATIONS.ITEMS.COURSE_UPDATES.LABEL,
+    description: SETTINGS_LABELS.NOTIFICATIONS.ITEMS.COURSE_UPDATES.DESCRIPTION,
+  },
+  {
+    key: "discussionReplies" as const,
+    label: SETTINGS_LABELS.NOTIFICATIONS.ITEMS.DISCUSSION_MENTIONS.LABEL,
+    description: SETTINGS_LABELS.NOTIFICATIONS.ITEMS.DISCUSSION_MENTIONS.DESCRIPTION,
+  },
+  {
+    key: "assignmentDeadlines" as const,
+    label: SETTINGS_LABELS.NOTIFICATIONS.ITEMS.ASSIGNMENT_DEADLINES.LABEL,
+    description: SETTINGS_LABELS.NOTIFICATIONS.ITEMS.ASSIGNMENT_DEADLINES.DESCRIPTION,
+  },
+] as const
