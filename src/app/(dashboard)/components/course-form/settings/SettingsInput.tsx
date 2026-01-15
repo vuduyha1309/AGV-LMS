@@ -22,7 +22,7 @@ export function SettingsInput({
       control={control}
       name={name}
       render={({ field }) => (
-        <FormItem className="space-y-2">
+        <FormItem>
           <FormLabelCaps asFormLabel>{label}</FormLabelCaps>
           <FormControl>
             <Input

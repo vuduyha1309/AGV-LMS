@@ -7,10 +7,12 @@ import {
   CirclePlay,
   Clipboard,
   Clock,
+  Download,
   Eye,
   EyeOff,
   FileText,
   Filter,
+  Funnel,
   HelpCircle,
   Plus,
   Save,
@@ -19,7 +21,9 @@ import {
   SquarePen,
   Star,
   Trash2,
+  TrendingUp,
   Upload,
+  UserPlus,
   Users,
   X,
 } from "lucide-react"
@@ -63,4 +67,19 @@ export const LESSON_TYPE_ICONS = {
   QUIZ: HelpCircle,
   ASSIGNMENT: SquarePen,
   CHECK_COMPLETE: CircleCheckBig,
+} as const
+
+export const COURSE_STUDENTS_ICONS = {
+  ADD_STUDENT: UserPlus,
+} as const
+
+export const GRADEBOOK_ICONS = {
+  EXPORT: Download,
+  FILTER: Funnel,
+  TRENDING: TrendingUp,
+} as const
+
+export const COURSE_EDIT_ICONS = {
+  PREVIEW: Eye,
+  SAVE: Save,
 } as const

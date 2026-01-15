@@ -40,6 +40,8 @@
   --sidebar-border: oklch(92.2% 0 0);
   --sidebar-ring: oklch(70.8% 0 0);
   --completed: oklch(72.3% 0.219 149.579);
+  --info: oklch(62.3% 0.214 259.815);
+  --warning: oklch(75% 0.18 55);
   --auth-bg: linear-gradient(
     to right bottom,
     oklch(0.97 0.014 254.604) 0px,

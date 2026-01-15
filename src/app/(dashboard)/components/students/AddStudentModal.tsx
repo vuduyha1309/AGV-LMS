@@ -3,6 +3,7 @@
 import { useAddStudent } from "@/app/hooks/student/useAddStudent"
 import { Loader2, Plus } from "lucide-react" // Bỏ import AlertCircle vì không dùng nữa
 
+import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar"
 import { Button } from "@/app/components/ui/button"
 import {
   Dialog,
@@ -22,7 +23,6 @@ import {
   FormMessage,
 } from "@/app/components/ui/form"
 import { Input } from "@/app/components/ui/input"
-import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar"
 
 interface AddStudentModalProps {
   onSuccess?: () => void
@@ -64,7 +64,7 @@ export function AddStudentModal({ onSuccess }: AddStudentModalProps) {
               control={form.control}
               name="email"
               render={({ field }) => (
-                <FormItem className="space-y-2">
+                <FormItem>
                   <FormLabel className="text-sm font-semibold text-foreground ml-1">
                     Email sinh viên
                   </FormLabel>

@@ -1,3 +1,5 @@
+import { NotificationPreferences } from "@/app/hooks/settings"
+
 // DEFAULT CONSTANTS
 export const ARRAY_LENGTH = {
   EMPTY: 0,
@@ -28,6 +30,12 @@ export const FORM_MODE = {
 
 export type FormMode = (typeof FORM_MODE)[keyof typeof FORM_MODE]
 
+export const DEFAULT_PREFERENCES: NotificationPreferences = {
+  courseUpdates: true,
+  discussionReplies: true,
+  assignmentDeadlines: true,
+  newEnrollments: true,
+}
 export const SUBMISSION_STATUS: Record<string, string> = {
   GRADED: "Graded",
   SUBMITTED: "Submitted",
