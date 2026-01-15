@@ -48,7 +48,6 @@ export const COURSE_STATUS: Record<CourseStatus, string> = {
   PUBLISHED: "Đã xuất bản",
   ARCHIVED: "Đã lưu trữ",
 }
-
 export const COURSE_FILTER_OPTIONS: Record<FilterStatus, string> = {
   ALL: "Tất cả",
   PUBLISHED: "Đã xuất bản",
