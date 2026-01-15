@@ -4,10 +4,11 @@ import { ASSIGNMENT_STATUS, ASSIGNMENT_TABLE_ICONS } from "@/lib/constants"
 import { formatAssignmentId } from "@/lib/helpers"
 import { formatDurationToHours } from "@/lib/helpers/format-times"
 import { useRouter } from "next/navigation"
+import { useEffect, useState } from "react"
 
 interface Assignment {
   id: string
-  title: string
+  title: string | null
   duration: number | null
   assignmentStatus: string
 }
@@ -27,8 +28,13 @@ const getStatusLabel = (status: string): string => {
 
 export function AssignmentTable({ assignments, loading }: AssignmentTableProps) {
   const router = useRouter()
+  const [isLoading, setIsLoading] = useState(true)
 
-  if (loading) {
+  useEffect(() => {
+    setIsLoading(loading)
+  }, [loading])
+
+  if (isLoading) {
     return <p className="p-4 text-center text-gray-500">Đang tải...</p>
   }
 
@@ -62,7 +68,9 @@ export function AssignmentTable({ assignments, loading }: AssignmentTableProps) 
               />
             </div>
             <div className="min-w-0">
-              <p className="font-bold text-gray-900 text-sm truncate">{assignment.title}</p>
+              <p className="font-bold text-gray-900 text-sm truncate">
+                {assignment.title || "Untitled Assignment"}
+              </p>
               <p className="text-xs text-gray-500">ID: {formatAssignmentId(index)}</p>
             </div>
           </div>

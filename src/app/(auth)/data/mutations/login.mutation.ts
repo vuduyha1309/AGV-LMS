@@ -1,7 +1,9 @@
 import { logActivity } from "@/lib/helpers/activity-log"
 import { SecurePassword } from "@blitzjs/auth/secure-password"
 import { resolver } from "@blitzjs/rpc"
+
 import { EntityType, LogAction, UserRole } from "@prisma/client"
+import { AuthenticationError } from "blitz"
 import db from "db"
 import { z } from "zod"
 
@@ -18,7 +20,7 @@ export const authenticateUser = async (email: string, password: string) => {
 
   if (!user || !user.hashedPassword) {
     await new Promise((resolve) => setTimeout(resolve, 750))
-    throw new Error("Email hoặc mật khẩu không chính xác")
+    throw new AuthenticationError("Email hoặc mật khẩu không chính xác")
   }
 
   const passwordResult = await SecurePassword.verify(user.hashedPassword, password)
@@ -26,16 +28,15 @@ export const authenticateUser = async (email: string, password: string) => {
   if (passwordResult === SecurePassword.VALID) {
     return user
   }
-
   await new Promise((resolve) => setTimeout(resolve, 750))
-  throw new Error("Email hoặc mật khẩu không chính xác")
+  throw new AuthenticationError("Email hoặc mật khẩu không chính xác")
 }
 
 export default resolver.pipe(resolver.zod(Login), async ({ email, password, role }, ctx) => {
   const user = await authenticateUser(email, password)
 
   if (user.role !== UserRole.ADMIN && user.role !== role) {
-    throw new Error(
+    throw new AuthenticationError(
       `Tài khoản này có vai trò là ${user.role}, vui lòng chọn đúng thẻ ${
         user.role === "TEACHER" ? "Giảng viên" : "Sinh viên"
       } để đăng nhập.`
@@ -46,6 +47,7 @@ export default resolver.pipe(resolver.zod(Login), async ({ email, password, role
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     role: user.role as any,
   })
+
   await logActivity({
     actorId: user.id,
     action: LogAction.LOGIN,

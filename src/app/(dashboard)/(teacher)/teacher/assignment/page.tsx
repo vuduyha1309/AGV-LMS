@@ -1,6 +1,5 @@
 "use client"
 
-import { useSession } from "@blitzjs/auth"
 import { useRouter } from "next/navigation"
 
 import { AssignmentTable } from "@/app/(dashboard)/components/assignment/list/AssignmentTable"
@@ -13,11 +12,8 @@ import { AssignmentStatusType } from "@/types"
 
 export default function TeacherAssignmentPage() {
   const router = useRouter()
-  const session = useSession()
 
-  const { setActiveTab, setSearchQuery, filteredAssignments, loading, tabs } = useAssignment({
-    teacherId: session.userId || "",
-  })
+  const { setActiveTab, setSearchQuery, filteredAssignments, loading, tabs } = useAssignment()
 
   const handleSubmit = async () => {
     router.push("/teacher/assignment/create")

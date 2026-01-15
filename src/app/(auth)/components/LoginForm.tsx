@@ -1,15 +1,15 @@
 "use client"
 
-import React, { useState } from "react"
-import { useRouter } from "next/navigation"
-import Link from "next/link"
 import { useMutation } from "@blitzjs/rpc"
 import { UserRole } from "@prisma/client"
+import Link from "next/link"
+import { useRouter } from "next/navigation"
+import React, { useState } from "react"
 
 import login from "@/app/(auth)/data/mutations/login.mutation"
-import { RoleSwitcher } from "@/app/components/layout/auth/RoleSwitcher"
-import { InputField } from "@/app/components/layout/auth/InputField"
 import { Button } from "@/app/components/layout/auth/Button"
+import { InputField } from "@/app/components/layout/auth/InputField"
+import { RoleSwitcher } from "@/app/components/layout/auth/RoleSwitcher"
 
 type LoginRole = typeof UserRole.STUDENT | typeof UserRole.TEACHER
 
@@ -22,7 +22,10 @@ interface StringRouter {
 
 export const LoginForm = () => {
   const router = useRouter()
-  const [loginMutation] = useMutation(login)
+  const [loginMutation] = useMutation(login, {
+    throwOnError: false,
+  })
+
   const [isLoading, setIsLoading] = useState(false)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
   const [role, setRole] = useState<LoginRole>(UserRole.STUDENT)
@@ -38,23 +41,29 @@ export const LoginForm = () => {
 
     try {
       await loginMutation({ email, password, role })
-      const safeRouter = router as unknown as StringRouter
 
-      // Chuyển hướng dựa trên vai trò
+      const safeRouter = router as unknown as StringRouter
       if (role === UserRole.TEACHER) {
         safeRouter.push("/teacher")
       } else {
         safeRouter.push("/student")
       }
-    } catch (error: unknown) {
-      console.error("Login failed", error)
-      if (error instanceof Error) {
-        setErrorMsg(error.message)
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (error: any) {
+      console.error("Login Error Object:", error)
+
+      if (error.name === "AuthenticationError" || error.message?.includes("Email hoặc mật khẩu")) {
+        setErrorMsg("Email hoặc mật khẩu không chính xác")
       } else {
-        setErrorMsg("Đăng nhập thất bại, vui lòng thử lại")
+        setErrorMsg(error.message || "Đăng nhập thất bại, vui lòng thử lại")
       }
+
       setIsLoading(false)
     }
+  }
+
+  const handleInputChange = () => {
+    if (errorMsg) setErrorMsg(null)
   }
 
   return (
@@ -64,12 +73,6 @@ export const LoginForm = () => {
         onChange={(r) => setRole(r === "TEACHER" ? UserRole.TEACHER : UserRole.STUDENT)}
       />
 
-      {errorMsg && (
-        <div className="mb-6 p-4 bg-destructive/10 text-destructive text-sm font-medium rounded-xl border border-destructive/20 flex items-center">
-          ⚠️ {errorMsg}
-        </div>
-      )}
-
       <form onSubmit={handleSubmit} className="space-y-5">
         <InputField
           name="email"
@@ -77,7 +80,10 @@ export const LoginForm = () => {
           type="email"
           placeholder="demo@minilms.com"
           required
+          error={errorMsg ? " " : undefined}
+          onChange={handleInputChange}
         />
+
         <InputField
           name="password"
           label="Mật khẩu"
@@ -93,7 +99,10 @@ export const LoginForm = () => {
             </Link>
           }
           required
+          error={errorMsg || undefined}
+          onChange={handleInputChange}
         />
+
         <div className="pt-2">
           <Button type="submit" fullWidth disabled={isLoading}>
             {isLoading
