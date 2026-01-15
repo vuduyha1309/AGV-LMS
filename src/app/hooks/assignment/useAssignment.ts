@@ -12,7 +12,7 @@ export function useAssignment() {
   const [stats, { isLoading: loading }] = useQuery(getTeacherAssignments, { status: activeTab })
 
   const filteredAssignments = (stats?.assignments || []).filter((assignment) =>
-    assignment.title.toLowerCase().includes(searchQuery.toLowerCase())
+    assignment.title?.toLowerCase().includes(searchQuery.toLowerCase())
   )
 
   const tabs = ASSIGNMENT_TABS

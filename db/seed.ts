@@ -1,5 +1,6 @@
 /* eslint-disable */
 // @ts-nocheck
+import { SecurePassword } from "@blitzjs/auth/secure-password.js"
 import {
   AssignmentStatus,
   AssignmentType,
@@ -11,7 +12,6 @@ import {
   SubmissionStatus,
   UserRole,
 } from "@prisma/client"
-import { SecurePassword } from "@blitzjs/auth/secure-password.js"
 
 const prisma = new PrismaClient()
 const DEFAULT_PASSWORD = "12345678"

@@ -67,7 +67,8 @@ enum AssignmentType {
 }
 
 enum SubmissionStatus {
-  PENDING
+  NOT_ASSIGNED
+  NOT_SUBMITTED
   SUBMITTED
   GRADED
   LATE
