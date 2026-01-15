@@ -46,7 +46,7 @@ export function ProfileForm({ form, email }: ProfileFormProps) {
           )}
         />
 
-        <div className="space-y-2">
+        <div>
           <label className="text-xs font-bold uppercase text-muted-foreground tracking-wider">
             {SETTINGS_LABELS.PROFILE.EMAIL}
           </label>

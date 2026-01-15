@@ -31,11 +31,9 @@ function LessonViewPageContent({ courseId, lessonId }: { courseId: string; lesso
     router.push(TEACHER_ROUTES.LESSONS.VIEW(courseId, targetLessonId) as Route)
   }
 
-  const handleStartAssignment = (targetLessonId: string) => {
-    // TODO: Navigate to assignment page when available
-    console.log("Start assignment for lesson:", targetLessonId)
+  const handleStartAssignment = (assignmentId: string) => {
+    router.push(TEACHER_ROUTES.ASSIGNMENT.VIEW(assignmentId) as Route)
   }
-
   const courseData = {
     ...course,
     enrollment: null,

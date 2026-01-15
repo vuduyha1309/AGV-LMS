@@ -14,7 +14,7 @@ interface LessonViewerLayoutProps {
   onClose: () => void
   onViewDiscussion: () => void
   onNavigateToLesson: (lessonId: string) => void
-  onStartAssignment?: (lessonId: string) => void
+  onStartAssignment?: (assignmentId: string) => void
 }
 
 export function LessonViewerLayout({
@@ -48,7 +48,7 @@ export function LessonViewerLayout({
 
   const handleStartAssignment = () => {
     if (currentLesson && onStartAssignment) {
-      onStartAssignment(currentLesson.id)
+      onStartAssignment(currentLesson.assignmentId ?? "")
     }
   }
 
