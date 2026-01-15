@@ -89,3 +89,14 @@ export const SAVE_STATUS_OPTIONS: Record<SaveStatus, string> = {
   saved: "saved",
   error: "error",
 }
+
+export const TIMEZONE_OPTIONS: Record<Timezone, string> = {
+  ASIA_HO_CHI_MINH: "Ho Chi Minh (GMT+7)",
+  ASIA_SINGAPORE: "Singapore (GMT+8)",
+  EUROPE_LONDON: "London (GMT+0)",
+}
+
+export const LANGUAGE_OPTIONS: Record<Language, string> = {
+  EN: "English",
+  VI: "Tiếng Việt",
+}

@@ -1,4 +1,4 @@
-import { Eye, LayoutGrid, PanelsTopLeft, Save, Settings } from "lucide-react"
+import { LayoutGrid, PanelsTopLeft, Settings } from "lucide-react"
 
 // Page Labels
 export const COURSE_EDIT_LABELS = {
@@ -26,12 +26,6 @@ export const COURSE_EDIT_TABS = {
     label: "Cấu Hình",
     icon: Settings,
   },
-} as const
-
-// Icons
-export const COURSE_EDIT_ICONS = {
-  PREVIEW: Eye,
-  SAVE: Save,
 } as const
 
 // Toast Messages
