@@ -110,7 +110,6 @@ function CourseDetailPageContent() {
               />
             </div>
 
-            {/* Sidebar - 1/3 */}
             <div className="space-y-6 px-6">
               <CourseCurriculum
                 modules={course.modules}
