@@ -1,6 +1,10 @@
 "use client"
 
 import { ASSIGNMENT_TABLE_ICONS } from "@/lib/constants"
+import {
+  SUBMISSION_STATUS_COLOR,
+  SUBMISSION_STATUS_LABEL,
+} from "@/lib/constants/submission-status.constants"
 import { formatDurationToHours } from "@/lib/helpers/format-times"
 import { SubmissionStatus } from "@prisma/client"
 import { useRouter } from "next/navigation"
@@ -25,28 +29,12 @@ interface StudentAssignmentTableProps {
 
 const getSubmissionStatusLabel = (status: SubmissionStatus | null): string => {
   if (!status) return "Chưa nộp"
-
-  const statusMap: Record<string, string> = {
-    NOT_ASSIGNED: "Chưa phải làm",
-    NOT_SUBMITTED: "Chưa nộp",
-    SUBMITTED: "Đã nộp",
-    GRADED: "Đã chấm điểm",
-    LATE: "Nộp trễ",
-  }
-  return statusMap[status] || status
+  return SUBMISSION_STATUS_LABEL[status] || status
 }
 
 const getSubmissionStatusColor = (status: SubmissionStatus | null): string => {
   if (!status) return "bg-gray-100 text-gray-700"
-
-  const colorMap: Record<string, string> = {
-    NOT_ASSIGNED: "bg-gray-100 text-gray-700",
-    NOT_SUBMITTED: "bg-yellow-100 text-yellow-700",
-    SUBMITTED: "bg-blue-100 text-blue-700",
-    GRADED: "bg-green-100 text-green-700",
-    LATE: "bg-red-100 text-red-700",
-  }
-  return colorMap[status] || "bg-gray-100 text-gray-700"
+  return SUBMISSION_STATUS_COLOR[status] || "bg-gray-100 text-gray-700"
 }
 
 export function StudentAssignmentTable({ assignments, loading }: StudentAssignmentTableProps) {

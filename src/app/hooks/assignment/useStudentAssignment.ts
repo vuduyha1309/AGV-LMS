@@ -3,6 +3,7 @@ import { SubmissionStatus } from "@prisma/client"
 import { useState } from "react"
 
 import getStudentAssignments from "@/app/(dashboard)/data/queries/assigment/get-student-assignments.query"
+import { STUDENT_ASSIGNMENT_TABS } from "@/lib/constants/submission-status.constants"
 
 interface StudentAssignment {
   id: string
@@ -27,25 +28,14 @@ export function useStudentAssignment(courseId?: string) {
   const assignments = stats?.assignments || []
 
   const filteredAssignments = assignments.filter((assignment: StudentAssignment) => {
-    // Filter by status
     const statusMatch = activeStatus === "all" || assignment.submissionStatus === activeStatus
 
-    // Filter by search query
     const searchMatch =
       assignment.title?.toLowerCase().includes(searchQuery.toLowerCase()) ||
       assignment.courseName.toLowerCase().includes(searchQuery.toLowerCase())
 
     return statusMatch && searchMatch
   })
-
-  const tabs = [
-    { id: "all", label: `Tất cả` },
-    { id: "NOT_ASSIGNED", label: `Chưa phải làm` },
-    { id: "NOT_SUBMITTED", label: `Chưa nộp` },
-    { id: "SUBMITTED", label: `Đã nộp` },
-    { id: "GRADED", label: `Đã chấm` },
-    { id: "LATE", label: `Nộp trễ` },
-  ]
 
   return {
     stats,
@@ -55,6 +45,6 @@ export function useStudentAssignment(courseId?: string) {
     activeStatus,
     setActiveStatus,
     filteredAssignments,
-    tabs,
+    tabs: STUDENT_ASSIGNMENT_TABS,
   }
 }
