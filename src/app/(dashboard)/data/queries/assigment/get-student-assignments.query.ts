@@ -36,7 +36,6 @@ export default async function getStudentAssignments(
     const userId = ctx.session.userId
     const courseId = (params as GetStudentAssignmentsParams)?.courseId
 
-    // Get all courses where student is enrolled
     const enrollments = await db.enrollment.findMany({
       where: {
         studentId: userId,
@@ -72,7 +71,6 @@ export default async function getStudentAssignments(
       },
     })
 
-    // Flatten and collect all assignments with submission info
     const assignmentsList: StudentAssignmentResult[] = []
 
     enrollments.forEach((enrollment) => {

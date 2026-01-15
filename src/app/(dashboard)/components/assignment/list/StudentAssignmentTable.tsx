@@ -109,7 +109,6 @@ export function StudentAssignmentTable({ assignments, loading }: StudentAssignme
             <div className="col-span-2 flex justify-end">
               <button
                 className="font-bold text-xs transition-colors hover:text-primary-blue text-primary-blue"
-                // @ts-expect-error - Dynamic route
                 onClick={() => router.push(`/student/assignments/${assignment.id}`)}
               >
                 XEM
