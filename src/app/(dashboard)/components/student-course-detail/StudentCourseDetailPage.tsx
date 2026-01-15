@@ -51,9 +51,9 @@ function StudentCourseDetailContent({ courseId }: { courseId: string }) {
   }
 
   const handleStartAssignment = () => {
-    // TODO: Navigate to assignment page when available
     if (selectedLesson) {
-      console.log("Start assignment:", selectedLesson.id)
+      console.log("selectedLesson", selectedLesson)
+      router.push(STUDENT_ROUTES.ASSIGNMENT.VIEW(selectedLesson.assignmentId ?? "") as Route)
     }
   }
 

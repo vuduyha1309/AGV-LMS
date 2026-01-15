@@ -10,10 +10,13 @@ import {
   Download,
   Eye,
   EyeOff,
+  FileCheck,
   FileText,
   Filter,
   Funnel,
   HelpCircle,
+  Info,
+  MessageCircle,
   Plus,
   Save,
   Search,
@@ -22,6 +25,7 @@ import {
   Star,
   Trash2,
   TrendingUp,
+  TriangleAlert,
   Upload,
   UserPlus,
   Users,
@@ -83,3 +87,13 @@ export const COURSE_EDIT_ICONS = {
   PREVIEW: Eye,
   SAVE: Save,
 } as const
+
+export const NOTIFICATION_ICONS = {
+  CircleCheckBig,
+  Info,
+  MessageCircle,
+  Clock,
+  UserPlus,
+  FileCheck,
+  TriangleAlert,
+}

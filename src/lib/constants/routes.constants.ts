@@ -16,6 +16,9 @@ export const TEACHER_ROUTES = {
       `/teacher/courses/${courseId}/lessons/${lessonId}/view`,
   },
   DASHBOARD: "/teacher/dashboard",
+  ASSIGNMENT: {
+    VIEW: (assignmentId: string) => `/teacher/assignment/${assignmentId}`,
+  },
 } as const
 
 export const STUDENT_ROUTES = {
@@ -31,6 +34,9 @@ export const STUDENT_ROUTES = {
       `/student/courses/${courseId}/lessons/${lessonId}/view`,
   },
   DASHBOARD: "/student/dashboard",
+  ASSIGNMENT: {
+    VIEW: (assignmentId: string) => `/student/assignment/${assignmentId}`,
+  },
 } as const
 
 export const AUTH_ROUTES = {
@@ -44,4 +50,6 @@ export const ROLE_ROUTES = {
   STUDENT: "/student",
   TEACHER_SIDEBAR_ITEMS: "/teacher/dashboard",
   STUDENT_SIDEBAR_ITEMS: "/student/dashboard",
+  TEACHER_NOTIFICATIONS: "/teacher/notifications",
+  STUDENT_NOTIFICATIONS: "/student/notifications",
 } as const
