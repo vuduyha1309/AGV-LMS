@@ -1,49 +1,47 @@
-import { ForgotPassword } from "@/app/(auth)/data/schema"
-import { generateToken, hash256 } from "@blitzjs/auth"
+import { hash256 } from "@blitzjs/auth"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
 import { forgotPasswordMailer } from "mailers/forgotPasswordMailer"
+import { z } from "zod"
+
+// Schema validate email
+const ForgotPassword = z.object({
+  email: z.string().email(),
+})
 
 const RESET_PASSWORD_TOKEN_EXPIRATION_IN_HOURS = 4
 
 export default resolver.pipe(resolver.zod(ForgotPassword), async ({ email }) => {
-  // 1. Get the user
-  const user = await db.user.findFirst({ where: { email: email.toLowerCase() } })
-  console.log(`👤 User found:`, user ? `Yes - ${user.email}` : "No")
+  const user = await db.user.findFirst({
+    where: { email: email.toLowerCase().trim() },
+  })
 
-  // 2. Generate the token and expiration date.
-  const token = generateToken()
+  if (!user) {
+    await new Promise((resolve) => setTimeout(resolve, 750))
+    throw new Error("Email không chính xác hoặc chưa được đăng ký")
+  }
+
+  const token = Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)
   const hashedToken = hash256(token)
   const expiresAt = new Date()
   expiresAt.setHours(expiresAt.getHours() + RESET_PASSWORD_TOKEN_EXPIRATION_IN_HOURS)
 
-  // 3. If user with this email was found
-  if (user) {
-    console.log(`📝 Creating reset token for user ${user.email}...`)
+  await db.token.deleteMany({ where: { userId: user.id, type: "RESET_PASSWORD" } })
 
-    // 4. Delete any existing password reset tokens
-    await db.token.deleteMany({ where: { type: "RESET_PASSWORD", userId: user.id } })
-    // 5. Save this new token in the database.
-    await db.token.create({
-      data: {
-        user: { connect: { id: user.id } },
-        type: "RESET_PASSWORD",
-        expiresAt,
-        hashedToken,
-        sentTo: user.email,
-      },
-    })
+  await db.token.create({
+    data: {
+      user: { connect: { id: user.id } },
+      type: "RESET_PASSWORD",
+      expiresAt,
+      hashedToken,
+      sentTo: user.email,
+    },
+  })
 
-    console.log(`📧 Sending reset email to ${user.email} with token ${token}...`)
-    // 6. Send the email
-    await forgotPasswordMailer({ to: user.email, token }).send()
-    console.log(`✅ Reset email process completed for ${user.email}`)
-  } else {
-    console.log(`⏳ No user found, waiting to prevent timing attacks...`)
-    // 7. If no user found wait the same time so attackers can't tell the difference
-    await new Promise((resolve) => setTimeout(resolve, 750))
-  }
+  await forgotPasswordMailer({
+    to: user.email,
+    token,
+  }).send()
 
-  // 8. Return the same result whether a password reset email was sent or not
-  return
+  return true
 })

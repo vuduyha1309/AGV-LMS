@@ -3,7 +3,6 @@
 import { SecurePassword } from "@blitzjs/auth/secure-password.js"
 import {
   AssignmentStatus,
-  AssignmentType,
   CategoryType,
   CourseLevel,
   CourseStatus,

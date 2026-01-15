@@ -1,5 +1,5 @@
-import React from "react"
 import { useAuthenticatedBlitzContext } from "@/app/blitz-server"
+import React from "react"
 
 export default async function AuthLayout({ children }: { children: React.ReactNode }) {
   await useAuthenticatedBlitzContext({
