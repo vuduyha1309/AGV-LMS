@@ -2,7 +2,6 @@
 // @ts-nocheck
 import {
   AssignmentStatus,
-  AssignmentType,
   CategoryType,
   CourseLevel,
   CourseStatus,
