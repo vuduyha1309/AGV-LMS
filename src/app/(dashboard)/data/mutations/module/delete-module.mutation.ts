@@ -1,7 +1,10 @@
 "use server"
 
 import { DeleteModuleSchema } from "@/app/(dashboard)/data/schema"
+import { AUTH_ERRORS } from "@/lib/constants"
+import { assertResourceExists } from "@/lib/helpers/authorization.helper"
 import { resolver } from "@blitzjs/rpc"
+import { AuthorizationError } from "blitz"
 import db, { UserRole } from "db"
 
 export default resolver.pipe(
@@ -12,7 +15,7 @@ export default resolver.pipe(
     const teacherId = ctx.session.userId
 
     if (!teacherId) {
-      throw new Error("Unauthorized")
+      throw new AuthorizationError(AUTH_ERRORS.NOT_LOGGED_IN)
     }
 
     const { moduleId } = input
@@ -26,9 +29,7 @@ export default resolver.pipe(
       select: { id: true, courseId: true, position: true },
     })
 
-    if (!existingModule) {
-      throw new Error("Không tìm thấy module hoặc bạn không có quyền xóa")
-    }
+    assertResourceExists(existingModule, AUTH_ERRORS.MODULE_NOT_FOUND)
 
     // Delete module also deletes lessons
     await db.module.delete({

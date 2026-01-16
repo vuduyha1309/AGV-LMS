@@ -1,8 +1,10 @@
 import { CreateDiscussionSchema } from "@/app/(dashboard)/data/schema/discussion.schema"
+import { AUTH_ERRORS } from "@/lib/constants"
+import { assertResourceExists } from "@/lib/helpers/authorization.helper"
 import { resolver } from "@blitzjs/rpc"
-import { Ctx } from "blitz"
+import { EntityType, LogAction } from "@prisma/client"
+import { AuthorizationError, Ctx } from "blitz"
 import db from "db"
-import { LogAction, EntityType } from "@prisma/client"
 
 export default resolver.pipe(
   resolver.zod(CreateDiscussionSchema),
@@ -15,12 +17,10 @@ export default resolver.pipe(
       orderBy: { position: "asc" },
     })
 
-    if (!modules) {
-      throw new Error("Khóa học không hợp lệ")
-    }
     if (!userId) {
-      throw new Error("User không hợp lệ")
+      throw new AuthorizationError(AUTH_ERRORS.NOT_LOGGED_IN)
     }
+    assertResourceExists(modules, AUTH_ERRORS.MODULE_NOT_FOUND)
 
     const discussion = await db.comment.create({
       data: {

@@ -12,7 +12,7 @@ import { useRouter } from "next/navigation"
 
 export default function TeacherCoursesPage() {
   const router = useRouter()
-  const { courses, isLoading, search, status, setSearch, setStatus } = useCourses()
+  const { courses, isLoading, error, search, status, setSearch, setStatus } = useCourses()
 
   const handleCreateCourse = () => {
     router.push(TEACHER_ROUTES.COURSES.CREATE)
@@ -24,6 +24,10 @@ export default function TeacherCoursesPage() {
 
   const handleViewCourse = (id: string) => {
     router.push(TEACHER_ROUTES.COURSES.VIEW(id) as Route)
+  }
+
+  if (error) {
+    throw error
   }
 
   return (

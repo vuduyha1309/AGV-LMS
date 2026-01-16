@@ -1,7 +1,10 @@
 "use server"
 
 import { CreateModuleSchema } from "@/app/(dashboard)/data/schema"
+import { AUTH_ERRORS } from "@/lib/constants"
+import { assertResourceExists } from "@/lib/helpers/authorization.helper"
 import { resolver } from "@blitzjs/rpc"
+import { AuthorizationError } from "blitz"
 import db, { UserRole } from "db"
 
 export default resolver.pipe(
@@ -12,7 +15,7 @@ export default resolver.pipe(
     const teacherId = ctx.session.userId
 
     if (!teacherId) {
-      throw new Error("Unauthorized")
+      throw new AuthorizationError(AUTH_ERRORS.NOT_LOGGED_IN)
     }
 
     const { courseId, title } = input
@@ -23,9 +26,7 @@ export default resolver.pipe(
       select: { id: true },
     })
 
-    if (!course) {
-      throw new Error("Không tìm thấy khóa học hoặc bạn không có quyền chỉnh sửa")
-    }
+    assertResourceExists(course, AUTH_ERRORS.COURSE_NOT_FOUND)
 
     // Get max position of existing modules
     const maxPositionResult = await db.module.aggregate({

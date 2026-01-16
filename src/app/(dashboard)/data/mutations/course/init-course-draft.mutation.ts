@@ -15,10 +15,6 @@ export default resolver.pipe(
   async (input, ctx) => {
     const teacherId = ctx.session.userId
 
-    if (!teacherId) {
-      throw new Error("Unauthorized")
-    }
-
     const { title } = input
 
     // Create course with DRAFT status

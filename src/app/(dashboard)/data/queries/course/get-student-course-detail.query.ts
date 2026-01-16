@@ -2,7 +2,8 @@
 
 import { GetCourseDetailSchema } from "@/app/(dashboard)/data/schema/course-detail.schema"
 import { ProgressService } from "@/app/hooks/services/progress.service"
-import { ARRAY_LENGTH } from "@/lib/constants"
+import { ARRAY_LENGTH, AUTH_ERRORS } from "@/lib/constants"
+import { assertOwnership, assertResourceExists } from "@/lib/helpers/authorization.helper"
 import { resolver } from "@blitzjs/rpc"
 import db, { UserRole } from "db"
 
@@ -21,10 +22,8 @@ export default resolver.pipe(
         studentId: userId,
       },
     })
-
-    if (!enrollment) {
-      throw new Error("Bạn chưa đăng ký khóa học này")
-    }
+    assertResourceExists(enrollment, AUTH_ERRORS.NOT_ENROLLED)
+    assertOwnership(enrollment?.studentId, userId)
 
     const course = await db.course.findUnique({
       where: { id: courseId },
@@ -60,9 +59,7 @@ export default resolver.pipe(
       },
     })
 
-    if (!course || !userId) {
-      throw new Error("Không tìm thấy khóa học")
-    }
+    assertResourceExists(course, AUTH_ERRORS.COURSE_NOT_FOUND)
 
     const lockStatusMap = ProgressService.computeLockStatus(course.modules)
 

@@ -57,7 +57,7 @@ export const GradingService = {
     const assignments = lessons.map((lesson) => {
       const lessonStats = rawStats.filter((s) => s.lessonId === lesson.id)
       const completedStat = lessonStats.find((s) => s.status === SubmissionStatus.GRADED)
-      const pendingStat = lessonStats.find((s) => s.status === SubmissionStatus.PENDING)
+      const pendingStat = lessonStats.find((s) => s.status === SubmissionStatus.NOT_SUBMITTED)
 
       const submittedCount = completedStat?._count._all ?? ARRAY_LENGTH.EMPTY
       const pendingCount = pendingStat?._count._all ?? ARRAY_LENGTH.EMPTY

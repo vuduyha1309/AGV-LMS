@@ -1,10 +1,23 @@
+import { getBlitzContext } from "@/app/blitz-server"
 import { DynamicBreadcrumb } from "@/app/components/shared/breadcrumb/DynamicBreadCrumb"
 import { StudentSidebar } from "@/app/components/shared/sidebar/StudentSidebar"
 import { Separator } from "@/app/components/ui/separator"
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/app/components/ui/sidebar"
+import { CLIENT_AUTH } from "@/lib/constants"
 import { UserRole } from "@prisma/client"
+import { redirect } from "next/navigation"
 
 export default async function StudentLayout({ children }: { children: React.ReactNode }) {
+  const ctx = await getBlitzContext()
+
+  if (!ctx.session.userId) {
+    redirect(CLIENT_AUTH.REDIRECT.LOGIN)
+  }
+
+  if (ctx.session.role !== UserRole.STUDENT) {
+    redirect(CLIENT_AUTH.REDIRECT.TEACHER_DASHBOARD)
+  }
+
   return (
     <SidebarProvider className="sidebar-gradient">
       {/* Sidebar */}

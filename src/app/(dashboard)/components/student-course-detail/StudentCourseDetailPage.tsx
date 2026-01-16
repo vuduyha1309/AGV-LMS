@@ -32,6 +32,7 @@ function StudentCourseDetailContent({ courseId }: { courseId: string }) {
   const {
     course,
     isLoading,
+    error,
     selectedLesson,
     setSelectedLesson,
     viewDiscussion,
@@ -52,9 +53,12 @@ function StudentCourseDetailContent({ courseId }: { courseId: string }) {
 
   const handleStartAssignment = () => {
     if (selectedLesson) {
-      console.log("selectedLesson", selectedLesson)
       router.push(STUDENT_ROUTES.ASSIGNMENT.VIEW(selectedLesson.assignmentId ?? "") as Route)
     }
+  }
+
+  if (error) {
+    throw error
   }
 
   if (isLoading) {

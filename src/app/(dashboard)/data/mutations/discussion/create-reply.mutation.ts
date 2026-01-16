@@ -1,10 +1,10 @@
 import { CreateReplySchema } from "@/app/(dashboard)/data/schema/discussion.schema"
 import { NotificationService } from "@/app/hooks/services/notification.service"
-import { NOTIFICATION_MESSAGES } from "@/lib/constants"
+import { AUTH_ERRORS, NOTIFICATION_MESSAGES } from "@/lib/constants"
 import { resolver } from "@blitzjs/rpc"
-import { Ctx } from "blitz"
+import { EntityType, LogAction } from "@prisma/client"
+import { AuthorizationError, Ctx } from "blitz"
 import db from "db"
-import { LogAction, EntityType } from "@prisma/client"
 
 export default resolver.pipe(
   resolver.zod(CreateReplySchema),
@@ -13,7 +13,7 @@ export default resolver.pipe(
     const userId = ctx.session.userId
 
     if (!userId) {
-      throw new Error("User không hợp lệ")
+      throw new AuthorizationError(AUTH_ERRORS.NOT_LOGGED_IN)
     }
     // Get parent comment with author info including role
     const parentComment = await db.comment.findUnique({

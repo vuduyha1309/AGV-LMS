@@ -11,10 +11,22 @@ export default function GradebookPage() {
   const params = useParams()
   const courseId = params.courseId as string
 
-  const { course, isLoading: isCourseLoading } = useCourseDetail(courseId)
+  const { course, error, isLoading: isCourseLoading } = useCourseDetail(courseId)
 
-  const { assignments, stats, isLoading, isEmpty, isNotFound, searchTerm, setSearchTerm } =
-    useCourseGradebook({ courseId })
+  const {
+    assignments,
+    stats,
+    isLoading,
+    isEmpty,
+    isNotFound,
+    searchTerm,
+    setSearchTerm,
+    handleViewAssignmentDetail,
+  } = useCourseGradebook({ courseId })
+
+  if (error) {
+    throw error
+  }
 
   if (isCourseLoading) {
     return (
@@ -48,10 +60,7 @@ export default function GradebookPage() {
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}
         isLoading={isLoading}
-        onViewDetail={(lessonId) => {
-          // TODO: Navigate to assignment detail
-          console.log("View detail:", lessonId)
-        }}
+        onViewDetail={handleViewAssignmentDetail}
       />
     </div>
   )

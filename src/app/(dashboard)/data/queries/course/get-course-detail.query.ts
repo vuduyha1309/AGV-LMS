@@ -2,7 +2,10 @@
 
 import { GetCourseDetailSchema } from "@/app/(dashboard)/data/schema/course-detail.schema"
 import { ProgressService } from "@/app/hooks/services/progress.service"
+import { AUTH_ERRORS } from "@/lib/constants"
+import { assertOwnership, assertResourceExists } from "@/lib/helpers/authorization.helper"
 import { resolver } from "@blitzjs/rpc"
+import { AuthorizationError } from "blitz"
 import db from "db"
 
 export default resolver.pipe(
@@ -12,6 +15,17 @@ export default resolver.pipe(
   async (input, ctx) => {
     const { courseId } = input
     const userId = ctx.session.userId
+
+    if (!userId) {
+      throw new AuthorizationError(AUTH_ERRORS.NOT_LOGGED_IN)
+    }
+
+    const ownedCourse = await db.course.findFirst({
+      where: { id: courseId, teacherId: userId },
+      select: { id: true, teacherId: true },
+    })
+    assertResourceExists(ownedCourse, AUTH_ERRORS.COURSE_NOT_FOUND)
+    assertOwnership(ownedCourse?.teacherId, userId)
 
     const course = await db.course.findUnique({
       where: { id: courseId },
@@ -31,7 +45,7 @@ export default resolver.pipe(
               orderBy: { position: "asc" },
               include: {
                 userProgress: {
-                  where: { studentId: userId ?? undefined },
+                  where: { studentId: userId },
                   select: { isCompleted: true },
                 },
               },
@@ -47,7 +61,7 @@ export default resolver.pipe(
       },
     })
 
-    if (!course || !userId) return course
+    if (!course) return null
 
     // Get lock status for all lessons
     const lockStatus = await ProgressService.computeLockStatus(course.modules)
