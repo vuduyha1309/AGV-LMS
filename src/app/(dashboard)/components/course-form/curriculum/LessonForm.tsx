@@ -1,8 +1,9 @@
 "use client"
 
 import { LessonType } from "@prisma/client"
-import { ChevronLeft, Eye } from "lucide-react"
+import { ChevronLeft, Eye, EyeOff } from "lucide-react"
 
+import { LessonPreview } from "@/app/(dashboard)/components/course-form/curriculum/LessonPreview"
 import { LessonTypeSelector } from "@/app/(dashboard)/components/course-form/curriculum/LessonTypeSelector"
 import { LessonInput } from "@/app/(dashboard)/data/schema/create-course.schema"
 import { Button } from "@/app/components/ui/button"
@@ -26,7 +27,7 @@ import {
 } from "@/app/components/ui/select"
 import { Textarea } from "@/app/components/ui/textarea"
 import { useLessonForm } from "@/app/hooks"
-import { ARRAY_LENGTH } from "@/lib/constants"
+import { ARRAY_LENGTH, CURRICULUM_LABELS, LESSON_FORM_LABELS } from "@/lib/constants"
 
 interface LessonFormProps {
   defaultType?: LessonType
@@ -50,6 +51,10 @@ export function LessonForm({
     assignmentOptions,
     handleAssignmentSelect,
     isLoadingAssignments,
+    // Preview
+    showPreview,
+    togglePreview,
+    previewLesson,
   } = useLessonForm({
     defaultType,
     defaultValues,
@@ -70,9 +75,9 @@ export function LessonForm({
           <ChevronLeft className="h-5 w-5" />
         </Button>
         <div>
-          <h2 className="text-2xl font-black tracking-tight">Tạo Bài Học Mới</h2>
+          <h2 className="text-2xl font-black tracking-tight">{LESSON_FORM_LABELS.HEADER.TITLE}</h2>
           <p className="text-sm text-muted-foreground font-medium mt-1">
-            Thiết kế nội dung bài học cho khóa học của bạn
+            {LESSON_FORM_LABELS.HEADER.DESCRIPTION}
           </p>
         </div>
       </div>
@@ -204,15 +209,19 @@ export function LessonForm({
               return (
                 <FormItem>
                   <FormLabel className="text-xs font-bold text-muted-foreground uppercase">
-                    Thời lượng {!isAssignmentType && "*"}
+                    Thời lượng ({CURRICULUM_LABELS.DURATION_UNIT}) {!isAssignmentType && "*"}
                   </FormLabel>
                   <FormControl>
-                    <Input
-                      {...field}
-                      className="bg-input/30"
-                      disabled={isAssignmentType}
-                      readOnly={isAssignmentType}
-                    />
+                    <div className="relative">
+                      <Input
+                        {...field}
+                        type="number"
+                        className="bg-input/30 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        disabled={isAssignmentType}
+                        readOnly={isAssignmentType}
+                        placeholder={CURRICULUM_LABELS.DURATION_UNIT}
+                      />
+                    </div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -220,18 +229,38 @@ export function LessonForm({
             }}
           />
 
-          {/* Footer Actions */}
+          {/* Preview Toggle */}
           <div className="flex justify-end pt-2">
             <Button
               type="button"
               variant="outline"
               size="sm"
+              onClick={togglePreview}
               className="rounded-full h-8 px-3 bg-muted/50 hover:bg-muted hover:text-foreground"
             >
-              <Eye className="w-4 h-4" /> Xem preview
+              {showPreview ? (
+                <>
+                  <EyeOff className="w-4 h-4" /> {LESSON_FORM_LABELS.PREVIEW.HIDE}
+                </>
+              ) : (
+                <>
+                  <Eye className="w-4 h-4" /> {LESSON_FORM_LABELS.PREVIEW.SHOW}
+                </>
+              )}
             </Button>
           </div>
 
+          {/* Preview Section */}
+          {showPreview && (
+            <div className="space-y-3 pt-4 border-t border-muted/50">
+              <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-wide">
+                {LESSON_FORM_LABELS.PREVIEW.TITLE}
+              </h3>
+              <LessonPreview lesson={previewLesson} />
+            </div>
+          )}
+
+          {/* Footer Actions */}
           <div className="flex justify-end gap-3 pt-4 border-t border-muted/50">
             <Button
               type="button"
@@ -239,7 +268,7 @@ export function LessonForm({
               onClick={onCancel}
               className="h-9 rounded-full bg-muted/50 hover:bg-muted hover:text-foreground"
             >
-              Hủy
+              {LESSON_FORM_LABELS.ACTIONS.CANCEL}
             </Button>
             <Button
               type="button"
@@ -247,7 +276,7 @@ export function LessonForm({
               disabled={isSubmitting}
               className="h-9 rounded-full px-4 bg-primary text-primary-foreground hover:bg-primary/80 font-medium shadow-sm"
             >
-              Tạo bài học
+              {LESSON_FORM_LABELS.ACTIONS.CREATE}
             </Button>
           </div>
         </div>

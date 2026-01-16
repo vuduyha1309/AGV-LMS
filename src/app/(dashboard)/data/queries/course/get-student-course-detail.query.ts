@@ -4,11 +4,11 @@ import { GetCourseDetailSchema } from "@/app/(dashboard)/data/schema/course-deta
 import { ProgressService } from "@/app/hooks/services/progress.service"
 import { ARRAY_LENGTH } from "@/lib/constants"
 import { resolver } from "@blitzjs/rpc"
-import db from "db"
+import db, { UserRole } from "db"
 
 export default resolver.pipe(
   resolver.zod(GetCourseDetailSchema),
-  resolver.authorize(),
+  resolver.authorize(UserRole.STUDENT),
 
   async (input, ctx) => {
     const { courseId } = input

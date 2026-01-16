@@ -62,3 +62,16 @@ export const NOTIFICATION_COLOR_MAP = {
   info: "text-info",
   warning: "text-warning",
 } as const
+
+// Enrollment email labels
+export const ENROLLMENT_EMAIL = {
+  SUBJECT: "Bạn đã được thêm vào khóa học mới",
+  TITLE: "Chào mừng bạn đến với khóa học!",
+  GREETING: (name: string) => `Xin chào ${name},`,
+  BODY: (teacherName: string, courseName: string) =>
+    `Giáo viên ${teacherName} đã thêm bạn vào khóa học "${courseName}".`,
+  COURSE_INFO: "Thông tin khóa học:",
+  CTA_TEXT: "Xem khóa học ngay",
+  FOOTER: "Chúc bạn học tập hiệu quả!",
+  IGNORE_NOTE: "Nếu bạn không yêu cầu tham gia khóa học này, vui lòng liên hệ giáo viên.",
+} as const
