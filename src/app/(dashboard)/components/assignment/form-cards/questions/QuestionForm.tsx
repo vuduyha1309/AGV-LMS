@@ -6,26 +6,47 @@ import {
 } from "@/app/(dashboard)/components/assignment/form-cards/questions"
 import { Button } from "@/app/components/ui/button"
 import { Textarea } from "@/app/components/ui/textarea"
-import type { Question } from "@/app/hooks/assignment/useQuestionsManagement"
+import { useQuestionTypeForm } from "@/app/hooks/assignment/useQuestionTypeForm"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants/icons.constants"
 import { QUESTION_TYPE } from "@/lib/constants/options.constants"
+import { BaseQuizQuestion } from "@/lib/types/assignment.types"
 import { QuestionType } from "@/lib/types/question.types"
-import { useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 
 interface QuestionFormProps {
-  question: Question
-  onUpdate: (updates: Partial<Question>) => void
+  question: BaseQuizQuestion
+  onUpdate: (updates: Partial<BaseQuizQuestion>) => void
   onDelete: () => void
 }
 
 export function QuestionForm({ question, onUpdate, onDelete }: QuestionFormProps) {
-  const [activeType, setActiveType] = useState<QuestionType>(
-    question.content?.type || QUESTION_TYPE.SINGLE_CHOICE
-  )
+  const currentType = question.content?.type || QUESTION_TYPE.SINGLE_CHOICE
+  const [activeType, setActiveType] = useState<QuestionType>(currentType)
+
+  useEffect(() => {
+    setActiveType(currentType)
+  }, [question.id, currentType])
 
   const handleTypeChange = (newType: QuestionType) => {
     setActiveType(newType)
     onUpdate({ content: { ...question.content, type: newType } })
+  }
+
+  const handleFormUpdate = useQuestionTypeForm({ question, onUpdate })
+
+  const form = useMemo(() => {
+    if (activeType === QUESTION_TYPE.SINGLE_CHOICE) {
+      return <SingleChoiceForm question={question} onUpdate={handleFormUpdate} />
+    }
+
+    if (activeType === QUESTION_TYPE.FILL_BLANK) {
+      return <FillBlankForm question={question} onUpdate={handleFormUpdate} />
+    }
+
+    return null
+  }, [question, activeType, handleFormUpdate])
+  if (!question.id) {
+    return null
   }
 
   return (
@@ -76,13 +97,7 @@ export function QuestionForm({ question, onUpdate, onDelete }: QuestionFormProps
         />
       </div>
 
-      {question.content?.type === QUESTION_TYPE.SINGLE_CHOICE && (
-        <SingleChoiceForm question={question} onUpdate={onUpdate} />
-      )}
-
-      {question.content?.type === QUESTION_TYPE.FILL_BLANK && (
-        <FillBlankForm question={question} onUpdate={onUpdate} />
-      )}
+      {form}
     </div>
   )
 }

@@ -7,9 +7,8 @@ import {
   RubricCard,
 } from "@/app/(dashboard)/components/assignment/form-cards"
 import { TabsBar } from "@/app/(dashboard)/components/assignment/list"
-import type { Question } from "@/app/hooks/assignment/useQuestionsManagement"
 import { CREATE_ASSIGNMENT_TABS, CREATE_ASSIGNMENT_TABS_ARRAY } from "@/lib/constants"
-import type { FormData } from "@/lib/types/assignment.types"
+import type { BaseQuizQuestion, FormData } from "@/lib/types/assignment.types"
 import { useMemo, useState } from "react"
 
 interface FormTabsProps {
@@ -24,16 +23,15 @@ export function FormTabs({ formData, onFormChange, assignmentId }: FormTabsProps
 
   const tabsArray = CREATE_ASSIGNMENT_TABS_ARRAY
 
-  const initialQuestions = useMemo((): Question[] => {
+  const initialQuestions = useMemo((): BaseQuizQuestion[] => {
     if (!formData.questions || formData.questions.length === 0) {
       return []
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    return formData.questions.map((q: any) => ({
+    return formData.questions.map((q: BaseQuizQuestion) => ({
       id: q.id || Math.random().toString(36).substr(2, 9),
       question: q.question || "",
-      content: q.content?.type ? q.content : { type: "single-choice", options: [], body: "" },
+      content: q.content,
       answer: q.answer,
     }))
   }, [formData.questions])

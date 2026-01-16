@@ -2,13 +2,13 @@
 
 import getAssignmentDetail from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
 import { QUESTION_TYPE } from "@/lib/constants"
-import type { FormData, QuizQuestion, RubricItem } from "@/lib/types/assignment.types"
+import type { BaseQuizQuestion, FormData, RubricItem } from "@/lib/types/assignment.types"
 import { DbQuestion } from "@/lib/types/question.types"
 import { useQuery } from "@blitzjs/rpc"
 import { AssignmentStatus } from "@prisma/client"
 import { useCallback, useEffect, useRef, useState } from "react"
 
-function mapDbQuestionsToQuizQuestions(dbQuestions: DbQuestion[]): QuizQuestion[] {
+function mapDbQuestionsToQuizQuestions(dbQuestions: DbQuestion[]): BaseQuizQuestion[] {
   return dbQuestions.map((q) => {
     const content = q.content as Record<string, unknown> | null
     const type = content?.type
@@ -17,7 +17,6 @@ function mapDbQuestionsToQuizQuestions(dbQuestions: DbQuestion[]): QuizQuestion[
       return {
         id: q.id,
         question: q.question || "",
-        type: QUESTION_TYPE.SINGLE_CHOICE,
         content: {
           type: QUESTION_TYPE.SINGLE_CHOICE,
           options: (content?.options as string[]) || [],
@@ -31,8 +30,11 @@ function mapDbQuestionsToQuizQuestions(dbQuestions: DbQuestion[]): QuizQuestion[
       return {
         id: q.id,
         question: q.question || "",
-        type: QUESTION_TYPE.FILL_BLANK,
-        content: (content?.body as string) || "",
+        content: {
+          type: QUESTION_TYPE.FILL_BLANK,
+          options: (content?.options as string[]) || [],
+          body: (content?.body as string) || "",
+        },
         answer: (q.answer as string) || "",
       }
     }
