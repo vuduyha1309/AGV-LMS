@@ -4,6 +4,7 @@ import { Input } from "@/app/components/ui/input"
 import type { Question } from "@/app/hooks/assignment/useQuestionsManagement"
 import { BaseQuizQuestion } from "@/lib/types/assignment.types"
 import { isFillBlankAnswer, type FillBlankAnswer } from "@/lib/types/question.types"
+import { useCallback } from "react"
 
 interface FillBlankFormProps {
   question: Question | BaseQuizQuestion
@@ -19,15 +20,20 @@ export function FillBlankForm({ question, onUpdate }: FillBlankFormProps) {
     ? (question.answer as { value: string }).value
     : ""
 
+  const handleAnswerChange = useCallback(
+    (text: string) => {
+      const update: Record<string, FillBlankAnswer> = { answer: { text } }
+      onUpdate(update as Partial<Question> | Partial<BaseQuizQuestion>)
+    },
+    [onUpdate]
+  )
+
   return (
     <div>
       <label className="block text-sm font-medium mb-2">Đáp án</label>
       <Input
         value={currentAnswer}
-        onChange={(e) => {
-          const update: Record<string, FillBlankAnswer> = { answer: { text: e.target.value } }
-          onUpdate(update as Partial<Question> | Partial<BaseQuizQuestion>)
-        }}
+        onChange={(e) => handleAnswerChange(e.target.value)}
         placeholder="Nhập đáp án"
       />
     </div>

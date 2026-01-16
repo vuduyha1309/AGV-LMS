@@ -7,6 +7,7 @@ import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
 import { QUESTION_TYPE } from "@/lib/constants/options.constants"
 import { BaseQuizQuestion } from "@/lib/types/assignment.types"
 import { isSingleChoiceAnswer, type SingleChoiceAnswer } from "@/lib/types/question.types"
+import { useCallback } from "react"
 
 interface SingleChoiceFormProps {
   question: Question | BaseQuizQuestion
@@ -30,6 +31,16 @@ export function SingleChoiceForm({ question, onUpdate }: SingleChoiceFormProps) 
     })
   }
 
+  const handleSelectAnswer = useCallback(
+    (value: string, index: number) => {
+      const update: Record<string, SingleChoiceAnswer> = {
+        answer: { value, index },
+      }
+      onUpdate(update as Partial<Question> | Partial<BaseQuizQuestion>)
+    },
+    [onUpdate]
+  )
+
   const currentAnswer = isSingleChoiceAnswer(question.answer)
     ? question.answer.value
     : typeof question.answer === "string"
@@ -49,12 +60,7 @@ export function SingleChoiceForm({ question, onUpdate }: SingleChoiceFormProps) 
                 type="radio"
                 name={`answer-${question.id}`}
                 checked={currentAnswer === opt}
-                onChange={() => {
-                  const update: Record<string, SingleChoiceAnswer> = {
-                    answer: { value: opt, index: idx },
-                  }
-                  onUpdate(update as Partial<Question> | Partial<BaseQuizQuestion>)
-                }}
+                onChange={() => handleSelectAnswer(opt, idx)}
                 className="flex-shrink-0"
               />
               <span className="text-sm font-medium text-gray-600 flex-shrink-0">
