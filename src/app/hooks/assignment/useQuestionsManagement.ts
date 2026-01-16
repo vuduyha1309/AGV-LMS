@@ -1,10 +1,6 @@
-import createQuestionMutation from "@/app/(dashboard)/data/mutations/create-question.mutation"
-import deleteQuestionMutation from "@/app/(dashboard)/data/mutations/delete-question.mutation"
-import updateQuestionMutation from "@/app/(dashboard)/data/mutations/update-question.mutation"
-import { useDebounce } from "@/app/hooks/assignment/useDebounce"
-import { QUESTION_TYPE } from "@/lib/constants"
+import { useQuestionMutations } from "@/app/hooks/assignment/useQuestionMutations"
+import { BaseQuizQuestion } from "@/lib/types/assignment.types"
 import { QuestionType } from "@/lib/types/question.types"
-import { useMutation } from "@blitzjs/rpc"
 import { useCallback, useState } from "react"
 
 export interface Question {
@@ -21,83 +17,69 @@ export interface Question {
 
 interface UseQuestionsManagementProps {
   assignmentId: string | null
-  initialQuestions?: Question[]
+  initialQuestions?: BaseQuizQuestion[]
 }
 
 export function useQuestionsManagement({
   assignmentId,
   initialQuestions = [],
-}: UseQuestionsManagementProps) {
-  const [questions, setQuestions] = useState<Question[]>(initialQuestions)
+}: UseQuestionsManagementProps): {
+  questions: BaseQuizQuestion[]
+  selectedQuestionId: string | null
+  setSelectedQuestionId: (id: string | null) => void
+  addQuestion: () => Promise<void>
+  updateQuestionField: (id: string, updates: Partial<BaseQuizQuestion>) => void
+  removeQuestion: (id: string) => Promise<void>
+  shuffleQuestions: () => void
+} {
+  const [questions, setQuestions] = useState<BaseQuizQuestion[]>(initialQuestions)
   const [selectedQuestionId, setSelectedQuestionId] = useState<string | null>(null)
-  const [editingQuestion, setEditingQuestion] = useState<Question | null>(null)
 
-  const [createQuestion] = useMutation(createQuestionMutation)
-  const [updateQuestion] = useMutation(updateQuestionMutation)
-  const [deleteQuestion] = useMutation(deleteQuestionMutation)
-
-  const handleSave = useCallback(
-    async (question: Question) => {
-      try {
-        await updateQuestion({
-          id: question.id,
-          question: question.question,
-          content: question.content,
-          answer: question.answer,
-        })
-      } catch (error) {
-        console.error("Failed to save question:", error)
-      }
-    },
-    [updateQuestion]
-  )
-
-  useDebounce(editingQuestion, 2000, (question) => {
-    if (question) {
-      handleSave(question)
-    }
-  })
+  const {
+    addQuestion: mutateAddQuestion,
+    removeQuestion: mutateRemoveQuestion,
+    handleSave,
+  } = useQuestionMutations()
 
   const addQuestion = async () => {
     if (!assignmentId) return
 
-    try {
-      const newQuestion = await createQuestion({
-        assignmentId,
-        question: "",
-        content: { type: QUESTION_TYPE.SINGLE_CHOICE, options: [], body: "" },
-        answer: {},
-      })
-
-      setQuestions((prev) => [...prev, newQuestion as unknown as Question])
+    const newQuestion = await mutateAddQuestion(assignmentId)
+    if (newQuestion && newQuestion.id) {
+      setQuestions((prev) => [...prev, newQuestion])
       setSelectedQuestionId(newQuestion.id)
-    } catch (error) {
-      console.error("Failed to create question:", error)
     }
   }
 
-  const updateQuestionField = (questionId: string, updates: Partial<Question>) => {
-    setQuestions((prev) =>
-      prev.map((q) => {
-        if (q.id === questionId) {
-          const updated = { ...q, ...updates }
-          setEditingQuestion(updated)
-          return updated
-        }
-        return q
-      })
-    )
-  }
+  const updateQuestionField = useCallback(
+    (questionId: string, updates: Partial<BaseQuizQuestion>) => {
+      let updatedQuestion: BaseQuizQuestion | undefined
+
+      setQuestions((prev) =>
+        prev.map((q) => {
+          if (q.id === questionId) {
+            const updated = { ...q, ...updates }
+            updatedQuestion = updated
+            return updated
+          }
+          return q
+        })
+      )
+
+      if (updatedQuestion && updatedQuestion.id) {
+        handleSave(updatedQuestion)
+      }
+    },
+    [handleSave]
+  )
 
   const removeQuestion = async (questionId: string) => {
-    try {
-      await deleteQuestion({ id: questionId })
+    const success = await mutateRemoveQuestion(questionId)
+    if (success) {
       setQuestions((prev) => prev.filter((q) => q.id !== questionId))
       if (selectedQuestionId === questionId) {
         setSelectedQuestionId(null)
       }
-    } catch (error) {
-      console.error("Failed to delete question:", error)
     }
   }
 

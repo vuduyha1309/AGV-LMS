@@ -2,15 +2,13 @@
 
 import { QuestionForm } from "@/app/(dashboard)/components/assignment/form-cards/questions/QuestionForm"
 import { Button } from "@/app/components/ui/button"
-import {
-  useQuestionsManagement,
-  type Question,
-} from "@/app/hooks/assignment/useQuestionsManagement"
+import { useQuestionsManagement } from "@/app/hooks/assignment/useQuestionsManagement"
+import { BaseQuizQuestion } from "@/lib/types/assignment.types"
 import { useState } from "react"
 
 interface QuestionsCardProps {
   assignmentId: string | null
-  initialQuestions?: Question[]
+  initialQuestions?: BaseQuizQuestion[]
 }
 
 export function QuestionsCard({ assignmentId, initialQuestions = [] }: QuestionsCardProps) {
@@ -37,14 +35,18 @@ export function QuestionsCard({ assignmentId, initialQuestions = [] }: Questions
     <div className="space-y-4">
       {questions.length > 0 && (
         <div className="space-y-3">
-          {questions.map((q) => (
-            <QuestionForm
-              key={q.id}
-              question={q}
-              onUpdate={(updates) => updateQuestionField(q.id, updates as Partial<Question>)}
-              onDelete={() => removeQuestion(q.id)}
-            />
-          ))}
+          {questions
+            .filter((q) => q.id)
+            .map((q) => (
+              <QuestionForm
+                key={q.id}
+                question={q}
+                onUpdate={(updates) =>
+                  updateQuestionField(q.id as string, updates as BaseQuizQuestion)
+                }
+                onDelete={() => removeQuestion(q.id as string)}
+              />
+            ))}
         </div>
       )}
 
