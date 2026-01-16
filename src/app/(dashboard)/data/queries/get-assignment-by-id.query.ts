@@ -1,16 +1,16 @@
 "use server"
 
 import { resolver } from "@blitzjs/rpc"
-import { z } from "zod"
+import { UserRole } from "@prisma/client"
 import db from "db"
-
+import { z } from "zod"
 const GetAssignmentByIdSchema = z.object({
   id: z.string(),
 })
 
 export default resolver.pipe(
   resolver.zod(GetAssignmentByIdSchema),
-  resolver.authorize(),
+  resolver.authorize(UserRole.TEACHER),
   async ({ id }, ctx) => {
     const userId = ctx.session.userId
 

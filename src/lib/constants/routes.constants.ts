@@ -17,7 +17,9 @@ export const TEACHER_ROUTES = {
   },
   DASHBOARD: "/teacher/dashboard",
   ASSIGNMENT: {
+    CREATE: "/teacher/assignment/create",
     VIEW: (assignmentId: string) => `/teacher/assignment/${assignmentId}`,
+    EDIT: (assignmentId: string) => `/teacher/assignment/${assignmentId}/edit`,
   },
 } as const
 

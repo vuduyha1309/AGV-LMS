@@ -6,7 +6,9 @@ import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
 import { useEditAssignmentAutosave, useEditAssignmentForm } from "@/app/hooks/assignment"
 import { useSaveAssignment } from "@/app/hooks/assignment/useSaveAssignment"
 import { ASSIGNMENT_PAGE_ICONS, FORM_HEADER_ICONS } from "@/lib/constants"
+import { TEACHER_ROUTES } from "@/lib/constants/routes.constants"
 import type { FormData } from "@/lib/types/assignment.types"
+import { Route } from "next"
 import { useRouter } from "next/navigation"
 import { use, useCallback } from "react"
 
@@ -45,7 +47,7 @@ export default function EditAssignmentPage({ params }: EditAssignmentPageProps) 
   )
 
   const handleBack = () => {
-    router.push(`/teacher/assignment/${assignmentId}`)
+    router.push(TEACHER_ROUTES.ASSIGNMENT.VIEW(assignmentId) as Route)
   }
 
   if (isLoading) {
