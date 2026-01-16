@@ -2,11 +2,11 @@
 
 import { DeleteModuleSchema } from "@/app/(dashboard)/data/schema"
 import { resolver } from "@blitzjs/rpc"
-import db from "db"
+import db, { UserRole } from "db"
 
 export default resolver.pipe(
   resolver.zod(DeleteModuleSchema),
-  resolver.authorize(),
+  resolver.authorize(UserRole.TEACHER),
 
   async (input, ctx) => {
     const teacherId = ctx.session.userId

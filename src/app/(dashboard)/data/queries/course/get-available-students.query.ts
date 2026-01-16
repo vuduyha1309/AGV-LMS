@@ -5,6 +5,7 @@ import db, { UserRole } from "db"
 
 export default resolver.pipe(
   resolver.zod(GetAvailableStudentsSchema),
+  resolver.authorize(UserRole.TEACHER),
   async ({ courseId, search }) => {
     // Get all students not enrolled
     const students = await db.user.findMany({

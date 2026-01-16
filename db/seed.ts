@@ -134,10 +134,10 @@ const seed = async () => {
       title: "Bài tập 1: Thiết kế Database Schema",
       description: "Vẽ sơ đồ ERD cho dự án LMS và viết file schema.prisma.",
       instructions: "Nộp file ảnh diagram và link repository GitHub.",
-      assignmentType: AssignmentType.ESSAY,
       assignmentStatus: AssignmentStatus.PUBLISHED,
       maxScore: 100,
       duration: 90,
+      createdBy: teacher.id,
     },
   })
 
@@ -195,11 +195,11 @@ const seed = async () => {
 
   // Thêm 5 Assignments (Quiz/Fill-blank) vào Module 1 (Tiếp nối position)
   const quizAssignmentData = [
-    { title: "Build a HOC for Analytics", type: AssignmentType.FILL_IN_BLANK, duration: 120 },
-    { title: "Custom Hook Implementation", type: AssignmentType.FILL_IN_BLANK, duration: 90 },
-    { title: "React Context Quiz", type: AssignmentType.QUIZ, duration: 30 },
-    { title: "State Management Practice", type: AssignmentType.FILL_IN_BLANK, duration: 60 },
-    { title: "API Integration Test", type: AssignmentType.QUIZ, duration: 45 },
+    { title: "Build a HOC for Analytics", duration: 120 },
+    { title: "Custom Hook Implementation", duration: 90 },
+    { title: "React Context Quiz", duration: 30 },
+    { title: "State Management Practice", duration: 60 },
+    { title: "API Integration Test", duration: 45 },
   ]
 
   const quizAssignments = await Promise.all(
@@ -210,9 +210,9 @@ const seed = async () => {
           description: `Mô tả cho bài tập: ${data.title}`,
           duration: data.duration,
           maxScore: 100,
-          assignmentType: data.type,
           assignmentStatus: AssignmentStatus.PUBLISHED,
           tags: ["React", "Next.js"],
+          createdBy: teacher.id,
         },
       })
     )
@@ -259,10 +259,10 @@ const seed = async () => {
       data: {
         title: assignData.title,
         description: "Mô tả bài tập...",
-        assignmentType: AssignmentType.ESSAY,
         assignmentStatus: AssignmentStatus.PUBLISHED,
         maxScore: assignData.maxScore,
         duration: assignData.duration,
+        createdBy: teacher.id,
       },
     })
     createdEssayAssignmentIds.push(newAssign.id)

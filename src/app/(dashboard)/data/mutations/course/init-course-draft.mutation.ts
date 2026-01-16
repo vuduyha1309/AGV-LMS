@@ -4,13 +4,13 @@ import { InitCourseDraftSchema } from "@/app/(dashboard)/data/schema"
 import { SILENT_DRAFT_CONFIG } from "@/lib/constants"
 import { logActivity } from "@/lib/helpers/activity-log"
 import { resolver } from "@blitzjs/rpc"
-import { CourseStatus, EntityType, LogAction } from "@prisma/client"
+import { CourseStatus, EntityType, LogAction, UserRole } from "@prisma/client"
 import db from "db"
 
 // Mutation to initialize a new course draft
 export default resolver.pipe(
   resolver.zod(InitCourseDraftSchema),
-  resolver.authorize(),
+  resolver.authorize(UserRole.TEACHER),
 
   async (input, ctx) => {
     const teacherId = ctx.session.userId

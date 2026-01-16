@@ -6,7 +6,6 @@ import { ChevronLeft, Eye } from "lucide-react"
 import { LessonTypeSelector } from "@/app/(dashboard)/components/course-form/curriculum/LessonTypeSelector"
 import { LessonInput } from "@/app/(dashboard)/data/schema/create-course.schema"
 import { Button } from "@/app/components/ui/button"
-import { Checkbox } from "@/app/components/ui/checkbox"
 import { Label } from "@/app/components/ui/label"
 
 import {
@@ -222,14 +221,7 @@ export function LessonForm({
           />
 
           {/* Footer Actions */}
-          <div className="flex items-center justify-between pt-2">
-            <div className="flex items-center">
-              <Checkbox id="is-completed" className="h-4 w-4 text-primary rounded border-primary" />
-              <label htmlFor="is-completed" className="ml-2 block text-sm text-primary font-medium">
-                Đánh dấu hoàn thành
-              </label>
-            </div>
-
+          <div className="flex justify-end pt-2">
             <Button
               type="button"
               variant="outline"

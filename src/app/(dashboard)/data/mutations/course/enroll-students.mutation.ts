@@ -2,7 +2,7 @@ import { EnrollStudentsSchema } from "@/app/(dashboard)/data/schema"
 import { NOTIFICATION_MESSAGES } from "@/lib/constants"
 import { logActivity } from "@/lib/helpers/activity-log"
 import { resolver } from "@blitzjs/rpc"
-import db, { EntityType, LogAction, NotificationType } from "db"
+import db, { EntityType, LogAction, NotificationType, UserRole } from "db"
 
 interface BuildEnrollmentNotificationsParams {
   studentIds: string[]
@@ -38,6 +38,7 @@ function buildEnrollmentData(studentIds: string[], courseId: string) {
 
 export default resolver.pipe(
   resolver.zod(EnrollStudentsSchema),
+  resolver.authorize(UserRole.TEACHER),
   async ({ courseId, studentIds }, ctx) => {
     // Get course info for notification
     const course = await db.course.findUnique({

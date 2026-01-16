@@ -4,7 +4,7 @@ import { CourseDraftMetadataType, PublishCourseSchema } from "@/app/(dashboard)/
 import { NotificationService } from "@/app/hooks/services/notification.service"
 import { logActivity } from "@/lib/helpers/activity-log"
 import { resolver } from "@blitzjs/rpc"
-import { CourseStatus, EntityType, LogAction, Prisma } from "@prisma/client"
+import { CourseStatus, EntityType, LogAction, Prisma, UserRole } from "@prisma/client"
 import db from "db"
 
 // Publish a course:
@@ -13,7 +13,7 @@ import db from "db"
 // 3. Clear draftMetadata
 export default resolver.pipe(
   resolver.zod(PublishCourseSchema),
-  resolver.authorize(),
+  resolver.authorize(UserRole.TEACHER),
 
   async (input, ctx) => {
     const teacherId = ctx.session.userId

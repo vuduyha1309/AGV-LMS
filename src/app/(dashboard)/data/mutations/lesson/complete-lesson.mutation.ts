@@ -2,9 +2,9 @@
 import { CompleteLessonSchema } from "@/app/(dashboard)/data/schema/lesson-viewer.schema"
 import { ARRAY_LENGTH } from "@/lib/constants"
 import { resolver } from "@blitzjs/rpc"
+import { EntityType, LogAction } from "@prisma/client"
 import { Ctx } from "blitz"
 import db from "db"
-import { LogAction, EntityType } from "@prisma/client"
 
 // enrollment progress
 async function updateEnrollmentProgress(userId: string, courseId: string) {
@@ -51,20 +51,6 @@ export default resolver.pipe(
 
     if (!userId) {
       throw new Error("User không hợp lệ")
-    }
-
-    // Check if progress already exists
-    const existingProgress = await db.userProgress.findUnique({
-      where: {
-        studentId_lessonId: {
-          studentId: userId,
-          lessonId,
-        },
-      },
-    })
-
-    if (existingProgress?.isCompleted) {
-      return existingProgress
     }
 
     // Get lesson with course info

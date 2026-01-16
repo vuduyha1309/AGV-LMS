@@ -3,12 +3,12 @@ import { syncCourseModulesAndLessons } from "@/app/hooks/services/course.service
 import { NotificationService } from "@/app/hooks/services/notification.service"
 import { logActivity } from "@/lib/helpers/activity-log"
 import { resolver } from "@blitzjs/rpc"
-import { EntityType, LogAction } from "@prisma/client"
+import { EntityType, LogAction, UserRole } from "@prisma/client"
 import db from "db"
 
 export default resolver.pipe(
   resolver.zod(UpdateCourseSchema),
-  resolver.authorize(),
+  resolver.authorize(UserRole.TEACHER),
   async (input, ctx) => {
     const userId = ctx.session.userId
 

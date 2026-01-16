@@ -5,10 +5,11 @@ import {
   DerivedEnrollmentStatus,
 } from "@/lib/types/course.types"
 import { resolver } from "@blitzjs/rpc"
-import db from "db"
+import db, { UserRole } from "db"
 
 export default resolver.pipe(
   resolver.zod(CourseStudentsInputSchema),
+  resolver.authorize(UserRole.TEACHER),
   async ({ courseId, filter }) => {
     const enrollments = await db.enrollment.findMany({
       where: { courseId },

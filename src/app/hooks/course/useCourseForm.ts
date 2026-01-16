@@ -10,7 +10,7 @@ import { toast } from "sonner"
 
 import publishCourse from "@/app/(dashboard)/data/mutations/course/publish-course.mutation"
 import updateCourseDraft from "@/app/(dashboard)/data/mutations/course/update-course-draft.mutation"
-import getCourseEdit from "@/app/(dashboard)/data/queries/get-course-edit.query"
+import getCourseEdit from "@/app/(dashboard)/data/queries/course/get-course-edit.query"
 import { CreateCourseInput, CreateCourseSchema } from "@/app/(dashboard)/data/schema"
 import { SaveStatus, useAutoSave } from "@/app/hooks/common"
 import { useSilentDraftInit } from "@/app/hooks/course"

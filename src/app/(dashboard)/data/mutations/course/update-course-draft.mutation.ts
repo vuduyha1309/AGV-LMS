@@ -2,14 +2,14 @@
 
 import { CourseDraftMetadataType, UpdateCourseDraftSchema } from "@/app/(dashboard)/data/schema"
 import { resolver } from "@blitzjs/rpc"
-import { CourseStatus, Prisma } from "@prisma/client"
+import { CourseStatus, Prisma, UserRole } from "@prisma/client"
 import db from "db"
 
 // DRAFT status: Update directly to main columns
 // PUBLISHED status: Update to draftMetadata column
 export default resolver.pipe(
   resolver.zod(UpdateCourseDraftSchema),
-  resolver.authorize(),
+  resolver.authorize(UserRole.TEACHER),
 
   async (input, ctx) => {
     const teacherId = ctx.session.userId
