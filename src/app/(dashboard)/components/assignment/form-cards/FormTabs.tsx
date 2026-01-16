@@ -7,9 +7,10 @@ import {
   RubricCard,
 } from "@/app/(dashboard)/components/assignment/form-cards"
 import { TabsBar } from "@/app/(dashboard)/components/assignment/list"
+import type { Question } from "@/app/hooks/assignment/useQuestionsManagement"
 import { CREATE_ASSIGNMENT_TABS, CREATE_ASSIGNMENT_TABS_ARRAY } from "@/lib/constants"
 import type { FormData } from "@/lib/types/assignment.types"
-import { useState } from "react"
+import { useMemo, useState } from "react"
 
 interface FormTabsProps {
   formData: FormData
@@ -23,6 +24,22 @@ export function FormTabs({ formData, onFormChange, assignmentId }: FormTabsProps
 
   const tabsArray = CREATE_ASSIGNMENT_TABS_ARRAY
 
+  // Convert QuizQuestion to Question for display
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const initialQuestions = useMemo((): Question[] => {
+    if (!formData.questions || formData.questions.length === 0) {
+      return []
+    }
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    return formData.questions.map((q: any) => ({
+      id: q.id || Math.random().toString(36).substr(2, 9),
+      question: q.question || "",
+      content: q.content?.type ? q.content : { type: "single-choice", options: [], body: "" },
+      answer: q.answer,
+    }))
+  }, [formData.questions])
+
   return (
     <div className="mt-6">
       <TabsBar
@@ -32,7 +49,7 @@ export function FormTabs({ formData, onFormChange, assignmentId }: FormTabsProps
       >
         <div className="mt-4">
           {activeTab === CREATE_ASSIGNMENT_TABS.QUESTION && (
-            <QuestionsCard assignmentId={assignmentId} />
+            <QuestionsCard assignmentId={assignmentId} initialQuestions={initialQuestions} />
           )}
           {activeTab === CREATE_ASSIGNMENT_TABS.INSTRUCTIONS && (
             <InstructionsCard formData={formData} onFormChange={onFormChange} />

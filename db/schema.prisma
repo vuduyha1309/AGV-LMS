@@ -363,9 +363,9 @@ model AssignmentQuestion {
   id               String             @id @default(uuid())
   assignmentId     String
   assignment       Assignment         @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
-  question         String? //question text (choose correct answer, fill in blank, etc)
-  content          Json? //question data, (A: "Option 1", B: "Option 2", ____ is the capital of Viet Nam., video, file) 
-  answer           Json? //correct answer data,( A Option 1, "Hanoi", video , voice, ...) 
+  question         String?
+  content          Json?
+  answer           Json?
   createdAt        DateTime           @default(now())
   SubmissionAnswer SubmissionAnswer[]
 

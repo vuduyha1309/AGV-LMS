@@ -1,4 +1,5 @@
 import { QUESTION_TYPE } from "@/lib/constants"
+import { Prisma } from "@prisma/client"
 
 export interface SingleChoiceAnswer {
   value: string
@@ -8,7 +9,12 @@ export interface SingleChoiceAnswer {
 export interface FillBlankAnswer {
   text: string
 }
-
+export interface DbQuestion {
+  id: string
+  question: string | null
+  content: Prisma.JsonValue
+  answer: Prisma.JsonValue
+}
 export type QuestionAnswer =
   | SingleChoiceAnswer
   | FillBlankAnswer

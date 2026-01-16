@@ -3,11 +3,13 @@ import type { QuestionAnswer, QuestionType } from "@/lib/types/question.types"
 import { AssignmentStatus } from "@prisma/client"
 
 export interface BaseQuestion {
+  id?: string
   question: string
   answer: string | string[] | null
 }
 
 export interface SingleChoiceQuestion extends BaseQuestion {
+  id?: string
   type: typeof QUESTION_TYPE.SINGLE_CHOICE
   content: {
     type: typeof QUESTION_TYPE.SINGLE_CHOICE
@@ -18,6 +20,7 @@ export interface SingleChoiceQuestion extends BaseQuestion {
 }
 
 export interface FillBlankQuestion extends BaseQuestion {
+  id?: string
   type: typeof QUESTION_TYPE.FILL_BLANK
   content: string
   answer: string
@@ -54,7 +57,7 @@ export interface FormData {
   maxScore: number
   assignmentStatus: AssignmentStatus
   tags?: string[]
-  questions?: Question[]
+  questions?: AssignmentQuestion[]
   assignmentType?: string
   canSubmitLate?: boolean
   shouldRequireFileUpload?: boolean

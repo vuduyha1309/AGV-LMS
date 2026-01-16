@@ -1,6 +1,6 @@
 "use server"
 
-import type { Submission, User } from "@prisma/client"
+import type { AssignmentQuestion, Submission, User } from "@prisma/client"
 import db from "db"
 
 interface SubmissionWithStudent extends Submission {
@@ -48,6 +48,10 @@ export default async function getAssignmentDetail(assignmentId: string) {
           },
         },
       },
+      AssignmentQuestion: {
+        include: {},
+      },
+
       submissions: {
         include: {
           student: {
@@ -65,6 +69,10 @@ export default async function getAssignmentDetail(assignmentId: string) {
 
   // get count of unique courses this assignment belongs to
   const uniqueCourseCount = getEnrolledStudentsCountForAssignment(assignment.lessons)
+  // 👉 Normalize về luôn là mảng để TypeScript yên tâm
+  const assignmentQuestions: AssignmentQuestion[] = Array.isArray(assignment.AssignmentQuestion)
+    ? assignment.AssignmentQuestion
+    : []
 
   // if assignment is linked to at least one course, count total enrolled students
   let totalEnrolledStudents = 0
@@ -100,8 +108,13 @@ export default async function getAssignmentDetail(assignmentId: string) {
     canSubmitLate: assignment.canSubmitLate,
     shouldRequireFileUpload: assignment.shouldRequireFileUpload,
     totalEnrolledStudents,
-
     submissions: assignment.submissions.map(mapSubmissionToDetail),
+    questions: assignmentQuestions.map((q) => ({
+      id: q.id,
+      question: q.question,
+      content: q.content,
+      answer: q.answer,
+    })),
   }
 }
 
