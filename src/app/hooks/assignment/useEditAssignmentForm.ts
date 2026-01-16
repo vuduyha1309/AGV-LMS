@@ -1,11 +1,55 @@
 "use client"
 
 import getAssignmentDetail from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
-import type { FormData, RubricItem } from "@/lib/types/assignment.types"
+import { QUESTION_TYPE } from "@/lib/constants"
+import type { FormData, QuizQuestion, RubricItem } from "@/lib/types/assignment.types"
+import { DbQuestion } from "@/lib/types/question.types"
 import { useQuery } from "@blitzjs/rpc"
 import { AssignmentStatus } from "@prisma/client"
 import { useCallback, useEffect, useRef, useState } from "react"
 
+function mapDbQuestionsToQuizQuestions(dbQuestions: DbQuestion[]): QuizQuestion[] {
+  return dbQuestions.map((q) => {
+    const content = q.content as Record<string, unknown> | null
+    const type = content?.type
+
+    if (type === QUESTION_TYPE.SINGLE_CHOICE) {
+      return {
+        id: q.id,
+        question: q.question || "",
+        type: QUESTION_TYPE.SINGLE_CHOICE,
+        content: {
+          type: QUESTION_TYPE.SINGLE_CHOICE,
+          options: (content?.options as string[]) || [],
+          body: (content?.body as string) || "",
+        },
+        answer: (q.answer as string) || "",
+      }
+    }
+
+    if (type === QUESTION_TYPE.FILL_BLANK) {
+      return {
+        id: q.id,
+        question: q.question || "",
+        type: QUESTION_TYPE.FILL_BLANK,
+        content: (content?.body as string) || "",
+        answer: (q.answer as string) || "",
+      }
+    }
+
+    return {
+      id: q.id,
+      question: q.question || "",
+      type: QUESTION_TYPE.SINGLE_CHOICE,
+      content: {
+        type: QUESTION_TYPE.SINGLE_CHOICE,
+        options: [],
+        body: "",
+      },
+      answer: "",
+    }
+  })
+}
 interface UseEditAssignmentFormProps {
   assignmentId: string
 }
@@ -35,7 +79,8 @@ export function useEditAssignmentForm({
         maxScore: data.maxScore || 100,
         assignmentStatus: AssignmentStatus.DRAFT,
         tags: (data.tags as string[]) || [],
-        questions: [],
+
+        questions: data.questions ? mapDbQuestionsToQuizQuestions(data.questions) : [],
         canSubmitLate: false,
         shouldRequireFileUpload: true,
         rubric: Array.isArray(data.rubric) ? (data.rubric as unknown as RubricItem[]) : [],

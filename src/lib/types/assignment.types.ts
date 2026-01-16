@@ -8,6 +8,7 @@ export interface BaseQuestion {
 }
 
 export interface SingleChoiceQuestion extends BaseQuestion {
+  id?: string
   type: typeof QUESTION_TYPE.SINGLE_CHOICE
   content: {
     type: typeof QUESTION_TYPE.SINGLE_CHOICE
@@ -18,6 +19,7 @@ export interface SingleChoiceQuestion extends BaseQuestion {
 }
 
 export interface FillBlankQuestion extends BaseQuestion {
+  id: string
   type: typeof QUESTION_TYPE.FILL_BLANK
   content: string
   answer: string
