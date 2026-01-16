@@ -67,9 +67,7 @@ export default async function getAssignmentDetail(assignmentId: string) {
     },
   })
 
-  // get count of unique courses this assignment belongs to
   const uniqueCourseCount = getEnrolledStudentsCountForAssignment(assignment.lessons)
-  // 👉 Normalize về luôn là mảng để TypeScript yên tâm
   const assignmentQuestions: AssignmentQuestion[] = Array.isArray(assignment.AssignmentQuestion)
     ? assignment.AssignmentQuestion
     : []
@@ -86,7 +84,6 @@ export default async function getAssignmentDetail(assignmentId: string) {
     // remove duplicate courseIds to get unique courses only
     const uniqueCourseIds = Array.from(new Set(assignmentCourseIds))
 
-    // count all students enrolled in any course containing this assignment
     totalEnrolledStudents = await db.enrollment.count({
       where: {
         courseId: {
