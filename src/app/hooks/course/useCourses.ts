@@ -1,6 +1,6 @@
 "use client"
 
-import getCourses from "@/app/(dashboard)/data/queries/list-courses.query"
+import getCourses from "@/app/(dashboard)/data/queries/course/list-courses.query"
 import { CourseWithCounts } from "@/app/(dashboard)/data/schema"
 import { ALL_VALUE } from "@/lib/constants"
 import { FilterStatus } from "@/lib/types/course.types"

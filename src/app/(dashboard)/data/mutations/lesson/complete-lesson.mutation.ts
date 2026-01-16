@@ -1,10 +1,11 @@
 "use server"
 import { CompleteLessonSchema } from "@/app/(dashboard)/data/schema/lesson-viewer.schema"
-import { ARRAY_LENGTH } from "@/lib/constants"
+import { ARRAY_LENGTH, AUTH_ERRORS } from "@/lib/constants"
+import { assertResourceExists } from "@/lib/helpers/authorization.helper"
 import { resolver } from "@blitzjs/rpc"
-import { Ctx } from "blitz"
+import { EntityType, LogAction } from "@prisma/client"
+import { AuthorizationError, Ctx } from "blitz"
 import db from "db"
-import { LogAction, EntityType } from "@prisma/client"
 
 // enrollment progress
 async function updateEnrollmentProgress(userId: string, courseId: string) {
@@ -50,21 +51,7 @@ export default resolver.pipe(
     const userId = ctx.session.userId
 
     if (!userId) {
-      throw new Error("User không hợp lệ")
-    }
-
-    // Check if progress already exists
-    const existingProgress = await db.userProgress.findUnique({
-      where: {
-        studentId_lessonId: {
-          studentId: userId,
-          lessonId,
-        },
-      },
-    })
-
-    if (existingProgress?.isCompleted) {
-      return existingProgress
+      throw new AuthorizationError(AUTH_ERRORS.NOT_LOGGED_IN)
     }
 
     // Get lesson with course info
@@ -78,9 +65,7 @@ export default resolver.pipe(
       },
     })
 
-    if (!lesson) {
-      throw new Error("Không tìm thấy bài học")
-    }
+    assertResourceExists(lesson, AUTH_ERRORS.LESSON_NOT_FOUND)
 
     // Create or update progress
     const progress = await db.userProgress.upsert({

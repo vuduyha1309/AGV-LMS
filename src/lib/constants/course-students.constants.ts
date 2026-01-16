@@ -4,7 +4,7 @@ import { Shield, UserCheck } from "lucide-react"
 export const ENROLLMENT_STATUS = {
   ACTIVE_ONLY: {
     value: "active_only",
-    label: "Chỉ hoạt động",
+    label: "Hoạt động",
     // progress == 0
   },
 

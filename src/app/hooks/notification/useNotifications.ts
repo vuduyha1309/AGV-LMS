@@ -1,7 +1,7 @@
 "use client"
 
-import markNotificationsRead from "@/app/(dashboard)/data/mutations/mark-notifications-read.mutation"
-import getNotifications from "@/app/(dashboard)/data/queries/get-notifications.query"
+import markNotificationsRead from "@/app/(dashboard)/data/mutations/notification/mark-notifications-read.mutation"
+import getNotifications from "@/app/(dashboard)/data/queries/notification/get-notifications.query"
 import { NotificationData } from "@/lib/types/notification.types"
 import { useMutation, useQuery } from "@blitzjs/rpc"
 import { useCallback } from "react"

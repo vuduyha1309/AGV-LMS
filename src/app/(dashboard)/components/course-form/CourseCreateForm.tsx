@@ -19,6 +19,7 @@ function CourseCreateFormContent() {
     form,
     isSubmitting,
     onSubmit,
+    error,
     courseId,
     isDraftReady,
     isLoadingDraft,
@@ -27,6 +28,9 @@ function CourseCreateFormContent() {
     lastSavedAt,
   } = useCourseForm()
 
+  if (error) {
+    throw error
+  }
   // Loading state when restoring draft from URL
   if (isLoadingDraft) {
     return (

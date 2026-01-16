@@ -1,14 +1,16 @@
 import { UpdateCourseSchema } from "@/app/(dashboard)/data/schema"
 import { syncCourseModulesAndLessons } from "@/app/hooks/services/course.service"
 import { NotificationService } from "@/app/hooks/services/notification.service"
+import { AUTH_ERRORS } from "@/lib/constants"
 import { logActivity } from "@/lib/helpers/activity-log"
+import { assertResourceExists } from "@/lib/helpers/authorization.helper"
 import { resolver } from "@blitzjs/rpc"
-import { EntityType, LogAction } from "@prisma/client"
+import { EntityType, LogAction, UserRole } from "@prisma/client"
 import db from "db"
 
 export default resolver.pipe(
   resolver.zod(UpdateCourseSchema),
-  resolver.authorize(),
+  resolver.authorize(UserRole.TEACHER),
   async (input, ctx) => {
     const userId = ctx.session.userId
 
@@ -19,9 +21,7 @@ export default resolver.pipe(
       select: { id: true, title: true },
     })
 
-    if (!existingCourse) {
-      throw new Error("Không tìm thấy khóa học hoặc bạn không có quyền chỉnh sửa")
-    }
+    assertResourceExists(existingCourse, AUTH_ERRORS.COURSE_NOT_FOUND)
 
     const result = await db.$transaction(async (tx) => {
       const updatedCourse = await tx.course.update({

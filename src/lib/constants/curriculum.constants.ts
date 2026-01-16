@@ -20,3 +20,19 @@ export const CURRICULUM_LABELS = {
   // Duration
   DURATION_UNIT: "phút",
 } as const
+
+export const LESSON_FORM_LABELS = {
+  PREVIEW: {
+    SHOW: "Xem preview",
+    HIDE: "Ẩn preview",
+    TITLE: "Preview",
+  },
+  HEADER: {
+    TITLE: "Tạo Bài Học Mới",
+    DESCRIPTION: "Thiết kế nội dung bài học cho khóa học của bạn",
+  },
+  ACTIONS: {
+    CANCEL: "Hủy",
+    CREATE: "Tạo bài học",
+  },
+} as const

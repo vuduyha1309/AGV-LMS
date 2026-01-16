@@ -1,6 +1,7 @@
 import { ToggleLikeSchema } from "@/app/(dashboard)/data/schema/discussion.schema"
+import { AUTH_ERRORS } from "@/lib/constants"
 import { resolver } from "@blitzjs/rpc"
-import { Ctx } from "blitz"
+import { AuthorizationError, Ctx } from "blitz"
 import db from "db"
 
 export default resolver.pipe(
@@ -8,8 +9,9 @@ export default resolver.pipe(
   resolver.authorize(),
   async ({ discussionId }, ctx: Ctx) => {
     const userId = ctx.session.userId
+
     if (!userId) {
-      throw new Error("User không hợp lệ")
+      throw new AuthorizationError(AUTH_ERRORS.NOT_LOGGED_IN)
     }
 
     const existingLike = await db.commentLike.findUnique({

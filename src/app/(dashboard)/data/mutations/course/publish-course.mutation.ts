@@ -2,9 +2,11 @@
 
 import { CourseDraftMetadataType, PublishCourseSchema } from "@/app/(dashboard)/data/schema"
 import { NotificationService } from "@/app/hooks/services/notification.service"
+import { AUTH_ERRORS } from "@/lib/constants"
 import { logActivity } from "@/lib/helpers/activity-log"
+import { assertResourceExists } from "@/lib/helpers/authorization.helper"
 import { resolver } from "@blitzjs/rpc"
-import { CourseStatus, EntityType, LogAction, Prisma } from "@prisma/client"
+import { CourseStatus, EntityType, LogAction, Prisma, UserRole } from "@prisma/client"
 import db from "db"
 
 // Publish a course:
@@ -13,14 +15,10 @@ import db from "db"
 // 3. Clear draftMetadata
 export default resolver.pipe(
   resolver.zod(PublishCourseSchema),
-  resolver.authorize(),
+  resolver.authorize(UserRole.TEACHER),
 
   async (input, ctx) => {
     const teacherId = ctx.session.userId
-
-    if (!teacherId) {
-      throw new Error("Unauthorized")
-    }
 
     const { courseId, targetStatus } = input
 
@@ -35,9 +33,7 @@ export default resolver.pipe(
       },
     })
 
-    if (!existingCourse) {
-      throw new Error("Không tìm thấy khóa học hoặc bạn không có quyền chỉnh sửa")
-    }
+    assertResourceExists(existingCourse, AUTH_ERRORS.COURSE_NOT_FOUND)
 
     // Prepare update data
     const updateData: Prisma.CourseUpdateInput = {

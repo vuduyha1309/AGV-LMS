@@ -2,7 +2,7 @@
 
 // import { CourseWithFullDetail } from "@/lib/types/prisma.types"
 import { resolver } from "@blitzjs/rpc"
-import db from "db"
+import db, { UserRole } from "db"
 import { z } from "zod"
 
 const GetCourseEditSchema = z.object({
@@ -11,7 +11,7 @@ const GetCourseEditSchema = z.object({
 
 export default resolver.pipe(
   resolver.zod(GetCourseEditSchema),
-  resolver.authorize(),
+  resolver.authorize(UserRole.TEACHER),
   async ({ courseId }, ctx) => {
     const userId = ctx.session.userId
 
