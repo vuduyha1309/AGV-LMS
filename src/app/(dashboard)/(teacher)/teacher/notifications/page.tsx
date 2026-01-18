@@ -1,6 +1,7 @@
 "use client"
 
 import { NotificationList } from "@/app/(dashboard)/components/notification"
+import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
 import { Button } from "@/app/components/ui/button"
 import { useNotifications } from "@/app/hooks/notification"
 import { ROLE_ROUTES } from "@/lib/constants"
@@ -9,6 +10,10 @@ import { Check } from "lucide-react"
 
 export default function TeacherNotificationsPage() {
   const { notifications, isLoading, markAllAsRead } = useNotifications()
+
+  if (isLoading) {
+    return <DashboardLoading />
+  }
 
   return (
     <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6 px-0">

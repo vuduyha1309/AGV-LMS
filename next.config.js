@@ -4,6 +4,7 @@ const { withBlitz } = require("@blitzjs/next")
 const nextConfig = {
   experimental: {
     typedRoutes: true,
+    optimizePackageImports: ["lucide-react"],
   },
   images: {
     remotePatterns: [

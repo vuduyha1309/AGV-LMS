@@ -3,7 +3,7 @@
 import { StudentCourseGrid } from "@/app/(dashboard)/components/student-course-list/StudentCourseGrid"
 import { StudentSearchFilterBar } from "@/app/(dashboard)/components/student-course-list/StudentSearchFilterBar"
 import { useStudentCourses } from "@/app/hooks/course"
-import { ARRAY_LENGTH, STUDENT_COURSES_LABELS } from "@/lib/constants"
+import { STUDENT_COURSES_LABELS } from "@/lib/constants"
 
 export default function StudentCoursesPage() {
   const { courses, isLoading, error, search, status, setSearch, setStatus } = useStudentCourses()
@@ -31,17 +31,7 @@ export default function StudentCoursesPage() {
       />
 
       {/* Course Grid */}
-      {isLoading ? (
-        <div className="text-center py-12 text-muted-foreground">
-          {STUDENT_COURSES_LABELS.LOADING_MESSAGE}
-        </div>
-      ) : courses.length === ARRAY_LENGTH.EMPTY ? (
-        <div className="text-center py-12 text-muted-foreground">
-          {STUDENT_COURSES_LABELS.EMPTY_MESSAGE}
-        </div>
-      ) : (
-        <StudentCourseGrid courses={courses} />
-      )}
+      <StudentCourseGrid isLoading={isLoading} courses={courses} />
     </div>
   )
 }

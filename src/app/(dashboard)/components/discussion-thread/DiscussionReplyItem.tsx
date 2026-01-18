@@ -6,6 +6,7 @@ import { Button } from "@/app/components/ui/button"
 import { Card, CardContent } from "@/app/components/ui/card"
 import { Textarea } from "@/app/components/ui/textarea"
 import {
+  ARRAY_LENGTH,
   DISCUSSION_THREAD_LABELS,
   NESTED_COMMENT_CONFIG,
   NESTED_COMMENT_LABELS,
@@ -149,7 +150,7 @@ export function DiscussionReplyItem({
       </div>
 
       {/* Nested Replies */}
-      {reply.replies && reply.replies.length > 0 && (
+      {reply.replies && reply.replies.length > ARRAY_LENGTH.HAS_ITEMS && (
         <div className="mt-4">
           {isCollapsed ? (
             <button

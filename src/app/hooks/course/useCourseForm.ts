@@ -14,7 +14,7 @@ import getCourseEdit from "@/app/(dashboard)/data/queries/course/get-course-edit
 import { CreateCourseInput, CreateCourseSchema } from "@/app/(dashboard)/data/schema"
 import { SaveStatus, useAutoSave } from "@/app/hooks/common"
 import { useSilentDraftInit } from "@/app/hooks/course"
-import { DRAFT_URL_PARAMS, TEACHER_ROUTES } from "@/lib/constants"
+import { ARRAY_LENGTH, DRAFT_URL_PARAMS, TEACHER_ROUTES } from "@/lib/constants"
 import { ModuleWithLessons } from "@/lib/types/course.types"
 import { Route } from "next"
 
@@ -131,7 +131,7 @@ export function useCourseForm(): UseCourseFormReturn {
   // Handle title change - trigger silent draft init
   const handleTitleChange = useCallback(
     async (title: string) => {
-      if (!courseId && title.length > 0) {
+      if (!courseId && title.length > ARRAY_LENGTH.HAS_ITEMS) {
         await initDraft(title)
       }
     },

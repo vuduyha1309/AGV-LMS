@@ -35,8 +35,8 @@ export function ResetPasswordForm() {
           onSubmit={async (values) => {
             try {
               await resetPasswordMutation({ ...values, token })
-            } catch (error: any) {
-              if (error.name === "ResetPasswordError") {
+            } catch (error: unknown) {
+              if (error instanceof Error && error.name === "ResetPasswordError") {
                 return {
                   [FORM_ERROR]: error.message,
                 }

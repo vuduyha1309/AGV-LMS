@@ -30,7 +30,7 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(
             
             placeholder:text-muted-foreground/50 
             focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary 
-            transition-all duration-200
+            transition-colors duration-200
             
             ${error ? "border-destructive focus:border-destructive focus:ring-destructive/20" : ""}
             ${className}

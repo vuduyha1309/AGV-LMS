@@ -1,5 +1,6 @@
 "use client"
 
+import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
 import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar"
 import { Button } from "@/app/components/ui/button"
 import { Checkbox } from "@/app/components/ui/checkbox"
@@ -44,6 +45,9 @@ export function AddStudentModal({
   onEnroll,
   selectedCount,
 }: AddStudentModalProps) {
+  if (isLoading) {
+    return <DashboardLoading />
+  }
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-2xl max-h-[80vh] overflow-hidden rounded-3xl">

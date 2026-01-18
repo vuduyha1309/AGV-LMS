@@ -24,7 +24,7 @@ export default function LessonViewPage() {
 
 function LessonViewPageContent({ courseId, lessonId }: { courseId: string; lessonId: string }) {
   const router = useRouter()
-  const { course, setSelectedLesson, viewCourseDetail, viewDiscussionOut } =
+  const { course, isLoading, setSelectedLesson, viewCourseDetail, viewDiscussionOut } =
     useCourseDetailContext()
 
   const handleNavigateToLesson = (targetLessonId: string) => {
@@ -43,6 +43,7 @@ function LessonViewPageContent({ courseId, lessonId }: { courseId: string; lesso
     <LessonViewerLayout
       lessonId={lessonId}
       course={courseData}
+      isLoading={isLoading}
       setSelectedLesson={setSelectedLesson}
       onClose={viewCourseDetail}
       onViewDiscussion={viewDiscussionOut}

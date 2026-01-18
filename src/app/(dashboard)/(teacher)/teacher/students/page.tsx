@@ -1,10 +1,11 @@
 "use client"
 
-import { Suspense, useCallback } from "react"
-import { useStudentList } from "@/app/hooks/student/useStudentList"
-import { StudentToolbar } from "@/app/(dashboard)/components/students/StudentToolbar"
-import { StudentTable } from "@/app/(dashboard)/components/students/StudentTable"
 import { AddStudentModal } from "@/app/(dashboard)/components/students/AddStudentModal"
+import { StudentTable } from "@/app/(dashboard)/components/students/StudentTable"
+import { StudentToolbar } from "@/app/(dashboard)/components/students/StudentToolbar"
+import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
+import { useStudentList } from "@/app/hooks/student/useStudentList"
+import { Suspense, useCallback } from "react"
 
 const PAGE_TITLE = "Sinh viên"
 const PAGE_DESCRIPTION = "Quản lý sinh viên đã đăng ký và theo dõi tiến độ của họ."
@@ -65,7 +66,7 @@ const StudentListView = () => {
 
 export default function StudentsPage() {
   return (
-    <Suspense fallback={<div>Đang tải danh sách...</div>}>
+    <Suspense fallback={<DashboardLoading />}>
       <StudentListView />
     </Suspense>
   )

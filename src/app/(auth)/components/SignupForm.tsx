@@ -27,12 +27,22 @@ export const SignupForm = (_props: SignupFormProps) => {
             await signupMutation(values)
             router.refresh()
             router.push("/")
-          } catch (error: any) {
-            if (error.code === "P2002" && error.meta?.target?.includes("email")) {
-              // This error comes from Prisma
+          } catch (error: unknown) {
+            if (
+              error !== null &&
+              typeof error === "object" &&
+              "code" in error &&
+              error.code === "P2002" &&
+              "meta" in error &&
+              typeof error.meta === "object" &&
+              error.meta !== null &&
+              "target" in error.meta &&
+              Array.isArray(error.meta.target) &&
+              error.meta.target.includes("email")
+            ) {
               return { email: "This email is already being used" }
             } else {
-              return { [FORM_ERROR]: error.toString() }
+              return { [FORM_ERROR]: String(error) }
             }
           }
         }}

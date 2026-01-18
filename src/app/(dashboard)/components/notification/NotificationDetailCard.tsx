@@ -1,8 +1,8 @@
 "use client"
 
+import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
 import { Button } from "@/app/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/app/components/ui/card"
-import { Skeleton } from "@/app/components/ui/skeleton"
 import { NOTIFICATION_ICONS } from "@/lib/constants"
 import {
   NOTIFICATION_COLOR_MAP,
@@ -20,30 +20,6 @@ interface NotificationDetailCardProps {
   notification: NotificationDetailData | null
   isLoading: boolean
   backLink: string
-}
-
-function NotificationDetailSkeleton() {
-  return (
-    <div className="space-y-6">
-      <Skeleton className="h-4 w-32" />
-      <Card className="rounded-xl">
-        <CardHeader className="space-y-4">
-          <div className="flex items-center gap-3">
-            <Skeleton className="h-10 w-10 rounded-lg" />
-            <div className="space-y-2">
-              <Skeleton className="h-6 w-48" />
-              <Skeleton className="h-4 w-24" />
-            </div>
-          </div>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-4 w-3/4" />
-          <Skeleton className="h-4 w-1/2" />
-        </CardContent>
-      </Card>
-    </div>
-  )
 }
 
 interface DetailRowProps {
@@ -66,7 +42,7 @@ export function NotificationDetailCard({
   backLink,
 }: NotificationDetailCardProps) {
   if (isLoading) {
-    return <NotificationDetailSkeleton />
+    return <DashboardLoading />
   }
 
   if (!notification) {

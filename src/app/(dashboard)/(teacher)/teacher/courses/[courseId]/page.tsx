@@ -11,12 +11,12 @@ import { CourseNeedHelp } from "@/app/(dashboard)/components/course-detail/Cours
 import { CourseCurriculum } from "@/app/(dashboard)/components/course-detail/curriculum/CourseCurriculum"
 import { CourseDiscussion } from "@/app/(dashboard)/components/course-detail/discussion/CourseDiscussion"
 import { CourseOverview } from "@/app/(dashboard)/components/course-detail/overview/CourseOverview"
-import { Skeleton } from "@/app/components/ui/skeleton"
 import { TEACHER_ROUTES } from "@/lib/constants"
 import { CourseDetailData } from "@/lib/types/course.types"
 import { Route } from "next"
 import { useParams, useRouter } from "next/navigation"
 
+import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
 export default function CourseDetailPage() {
   const params = useParams()
   const courseId = params.courseId as string
@@ -75,12 +75,7 @@ function CourseDetailPageContent() {
   }
 
   if (isLoading) {
-    return (
-      <div className="space-y-6 px-4 lg:px-6">
-        <Skeleton className="h-10 w-[400px]" />
-        <Skeleton className="h-[400px] w-full rounded-2xl" />
-      </div>
-    )
+    return <DashboardLoading />
   }
 
   if (!course) {

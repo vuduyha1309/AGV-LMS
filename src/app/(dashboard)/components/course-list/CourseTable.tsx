@@ -2,6 +2,7 @@
 import { CourseTableRow } from "@/app/(dashboard)/components/course-list/CourseTableRow"
 import { CourseWithCounts } from "@/app/(dashboard)/data/schema"
 import { DashboardCard } from "@/app/components/shared/component/DashboardCard"
+import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
 import { Skeleton } from "@/app/components/ui/skeleton"
 import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/app/components/ui/table"
 import { ARRAY_LENGTH } from "@/lib/constants"
@@ -15,6 +16,10 @@ interface CourseTableProps {
 }
 
 export function CourseTable({ courses, isLoading, onEdit, onView }: CourseTableProps) {
+  if (isLoading) {
+    return <DashboardLoading />
+  }
+
   return (
     <DashboardCard className="w-full !overflow-x-auto">
       <Table className="w-full caption-bottom text-sm">

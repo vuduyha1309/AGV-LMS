@@ -1,5 +1,5 @@
 import { ARRAY_LENGTH } from "@/lib/constants"
-import db, { LessonType, SubmissionStatus } from "db"
+import db, { AssignmentStatus, LessonType, SubmissionStatus } from "db"
 
 interface GradebookOptions {
   courseId: string
@@ -29,8 +29,9 @@ export const GradingService = {
         select: {
           id: true,
           title: true,
+          duration: true,
           assignment: {
-            select: { id: true, title: true, maxScore: true },
+            select: { id: true, title: true, maxScore: true, assignmentStatus: true },
           },
         },
         orderBy: { position: "asc" },
@@ -75,20 +76,17 @@ export const GradingService = {
       }
 
       return {
-        id: lesson.id,
-        title: lesson.assignment?.title || lesson.title,
-        maxScore: maxScoreOfAssignment,
-        stats: {
-          avgScore: avgScore,
-          submissionCount: submittedCount,
-          pendingCount: pendingCount,
-          minScore: completedStat?._min.score ?? ARRAY_LENGTH.EMPTY,
-          maxScore: completedStat?._max.score ?? ARRAY_LENGTH.EMPTY,
-          submissionRate:
-            totalStudents > ARRAY_LENGTH.HAS_ITEMS
-              ? Math.round(((submittedCount + pendingCount) / totalStudents) * 100)
-              : ARRAY_LENGTH.EMPTY,
-        },
+        lessonId: lesson.id,
+        lessonTitle: lesson.title,
+        assignmentId: lesson.assignment?.id || "",
+        assignmentTitle: lesson.assignment?.title || "",
+        assignmentStatus: lesson.assignment?.assignmentStatus || AssignmentStatus.PUBLISHED,
+        duration: lesson.duration,
+        maxScore: lesson.assignment?.maxScore || ARRAY_LENGTH.EMPTY,
+        submittedCount: submittedCount,
+        totalStudents: totalStudents,
+        avgScore: avgScore,
+        pendingCount: pendingCount,
       }
     })
 

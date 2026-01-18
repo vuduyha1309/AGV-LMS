@@ -22,7 +22,7 @@ export function StudentCourseCard({ course }: StudentCourseCardProps) {
 
   return (
     <Card
-      className="group overflow-hidden flex flex-col hover:shadow-xl transition-all duration-300 cursor-pointer py-0"
+      className="group overflow-hidden flex flex-col hover:shadow-xl transition-shadow duration-300 cursor-pointer py-0"
       onClick={handleClick}
     >
       {/* Image Section */}
@@ -63,7 +63,7 @@ export function StudentCourseCard({ course }: StudentCourseCardProps) {
           </div>
           <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
             <div
-              className="h-full bg-primary transition-all duration-700 ease-out"
+              className="h-full bg-primary transition-[width] duration-700 ease-out"
               style={{ width: `${course.progress}%` }}
             />
           </div>

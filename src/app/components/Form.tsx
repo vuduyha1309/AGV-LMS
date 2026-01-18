@@ -1,8 +1,9 @@
-import { useState, ReactNode, PropsWithoutRef } from "react"
-import { Formik, FormikProps } from "formik"
 import { validateZodSchema } from "blitz"
+import { Formik, FormikProps } from "formik"
+import { PropsWithoutRef, ReactNode, useState } from "react"
 import { z } from "zod"
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export interface FormProps<S extends z.ZodType<any, any>>
   extends Omit<PropsWithoutRef<React.JSX.IntrinsicElements["form"]>, "onSubmit"> {
   /** All your form fields */
@@ -16,11 +17,13 @@ export interface FormProps<S extends z.ZodType<any, any>>
 
 interface OnSubmitResult {
   FORM_ERROR?: string
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   [prop: string]: any
 }
 
 export const FORM_ERROR = "FORM_ERROR"
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function Form<S extends z.ZodType<any, any>>({
   children,
   submitText,
@@ -32,7 +35,8 @@ export function Form<S extends z.ZodType<any, any>>({
   const [formError, setFormError] = useState<string | null>(null)
   return (
     <Formik
-      initialValues={initialValues || {}}
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      initialValues={(initialValues || {}) as any}
       validate={validateZodSchema(schema)}
       onSubmit={async (values, { setErrors }) => {
         const { FORM_ERROR, ...otherErrors } = (await onSubmit(values)) || {}

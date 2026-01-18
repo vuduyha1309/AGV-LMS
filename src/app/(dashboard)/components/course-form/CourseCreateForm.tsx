@@ -1,6 +1,6 @@
 "use client"
 
-import { Eye, Loader2, Save } from "lucide-react"
+import { Eye, Save } from "lucide-react"
 import { Suspense } from "react"
 
 import { AutoSaveIndicator } from "@/app/(dashboard)/components/course-form/AutoSaveIndicator"
@@ -10,6 +10,7 @@ import { AtomicCurriculumProvider } from "@/app/(dashboard)/components/course-fo
 import { CurriculumTab } from "@/app/(dashboard)/components/course-form/curriculum/CurriculumTab"
 import { SettingsTab } from "@/app/(dashboard)/components/course-form/settings/SettingsTab"
 import { PageHeader } from "@/app/components/shared/component/PageHeader"
+import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
 import { Form } from "@/app/components/ui/form"
 import { Tabs, TabsContent } from "@/app/components/ui/tabs"
 import { useCourseForm } from "@/app/hooks"
@@ -33,14 +34,7 @@ function CourseCreateFormContent() {
   }
   // Loading state when restoring draft from URL
   if (isLoadingDraft) {
-    return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="flex flex-col items-center gap-4">
-          <Loader2 className="h-8 w-8 animate-spin text-primary" />
-          <p className="text-muted-foreground">Đang khôi phục bản nháp...</p>
-        </div>
-      </div>
-    )
+    return <DashboardLoading />
   }
 
   return (
@@ -107,18 +101,9 @@ function CourseCreateFormContent() {
   )
 }
 
-// Suspense wrapper for useSearchParams
-function CourseCreateFormSuspenseFallback() {
-  return (
-    <div className="flex items-center justify-center min-h-[400px]">
-      <Loader2 className="h-8 w-8 animate-spin text-primary" />
-    </div>
-  )
-}
-
 export function CourseCreateForm() {
   return (
-    <Suspense fallback={<CourseCreateFormSuspenseFallback />}>
+    <Suspense fallback={<DashboardLoading />}>
       <CourseCreateFormContent />
     </Suspense>
   )
