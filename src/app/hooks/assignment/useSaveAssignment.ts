@@ -1,9 +1,11 @@
 "use client"
 
 import updateAssignmentMutation from "@/app/(dashboard)/data/mutations/update-assignment.mutation"
+import { TEACHER_ROUTES } from "@/lib/constants"
 import { validateAssignmentForPublish } from "@/lib/helpers/validate-assignment"
 import type { FormData } from "@/lib/types/assignment.types"
 import { useMutation } from "@blitzjs/rpc"
+import { Route } from "next"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 
@@ -49,7 +51,7 @@ export function useSaveAssignment({ assignmentId }: UseSaveAssignmentProps) {
 
       setShowSuccessDialog(true)
       setTimeout(() => {
-        router.push(`/teacher/assignment/${assignmentId}`)
+        router.push(TEACHER_ROUTES.ASSIGNMENT.EDIT(assignmentId) as Route)
       }, 1500)
     } catch (error) {
       const message = error instanceof Error ? error.message : "Có lỗi xảy ra khi lưu bài tập"

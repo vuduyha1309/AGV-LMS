@@ -8,7 +8,10 @@ import { PromptCard } from "@/app/components/shared/component/PromptCard"
 import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
 import { useAssignmentStats } from "@/app/hooks"
 
+import { TEACHER_ROUTES } from "@/lib/constants"
 import { useQuery } from "@blitzjs/rpc"
+import { Route } from "next"
+import { useRouter } from "next/navigation"
 import { use } from "react"
 
 interface AssignmentDetailPageProps {
@@ -21,7 +24,7 @@ export default function AssignmentDetailPage({ params }: AssignmentDetailPagePro
   const { id: assignmentId } = use(params)
   const [assignmentData, { isLoading }] = useQuery(getAssignmentDetail, assignmentId)
   const { submittedCount, averageGrade } = useAssignmentStats(assignmentData?.submissions || [])
-
+  const router = useRouter()
   if (isLoading || !assignmentData) {
     return <div>Loading...</div>
   }
@@ -42,7 +45,7 @@ export default function AssignmentDetailPage({ params }: AssignmentDetailPagePro
               instructions={assignmentData.instructions}
               duration={assignmentData.duration}
               onEdit={() => {
-                // edit logic
+                router.push(TEACHER_ROUTES.ASSIGNMENT.EDIT(assignmentId) as Route)
               }}
             />
           </div>

@@ -7,8 +7,9 @@ import { SearchFilterBar } from "@/app/(dashboard)/components/assignment/list/Se
 import { TabsBar } from "@/app/(dashboard)/components/assignment/list/TabsBar"
 import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
 import { useAssignment } from "@/app/hooks"
-import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
+import { ASSIGNMENT_PAGE_ICONS, TEACHER_ROUTES } from "@/lib/constants"
 import { AssignmentStatusType } from "@/types"
+import { Route } from "next"
 
 export default function TeacherAssignmentPage() {
   const router = useRouter()
@@ -16,7 +17,7 @@ export default function TeacherAssignmentPage() {
   const { setActiveTab, setSearchQuery, filteredAssignments, loading, tabs } = useAssignment()
 
   const handleSubmit = async () => {
-    router.push("/teacher/assignment/create")
+    router.push(TEACHER_ROUTES.ASSIGNMENT.CREATE as Route)
   }
 
   return (
