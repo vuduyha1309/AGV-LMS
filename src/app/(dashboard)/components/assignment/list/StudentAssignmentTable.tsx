@@ -1,12 +1,13 @@
 "use client"
 
-import { ASSIGNMENT_TABLE_ICONS } from "@/lib/constants"
+import { ASSIGNMENT_TABLE_ICONS, STUDENT_ROUTES } from "@/lib/constants"
 import {
   SUBMISSION_STATUS_COLOR,
   SUBMISSION_STATUS_LABEL,
 } from "@/lib/constants/submission-status.constants"
 import { formatDurationToHours } from "@/lib/helpers/format-times"
 import { SubmissionStatus } from "@prisma/client"
+import { Route } from "next"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 
@@ -109,7 +110,7 @@ export function StudentAssignmentTable({ assignments, loading }: StudentAssignme
             <div className="col-span-2 flex justify-end">
               <button
                 className="font-bold text-xs transition-colors hover:text-primary-blue text-primary-blue"
-                onClick={() => router.push(`/student/assignments/${assignment.id}`)}
+                onClick={() => router.push(STUDENT_ROUTES.ASSIGNMENT.VIEW(assignment.id) as Route)}
               >
                 XEM
               </button>

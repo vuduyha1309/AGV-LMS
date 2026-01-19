@@ -8,7 +8,9 @@ interface AssignmentStats {
 }
 
 export function useAssignmentStats(submissions: Submission[]): AssignmentStats {
-  const submittedCount = submissions.filter((s: Submission) => s.status !== "PENDING").length
+  const submittedCount = submissions.filter(
+    (s: Submission) => s.status !== SUBMISSION_STATUS.SUBMITTED
+  ).length
 
   // Chỉ tính điểm trung bình từ những submission đã được chấm (có điểm)
   const gradedSubmissions = submissions.filter(

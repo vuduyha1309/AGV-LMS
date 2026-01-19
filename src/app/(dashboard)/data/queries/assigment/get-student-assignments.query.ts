@@ -54,6 +54,9 @@ export default async function getStudentAssignments(
                   },
                   include: {
                     assignment: {
+                      where: {
+                        assignmentStatus: "PUBLISHED",
+                      },
                       include: {
                         submissions: {
                           where: {
