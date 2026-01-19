@@ -9,7 +9,6 @@ export { useStudentCourseDetail } from "./useStudentCourseDetail"
 export { useStudentCourses } from "./useStudentCourses"
 export { useTeacherCourses } from "./useTeacherCourses"
 
-// Atomic operations hooks
 export type { ModuleWithLessons } from "@/lib/types/course.types"
 export { useAtomicCurriculum } from "./useAtomicCurriculum"
 export { useSilentDraftInit } from "./useSilentDraftInit"

@@ -22,6 +22,7 @@ interface StringRouter {
 
 export const LoginForm = () => {
   const router = useRouter()
+
   const [loginMutation] = useMutation(login, {
     throwOnError: false,
   })
@@ -48,11 +49,12 @@ export const LoginForm = () => {
       } else {
         safeRouter.push("/student")
       }
+
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
-      console.error("Login Error Object:", error)
-
-      if (error.name === "AuthenticationError" || error.message?.includes("Email hoặc mật khẩu")) {
+      if (error.message && error.message.includes("vai trò")) {
+        setErrorMsg(error.message)
+      } else if (error.name === "AuthenticationError") {
         setErrorMsg("Email hoặc mật khẩu không chính xác")
       } else {
         setErrorMsg(error.message || "Đăng nhập thất bại, vui lòng thử lại")

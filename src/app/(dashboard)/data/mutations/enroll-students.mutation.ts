@@ -1,4 +1,5 @@
 import { EnrollStudentsSchema } from "@/app/(dashboard)/data/schema"
+import { SchedulerService } from "@/app/hooks/services/scheduler.service"
 import { NOTIFICATION_MESSAGES } from "@/lib/constants"
 import { logActivity } from "@/lib/helpers/activity-log"
 import { resolver } from "@blitzjs/rpc"
@@ -38,33 +39,117 @@ function buildEnrollmentData(studentIds: string[], courseId: string) {
 
 export default resolver.pipe(
   resolver.zod(EnrollStudentsSchema),
+  // eslint-disable-next-line max-lines-per-function
   async ({ courseId, studentIds }, ctx) => {
-    // Get course info for notification
     const course = await db.course.findUnique({
       where: { id: courseId },
-      select: { title: true, teacherId: true },
+      include: {
+        modules: {
+          orderBy: { position: "asc" },
+          include: {
+            lessons: {
+              where: { isPublished: true },
+              orderBy: { position: "asc" },
+              select: { id: true, title: true, duration: true },
+            },
+          },
+        },
+      },
     })
 
-    // Create enrollments for each student
+    if (!course) throw new Error("Khóa học không tồn tại")
+
+    const allLessons = course.modules.flatMap((m) =>
+      m.lessons.map((l) => ({
+        ...l,
+        moduleId: m.id,
+      }))
+    )
+
     const enrollmentData = buildEnrollmentData(studentIds, courseId)
     const enrollments = await db.enrollment.createMany({
       data: enrollmentData,
       skipDuplicates: true,
     })
 
-    // Create notifications for enrolled students
-    if (course) {
-      const notificationData = buildEnrollmentNotifications({
-        studentIds,
-        courseId,
-        courseName: course.title,
-        teacherId: course.teacherId,
+    const today = new Date()
+
+    for (const studentId of studentIds) {
+      const busySchedules = await db.attendance.findMany({
+        where: {
+          userId: studentId,
+          OR: [
+            { classSession: { startTime: { gte: today } } },
+            { examSession: { startTime: { gte: today } } },
+          ],
+        },
+        include: { classSession: true, examSession: true },
       })
 
-      await db.notification.createMany({ data: notificationData })
+      const busyDates = busySchedules
+        .map((att) => att.classSession?.startTime || att.examSession?.startTime)
+        .filter((d): d is Date => !!d)
+
+      const { sessions, examDate } = SchedulerService.generateSchedule(allLessons, today, busyDates)
+
+      for (const session of sessions) {
+        const createdSession = await db.classSession.create({
+          data: {
+            title:
+              session.lessons.length > 1
+                ? `${session.lessons[0]?.title} (+${session.lessons.length - 1} bài khác)`
+                : session.lessons[0]?.title || "Buổi học",
+            description: session.lessons.map((l) => l.title).join("\n"),
+            startTime: session.startTime,
+            endTime: session.endTime,
+            courseId: courseId,
+            moduleId: session.moduleId,
+            type: "LECTURE",
+            instructorId: course.teacherId,
+          },
+        })
+
+        await db.attendance.create({
+          data: {
+            userId: studentId,
+            classSessionId: createdSession.id,
+            status: "ABSENT",
+          },
+        })
+      }
+
+      if (examDate) {
+        const createdExam = await db.examSession.create({
+          data: {
+            title: `Thi cuối khóa: ${course.title}`,
+            startTime: examDate,
+            endTime: new Date(examDate.getTime() + 90 * 60000),
+            courseId: courseId,
+            type: "FINAL",
+            maxScore: 100,
+          },
+        })
+
+        await db.attendance.create({
+          data: {
+            userId: studentId,
+            examSessionId: createdExam.id,
+            status: "ABSENT",
+          },
+        })
+      }
     }
 
-    // Log activity
+    //  Notifications
+    const notificationData = buildEnrollmentNotifications({
+      studentIds,
+      courseId,
+      courseName: course.title,
+      teacherId: course.teacherId,
+    })
+    await db.notification.createMany({ data: notificationData })
+
+    // Log Activity
     logActivity({
       actorId: ctx.session.userId ?? null,
       action: LogAction.UPDATE,
@@ -73,6 +158,7 @@ export default resolver.pipe(
       metadata: {
         studentCount: enrollments.count,
         studentIds,
+        autoScheduled: true,
       },
     }).catch((err) => {
       console.error("Failed to write activity log", err)

@@ -1,7 +1,7 @@
-import { resolver } from "@blitzjs/rpc"
-import db from "db"
-import { UserRole, Prisma } from "@prisma/client"
 import { GetStudentsSchema, PaginatedStudentResult } from "@/students/students.schemas"
+import { resolver } from "@blitzjs/rpc"
+import { Prisma, UserRole } from "@prisma/client"
+import db from "db"
 
 export default resolver.pipe(
   resolver.authorize(UserRole.TEACHER),
@@ -46,9 +46,7 @@ export default resolver.pipe(
     const formattedStudents = students.map((student) => {
       const isMyStudent = student.enrollments.some((e) => e.course.teacherId === teacherId)
       const myEnrollments = student.enrollments.filter((e) => e.course.teacherId === teacherId)
-
       const displayEnrollments = myEnrollments.length > 0 ? myEnrollments : student.enrollments
-
       const totalProgress = displayEnrollments.reduce((acc, curr) => acc + (curr.progress || 0), 0)
       const avgProgress =
         displayEnrollments.length > 0 ? Math.round(totalProgress / displayEnrollments.length) : 0
@@ -57,17 +55,17 @@ export default resolver.pipe(
         (a, b) => new Date(b.lastActiveAt).getTime() - new Date(a.lastActiveAt).getTime()
       )[0]?.lastActiveAt
 
-      const joinDate = displayEnrollments[0]?.enrollmentDate
-
       return {
         id: student.id,
         name: student.name,
         email: student.email,
         image: student.image,
         avgProgress,
-        lastActive: lastActive || student.updatedAt,
-        joinDate: joinDate || student.createdAt,
+        lastActive: lastActive || student.createdAt,
+        joinDate: student.createdAt,
         isMyStudent,
+        status: student.status,
+        isCreatedByMe: student.creatorId === teacherId,
       }
     })
 

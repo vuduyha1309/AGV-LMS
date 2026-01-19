@@ -23,6 +23,16 @@ export const authenticateUser = async (email: string, password: string) => {
     throw new AuthenticationError("Email hoặc mật khẩu không chính xác")
   }
 
+  if (user.status === "PENDING") {
+    throw new AuthenticationError(
+      "Tài khoản chưa được kích hoạt. Vui lòng kiểm tra email để kích hoạt."
+    )
+  }
+
+  if (user.status === "BLOCKED") {
+    throw new AuthenticationError("Tài khoản này đã bị khóa.")
+  }
+
   const passwordResult = await SecurePassword.verify(user.hashedPassword, password)
 
   if (passwordResult === SecurePassword.VALID) {

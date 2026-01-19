@@ -2,7 +2,7 @@ import { z } from "zod"
 
 export const password = z
   .string()
-  .min(10)
+  .min(6)
   .max(100)
   .transform((str) => str.trim())
 

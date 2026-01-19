@@ -2,19 +2,19 @@
 
 import { StudentRow } from "@/app/(dashboard)/components/students/StudentRow"
 import { Button } from "@/app/components/ui/button"
-import { ChevronLeft, ChevronRight } from "lucide-react"
 import type { StudentListResult } from "@/students/students.schemas"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 
 interface StudentTableProps {
   students: StudentListResult[]
   isEmpty: boolean
   isNotFound: boolean
   searchTerm: string
-  // Props cho Pagination
   currentPage: number
   totalPages: number
   onPageChange: (page: number) => void
   totalCount: number
+  currentTab: "MINE" | "ALL"
 }
 
 export const StudentTable = ({
@@ -26,10 +26,10 @@ export const StudentTable = ({
   totalPages,
   onPageChange,
   totalCount,
+  currentTab,
 }: StudentTableProps) => {
   return (
     <div className="flex flex-col gap-4">
-      {/* Table Container */}
       <div className="rounded-xl border border-border bg-card shadow-sm overflow-hidden">
         <div className="w-full overflow-auto">
           <table className="w-full text-left text-sm">
@@ -37,46 +37,47 @@ export const StudentTable = ({
               <tr>
                 <th className="h-14 px-6 font-semibold text-muted-foreground w-[30%]">Sinh viên</th>
                 <th className="h-14 px-6 font-semibold text-muted-foreground w-[20%]">
-                  Ngày đăng ký
+                  Ngày tham gia
                 </th>
-                <th className="h-14 px-6 font-semibold text-muted-foreground w-[25%]">
-                  Tiến độ tổng thể
-                </th>
+                {currentTab === "MINE" && (
+                  <th className="h-14 px-6 font-semibold text-muted-foreground w-[25%]">
+                    Tiến độ tổng thể
+                  </th>
+                )}
+
                 <th className="h-14 px-6 font-semibold text-muted-foreground w-[15%]">
-                  Hoạt động gần đây
+                  {currentTab === "MINE" ? "Hoạt động gần đây" : "Trạng thái"}
                 </th>
+
                 <th className="h-14 px-6 font-semibold text-muted-foreground text-right w-[10%]">
                   Thao tác
                 </th>
               </tr>
             </thead>
-
             <tbody className="divide-y divide-border">
-              {isEmpty && (
+              {isEmpty && !isNotFound && (
                 <tr>
-                  <td colSpan={5} className="p-10 text-center text-muted-foreground">
-                    Chưa có sinh viên nào đăng ký khóa học của bạn.
+                  <td colSpan={5} className="h-32 text-center text-muted-foreground">
+                    Chưa có sinh viên nào.
                   </td>
                 </tr>
               )}
-
               {!isEmpty && isNotFound && (
                 <tr>
-                  <td colSpan={5} className="p-10 text-center text-muted-foreground">
+                  <td colSpan={5} className="h-32 text-center text-muted-foreground">
                     Không tìm thấy kết quả cho &quot;{searchTerm}&quot;.
                   </td>
                 </tr>
               )}
 
               {students.map((student) => (
-                <StudentRow key={student.id} student={student} />
+                <StudentRow key={student.id} student={student} currentTab={currentTab} />
               ))}
             </tbody>
           </table>
         </div>
       </div>
 
-      {/* Pagination Footer */}
       {!isEmpty && !isNotFound && totalCount > 0 && (
         <div className="flex items-center justify-between px-2 py-2">
           <p className="text-sm text-muted-foreground">

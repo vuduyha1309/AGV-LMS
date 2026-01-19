@@ -1,6 +1,7 @@
 "use client"
 
 import { formatTimeAgo } from "@/lib/helpers/time-format"
+import { useEffect, useState } from "react"
 
 export const ProgressBar = ({ progress }: { progress: number }) => {
   return (
@@ -17,5 +18,15 @@ export const ProgressBar = ({ progress }: { progress: number }) => {
 }
 
 export const TimeAgoBadge = ({ date }: { date: Date | string | null }) => {
+  const [isMounted, setIsMounted] = useState(false)
+
+  useEffect(() => {
+    setIsMounted(true)
+  }, [])
+
+  if (!isMounted) {
+    return <span className="text-sm text-muted-foreground font-medium">--</span>
+  }
+
   return <span className="text-sm text-muted-foreground font-medium">{formatTimeAgo(date)}</span>
 }

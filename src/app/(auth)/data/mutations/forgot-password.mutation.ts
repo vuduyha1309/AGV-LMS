@@ -4,7 +4,6 @@ import db from "db"
 import { forgotPasswordMailer } from "mailers/forgotPasswordMailer"
 import { z } from "zod"
 
-// Schema validate email
 const ForgotPassword = z.object({
   email: z.string().email(),
 })
@@ -18,7 +17,11 @@ export default resolver.pipe(resolver.zod(ForgotPassword), async ({ email }) => 
 
   if (!user) {
     await new Promise((resolve) => setTimeout(resolve, 750))
-    throw new Error("Email không chính xác hoặc chưa được đăng ký")
+
+    return {
+      success: false,
+      error: "Email không chính xác hoặc chưa được đăng ký trong hệ thống.",
+    }
   }
 
   const token = Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)
@@ -43,5 +46,5 @@ export default resolver.pipe(resolver.zod(ForgotPassword), async ({ email }) => 
     token,
   }).send()
 
-  return true
+  return { success: true }
 })
