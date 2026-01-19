@@ -56,7 +56,6 @@ enum LessonType {
 }
 
 enum AssignmentStatus {
-  INITIAL
   DRAFT
   PUBLISHED
 }
@@ -343,11 +342,12 @@ model Assignment {
   instructions            String?              @db.Text
   duration                Int?
   maxScore                Float                @default(100)
-  assignmentStatus        AssignmentStatus     @default(INITIAL)
+  assignmentStatus        AssignmentStatus     @default(DRAFT)
   rubric                  Json?
   tags                    String[]             @default([])
   canSubmitLate           Boolean              @default(false)
   shouldRequireFileUpload Boolean?             @default(true)
+  shouldShuffleQuestions  Boolean              @default(false)
   submissions             Submission[]
   attachments             AssignmentFile[]
   AssignmentQuestion      AssignmentQuestion[]
@@ -366,6 +366,7 @@ model AssignmentQuestion {
   question         String? //question text (choose correct answer, fill in blank, etc)
   content          Json? //question data, (A: "Option 1", B: "Option 2", ____ is the capital of Viet Nam., video, file) 
   answer           Json? //correct answer data,( A Option 1, "Hanoi", video , voice, ...) 
+  order            Int?
   createdAt        DateTime           @default(now())
   SubmissionAnswer SubmissionAnswer[]
 

@@ -1,7 +1,9 @@
 "use server"
 import { ChangePasswordSchema } from "@/app/(dashboard)/data/schema/settings.schema"
+import { AUTH_ERRORS } from "@/lib/constants"
 import { SecurePassword } from "@blitzjs/auth/secure-password"
 import { resolver } from "@blitzjs/rpc"
+import { AuthorizationError } from "blitz"
 import db from "db"
 
 export default resolver.pipe(
@@ -15,9 +17,8 @@ export default resolver.pipe(
       where: { id: userId },
       select: { hashedPassword: true },
     })
-
-    if (!user?.hashedPassword) {
-      throw new Error("Không tìm thấy thông tin người dùng")
+    if (!user || !user.hashedPassword) {
+      throw new AuthorizationError(AUTH_ERRORS.NOT_LOGGED_IN)
     }
 
     // Verify current password

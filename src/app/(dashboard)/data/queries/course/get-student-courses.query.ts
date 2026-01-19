@@ -4,11 +4,11 @@ import { GetStudentCoursesSchema } from "@/app/(dashboard)/data/schema/student-c
 import { ARRAY_LENGTH } from "@/lib/constants"
 import { EnrolledCourse, StudentCourseFilterStatus } from "@/lib/types/course.types"
 import { resolver } from "@blitzjs/rpc"
-import db from "db"
+import db, { UserRole } from "db"
 
 export default resolver.pipe(
   resolver.zod(GetStudentCoursesSchema),
-  resolver.authorize(),
+  resolver.authorize(UserRole.STUDENT),
 
   async (input, ctx) => {
     const userId = ctx.session.userId

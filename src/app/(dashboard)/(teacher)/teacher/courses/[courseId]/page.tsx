@@ -70,8 +70,6 @@ function CourseDetailPageContent() {
   }
   const handleAssignmentClick = () => {
     if (selectedLesson) {
-      console.log("selectedLessonid", selectedLesson.assignmentId ?? "")
-      console.log("selectedLesson", selectedLesson)
       router.push(TEACHER_ROUTES.ASSIGNMENT.VIEW(selectedLesson.assignmentId ?? "") as Route)
     }
   }

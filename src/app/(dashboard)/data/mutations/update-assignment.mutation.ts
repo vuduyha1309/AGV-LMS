@@ -33,6 +33,7 @@ export default resolver.pipe(
       tags: string[]
       canSubmitLate: boolean
       shouldRequireFileUpload: boolean
+      shouldShuffleQuestions: boolean
       assignmentStatus: AssignmentStatus
     }> = {}
     if (input.title !== undefined) updateData.title = input.title
@@ -45,6 +46,8 @@ export default resolver.pipe(
     if (input.canSubmitLate !== undefined) updateData.canSubmitLate = input.canSubmitLate
     if (input.shouldRequireFileUpload !== undefined)
       updateData.shouldRequireFileUpload = input.shouldRequireFileUpload
+    if (input.shouldShuffleQuestions !== undefined)
+      updateData.shouldShuffleQuestions = input.shouldShuffleQuestions
     if (input.assignmentStatus !== undefined) updateData.assignmentStatus = input.assignmentStatus
 
     const updatedAssignment = await db.assignment.update({

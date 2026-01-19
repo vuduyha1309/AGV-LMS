@@ -9,7 +9,9 @@ export function useAssignment() {
   const [activeTab, setActiveTab] = useState<AssignmentStatusType | "all">("all")
   const [searchQuery, setSearchQuery] = useState("")
 
-  const [stats, { isLoading: loading }] = useQuery(getTeacherAssignments, { status: activeTab })
+  const [stats, { isLoading: loading, error }] = useQuery(getTeacherAssignments, {
+    status: activeTab,
+  })
 
   const filteredAssignments = (stats?.assignments || []).filter((assignment) =>
     assignment.title?.toLowerCase().includes(searchQuery.toLowerCase())
@@ -20,6 +22,7 @@ export function useAssignment() {
   return {
     stats,
     loading,
+    error,
     activeTab,
     setActiveTab,
     searchQuery,

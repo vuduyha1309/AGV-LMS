@@ -2,8 +2,10 @@
 
 import { GetCourseDetailSchema } from "@/app/(dashboard)/data/schema/course-detail.schema"
 import { ProgressService } from "@/app/hooks/services/progress.service"
-import { ARRAY_LENGTH } from "@/lib/constants"
+import { AUTH_ERRORS } from "@/lib/constants"
+import { assertOwnership, assertResourceExists } from "@/lib/helpers/authorization.helper"
 import { resolver } from "@blitzjs/rpc"
+import { AuthorizationError } from "blitz"
 import db from "db"
 
 export default resolver.pipe(
@@ -14,17 +16,16 @@ export default resolver.pipe(
     const { courseId } = input
     const userId = ctx.session.userId
 
-    // First verify student is enrolled
-    const enrollment = await db.enrollment.findFirst({
-      where: {
-        courseId,
-        studentId: userId,
-      },
-    })
-
-    if (!enrollment) {
-      throw new Error("Bạn chưa đăng ký khóa học này")
+    if (!userId) {
+      throw new AuthorizationError(AUTH_ERRORS.NOT_LOGGED_IN)
     }
+
+    const ownedCourse = await db.course.findFirst({
+      where: { id: courseId, teacherId: userId },
+      select: { id: true, teacherId: true },
+    })
+    assertResourceExists(ownedCourse, AUTH_ERRORS.COURSE_NOT_FOUND)
+    assertOwnership(ownedCourse?.teacherId, userId)
 
     const course = await db.course.findUnique({
       where: { id: courseId },
@@ -60,37 +61,23 @@ export default resolver.pipe(
       },
     })
 
-    if (!course || !userId) {
-      throw new Error("Không tìm thấy khóa học")
-    }
+    if (!course) return null
 
-    const lockStatusMap = ProgressService.computeLockStatus(course.modules)
+    // Get lock status for all lessons
+    const lockStatus = await ProgressService.computeLockStatus(course.modules)
 
     // Add isLocked to each lesson
     const modulesWithLock = course.modules.map((module) => ({
       ...module,
       lessons: module.lessons.map((lesson) => ({
         ...lesson,
-        isLocked: lockStatusMap.get(lesson.id)?.isLocked ?? false,
+        isLocked: lockStatus.get(lesson.id)?.isLocked ?? false,
       })),
     }))
-
-    // 5. Calculate Progress
-    const allLessons = course.modules.flatMap((m) => m.lessons)
-    const completedLessons = allLessons.filter((l) => l.userProgress?.[0]?.isCompleted)
-    const progress =
-      allLessons.length > ARRAY_LENGTH.HAS_ITEMS
-        ? Math.round((completedLessons.length / allLessons.length) * 100)
-        : ARRAY_LENGTH.EMPTY
 
     return {
       ...course,
       modules: modulesWithLock,
-      enrollment: {
-        progress,
-        lastActiveAt: enrollment.lastActiveAt,
-        completedAt: enrollment.completedAt,
-      },
     }
   }
 )

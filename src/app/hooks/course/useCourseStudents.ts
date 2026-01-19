@@ -1,6 +1,6 @@
 "use client"
 
-import getCourseStudents from "@/app/(dashboard)/data/queries/get-course-students.query"
+import getCourseStudents from "@/app/(dashboard)/data/queries/course/get-course-students.query"
 import { ARRAY_LENGTH } from "@/lib/constants"
 import { DerivedEnrollmentStatus } from "@/lib/types/course.types"
 import { useQuery } from "@blitzjs/rpc"

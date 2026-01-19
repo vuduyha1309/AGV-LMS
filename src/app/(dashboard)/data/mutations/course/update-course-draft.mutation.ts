@@ -1,22 +1,20 @@
 "use server"
 
 import { CourseDraftMetadataType, UpdateCourseDraftSchema } from "@/app/(dashboard)/data/schema"
+import { AUTH_ERRORS } from "@/lib/constants"
+import { assertResourceExists } from "@/lib/helpers/authorization.helper"
 import { resolver } from "@blitzjs/rpc"
-import { CourseStatus, Prisma } from "@prisma/client"
+import { CourseStatus, Prisma, UserRole } from "@prisma/client"
 import db from "db"
 
 // DRAFT status: Update directly to main columns
 // PUBLISHED status: Update to draftMetadata column
 export default resolver.pipe(
   resolver.zod(UpdateCourseDraftSchema),
-  resolver.authorize(),
+  resolver.authorize(UserRole.TEACHER),
 
   async (input, ctx) => {
     const teacherId = ctx.session.userId
-
-    if (!teacherId) {
-      throw new Error("Unauthorized")
-    }
 
     const { courseId, formData } = input
 
@@ -26,9 +24,7 @@ export default resolver.pipe(
       select: { id: true, status: true },
     })
 
-    if (!existingCourse) {
-      throw new Error("Không tìm thấy khóa học hoặc bạn không có quyền chỉnh sửa")
-    }
+    assertResourceExists(existingCourse, AUTH_ERRORS.COURSE_NOT_FOUND)
 
     if (existingCourse.status === CourseStatus.DRAFT) {
       // DRAFT: Update directly to main columns

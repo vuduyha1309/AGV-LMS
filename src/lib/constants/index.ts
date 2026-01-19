@@ -1,5 +1,6 @@
 // Re-export all constants from individual files
 export * from "./assignment-validation"
+export * from "./authorization.constants"
 export * from "./autosave.constants"
 export * from "./breadcrumb.constants"
 export * from "./course-detail.constants"

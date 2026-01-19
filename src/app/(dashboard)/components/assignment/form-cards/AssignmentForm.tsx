@@ -37,11 +37,15 @@ export function AssignmentForm({
       <SubmissionSettingsCard
         canSubmitLate={formData.canSubmitLate ?? false}
         shouldRequireFileUpload={formData.shouldRequireFileUpload ?? false}
+        shouldShuffleQuestions={formData.shouldShuffleQuestions ?? false}
         onCanSubmitLateChange={(value) => {
           onFormChange("canSubmitLate", value)
         }}
         onShouldRequireFileUploadChange={(value) => {
           onFormChange("shouldRequireFileUpload", value)
+        }}
+        onShouldShuffleQuestionsChange={(value) => {
+          onFormChange("shouldShuffleQuestions", value)
         }}
       />
     </div>

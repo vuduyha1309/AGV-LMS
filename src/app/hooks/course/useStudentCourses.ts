@@ -1,6 +1,6 @@
 "use client"
 
-import getStudentCourses from "@/app/(dashboard)/data/queries/get-student-courses.query"
+import getStudentCourses from "@/app/(dashboard)/data/queries/course/get-student-courses.query"
 import { EnrolledCourse, StudentCourseFilterStatus } from "@/lib/types/course.types"
 import { useQuery } from "@blitzjs/rpc"
 import { useCallback, useDeferredValue, useState } from "react"

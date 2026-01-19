@@ -1,6 +1,6 @@
-import type { FormData, RubricItem } from "@/app/hooks/assignment/useCreateAssignmentForm"
 import { ASSIGNMENT_VALIDATION_ERRORS } from "@/lib/constants/assignment-validation"
 import { DEFAULT_VALUES } from "@/lib/constants/defaults.constants"
+import { FormData, RubricItem } from "@/lib/types/assignment.types"
 import { AssignmentStatus } from "@prisma/client"
 
 export function validateAssignment(formData: FormData, rubricItems: RubricItem[]): string | null {

@@ -1,6 +1,6 @@
 "use client"
 
-import getStudentCourseDetail from "@/app/(dashboard)/data/queries/get-student-course-detail.query"
+import getStudentCourseDetail from "@/app/(dashboard)/data/queries/course/get-student-course-detail.query"
 import { CourseDetailTab } from "@/app/hooks/course/useCourseDetail"
 import { ARRAY_LENGTH, COURSE_DETAIL_TABS } from "@/lib/constants"
 import { CourseDetailData, LessonDetail } from "@/lib/types/course.types"

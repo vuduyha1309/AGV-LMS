@@ -2,12 +2,12 @@
 
 import { CourseWithCounts, GetCoursesSchema } from "@/app/(dashboard)/data/schema"
 import { resolver } from "@blitzjs/rpc"
-import { Prisma } from "@prisma/client"
+import { Prisma, UserRole } from "@prisma/client"
 import db from "db"
 
 export default resolver.pipe(
   resolver.zod(GetCoursesSchema),
-  resolver.authorize(),
+  resolver.authorize(UserRole.TEACHER),
 
   async (input, ctx) => {
     const userId = ctx.session.userId
