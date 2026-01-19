@@ -2,6 +2,7 @@
 
 import { ErrorDialog, SuccessDialog } from "@/app/(dashboard)/components/assignment/dialogs"
 import { AssignmentForm } from "@/app/(dashboard)/components/assignment/form-cards/AssignmentForm"
+import { AuthErrorBoundary } from "@/app/components/shared/error/AuthErrorBoundary"
 import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
 import { useEditAssignmentAutosave, useEditAssignmentForm } from "@/app/hooks/assignment"
 import { useSaveAssignment } from "@/app/hooks/assignment/useSaveAssignment"
@@ -22,7 +23,7 @@ export default function EditAssignmentPage({ params }: EditAssignmentPageProps) 
   const { id: assignmentId } = use(params)
   const router = useRouter()
 
-  const { formData, handleFormChange, isLoading } = useEditAssignmentForm({ assignmentId })
+  const { formData, handleFormChange, isLoading, error } = useEditAssignmentForm({ assignmentId })
 
   const {
     isSubmitting,
@@ -52,6 +53,10 @@ export default function EditAssignmentPage({ params }: EditAssignmentPageProps) 
 
   if (isLoading) {
     return <div className="flex items-center justify-center h-screen">Đang tải...</div>
+  }
+
+  if (error) {
+    return <AuthErrorBoundary error={error} />
   }
 
   if (!formData) {

@@ -32,7 +32,12 @@ export function useQuestionsManagement({
   removeQuestion: (id: string) => Promise<void>
   shuffleQuestions: () => void
 } {
-  const [questions, setQuestions] = useState<BaseQuizQuestion[]>(initialQuestions)
+  const normalizedQuestions = initialQuestions.map((q, index) => ({
+    ...q,
+    order: q.order || index + 1,
+  }))
+
+  const [questions, setQuestions] = useState<BaseQuizQuestion[]>(normalizedQuestions)
   const [selectedQuestionId, setSelectedQuestionId] = useState<string | null>(null)
 
   const {
@@ -44,9 +49,11 @@ export function useQuestionsManagement({
   const addQuestion = async () => {
     if (!assignmentId) return
 
-    const newQuestion = await mutateAddQuestion(assignmentId)
+    const nextOrder = questions.length + 1
+
+    const newQuestion = await mutateAddQuestion(assignmentId, nextOrder)
     if (newQuestion && newQuestion.id) {
-      setQuestions((prev) => [...prev, newQuestion])
+      setQuestions((prev) => [...prev, { ...newQuestion, order: nextOrder }])
       setSelectedQuestionId(newQuestion.id)
     }
   }
@@ -76,7 +83,13 @@ export function useQuestionsManagement({
   const removeQuestion = async (questionId: string) => {
     const success = await mutateRemoveQuestion(questionId)
     if (success) {
-      setQuestions((prev) => prev.filter((q) => q.id !== questionId))
+      setQuestions((prev) => {
+        const filtered = prev.filter((q) => q.id !== questionId)
+        return filtered.map((q, index) => ({
+          ...q,
+          order: index + 1,
+        }))
+      })
       if (selectedQuestionId === questionId) {
         setSelectedQuestionId(null)
       }

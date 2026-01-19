@@ -18,6 +18,10 @@ export function SingleChoiceForm({ question, onUpdate }: SingleChoiceFormProps) 
   const opts = Array.isArray(question.content?.options) ? question.content.options : []
 
   const handleDeleteOption = (idxToDelete: number) => {
+    if (opts.length <= 2) {
+      alert("Phải có ít nhất 2 lựa chọn")
+      return
+    }
     const newOpts = opts.filter((_, idx) => idx !== idxToDelete)
     const isAnswerDeleted =
       isSingleChoiceAnswer(question.answer) && question.answer.index === idxToDelete
