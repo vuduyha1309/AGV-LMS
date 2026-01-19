@@ -1,6 +1,6 @@
 "use client"
 
-import { Eye, Save } from "lucide-react"
+import { Save } from "lucide-react"
 import { Suspense } from "react"
 
 import { AutoSaveIndicator } from "@/app/(dashboard)/components/course-form/AutoSaveIndicator"
@@ -52,11 +52,6 @@ function CourseCreateFormContent() {
             description="Thiết kế hành trình giáo dục của bạn từ đầu"
             showBackButton
             rightContent={<AutoSaveIndicator status={saveStatus} lastSavedAt={lastSavedAt} />}
-            secondaryAction={{
-              label: "Xem trước",
-              icon: <Eye className="h-4 w-4 mr-2" />,
-              variant: "outline",
-            }}
             primaryAction={{
               label: isSubmitting ? "Đang xử lý..." : "Tạo Khóa Học",
               icon: <Save className="h-4 w-4 mr-2" />,

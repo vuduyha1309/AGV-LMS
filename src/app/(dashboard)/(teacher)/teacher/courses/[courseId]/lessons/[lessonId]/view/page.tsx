@@ -5,10 +5,8 @@ import {
   useCourseDetailContext,
 } from "@/app/(dashboard)/components/course-detail/context/course-detail.context"
 import { LessonViewerLayout } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerLayout"
-import { TEACHER_ROUTES } from "@/lib/constants"
-import { CourseDetailData } from "@/lib/types/course.types"
-import { Route } from "next"
-import { useParams, useRouter } from "next/navigation"
+import { useTeacherLessonViewActions } from "@/app/hooks/lesson"
+import { useParams } from "next/navigation"
 
 export default function LessonViewPage() {
   const params = useParams()
@@ -23,21 +21,15 @@ export default function LessonViewPage() {
 }
 
 function LessonViewPageContent({ courseId, lessonId }: { courseId: string; lessonId: string }) {
-  const router = useRouter()
   const { course, isLoading, setSelectedLesson, viewCourseDetail, viewDiscussionOut } =
     useCourseDetailContext()
 
-  const handleNavigateToLesson = (targetLessonId: string) => {
-    router.push(TEACHER_ROUTES.LESSONS.VIEW(courseId, targetLessonId) as Route)
-  }
-
-  const handleStartAssignment = (assignmentId: string) => {
-    router.push(TEACHER_ROUTES.ASSIGNMENT.VIEW(assignmentId) as Route)
-  }
-  const courseData = {
-    ...course,
-    enrollment: null,
-  } as CourseDetailData
+  const { handleNavigateToLesson, handleStartAssignment, courseData } = useTeacherLessonViewActions(
+    {
+      courseId,
+      course,
+    }
+  )
 
   return (
     <LessonViewerLayout

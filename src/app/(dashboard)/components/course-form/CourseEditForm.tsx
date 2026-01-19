@@ -1,6 +1,6 @@
 "use client"
 
-import { Eye, Save } from "lucide-react"
+import { Save } from "lucide-react"
 
 import { AutoSaveIndicator } from "@/app/(dashboard)/components/course-form/AutoSaveIndicator"
 import { BasicInfoTab } from "@/app/(dashboard)/components/course-form/BasicInfoTab"
@@ -50,11 +50,6 @@ function CourseEditFormContent({ courseId }: CourseEditFormContentProps) {
             description={`${COURSE_EDIT_LABELS.ACTIVE_PROJECT} ${courseName}`}
             showBackButton
             rightContent={<AutoSaveIndicator status={saveStatus} lastSavedAt={lastSavedAt} />}
-            secondaryAction={{
-              label: COURSE_EDIT_LABELS.PREVIEW_BUTTON,
-              icon: <Eye className="h-4 w-4 mr-2" />,
-              variant: "outline",
-            }}
             primaryAction={{
               label: isSubmitting
                 ? COURSE_EDIT_LABELS.SAVING_BUTTON

@@ -2,24 +2,17 @@
 import { CourseTableRow } from "@/app/(dashboard)/components/course-list/CourseTableRow"
 import { CourseWithCounts } from "@/app/(dashboard)/data/schema"
 import { DashboardCard } from "@/app/components/shared/component/DashboardCard"
-import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
-import { Skeleton } from "@/app/components/ui/skeleton"
 import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/app/components/ui/table"
 import { ARRAY_LENGTH } from "@/lib/constants"
 import { COURSE_LIST_LABELS } from "@/lib/constants/course-list.constants"
 
 interface CourseTableProps {
   courses: CourseWithCounts[]
-  isLoading?: boolean
   onEdit?: (id: string) => void
   onView?: (id: string) => void
 }
 
-export function CourseTable({ courses, isLoading, onEdit, onView }: CourseTableProps) {
-  if (isLoading) {
-    return <DashboardLoading />
-  }
-
+export function CourseTable({ courses, onEdit, onView }: CourseTableProps) {
   return (
     <DashboardCard className="w-full !overflow-x-auto">
       <Table className="w-full caption-bottom text-sm">
@@ -43,15 +36,7 @@ export function CourseTable({ courses, isLoading, onEdit, onView }: CourseTableP
           </TableRow>
         </TableHeader>
         <TableBody>
-          {isLoading ? (
-            Array.from({ length: ARRAY_LENGTH.LOADING }).map((_, i) => (
-              <TableRow key={i}>
-                <td colSpan={5} className="p-4">
-                  <Skeleton className="h-12 w-full" />
-                </td>
-              </TableRow>
-            ))
-          ) : courses.length === ARRAY_LENGTH.EMPTY ? (
+          {courses.length === ARRAY_LENGTH.EMPTY ? (
             <TableRow>
               <td colSpan={5} className="p-8 text-center text-muted-foreground">
                 {COURSE_LIST_LABELS.NO_COURSES_MESSAGE}

@@ -38,12 +38,12 @@ export default function GradebookPage() {
       {/* Header */}
       <GradebookHeader
         courseName={course?.title ?? "Khóa học"}
-        onExport={() => {
-          // TODO: Export functionality
-        }}
-        onFilter={() => {
-          // TODO: Filter functionality
-        }}
+        // onExport={() => {
+        //   // TODO: Export functionality
+        // }}
+        // onFilter={() => {
+        //   // TODO: Filter functionality
+        // }}
       />
 
       {/* Stats Cards */}

@@ -1,6 +1,6 @@
 "use client"
 
-import { NotificationList } from "@/app/(dashboard)/components/notification"
+import { NotificationList } from "@/app/(dashboard)/components/notification/NotificationList"
 import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
 import { Button } from "@/app/components/ui/button"
 import { useNotifications } from "@/app/hooks/notification"

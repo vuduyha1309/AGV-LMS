@@ -4,6 +4,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar"
 import { Button } from "@/app/components/ui/button"
 import { Card, CardContent, CardHeader } from "@/app/components/ui/card"
 import { DISCUSSION_THREAD_LABELS } from "@/lib/constants"
+import { getInitials } from "@/lib/helpers/name-init"
 import { formatTimeAgo } from "@/lib/helpers/time-format"
 import { DiscussionDetail } from "@/lib/types/discussion.types"
 import { MessageSquare, MoreVertical, ThumbsUp } from "lucide-react"
@@ -11,10 +12,9 @@ import { MessageSquare, MoreVertical, ThumbsUp } from "lucide-react"
 interface DiscussionMainPostProps {
   discussion: DiscussionDetail
   onLike: (id: string) => void
-  getInitials: (name: string | null) => string
 }
 
-export function DiscussionMainPost({ discussion, onLike, getInitials }: DiscussionMainPostProps) {
+export function DiscussionMainPost({ discussion, onLike }: DiscussionMainPostProps) {
   return (
     <Card className="flex flex-col py-6 gap-6 border-primary/10 shadow-xl shadow-primary/5 rounded-3xl overflow-hidden">
       <CardHeader className="flex flex-row gap-2 rounded-t-xl px-6 items-start justify-between pb-6 border-b bg-muted/30">

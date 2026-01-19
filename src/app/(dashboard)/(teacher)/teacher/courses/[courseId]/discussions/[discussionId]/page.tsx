@@ -21,7 +21,6 @@ export default function DiscussionDetailPage() {
     submitReply,
     submitNestedReply,
     like,
-    getInitials,
   } = useDiscussionDetail(discussionId)
 
   if (isLoading || !discussion) {
@@ -32,14 +31,9 @@ export default function DiscussionDetailPage() {
     <div className="px-4 lg:px-6 space-y-8 pb-20">
       <DiscussionThreadHeader />
 
-      <DiscussionMainPost discussion={discussion} onLike={like} getInitials={getInitials} />
+      <DiscussionMainPost discussion={discussion} onLike={like} />
 
-      <DiscussionReplyList
-        replies={discussion.replies}
-        onLike={like}
-        onReply={submitNestedReply}
-        getInitials={getInitials}
-      />
+      <DiscussionReplyList replies={discussion.replies} onLike={like} onReply={submitNestedReply} />
 
       <DiscussionReplyInput
         value={replyContent}

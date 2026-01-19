@@ -2,23 +2,19 @@
 
 import { Badge } from "@/app/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card"
+import { useStudentCourseCard } from "@/app/hooks/course"
 import { STUDENT_COURSE_CARD_LABELS } from "@/lib/constants"
 import { formatTimeAgo } from "@/lib/helpers/time-format"
 import { EnrolledCourse } from "@/lib/types/course.types"
 import { Clock, PlayCircle } from "lucide-react"
 import Image from "next/image"
-import { useRouter } from "next/navigation"
 
 interface StudentCourseCardProps {
   course: EnrolledCourse
 }
 
 export function StudentCourseCard({ course }: StudentCourseCardProps) {
-  const router = useRouter()
-  const imageUrl = course.imageUrl || "https://picsum.photos/400/225?random=1"
-  const handleClick = () => {
-    router.push(`/student/courses/${course.courseId}`)
-  }
+  const { imageUrl, handleClick } = useStudentCourseCard(course)
 
   return (
     <Card
