@@ -61,6 +61,7 @@ interface UseEditAssignmentFormReturn {
   handleFormChange: (key: keyof FormData, value: FormData[keyof FormData]) => void
   setFormData: (data: FormData) => void
   isLoading: boolean
+  error: Error | null
 }
 
 export function useEditAssignmentForm({
@@ -68,10 +69,17 @@ export function useEditAssignmentForm({
 }: UseEditAssignmentFormProps): UseEditAssignmentFormReturn {
   const [formData, setFormData] = useState<FormData | null>(null)
   const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState<Error | null>(null)
   const loadedRef = useRef(false)
-  const [data] = useQuery(getAssignmentDetail, assignmentId)
+  const [data, { error: queryError }] = useQuery(getAssignmentDetail, assignmentId)
 
   useEffect(() => {
+    if (queryError) {
+      setError(queryError)
+      setIsLoading(false)
+      return
+    }
+
     if (data && !loadedRef.current) {
       setFormData({
         title: data.assignmentName || "",
@@ -83,14 +91,15 @@ export function useEditAssignmentForm({
         tags: (data.tags as string[]) || [],
 
         questions: data.questions ? mapDbQuestionsToQuizQuestions(data.questions) : [],
-        canSubmitLate: false,
-        shouldRequireFileUpload: true,
+        canSubmitLate: data.canSubmitLate || false,
+        shouldRequireFileUpload: data.shouldRequireFileUpload ?? true,
+        shouldShuffleQuestions: data.shouldShuffleQuestions || false,
         rubric: Array.isArray(data.rubric) ? (data.rubric as unknown as RubricItem[]) : [],
       })
       loadedRef.current = true
       setIsLoading(false)
     }
-  }, [data])
+  }, [data, queryError])
 
   const handleFormChange = useCallback((key: keyof FormData, value: FormData[keyof FormData]) => {
     setFormData((prev) => {
@@ -103,6 +112,8 @@ export function useEditAssignmentForm({
   }, [])
 
   return {
+    error,
+
     formData,
     handleFormChange,
     setFormData,

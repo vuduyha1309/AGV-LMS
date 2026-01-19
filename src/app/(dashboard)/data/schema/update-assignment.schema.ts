@@ -21,6 +21,7 @@ export const UpdateAssignmentSchema = z.object({
   tags: z.array(z.string()).optional(),
   canSubmitLate: z.boolean().optional(),
   shouldRequireFileUpload: z.boolean().optional(),
+  shouldShuffleQuestions: z.boolean().optional(),
   assignmentStatus: z.nativeEnum(AssignmentStatus).optional(),
 })
 

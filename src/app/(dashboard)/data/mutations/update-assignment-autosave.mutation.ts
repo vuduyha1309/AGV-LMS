@@ -1,5 +1,10 @@
 "use server"
 
+import {
+  ASSIGNMENT_DEFAULTS,
+  ASSIGNMENT_MESSAGES,
+  ASSIGNMENT_PATTERNS,
+} from "@/lib/constants/assignment.constants"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
 import { z } from "zod"
@@ -14,6 +19,7 @@ const UpdateAssignmentAutosaveSchema = z.object({
   tags: z.array(z.string()).optional(),
   canSubmitLate: z.boolean().optional(),
   shouldRequireFileUpload: z.boolean().optional(),
+  shouldShuffleQuestions: z.boolean().optional(),
   rubric: z.any().optional(),
 })
 
@@ -33,12 +39,29 @@ export default resolver.pipe(
     })
 
     if (!assignment) {
-      throw new Error("Assignment not found or you don't have permission to edit it")
+      throw new Error(ASSIGNMENT_MESSAGES.NO_PERMISSION)
+    }
+
+    const dataToUpdate = { ...updateData }
+    if ("title" in dataToUpdate && dataToUpdate.title === "") {
+      const isCurrentlyDefault =
+        assignment.title === ASSIGNMENT_DEFAULTS.TITLE ||
+        assignment.title?.startsWith(`${ASSIGNMENT_DEFAULTS.TITLE} `)
+
+      if (isCurrentlyDefault) {
+        dataToUpdate.title = assignment.title
+      } else {
+        const match = assignment.title?.match(ASSIGNMENT_PATTERNS.EXTRACT_NUMBER)
+        const number = match ? match[1] : ""
+        dataToUpdate.title = number
+          ? `${ASSIGNMENT_DEFAULTS.TITLE} ${number}`
+          : ASSIGNMENT_DEFAULTS.TITLE
+      }
     }
 
     const updated = await db.assignment.update({
       where: { id },
-      data: updateData,
+      data: dataToUpdate,
     })
 
     return updated

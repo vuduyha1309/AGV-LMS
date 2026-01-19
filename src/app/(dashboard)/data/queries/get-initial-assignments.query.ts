@@ -17,7 +17,7 @@ export default resolver.pipe(
     const assignments = await db.assignment.findMany({
       where: {
         createdBy: input.createdBy,
-        assignmentStatus: AssignmentStatus.INITIAL,
+        assignmentStatus: AssignmentStatus.DRAFT,
       },
       orderBy: { createdAt: "desc" },
     })
