@@ -1,4 +1,5 @@
 import type { AssignmentDetail } from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
+import { SUBMISSION_STATUS } from "@/lib/constants"
 
 type Submission = AssignmentDetail["submissions"][number]
 
@@ -12,7 +13,7 @@ export function useAssignmentStats(submissions: Submission[]): AssignmentStats {
     (s: Submission) => s.status !== SUBMISSION_STATUS.SUBMITTED
   ).length
 
-  // Chỉ tính điểm trung bình từ những submission đã được chấm (có điểm)
+  //only consider submissions that have a grade for average calculation
   const gradedSubmissions = submissions.filter(
     (s: Submission) => s.grade !== null && s.grade !== undefined
   )

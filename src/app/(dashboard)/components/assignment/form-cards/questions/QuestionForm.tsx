@@ -108,7 +108,7 @@ export function QuestionForm({ question, onUpdate, onDelete }: QuestionFormProps
       {form}
 
       {activeType === QUESTION_TYPE.FILL_BLANK && (
-        <div className="flex items-center justify-between gap-4 p-3 bg-gray-50 rounded-lg border border-gray-200">
+        <div className="flex flex-col gap-3 p-3 bg-gray-50 rounded-lg border border-gray-200">
           <div className="flex flex-col">
             <label className="text-sm font-semibold text-gray-700">Yêu cầu tải file</label>
             <p className="text-xs text-gray-500 mt-1">
