@@ -25,16 +25,19 @@ export function useQuestionMutations() {
           question: question.question,
           content: question.content,
           answer: answerValue,
+          order: question.order,
         })
+        return { success: true, error: null }
       } catch (error) {
-        console.error("Failed to save question:", error)
+        const errorMessage = error instanceof Error ? error.message : "Failed to save question"
+        return { success: false, error: errorMessage }
       }
     },
     [updateQuestion]
   )
 
   const addQuestion = useCallback(
-    async (assignmentId: string) => {
+    async (assignmentId: string, order?: number) => {
       if (!assignmentId) return null
 
       try {
@@ -43,10 +46,10 @@ export function useQuestionMutations() {
           question: "",
           content: { type: QUESTION_TYPE.SINGLE_CHOICE, options: ["", "", "", ""], body: "" },
           answer: {},
+          order,
         })
         return newQuestion as unknown as BaseQuizQuestion
       } catch (error) {
-        console.error("Failed to create question:", error)
         return null
       }
     },
@@ -59,7 +62,6 @@ export function useQuestionMutations() {
         await deleteQuestion({ id: questionId })
         return true
       } catch (error) {
-        console.error("Failed to delete question:", error)
         return false
       }
     },

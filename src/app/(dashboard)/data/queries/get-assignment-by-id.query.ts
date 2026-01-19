@@ -19,6 +19,13 @@ export default resolver.pipe(
         id,
         createdBy: userId,
       },
+      include: {
+        AssignmentQuestion: {
+          orderBy: {
+            order: "asc",
+          },
+        },
+      },
     })
 
     return assignment

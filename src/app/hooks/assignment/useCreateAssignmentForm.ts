@@ -1,10 +1,12 @@
 import type {
   AssignmentFileInput,
+  BaseQuizQuestion,
   FormData,
   Question,
   RubricItem,
 } from "@/lib/types/assignment.types"
 import { AssignmentStatus } from "@prisma/client"
+import { ASSIGNMENT_DEFAULTS } from "@/lib/constants/assignment.constants"
 import { useState } from "react"
 
 interface UseCreateAssignmentFormReturn {
@@ -28,13 +30,14 @@ const defaultFormData: FormData = {
   title: "",
   description: "",
   instructions: "",
-  duration: 60,
-  maxScore: 100,
+  duration: ASSIGNMENT_DEFAULTS.DURATION,
+  maxScore: ASSIGNMENT_DEFAULTS.MAX_SCORE,
   assignmentStatus: AssignmentStatus.DRAFT,
   tags: [],
   questions: [],
-  canSubmitLate: false,
-  shouldRequireFileUpload: true,
+  canSubmitLate: ASSIGNMENT_DEFAULTS.CAN_SUBMIT_LATE,
+  shouldRequireFileUpload: ASSIGNMENT_DEFAULTS.SHOULD_REQUIRE_FILE_UPLOAD,
+  shouldShuffleQuestions: ASSIGNMENT_DEFAULTS.SHOULD_SHUFFLE_QUESTIONS,
 }
 
 export function useCreateAssignmentForm(onFormChange?: () => void): UseCreateAssignmentFormReturn {
@@ -69,7 +72,7 @@ export function useCreateAssignmentForm(onFormChange?: () => void): UseCreateAss
   const handleAddQuestion = (question: Question) => {
     setFormDataState((prev) => ({
       ...prev,
-      questions: [...(prev.questions || []), question],
+      questions: [...(prev.questions || []), question as BaseQuizQuestion],
     }))
   }
 
@@ -83,7 +86,8 @@ export function useCreateAssignmentForm(onFormChange?: () => void): UseCreateAss
   const handleUpdateQuestion = (index: number, question: Question) => {
     setFormDataState((prev) => ({
       ...prev,
-      questions: prev.questions?.map((q, i) => (i === index ? question : q)) || [],
+      questions:
+        prev.questions?.map((q, i) => (i === index ? (question as BaseQuizQuestion) : q)) || [],
     }))
   }
 
