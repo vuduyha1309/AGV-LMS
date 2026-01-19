@@ -10,7 +10,7 @@ import { toast } from "sonner"
 
 import publishCourse from "@/app/(dashboard)/data/mutations/course/publish-course.mutation"
 import updateCourseDraft from "@/app/(dashboard)/data/mutations/course/update-course-draft.mutation"
-import getCourseEdit from "@/app/(dashboard)/data/queries/get-course-edit.query"
+import getCourseEdit from "@/app/(dashboard)/data/queries/course/get-course-edit.query"
 import { CreateCourseInput, CreateCourseSchema } from "@/app/(dashboard)/data/schema"
 import { SaveStatus, useAutoSave } from "@/app/hooks/common"
 import { useSilentDraftInit } from "@/app/hooks/course"
@@ -22,6 +22,7 @@ interface UseCourseFormReturn {
   form: UseFormReturn<CreateCourseInput>
   isSubmitting: boolean
   onSubmit: () => void
+  error: Error | null
   // Silent Draft
   courseId: string | null
   isCreatingDraft: boolean
@@ -45,7 +46,7 @@ export function useCourseForm(): UseCourseFormReturn {
   const draftIdFromUrl = searchParams.get(DRAFT_URL_PARAMS.DRAFT_ID)
 
   const [publishCourseMutation, { isPending: isPublishing }] = useMutation(publishCourse)
-  const [updateCourseDraftMutation] = useMutation(updateCourseDraft)
+  const [updateCourseDraftMutation, { error }] = useMutation(updateCourseDraft)
 
   // Callback to update URL when draft is created
   const handleDraftCreated = useCallback(
@@ -71,6 +72,7 @@ export function useCourseForm(): UseCourseFormReturn {
   // Fetch draft data if draftId exists in URL
   const [draftData, { isLoading: isLoadingDraft }] = useQuery(
     getCourseEdit,
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     { courseId: draftIdFromUrl! },
     { enabled: !!draftIdFromUrl }
   )
@@ -190,6 +192,7 @@ export function useCourseForm(): UseCourseFormReturn {
     form,
     isSubmitting: isPublishing || form.formState.isSubmitting || isCreatingDraft,
     onSubmit,
+    error,
     // Silent Draft
     courseId,
     isCreatingDraft,

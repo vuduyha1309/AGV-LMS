@@ -1,18 +1,21 @@
 "use server"
 
 import { CreateLessonSchema } from "@/app/(dashboard)/data/schema"
+import { AUTH_ERRORS } from "@/lib/constants"
+import { assertResourceExists } from "@/lib/helpers/authorization.helper"
 import { resolver } from "@blitzjs/rpc"
-import db from "db"
+import { AuthorizationError } from "blitz"
+import db, { UserRole } from "db"
 
 export default resolver.pipe(
   resolver.zod(CreateLessonSchema),
-  resolver.authorize(),
+  resolver.authorize(UserRole.TEACHER),
 
   async (input, ctx) => {
     const teacherId = ctx.session.userId
 
     if (!teacherId) {
-      throw new Error("Unauthorized")
+      throw new AuthorizationError(AUTH_ERRORS.NOT_LOGGED_IN)
     }
 
     const { moduleId, title, type } = input
@@ -26,9 +29,7 @@ export default resolver.pipe(
       select: { id: true },
     })
 
-    if (!existingModule) {
-      throw new Error("Không tìm thấy module hoặc bạn không có quyền chỉnh sửa")
-    }
+    assertResourceExists(existingModule, AUTH_ERRORS.MODULE_NOT_FOUND)
 
     // Get max position of existing lessons
     const maxPositionResult = await db.lesson.aggregate({

@@ -1,7 +1,15 @@
+import { SaveStatus } from "@/lib/types/autosave.types"
 import { FilterStatus, StudentCourseFilterStatus } from "@/lib/types/course.types"
-import { AssignmentType, CategoryType, CourseLevel, CourseStatus, LessonType } from "@prisma/client"
+import {
+  AssignmentType,
+  CategoryType,
+  CourseLevel,
+  CourseStatus,
+  Language,
+  LessonType,
+  Timezone,
+} from "@prisma/client"
 import { FileText, LucideIcon, SquarePen, Video } from "lucide-react"
-import { SaveStatus } from "../types/autosave.types"
 
 export const CATEGORY_OPTIONS: Record<CategoryType, string> = {
   PROGRAMMING: "Lập Trình",
@@ -40,7 +48,6 @@ export const COURSE_STATUS: Record<CourseStatus, string> = {
   PUBLISHED: "Đã xuất bản",
   ARCHIVED: "Đã lưu trữ",
 }
-
 export const COURSE_FILTER_OPTIONS: Record<FilterStatus, string> = {
   ALL: "Tất cả",
   PUBLISHED: "Đã xuất bản",
@@ -88,4 +95,15 @@ export const SAVE_STATUS_OPTIONS: Record<SaveStatus, string> = {
   saving: "saving",
   saved: "saved",
   error: "error",
+}
+
+export const TIMEZONE_OPTIONS: Record<Timezone, string> = {
+  ASIA_HO_CHI_MINH: "Ho Chi Minh (GMT+7)",
+  ASIA_SINGAPORE: "Singapore (GMT+8)",
+  EUROPE_LONDON: "London (GMT+0)",
+}
+
+export const LANGUAGE_OPTIONS: Record<Language, string> = {
+  EN: "English",
+  VI: "Tiếng Việt",
 }

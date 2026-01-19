@@ -31,13 +31,6 @@ export const AUTOSAVE_MESSAGES = {
   SAVED_AT: (time: string) => `Đã lưu lúc ${time}`,
 } as const
 
-// Draft metadata structure
-export interface CourseDraftMetadata {
-  intendedStatus: string
-  formData: Record<string, unknown>
-  savedAt: string
-}
-
 // URL Parameters for draft
 export const DRAFT_URL_PARAMS = {
   DRAFT_ID: "draftId",

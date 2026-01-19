@@ -1,4 +1,4 @@
-import { Download, Funnel, TrendingUp } from "lucide-react"
+import { TrendingUp } from "lucide-react"
 
 // Page labels
 export const GRADEBOOK_LABELS = {
@@ -43,18 +43,12 @@ export const GRADEBOOK_STATS = {
   },
 } as const
 
-// Icons
-export const GRADEBOOK_ICONS = {
-  EXPORT: Download,
-  FILTER: Funnel,
-  TRENDING: TrendingUp,
-} as const
-
 // Assignment status labels
 export const ASSIGNMENT_STATUS_LABELS = {
   DRAFT: "Bản nháp",
   PUBLISHED: "Đã xuất bản",
 } as const
+
 export const DEFAULT_STATS = {
   totalAssignments: 0,
   totalSubmissions: 0,

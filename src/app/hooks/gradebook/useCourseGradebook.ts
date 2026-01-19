@@ -1,8 +1,10 @@
 "use client"
 
-import getCourseGradebook from "@/app/(dashboard)/data/queries/get-course-gradebook.query"
-import { ARRAY_LENGTH, DEFAULT_STATS } from "@/lib/constants"
+import getCourseGradebook from "@/app/(dashboard)/data/queries/course/get-course-gradebook.query"
+import { ARRAY_LENGTH, DEFAULT_STATS, STUDENT_ROUTES } from "@/lib/constants"
 import { useQuery } from "@blitzjs/rpc"
+import { Route } from "next"
+import { useRouter } from "next/navigation"
 import { useDeferredValue, useState } from "react"
 
 interface UseCourseGradebookProps {
@@ -10,6 +12,7 @@ interface UseCourseGradebookProps {
 }
 
 export function useCourseGradebook({ courseId }: UseCourseGradebookProps) {
+  const router = useRouter()
   const [searchTerm, setSearchTerm] = useState("")
   const deferredSearch = useDeferredValue(searchTerm)
 
@@ -25,6 +28,10 @@ export function useCourseGradebook({ courseId }: UseCourseGradebookProps) {
   const isNotFound =
     deferredSearch.length > ARRAY_LENGTH.HAS_ITEMS &&
     (data?.gradebookData.assignments.length ?? ARRAY_LENGTH.EMPTY) === ARRAY_LENGTH.EMPTY
+
+  const handleViewAssignmentDetail = (assignmentId: string) => {
+    router.push(STUDENT_ROUTES.ASSIGNMENT.VIEW(assignmentId) as Route)
+  }
   return {
     assignments: data?.gradebookData.assignments ?? [],
     stats: data?.gradebookData.stats ?? DEFAULT_STATS,
@@ -35,6 +42,7 @@ export function useCourseGradebook({ courseId }: UseCourseGradebookProps) {
     isNotFound,
     searchTerm,
     setSearchTerm,
+    handleViewAssignmentDetail,
     refetch,
   }
 }

@@ -83,6 +83,8 @@ module.exports = {
           ring: "oklch(from var(--sidebar-ring) l c h / <alpha-value>)",
         },
         completed: "oklch(from var(--completed) l c h / <alpha-value>)",
+        info: "oklch(from var(--info) l c h / <alpha-value>)",
+        warning: "oklch(from var(--warning) l c h / <alpha-value>)",
         "search-bg": "oklch(0.922 0 0 / 0.3)",
         "search-border": "oklch(0.922 0 0)",
         "search-text": "oklch(0.145 0 0)",

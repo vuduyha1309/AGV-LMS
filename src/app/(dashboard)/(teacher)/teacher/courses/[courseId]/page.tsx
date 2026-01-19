@@ -28,6 +28,7 @@ export default function CourseDetailPage() {
   )
 }
 
+// eslint-disable-next-line max-lines-per-function
 function CourseDetailPageContent() {
   const router = useRouter()
   const {
@@ -66,6 +67,11 @@ function CourseDetailPageContent() {
 
   const handleGradebookClick = () => {
     router.push(TEACHER_ROUTES.COURSES.GRADEBOOK(courseId) as Route)
+  }
+  const handleAssignmentClick = () => {
+    if (selectedLesson) {
+      router.push(TEACHER_ROUTES.ASSIGNMENT.VIEW(selectedLesson.assignmentId ?? "") as Route)
+    }
   }
 
   if (isLoading) {
@@ -107,6 +113,7 @@ function CourseDetailPageContent() {
                 description={course.description ?? undefined}
                 onLessonClick={handleLessonClick}
                 onRefetch={refetch}
+                onStartAssignment={handleAssignmentClick}
               />
             </div>
 

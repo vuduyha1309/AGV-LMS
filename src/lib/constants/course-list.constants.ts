@@ -1,3 +1,6 @@
+import { StatusConfig } from "@/app/components/shared/component/StatusBadge"
+import { CourseStatus, SubmissionStatus } from "@prisma/client"
+
 export const COURSE_LIST_HEADERS = {
   TITLE: "Nội dung khóa học",
   DESCRIPTION: "Tạo, quản lý và xuất bản nội dung giáo dục",
@@ -12,3 +15,16 @@ export const COURSE_LIST_LABELS = {
   TABLE_HEAD_ACTIONS: "Thao tác",
   NO_COURSES_MESSAGE: "Chưa có khóa học nào. Hãy tạo khóa học đầu tiên!",
 } as const
+
+export const COURSE_STATUS_CONFIG: Record<CourseStatus, StatusConfig> = {
+  PUBLISHED: { label: "Đã xuất bản", variant: "default" },
+  DRAFT: { label: "Bản nháp", variant: "secondary" },
+  ARCHIVED: { label: "Đã lưu trữ", variant: "outline" },
+}
+
+export const SUBMISSION_STATUS_CONFIG: Record<SubmissionStatus, StatusConfig> = {
+  PENDING: { label: "Đang chờ", variant: "outline" },
+  SUBMITTED: { label: "Đã nộp", variant: "default" },
+  GRADED: { label: "Đã chấm", variant: "secondary" },
+  LATE: { label: "Muộn", variant: "destructive" },
+}

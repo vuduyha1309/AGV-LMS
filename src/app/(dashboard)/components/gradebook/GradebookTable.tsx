@@ -16,7 +16,7 @@ interface GradebookTableProps {
   isNotFound: boolean
   searchTerm: string
   onSearchChange: (value: string) => void
-  onViewDetail?: (lessonId: string) => void
+  onViewDetail?: (assignmentId: string) => void
   isLoading?: boolean
 }
 

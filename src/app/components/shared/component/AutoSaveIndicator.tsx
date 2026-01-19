@@ -1,6 +1,7 @@
 "use client"
 
 import { AUTOSAVE_MESSAGES } from "@/lib/constants"
+import { formatTimeVN } from "@/lib/helpers/format-times"
 import { cn } from "@/lib/utils"
 import { Cloud, CloudOff, Loader2 } from "lucide-react"
 
@@ -11,13 +12,6 @@ interface AutoSaveIndicatorProps {
 }
 
 export function AutoSaveIndicator({ isSaving, lastSavedAt, className }: AutoSaveIndicatorProps) {
-  const formatTime = (date: Date) => {
-    return date.toLocaleTimeString("vi-VN", {
-      hour: "2-digit",
-      minute: "2-digit",
-    })
-  }
-
   if (isSaving) {
     return (
       <div className={cn("flex items-center gap-2 text-xs text-muted-foreground", className)}>
@@ -30,9 +24,9 @@ export function AutoSaveIndicator({ isSaving, lastSavedAt, className }: AutoSave
   if (lastSavedAt) {
     return (
       <div className={cn("flex items-center gap-2 text-xs text-muted-foreground", className)}>
-        <Cloud className="h-3 w-3 text-green-500" />
+        <Cloud className="h-3 w-3 text-completed" />
         <span>
-          {AUTOSAVE_MESSAGES.SAVED} lúc {formatTime(lastSavedAt)}
+          {AUTOSAVE_MESSAGES.SAVED} lúc {formatTimeVN(lastSavedAt)}
         </span>
       </div>
     )

@@ -1,8 +1,8 @@
 "use client"
 
-import createReply from "@/app/(dashboard)/data/mutations/create-reply.mutation"
-import toggleLike from "@/app/(dashboard)/data/mutations/toggle-like.mutation"
-import getDiscussionDetail from "@/app/(dashboard)/data/queries/get-discussion-detail.query"
+import createReply from "@/app/(dashboard)/data/mutations/discussion/create-reply.mutation"
+import toggleLike from "@/app/(dashboard)/data/mutations/discussion/toggle-like.mutation"
+import getDiscussionDetail from "@/app/(dashboard)/data/queries/discussion/get-discussion-detail.query"
 import { DiscussionDetail } from "@/lib/types/discussion.types"
 import { useMutation, useQuery } from "@blitzjs/rpc"
 import { useCallback, useState } from "react"

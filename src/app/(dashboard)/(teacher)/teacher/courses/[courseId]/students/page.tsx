@@ -13,7 +13,7 @@ export default function CourseStudentsPage() {
   const params = useParams()
   const courseId = params.courseId as string
 
-  const { course } = useCourseDetail(courseId)
+  const { course, error } = useCourseDetail(courseId)
 
   const {
     students,
@@ -42,6 +42,10 @@ export default function CourseStudentsPage() {
     handleEnroll,
     selectedCount,
   } = useEnrollStudents({ courseId, onSuccess: refetch })
+
+  if (error) {
+    throw error
+  }
 
   if (isLoading) {
     return (

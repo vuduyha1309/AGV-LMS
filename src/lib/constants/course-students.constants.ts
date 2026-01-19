@@ -1,10 +1,10 @@
-import { Shield, UserCheck, UserPlus } from "lucide-react"
+import { Shield, UserCheck } from "lucide-react"
 
 // Status labels and logic
 export const ENROLLMENT_STATUS = {
   ACTIVE_ONLY: {
     value: "active_only",
-    label: "Chỉ hoạt động",
+    label: "Hoạt động",
     // progress == 0
   },
 
@@ -55,11 +55,6 @@ export const COURSE_STUDENTS_STATS = {
     iconBgClass: "bg-completed/10",
     iconClass: "text-completed",
   },
-} as const
-
-// Icons
-export const COURSE_STUDENTS_ICONS = {
-  ADD_STUDENT: UserPlus,
 } as const
 
 // Add Student Modal

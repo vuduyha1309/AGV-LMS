@@ -1,10 +1,14 @@
 import { Badge } from "@/app/components/ui/badge"
+import {
+  COURSE_STATUS_CONFIG,
+  SUBMISSION_STATUS_CONFIG,
+} from "@/lib/constants/course-list.constants"
 import { cn } from "@/lib/utils"
 import { CourseStatus, SubmissionStatus } from "@prisma/client"
 
 type StatusVariant = "default" | "secondary" | "destructive" | "outline"
 
-interface StatusConfig {
+export interface StatusConfig {
   label: string
   variant: StatusVariant
 }
@@ -25,24 +29,11 @@ export function StatusBadge<T extends string>({ status, config, className }: Sta
   return (
     <Badge
       variant={statusConfig.variant}
-      className={cn("uppercase text-[10px] font-bold h-5", className)}
+      className={cn("uppercase text-[10px] font-bold h-5 whitespace-nowrap", className)}
     >
       {statusConfig.label}
     </Badge>
   )
-}
-
-export const COURSE_STATUS_CONFIG: Record<CourseStatus, StatusConfig> = {
-  PUBLISHED: { label: "PUBLISHED", variant: "default" },
-  DRAFT: { label: "DRAFT", variant: "secondary" },
-  ARCHIVED: { label: "ARCHIVED", variant: "outline" },
-}
-
-export const SUBMISSION_STATUS_CONFIG: Record<SubmissionStatus, StatusConfig> = {
-  PENDING: { label: "Đang chờ", variant: "outline" },
-  SUBMITTED: { label: "Đã nộp", variant: "default" },
-  GRADED: { label: "Đã chấm", variant: "secondary" },
-  LATE: { label: "Muộn", variant: "destructive" },
 }
 
 export function CourseStatusBadge({ status }: { status: CourseStatus }) {
