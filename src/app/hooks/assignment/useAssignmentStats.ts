@@ -1,4 +1,5 @@
 import type { AssignmentDetail } from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
+import { SubmissionStatus } from "@prisma/client"
 
 type Submission = AssignmentDetail["submissions"][number]
 
@@ -8,7 +9,9 @@ interface AssignmentStats {
 }
 
 export function useAssignmentStats(submissions: Submission[]): AssignmentStats {
-  const submittedCount = submissions.filter((s: Submission) => s.status !== "PENDING").length
+  const submittedCount = submissions.filter(
+    (s: Submission) => s.status !== SubmissionStatus.SUBMITTED
+  ).length
 
   // Chỉ tính điểm trung bình từ những submission đã được chấm (có điểm)
   const gradedSubmissions = submissions.filter(

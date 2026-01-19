@@ -3,7 +3,7 @@ import { NOTIFICATION_MESSAGES } from "@/lib/constants"
 import { logActivity } from "@/lib/helpers/activity-log"
 import { resolver } from "@blitzjs/rpc"
 import db, { EntityType, LogAction, NotificationType, UserRole } from "db"
-import { enrollmentMailer } from "mailers/enrollmentMailer"
+import { enrollmentMailer } from "mailers/enrollment.mailer"
 
 interface BuildEnrollmentNotificationsParams {
   studentIds: string[]
