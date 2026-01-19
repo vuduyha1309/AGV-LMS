@@ -1,7 +1,9 @@
 "use server"
 
+import getCurrentUser from "@/app/users/queries/getCurrentUser"
+import { AUTH_ERRORS } from "@/lib/constants"
 import { AssignmentStatusType } from "@/types"
-import { AssignmentStatus } from "@prisma/client"
+import { AssignmentStatus, UserRole } from "@prisma/client"
 import { Ctx } from "blitz"
 import db from "db"
 
@@ -28,12 +30,18 @@ export default async function getTeacherAssignments(
   ctx: Ctx
 ): Promise<AssignmentStats> {
   if (!ctx.session?.userId) {
-    throw new Error("Not authenticated")
+    throw new Error(AUTH_ERRORS.NOT_AUTHORIZED)
   }
 
   try {
     const { status } = params
     const userId = ctx.session.userId
+
+    const user = await getCurrentUser(null, ctx)
+
+    if (user?.role !== UserRole.TEACHER) {
+      throw new Error(AUTH_ERRORS.NOT_AUTHORIZED)
+    }
 
     const allAssignments = await db.assignment.findMany({
       where: {

@@ -5,16 +5,22 @@ import { useRouter } from "next/navigation"
 import { AssignmentTable } from "@/app/(dashboard)/components/assignment/list/AssignmentTable"
 import { SearchFilterBar } from "@/app/(dashboard)/components/assignment/list/SearchFilterBar"
 import { TabsBar } from "@/app/(dashboard)/components/assignment/list/TabsBar"
+import { AuthErrorBoundary } from "@/app/components/shared/error/AuthErrorBoundary"
 import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
 import { useAssignment } from "@/app/hooks"
-import { ASSIGNMENT_PAGE_ICONS, TEACHER_ROUTES } from "@/lib/constants"
+import { ASSIGNMENT_PAGE_ICONS, STUDENT_ROUTES, TEACHER_ROUTES } from "@/lib/constants"
 import { AssignmentStatusType } from "@/types"
 import { Route } from "next"
 
 export default function TeacherAssignmentPage() {
   const router = useRouter()
 
-  const { setActiveTab, setSearchQuery, filteredAssignments, loading, tabs } = useAssignment()
+  const { setActiveTab, setSearchQuery, filteredAssignments, loading, tabs, error } =
+    useAssignment()
+
+  if (error) {
+    return <AuthErrorBoundary error={error} redirectPath={STUDENT_ROUTES.DASHBOARD as Route} />
+  }
 
   const handleSubmit = async () => {
     router.push(TEACHER_ROUTES.ASSIGNMENT.CREATE as Route)
