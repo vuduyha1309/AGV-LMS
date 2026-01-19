@@ -1,6 +1,10 @@
 "use server"
 
-import { ASSIGNMENT_DEFAULTS, ASSIGNMENT_MESSAGES } from "@/lib/constants/assignment.constants"
+import {
+  ASSIGNMENT_DEFAULTS,
+  ASSIGNMENT_MESSAGES,
+  ASSIGNMENT_PATTERNS,
+} from "@/lib/constants/assignment.constants"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
 import { z } from "zod"
@@ -47,7 +51,7 @@ export default resolver.pipe(
       if (isCurrentlyDefault) {
         dataToUpdate.title = assignment.title
       } else {
-        const match = assignment.title?.match(/(\d+)$/)
+        const match = assignment.title?.match(ASSIGNMENT_PATTERNS.EXTRACT_NUMBER)
         const number = match ? match[1] : ""
         dataToUpdate.title = number
           ? `${ASSIGNMENT_DEFAULTS.TITLE} ${number}`

@@ -37,3 +37,7 @@ export const ASSIGNMENT_VALIDATION = {
   MIN_MAX_SCORE: 1,
   MAX_MAX_SCORE: 1000,
 } as const
+
+export const ASSIGNMENT_PATTERNS = {
+  EXTRACT_NUMBER: /(\d+)$/,
+} as const
