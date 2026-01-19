@@ -14,7 +14,7 @@ export async function sendStudentInvite({ to, name, password, verifyLink }: Send
   const config = getMailConfig()
 
   if (!config.enabled) {
-    console.log(`⚠️ [MAIL DISABLED] Invite To: ${to} | Pass: ${password} | Link: ${verifyLink}`)
+    console.log(`[MAIL DISABLED] Invite To: ${to} | Pass: ${password} | Link: ${verifyLink}`)
     return
   }
 
@@ -35,5 +35,5 @@ export async function sendStudentInvite({ to, name, password, verifyLink }: Send
     html: htmlContent,
   })
 
-  console.log(`✅ [INVITE SENT] To: ${to}`)
+  console.log(` [INVITE SENT] To: ${to}`)
 }

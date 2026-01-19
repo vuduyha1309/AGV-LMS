@@ -1,3 +1,4 @@
+import { SCHEDULE_DEFAULTS } from "@/lib/constants/schedule.constants"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
 
@@ -29,15 +30,13 @@ export default resolver.pipe(resolver.authorize(), async (_, ctx) => {
     return [
       {
         id: s.id,
-        // 👇 ĐỔI Ở ĐÂY: Lấy tên Buổi học làm tiêu đề chính
         title: s.title,
-        // 👇 Đưa tên Khóa học xuống làm phụ đề
         subTitle: s.course.title,
 
         startTime: s.startTime,
         endTime: s.endTime,
-        location: s.location || "Phòng học trực tuyến",
-        instructor: s.instructor?.name || "Giảng viên",
+        location: s.location || SCHEDULE_DEFAULTS.LOCATION_CLASS,
+        instructor: s.instructor?.name || SCHEDULE_DEFAULTS.INSTRUCTOR,
         type: s.type,
       },
     ]
@@ -47,6 +46,8 @@ export default resolver.pipe(resolver.authorize(), async (_, ctx) => {
     const e = a.examSession
     if (!e) return []
 
+    const durationMinutes = Math.floor((e.endTime.getTime() - e.startTime.getTime()) / 60000)
+
     return [
       {
         id: e.id,
@@ -55,8 +56,8 @@ export default resolver.pipe(resolver.authorize(), async (_, ctx) => {
 
         startTime: e.startTime,
         endTime: e.endTime,
-        location: e.location || "Phòng thi",
-        duration: `${Math.floor((e.endTime.getTime() - e.startTime.getTime()) / 60000)} phút`,
+        location: e.location || SCHEDULE_DEFAULTS.LOCATION_EXAM,
+        duration: `${durationMinutes}${SCHEDULE_DEFAULTS.DURATION_SUFFIX}`,
         type: e.type,
       },
     ]

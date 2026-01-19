@@ -2,8 +2,9 @@
 
 import verifyEmailMutation from "@/app/(dashboard)/data/mutations/verify-email.mutation"
 import { Button } from "@/app/components/ui/button"
+import { VERIFY_EMAIL_UI } from "@/lib/constants/auth.constants"
 import { useMutation } from "@blitzjs/rpc"
-import { ArrowRight, CheckCircle2, Clock, Loader2, XCircle } from "lucide-react" // 👈 Thêm Clock
+import { ArrowRight, CheckCircle2, Clock, Loader2, XCircle } from "lucide-react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useEffect, useState } from "react"
@@ -21,17 +22,17 @@ export function VerifyEmailForm() {
   useEffect(() => {
     if (!token) {
       setStatus("ERROR")
-      setMessage("Không tìm thấy mã xác thực.")
+      setMessage(VERIFY_EMAIL_UI.MESSAGES.NO_TOKEN)
       return
     }
 
     verifyEmail({ token })
       .then(() => setStatus("SUCCESS"))
       .catch((error) => {
-        const msg = error.message || "Xác thực thất bại."
+        const msg = error.message || VERIFY_EMAIL_UI.MESSAGES.DEFAULT_ERROR
         setMessage(msg)
 
-        if (msg.toLowerCase().includes("hết hạn")) {
+        if (msg.toLowerCase().includes(VERIFY_EMAIL_UI.MESSAGES.KEYWORD_EXPIRED)) {
           setStatus("EXPIRED")
         } else {
           setStatus("ERROR")
@@ -53,8 +54,9 @@ export function VerifyEmailForm() {
                 <Loader2 className="h-8 w-8 animate-spin text-primary" />
               </div>
             </div>
-            <h2 className="text-xl font-bold text-foreground">Đang xác thực...</h2>
-            <p className="text-muted-foreground">Hệ thống đang kiểm tra thông tin của bạn.</p>
+            {/*  Loading Text */}
+            <h2 className="text-xl font-bold text-foreground">{VERIFY_EMAIL_UI.LOADING.TITLE}</h2>
+            <p className="text-muted-foreground">{VERIFY_EMAIL_UI.LOADING.DESC}</p>
           </div>
         )}
 
@@ -64,17 +66,16 @@ export function VerifyEmailForm() {
               <CheckCircle2 className="h-10 w-10 text-primary" />
             </div>
 
-            <h2 className="text-2xl font-bold text-foreground">Kích hoạt thành công!</h2>
-            <p className="text-muted-foreground">
-              Tài khoản sinh viên của bạn đã sẵn sàng. Hãy đăng nhập để bắt đầu học tập.
-            </p>
+            {/* Success Text */}
+            <h2 className="text-2xl font-bold text-foreground">{VERIFY_EMAIL_UI.SUCCESS.TITLE}</h2>
+            <p className="text-muted-foreground">{VERIFY_EMAIL_UI.SUCCESS.DESC}</p>
 
             <Button
               className="mt-4 w-full gap-2 bg-primary text-primary-foreground hover:bg-primary/90"
-              onClick={() => router.push("/login")}
+              onClick={() => router.push(VERIFY_EMAIL_UI.ROUTES.LOGIN)}
               style={{ borderRadius: "calc(var(--radius) - 4px)" }}
             >
-              Đăng nhập ngay <ArrowRight size={16} />
+              {VERIFY_EMAIL_UI.SUCCESS.BUTTON} <ArrowRight size={16} />
             </Button>
           </div>
         )}
@@ -85,25 +86,25 @@ export function VerifyEmailForm() {
               <Clock className="h-10 w-10 text-destructive" />
             </div>
 
-            <h2 className="text-xl font-bold text-foreground">Link đã hết hạn</h2>
+            {/* Expired Text */}
+            <h2 className="text-xl font-bold text-foreground">{VERIFY_EMAIL_UI.EXPIRED.TITLE}</h2>
 
             <div
               className="bg-destructive/5 border border-destructive/20 px-4 py-3 text-sm text-destructive font-medium"
               style={{ borderRadius: "var(--radius)" }}
             >
-              Liên kết kích hoạt này chỉ có hiệu lực trong vòng 24 giờ và hiện không còn sử dụng
-              được nữa.
+              {VERIFY_EMAIL_UI.EXPIRED.ALERT}
             </div>
 
             <div className="text-sm text-muted-foreground mt-2">
-              Vui lòng liên hệ với giáo viên của bạn để yêu cầu gửi lại lời mời mới.
+              {VERIFY_EMAIL_UI.EXPIRED.INSTRUCTION}
             </div>
 
             <Link
-              href="/"
+              href={VERIFY_EMAIL_UI.ROUTES.HOME}
               className="mt-2 text-sm font-medium text-primary hover:underline hover:text-primary/80"
             >
-              Quay về trang chủ
+              {VERIFY_EMAIL_UI.COMMON.BACK_HOME}
             </Link>
           </div>
         )}
@@ -114,21 +115,20 @@ export function VerifyEmailForm() {
               <XCircle className="h-10 w-10 text-destructive" />
             </div>
 
-            <h2 className="text-xl font-bold text-destructive">Kích hoạt thất bại</h2>
+            {/* Error Text */}
+            <h2 className="text-xl font-bold text-destructive">{VERIFY_EMAIL_UI.ERROR.TITLE}</h2>
 
             <div className="rounded-md bg-destructive/10 px-4 py-2 text-sm text-destructive font-medium">
               {message}
             </div>
 
-            <p className="text-sm text-muted-foreground">
-              Link có thể đã hết hạn hoặc không hợp lệ.
-            </p>
+            <p className="text-sm text-muted-foreground">{VERIFY_EMAIL_UI.ERROR.DESC}</p>
 
             <Link
-              href="/"
+              href={VERIFY_EMAIL_UI.ROUTES.HOME}
               className="mt-2 text-sm font-medium text-primary hover:underline hover:text-primary/80"
             >
-              Quay về trang chủ
+              {VERIFY_EMAIL_UI.COMMON.BACK_HOME}
             </Link>
           </div>
         )}

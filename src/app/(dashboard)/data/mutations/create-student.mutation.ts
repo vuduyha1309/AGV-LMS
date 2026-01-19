@@ -1,3 +1,9 @@
+import {
+  CREATE_STUDENT_CONFIG,
+  CREATE_STUDENT_MESSAGES,
+  TOKEN_TYPES,
+} from "@/lib/constants/student.constants"
+import { logActivity } from "@/lib/helpers/activity-log"
 import { CreateStudentSchema } from "@/students/students.schemas"
 import { SecurePassword } from "@blitzjs/auth/secure-password"
 import { resolver } from "@blitzjs/rpc"
@@ -9,7 +15,7 @@ import { sendStudentInvite } from "mailers/sendStudentInvite"
 const hashToken = (token: string) => crypto.createHash("sha256").update(token).digest("hex")
 
 const generateToken = () => {
-  return crypto.randomBytes(32).toString("hex")
+  return crypto.randomBytes(CREATE_STUDENT_CONFIG.TOKEN_BYTES).toString("hex")
 }
 
 export default resolver.pipe(
@@ -20,9 +26,9 @@ export default resolver.pipe(
     const teacherId = ctx.session.userId
 
     const existingUser = await db.user.findUnique({ where: { email: emailLower } })
-    if (existingUser) throw new Error("Email này đã tồn tại trong hệ thống.")
+    if (existingUser) throw new Error(CREATE_STUDENT_MESSAGES.EMAIL_EXISTED)
 
-    const rawPassword = Math.random().toString(36).slice(-8)
+    const rawPassword = Math.random().toString(36).slice(-CREATE_STUDENT_CONFIG.PASSWORD_LENGTH)
     const hashedPassword = await SecurePassword.hash(rawPassword)
 
     const newUser = await db.user.create({
@@ -32,7 +38,7 @@ export default resolver.pipe(
         hashedPassword,
         role: UserRole.STUDENT,
         status: UserStatus.PENDING,
-        image: `https://api.dicebear.com/7.x/avataaars/svg?seed=${emailLower}`,
+        image: CREATE_STUDENT_CONFIG.DEFAULT_AVATAR(emailLower),
         creatorId: teacherId,
       },
     })
@@ -43,35 +49,33 @@ export default resolver.pipe(
     await db.token.create({
       data: {
         userId: newUser.id,
-        type: "VERIFY_EMAIL",
+        type: TOKEN_TYPES.VERIFY_EMAIL,
         hashedToken,
-        expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000), // 24h
+        expiresAt: new Date(Date.now() + CREATE_STUDENT_CONFIG.TOKEN_EXPIRATION_MS),
         sentTo: emailLower,
       },
     })
 
-    const appUrl = process.env.APP_URL || "http://localhost:3000"
-    const verifyLink = `${appUrl}/verify-email?token=${verifyToken}`
+    const origin =
+      process.env.APP_ORIGIN || process.env.BLITZ_DEV_SERVER_ORIGIN || "http://localhost:3000"
+    const verifyLink = `${origin}/verify-email?token=${verifyToken}`
 
     await sendStudentInvite({
       to: emailLower,
-      name: newUser.name || "Sinh viên",
+      name: newUser.name || CREATE_STUDENT_CONFIG.FALLBACK_NAME,
       password: rawPassword,
       verifyLink,
     })
 
-    //  Log
-    await db.systemActivityLog.create({
-      data: {
-        actorId: teacherId,
-        action: LogAction.CREATE,
-        entityType: EntityType.USER,
-        entityId: newUser.id,
-        metadata: {
-          email: emailLower,
-          status: "PENDING",
-          description: "Mời sinh viên mới (kèm mật khẩu)",
-        },
+    await logActivity({
+      actorId: teacherId,
+      action: LogAction.CREATE,
+      entityType: EntityType.USER,
+      entityId: newUser.id,
+      metadata: {
+        email: emailLower,
+        status: UserStatus.PENDING,
+        description: CREATE_STUDENT_MESSAGES.INVITE_LOG_DESC,
       },
     })
 

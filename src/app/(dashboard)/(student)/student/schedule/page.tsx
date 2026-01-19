@@ -2,34 +2,16 @@
 
 import { DayScheduleCard } from "@/app/(dashboard)/components/schedule/DayScheduleCard"
 import { ExamScheduleCard } from "@/app/(dashboard)/components/schedule/ExamScheduleCard"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/app/components/ui/tabs"
-import { Suspense } from "react"
-
 import getMySchedule from "@/app/(dashboard)/data/queries/get-my-schedule.query"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/app/components/ui/tabs"
+import {
+  formatExamData,
+  groupSchedulesByDate,
+  type ExamItem,
+  type ScheduleItem,
+} from "@/lib/helpers/schedule.helper"
 import { useQuery } from "@blitzjs/rpc"
-import { format, isSameDay, parseISO } from "date-fns"
-import { vi } from "date-fns/locale"
-
-interface ScheduleItem {
-  id: string
-  title: string
-  subTitle?: string
-  startTime: Date | string
-  endTime: Date | string
-  location: string
-  instructor: string
-  type: string
-}
-
-interface ExamItem {
-  id: string
-  title: string
-  startTime: Date | string
-  endTime: Date | string
-  location: string
-  duration: string
-  type: string
-}
+import { Suspense } from "react"
 
 const ScheduleContent = () => {
   const [data] = useQuery(getMySchedule, {})
@@ -37,47 +19,8 @@ const ScheduleContent = () => {
   const schedules = (data?.schedules || []) as ScheduleItem[]
   const exams = (data?.exams || []) as ExamItem[]
 
-  const toDate = (d: Date | string) => (typeof d === "string" ? parseISO(d) : d)
-
-  const getWeeklySchedule = () => {
-    if (!schedules || schedules.length === 0) return []
-
-    const uniqueDates = Array.from(
-      new Set(schedules.map((s) => format(toDate(s.startTime), "yyyy-MM-dd")))
-    ).sort()
-
-    return uniqueDates.map((dateStr) => {
-      const dateObj = parseISO(dateStr)
-      const sessionsInDay = schedules.filter((s) => isSameDay(toDate(s.startTime), dateObj))
-
-      return {
-        dayName: format(dateObj, "EEEE", { locale: vi }),
-        date: format(dateObj, "dd/MM/yyyy"),
-        sessions: sessionsInDay.map((s) => ({
-          id: s.id,
-          startTime: format(toDate(s.startTime), "HH:mm"),
-          endTime: format(toDate(s.endTime), "HH:mm"),
-          title: s.title,
-          subTitle: s.subTitle,
-          location: s.location,
-          instructor: s.instructor,
-          type: s.type,
-        })),
-      }
-    })
-  }
-
-  const groupedSchedules = getWeeklySchedule()
-
-  const formattedExams = exams.map((e) => ({
-    id: e.id,
-    title: e.title,
-    date: format(toDate(e.startTime), "dd/MM/yyyy"),
-    time: `${format(toDate(e.startTime), "HH:mm")} - ${format(toDate(e.endTime), "HH:mm")}`,
-    location: e.location,
-    duration: e.duration,
-    type: e.type,
-  }))
+  const groupedSchedules = groupSchedulesByDate(schedules)
+  const formattedExams = formatExamData(exams)
 
   return (
     <Tabs defaultValue="schedule" className="w-full">

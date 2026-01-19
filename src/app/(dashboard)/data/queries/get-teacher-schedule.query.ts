@@ -1,3 +1,4 @@
+import { SCHEDULE_DEFAULTS } from "@/lib/constants/schedule.constants"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
 
@@ -35,7 +36,7 @@ export default resolver.pipe(resolver.authorize(), async (_, ctx) => {
   })
 
   const schedules = classSessions.map((s) => {
-    const studentName = s.attendances[0]?.user.name || "Sinh viên"
+    const studentName = s.attendances[0]?.user.name || SCHEDULE_DEFAULTS.STUDENT_FALLBACK
 
     return {
       id: s.id,
@@ -43,14 +44,16 @@ export default resolver.pipe(resolver.authorize(), async (_, ctx) => {
       subTitle: `${s.course.title} • SV: ${studentName}`,
       startTime: s.startTime,
       endTime: s.endTime,
-      location: s.location || "Online",
-      instructor: "Tôi (Giáo viên)",
+      location: s.location || SCHEDULE_DEFAULTS.LOCATION_ONLINE,
+      instructor: SCHEDULE_DEFAULTS.TEACHER_SELF,
       type: s.type,
     }
   })
 
   const exams = examSessions.map((e) => {
-    const studentName = e.attendances[0]?.user.name || "Sinh viên"
+    const studentName = e.attendances[0]?.user.name || SCHEDULE_DEFAULTS.STUDENT_FALLBACK
+
+    const durationMinutes = Math.floor((e.endTime.getTime() - e.startTime.getTime()) / 60000)
 
     return {
       id: e.id,
@@ -58,8 +61,8 @@ export default resolver.pipe(resolver.authorize(), async (_, ctx) => {
       subTitle: `${e.course.title} • SV: ${studentName}`,
       startTime: e.startTime,
       endTime: e.endTime,
-      location: e.location || "Phòng thi",
-      duration: `${Math.floor((e.endTime.getTime() - e.startTime.getTime()) / 60000)} phút`,
+      location: e.location || SCHEDULE_DEFAULTS.LOCATION_EXAM,
+      duration: `${durationMinutes}${SCHEDULE_DEFAULTS.DURATION_SUFFIX}`,
       type: e.type,
     }
   })

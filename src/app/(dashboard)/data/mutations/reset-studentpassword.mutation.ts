@@ -1,3 +1,9 @@
+import {
+  CREATE_STUDENT_CONFIG,
+  RESET_PASSWORD_MESSAGES,
+  STUDENT_MESSAGES,
+} from "@/lib/constants/student.constants"
+import { logActivity } from "@/lib/helpers/activity-log"
 import { ResetPasswordSchema } from "@/students/students.schemas"
 import { SecurePassword } from "@blitzjs/auth/secure-password"
 import { resolver } from "@blitzjs/rpc"
@@ -11,7 +17,7 @@ export default resolver.pipe(
   async ({ studentId }, ctx) => {
     const teacherId = ctx.session.userId
 
-    // 1. Find student information and a list of courses they are taking.
+    // 1. Find student
     const student = await db.user.findUnique({
       where: { id: studentId },
       include: {
@@ -22,23 +28,19 @@ export default resolver.pipe(
     })
 
     if (!student) {
-      throw new Error("Không tìm thấy sinh viên này trong hệ thống.")
+      throw new Error(RESET_PASSWORD_MESSAGES.NOT_FOUND)
     }
 
     // 2. CHECK RIGHTS
-
     const isCreator = student.creatorId === teacherId
-
     const isInstructor = student.enrollments.some((e) => e.course.teacherId === teacherId)
 
     if (!isCreator && !isInstructor) {
-      throw new Error(
-        "Bạn không có quyền reset mật khẩu cho sinh viên này (Không phải sinh viên do bạn thêm hoặc đang giảng dạy)."
-      )
+      throw new Error(RESET_PASSWORD_MESSAGES.NO_PERMISSION)
     }
 
     // 3. Create password
-    const newPassword = Math.random().toString(36).slice(-8)
+    const newPassword = Math.random().toString(36).slice(-CREATE_STUDENT_CONFIG.PASSWORD_LENGTH)
     const hashedPassword = await SecurePassword.hash(newPassword)
 
     // 4. Update DB
@@ -50,23 +52,23 @@ export default resolver.pipe(
     // 5. Send Email
     await sendStudentNewPassword({
       to: student.email,
-      name: student.name || "Sinh viên",
+      name: student.name || STUDENT_MESSAGES.FALLBACK_NAME,
       newPass: newPassword,
     })
 
     // 6. Log Activity
-    await db.systemActivityLog.create({
-      data: {
-        actorId: teacherId,
-        action: LogAction.UPDATE,
-        entityType: EntityType.USER,
-        entityId: studentId,
-        metadata: {
-          action: "RESET_PASSWORD",
-          studentEmail: student.email,
-          reason: isCreator ? "Quyền người tạo (Creator)" : "Quyền giảng viên (Instructor)",
-          description: `Đã cấp lại mật khẩu cho ${student.email}`,
-        },
+    await logActivity({
+      actorId: teacherId,
+      action: LogAction.UPDATE,
+      entityType: EntityType.USER,
+      entityId: studentId,
+      metadata: {
+        action: RESET_PASSWORD_MESSAGES.LOG.ACTION,
+        studentEmail: student.email,
+        reason: isCreator
+          ? RESET_PASSWORD_MESSAGES.LOG.REASON_CREATOR
+          : RESET_PASSWORD_MESSAGES.LOG.REASON_INSTRUCTOR,
+        description: RESET_PASSWORD_MESSAGES.LOG.DESCRIPTION(student.email),
       },
     })
 

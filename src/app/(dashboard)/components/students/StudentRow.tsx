@@ -11,8 +11,11 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/app/components/ui/tooltip"
+// 👇 1. Import Constants và Enum
+import { STUDENT_MESSAGES, STUDENT_STATUS_CONFIG } from "@/lib/constants/student.constants"
 import type { StudentListResult } from "@/students/students.schemas"
 import { useMutation } from "@blitzjs/rpc"
+import { UserStatus } from "@prisma/client"
 import { ChartSpline, CheckCircle2, Clock, Loader2, Mail, Send } from "lucide-react"
 import Link from "next/link"
 import { useEffect, useState } from "react"
@@ -29,7 +32,6 @@ export const StudentRow = ({ student, currentTab }: StudentRowProps) => {
   const [resendVerification, { isPending: isResending }] = useMutation(resendVerificationMutation)
 
   const isLoading = isResetting || isResending
-
   const [isMounted, setIsMounted] = useState(false)
 
   useEffect(() => {
@@ -40,48 +42,42 @@ export const StudentRow = ({ student, currentTab }: StudentRowProps) => {
 
   const handleEmailClick = async () => {
     if (!canManage) {
-      toast.error("Bạn chỉ có thể gửi email cho sinh viên trong khóa học của mình hoặc do bạn tạo.")
+      toast.error(STUDENT_MESSAGES.NO_PERMISSION)
       return
     }
 
-    if (student.status === "PENDING") {
-      if (confirm(`Gửi lại email kích hoạt tài khoản cho ${student.name}?`)) {
+    if (student.status === UserStatus.PENDING) {
+      if (confirm(STUDENT_MESSAGES.RESEND.CONFIRM(student.name || ""))) {
         try {
           await resendVerification({ studentId: student.id })
-          toast.success("Đã gửi lại email kích hoạt thành công!")
+          toast.success(STUDENT_MESSAGES.RESEND.SUCCESS)
         } catch (error) {
-          toast.error("Gửi email thất bại.")
+          toast.error(STUDENT_MESSAGES.ERROR)
         }
       }
     } else {
-      if (confirm(`Bạn có muốn reset mật khẩu và gửi email mới cho ${student.name}?`)) {
+      if (confirm(STUDENT_MESSAGES.RESET_PASSWORD.CONFIRM(student.name || ""))) {
         try {
           await resetPassword({ studentId: student.id })
-          toast.success("Đã gửi email thành công!")
+          toast.success(STUDENT_MESSAGES.RESET_PASSWORD.SUCCESS)
         } catch (error) {
-          toast.error("Gửi email thất bại.")
+          toast.error(STUDENT_MESSAGES.ERROR)
         }
       }
     }
   }
 
-  // Helper render status
   const renderStatus = (status?: string) => {
-    if (status === "ACTIVE") {
-      return (
-        <Badge className="bg-green-100 text-green-700 hover:bg-green-100 border-none gap-1 pl-2 pr-3 py-1">
-          <CheckCircle2 size={14} /> Hoạt động
-        </Badge>
-      )
-    }
-    if (status === "PENDING") {
-      return (
-        <Badge className="bg-yellow-100 text-yellow-700 hover:bg-yellow-100 border-none gap-1 pl-2 pr-3 py-1">
-          <Clock size={14} /> Chờ kích hoạt
-        </Badge>
-      )
-    }
-    return <Badge variant="secondary">Không xác định</Badge>
+    const config = STUDENT_STATUS_CONFIG[status || ""] || STUDENT_STATUS_CONFIG.UNKNOWN
+    const Icon =
+      status === UserStatus.ACTIVE ? CheckCircle2 : status === UserStatus.PENDING ? Clock : null
+
+    return (
+      <Badge className={`gap-1 pl-2 pr-3 py-1 ${config.className}`}>
+        {Icon && <Icon size={14} />}
+        {config.label}
+      </Badge>
+    )
   }
 
   return (
@@ -97,7 +93,7 @@ export const StudentRow = ({ student, currentTab }: StudentRowProps) => {
           </Avatar>
           <div className="flex flex-col gap-0.5">
             <span className="font-semibold text-foreground text-sm">
-              {student.name || "Chưa đặt tên"}
+              {student.name || STUDENT_MESSAGES.UNKNOWN_NAME}
             </span>
             <span className="text-xs text-muted-foreground">{student.email}</span>
           </div>
@@ -106,18 +102,16 @@ export const StudentRow = ({ student, currentTab }: StudentRowProps) => {
 
       {/* 2. Join Date */}
       <td className="p-6 text-muted-foreground font-medium text-sm">
-        {isMounted
-          ? student.joinDate
-            ? new Date(student.joinDate).toLocaleDateString("vi-VN", {
-                year: "numeric",
-                month: "2-digit",
-                day: "2-digit",
-              })
-            : "--"
-          : "--"}
+        {isMounted && student.joinDate
+          ? new Date(student.joinDate).toLocaleDateString("vi-VN", {
+              year: "numeric",
+              month: "2-digit",
+              day: "2-digit",
+            })
+          : STUDENT_MESSAGES.UNKNOWN_DATE}
       </td>
 
-      {/* 3. Progress  */}
+      {/* 3. Progress */}
       {currentTab === "MINE" && (
         <td className="p-6">
           <ProgressBar progress={student.avgProgress} />
@@ -159,7 +153,7 @@ export const StudentRow = ({ student, currentTab }: StudentRowProps) => {
                 >
                   {isLoading ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : student.status === "PENDING" ? (
+                  ) : student.status === UserStatus.PENDING ? (
                     <Send className="h-4 w-4" />
                   ) : (
                     <Mail className="h-4 w-4" />
@@ -167,12 +161,13 @@ export const StudentRow = ({ student, currentTab }: StudentRowProps) => {
                 </button>
               </TooltipTrigger>
               <TooltipContent>
+                {/* 3. Tooltip text từ Constant */}
                 <p>
                   {!canManage
-                    ? "Không thuộc quyền quản lý"
-                    : student.status === "PENDING"
-                    ? "Gửi lại mail kích hoạt"
-                    : "Gửi lại mật khẩu"}
+                    ? STUDENT_MESSAGES.NO_ACCESS_TOOLTIP
+                    : student.status === UserStatus.PENDING
+                    ? STUDENT_MESSAGES.RESEND.TOOLTIP
+                    : STUDENT_MESSAGES.RESET_PASSWORD.TOOLTIP}
                 </p>
               </TooltipContent>
             </Tooltip>

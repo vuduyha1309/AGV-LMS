@@ -1,14 +1,18 @@
+import {
+  CREATE_STUDENT_CONFIG,
+  STUDENT_MESSAGES,
+  TOKEN_TYPES,
+} from "@/lib/constants/student.constants"
 import { hash256 } from "@blitzjs/auth"
 import { resolver } from "@blitzjs/rpc"
+import { UserStatus } from "@prisma/client"
 import db from "db"
-import { forgotPasswordMailer } from "mailers/forgotPasswordMailer"
+import { activationMailer } from "mailers/activationMailer"
 import { z } from "zod"
 
 const ResendVerification = z.object({
   studentId: z.string(),
 })
-
-const TOKEN_EXPIRATION_IN_HOURS = 24
 
 export default resolver.pipe(
   resolver.authorize(),
@@ -18,34 +22,35 @@ export default resolver.pipe(
       where: { id: studentId },
     })
 
-    if (!student) throw new Error("Không tìm thấy sinh viên")
+    if (!student) throw new Error(STUDENT_MESSAGES.NOT_FOUND)
 
-    if (student.status !== "PENDING") {
-      throw new Error("Sinh viên này đã kích hoạt rồi.")
+    if (student.status !== UserStatus.PENDING) {
+      throw new Error(STUDENT_MESSAGES.ALREADY_ACTIVE)
     }
 
     const token = Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)
     const hashedToken = hash256(token)
-    const expiresAt = new Date()
-    expiresAt.setHours(expiresAt.getHours() + TOKEN_EXPIRATION_IN_HOURS)
+
+    const expiresAt = new Date(Date.now() + CREATE_STUDENT_CONFIG.TOKEN_EXPIRATION_MS)
 
     await db.token.deleteMany({
-      where: { userId: student.id, type: "RESET_PASSWORD" },
+      where: { userId: student.id, type: TOKEN_TYPES.VERIFY_EMAIL },
     })
 
     await db.token.create({
       data: {
         user: { connect: { id: student.id } },
-        type: "RESET_PASSWORD",
+        type: TOKEN_TYPES.VERIFY_EMAIL,
         expiresAt,
         hashedToken,
         sentTo: student.email,
       },
     })
 
-    await forgotPasswordMailer({
+    await activationMailer({
       to: student.email,
       token,
+      studentName: student.name || STUDENT_MESSAGES.FALLBACK_NAME,
     }).send()
 
     return true

@@ -2,7 +2,9 @@ import { logActivity } from "@/lib/helpers/activity-log"
 import { SecurePassword } from "@blitzjs/auth/secure-password"
 import { resolver } from "@blitzjs/rpc"
 
-import { EntityType, LogAction, UserRole } from "@prisma/client"
+import { AUTH_CONFIG, AUTH_MESSAGES, ROLE_LABELS } from "@/lib/constants/auth.constants"
+
+import { EntityType, LogAction, UserRole, UserStatus } from "@prisma/client"
 import { AuthenticationError } from "blitz"
 import db from "db"
 import { z } from "zod"
@@ -19,18 +21,16 @@ export const authenticateUser = async (email: string, password: string) => {
   })
 
   if (!user || !user.hashedPassword) {
-    await new Promise((resolve) => setTimeout(resolve, 750))
-    throw new AuthenticationError("Email hoặc mật khẩu không chính xác")
+    await new Promise((resolve) => setTimeout(resolve, AUTH_CONFIG.DELAY_MS))
+    throw new AuthenticationError(AUTH_MESSAGES.INVALID_CREDENTIALS)
   }
 
-  if (user.status === "PENDING") {
-    throw new AuthenticationError(
-      "Tài khoản chưa được kích hoạt. Vui lòng kiểm tra email để kích hoạt."
-    )
+  if (user.status === UserStatus.PENDING) {
+    throw new AuthenticationError(AUTH_MESSAGES.ACCOUNT_PENDING)
   }
 
-  if (user.status === "BLOCKED") {
-    throw new AuthenticationError("Tài khoản này đã bị khóa.")
+  if (user.status === UserStatus.BLOCKED) {
+    throw new AuthenticationError(AUTH_MESSAGES.ACCOUNT_BLOCKED)
   }
 
   const passwordResult = await SecurePassword.verify(user.hashedPassword, password)
@@ -38,20 +38,20 @@ export const authenticateUser = async (email: string, password: string) => {
   if (passwordResult === SecurePassword.VALID) {
     return user
   }
-  await new Promise((resolve) => setTimeout(resolve, 750))
-  throw new AuthenticationError("Email hoặc mật khẩu không chính xác")
+
+  await new Promise((resolve) => setTimeout(resolve, AUTH_CONFIG.DELAY_MS))
+  throw new AuthenticationError(AUTH_MESSAGES.INVALID_CREDENTIALS)
 }
 
 export default resolver.pipe(resolver.zod(Login), async ({ email, password, role }, ctx) => {
   const user = await authenticateUser(email, password)
 
   if (user.role !== UserRole.ADMIN && user.role !== role) {
-    throw new AuthenticationError(
-      `Tài khoản này có vai trò là ${user.role}, vui lòng chọn đúng thẻ ${
-        user.role === "TEACHER" ? "Giảng viên" : "Sinh viên"
-      } để đăng nhập.`
-    )
+    const requiredRoleLabel = ROLE_LABELS[user.role] || user.role
+
+    throw new AuthenticationError(AUTH_MESSAGES.WRONG_ROLE(user.role, requiredRoleLabel))
   }
+
   await ctx.session.$create({
     userId: user.id,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

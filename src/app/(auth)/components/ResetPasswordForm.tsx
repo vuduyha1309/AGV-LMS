@@ -9,6 +9,7 @@ import React, { useState } from "react"
 import resetPassword from "@/app/(auth)/data/mutations/reset-password.mutation"
 import { Button } from "@/app/components/layout/auth/Button"
 import { InputField } from "@/app/components/layout/auth/InputField"
+import { AUTH_CONFIG, RESET_PASSWORD_UI, VERIFY_EMAIL_UI } from "@/lib/constants/auth.constants"
 
 // eslint-disable-next-line max-lines-per-function
 export const ResetPasswordForm = () => {
@@ -33,13 +34,13 @@ export const ResetPasswordForm = () => {
     const passwordConfirmation = formData.get("passwordConfirmation") as string
 
     if (password !== passwordConfirmation) {
-      setErrorMsg("Mật khẩu xác nhận không khớp.")
+      setErrorMsg(RESET_PASSWORD_UI.ERRORS.MATCH)
       setIsLoading(false)
       return
     }
 
-    if (password.length < 6) {
-      setErrorMsg("Mật khẩu phải có ít nhất 6 ký tự.")
+    if (password.length < AUTH_CONFIG.PASSWORD_MIN_LENGTH) {
+      setErrorMsg(RESET_PASSWORD_UI.ERRORS.LENGTH)
       setIsLoading(false)
       return
     }
@@ -51,20 +52,21 @@ export const ResetPasswordForm = () => {
         token: token || "",
       })
       setIsSuccess(true)
-      setTimeout(() => router.push("/login"), 3000)
+
+      setTimeout(() => router.push(VERIFY_EMAIL_UI.ROUTES.LOGIN), AUTH_CONFIG.REDIRECT_DELAY_MS)
     } catch (error: unknown) {
       console.error("Reset Password Error:", error)
 
       if (error instanceof Error) {
         if (error.name === "ZodError" || error.message.includes("too_small")) {
-          setErrorMsg("Dữ liệu không hợp lệ. Mật khẩu quá ngắn (tối thiểu 6 ký tự).")
+          setErrorMsg(RESET_PASSWORD_UI.ERRORS.ZOD_TOO_SMALL)
         } else if (error.name === "ResetPasswordError") {
           setErrorMsg(error.message)
         } else {
-          setErrorMsg("Đường dẫn không hợp lệ hoặc đã hết hạn.")
+          setErrorMsg(RESET_PASSWORD_UI.ERRORS.TOKEN_INVALID)
         }
       } else {
-        setErrorMsg("Có lỗi xảy ra. Vui lòng thử lại.")
+        setErrorMsg(RESET_PASSWORD_UI.ERRORS.GENERIC)
       }
       setIsLoading(false)
     }
@@ -76,12 +78,13 @@ export const ResetPasswordForm = () => {
         <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-green-100 text-green-600 mb-4">
           <CheckCircle2 size={24} />
         </div>
-        <h3 className="text-lg font-bold text-foreground mb-2">Đổi mật khẩu thành công!</h3>
-        <p className="text-muted-foreground text-sm mb-6">
-          Mật khẩu của bạn đã được cập nhật. Đang chuyển hướng đến trang đăng nhập...
-        </p>
-        <Link href="/login">
-          <Button fullWidth>Đăng nhập ngay</Button>
+        {/*  Success UI */}
+        <h3 className="text-lg font-bold text-foreground mb-2">
+          {RESET_PASSWORD_UI.SUCCESS.TITLE}
+        </h3>
+        <p className="text-muted-foreground text-sm mb-6">{RESET_PASSWORD_UI.SUCCESS.DESC}</p>
+        <Link href={VERIFY_EMAIL_UI.ROUTES.LOGIN}>
+          <Button fullWidth>{RESET_PASSWORD_UI.SUCCESS.BUTTON}</Button>
         </Link>
       </div>
     )
@@ -91,14 +94,15 @@ export const ResetPasswordForm = () => {
     return (
       <div className="text-center">
         <p className="mb-4 text-destructive font-medium">
-          Đường dẫn không hợp lệ (Thiếu mã xác thực).
+          {/*  No Token Error */}
+          {RESET_PASSWORD_UI.ERRORS.NO_TOKEN}
         </p>
         <Link href="/forgot-password">
           <Button
             fullWidth
             className="bg-transparent border border-input text-foreground hover:bg-accent hover:text-accent-foreground"
           >
-            Yêu cầu lại
+            {RESET_PASSWORD_UI.FORM.BTN_RETRY}
           </Button>
         </Link>
       </div>
@@ -110,9 +114,10 @@ export const ResetPasswordForm = () => {
       <div className="relative">
         <InputField
           name="password"
-          label="Mật khẩu mới"
+          //  Form UI Constants
+          label={RESET_PASSWORD_UI.FORM.LABEL_PASS}
           type={showPassword ? "text" : "password"}
-          placeholder="••••••"
+          placeholder={RESET_PASSWORD_UI.FORM.PLACEHOLDER}
           required
           error={errorMsg || undefined}
           onChange={() => setErrorMsg(null)}
@@ -128,9 +133,9 @@ export const ResetPasswordForm = () => {
 
       <InputField
         name="passwordConfirmation"
-        label="Nhập lại mật khẩu"
+        label={RESET_PASSWORD_UI.FORM.LABEL_CONFIRM}
         type={showPassword ? "text" : "password"}
-        placeholder="••••••"
+        placeholder={RESET_PASSWORD_UI.FORM.PLACEHOLDER}
         required
         error={errorMsg || undefined}
         onChange={() => setErrorMsg(null)}
@@ -138,7 +143,7 @@ export const ResetPasswordForm = () => {
 
       <div className="pt-2">
         <Button type="submit" fullWidth disabled={isLoading}>
-          {isLoading ? "Đang cập nhật..." : "Đặt lại mật khẩu"}
+          {isLoading ? RESET_PASSWORD_UI.FORM.BTN_LOADING : RESET_PASSWORD_UI.FORM.BTN_SUBMIT}
         </Button>
       </div>
     </form>

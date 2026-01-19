@@ -1,4 +1,5 @@
 import { Badge } from "@/app/components/ui/badge"
+import { SCHEDULE_CONFIG, type ScheduleType } from "@/lib/constants/schedule.constants"
 import { Clock, MapPin, User } from "lucide-react"
 import React from "react"
 
@@ -9,7 +10,7 @@ interface ScheduleItemProps {
   subTitle?: string
   location: string
   instructor: string
-  type: "LECTURE" | "PRACTICE" | "EXAM"
+  type: ScheduleType
 }
 
 export const ScheduleItem: React.FC<ScheduleItemProps> = ({
@@ -21,29 +22,7 @@ export const ScheduleItem: React.FC<ScheduleItemProps> = ({
   instructor,
   type,
 }) => {
-  const getBadgeVariant = (type: string) => {
-    switch (type) {
-      case "PRACTICE":
-        return "secondary"
-      case "EXAM":
-        return "destructive"
-      default:
-        return "secondary"
-    }
-  }
-
-  const typeNames = {
-    LECTURE: "Bài giảng",
-    PRACTICE: "Thực hành",
-    EXAM: "Thi",
-  }
-
-  const badgeStyle =
-    type === "LECTURE"
-      ? "bg-blue-50 text-blue-600 hover:bg-blue-100 border-transparent"
-      : type === "PRACTICE"
-      ? "bg-green-50 text-green-600 hover:bg-green-100 border-transparent"
-      : ""
+  const config = SCHEDULE_CONFIG[type] || SCHEDULE_CONFIG.LECTURE
 
   return (
     <div className="flex flex-col md:flex-row items-start md:items-center justify-between p-3 mb-3 border-[0.8px] border-border/60 rounded-[14px] hover:border-primary/50 transition-all bg-card/50">
@@ -85,10 +64,10 @@ export const ScheduleItem: React.FC<ScheduleItemProps> = ({
       {/* Right Content: Badge */}
       <div className="mt-3 md:mt-0 pl-0 md:pl-4 flex items-center">
         <Badge
-          variant={getBadgeVariant(type)}
-          className={`rounded-[30px] px-3 py-0.5 text-[11px] font-medium h-[24px] pointer-events-none shadow-none ${badgeStyle}`}
+          variant={config.variant}
+          className={`rounded-[30px] px-3 py-0.5 text-[11px] font-medium h-[24px] pointer-events-none shadow-none ${config.className}`}
         >
-          {typeNames[type]}
+          {config.label}
         </Badge>
       </div>
     </div>

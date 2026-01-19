@@ -4,10 +4,8 @@ import { AddStudentModal } from "@/app/(dashboard)/components/students/AddStuden
 import { StudentTable } from "@/app/(dashboard)/components/students/StudentTable"
 import { StudentToolbar } from "@/app/(dashboard)/components/students/StudentToolbar"
 import { useStudentList } from "@/app/hooks/student/useStudentList"
+import { STUDENT_PAGE, STUDENT_TABS } from "@/lib/constants/student.constants"
 import { Suspense, useCallback } from "react"
-
-const PAGE_TITLE = "Quản lý Sinh viên"
-const PAGE_DESCRIPTION = "Danh sách sinh viên và trạng thái hoạt động."
 
 const StudentListView = () => {
   const {
@@ -33,9 +31,9 @@ const StudentListView = () => {
     <div className="space-y-8 font-sans p-6 max-w-[1400px] w-full">
       <div className="flex flex-col gap-1">
         <h2 className="text-[30px] font-bold tracking-tight text-foreground leading-9">
-          {PAGE_TITLE}
+          {STUDENT_PAGE.TITLE}
         </h2>
-        <p className="text-base text-muted-foreground">{PAGE_DESCRIPTION}</p>
+        <p className="text-base text-muted-foreground">{STUDENT_PAGE.DESCRIPTION}</p>
       </div>
 
       <StudentToolbar
@@ -43,7 +41,9 @@ const StudentListView = () => {
         onSearchChange={setSearchTerm}
         currentTab={currentTab}
         onTabChange={setCurrentTab}
-        action={currentTab === "ALL" ? <AddStudentModal onSuccess={handleRefreshData} /> : null}
+        action={
+          currentTab === STUDENT_TABS.ALL ? <AddStudentModal onSuccess={handleRefreshData} /> : null
+        }
       />
 
       <StudentTable
@@ -63,7 +63,7 @@ const StudentListView = () => {
 
 export default function StudentsPage() {
   return (
-    <Suspense fallback={<div>Đang tải dữ liệu...</div>}>
+    <Suspense fallback={<div>{STUDENT_PAGE.LOADING}</div>}>
       <StudentListView />
     </Suspense>
   )

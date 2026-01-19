@@ -1,9 +1,18 @@
 import { EnrollStudentsSchema } from "@/app/(dashboard)/data/schema"
 import { SchedulerService } from "@/app/hooks/services/scheduler.service"
 import { NOTIFICATION_MESSAGES } from "@/lib/constants"
+import { ENROLLMENT_CONSTANTS } from "@/lib/constants/enrollment.constants"
 import { logActivity } from "@/lib/helpers/activity-log"
 import { resolver } from "@blitzjs/rpc"
-import db, { EntityType, LogAction, NotificationType, UserRole } from "db"
+import db, {
+  AttendanceStatus,
+  ClassType,
+  EntityType,
+  ExamType,
+  LogAction,
+  NotificationType,
+  UserRole,
+} from "db"
 import { enrollmentMailer } from "mailers/enrollmentMailer"
 
 interface BuildEnrollmentNotificationsParams {
@@ -59,7 +68,7 @@ export default resolver.pipe(
       },
     })
 
-    if (!course) throw new Error("Khóa học không tồn tại")
+    if (!course) throw new Error(ENROLLMENT_CONSTANTS.ERRORS.COURSE_NOT_FOUND)
 
     const allLessons = course.modules.flatMap((m) =>
       m.lessons.map((l) => ({
@@ -100,13 +109,14 @@ export default resolver.pipe(
             title:
               session.lessons.length > 1
                 ? `${session.lessons[0]?.title} (+${session.lessons.length - 1} bài khác)`
-                : session.lessons[0]?.title || "Buổi học",
+                : session.lessons[0]?.title || ENROLLMENT_CONSTANTS.DEFAULTS.SESSION_TITLE,
             description: session.lessons.map((l) => l.title).join("\n"),
             startTime: session.startTime,
             endTime: session.endTime,
             courseId: courseId,
             moduleId: session.moduleId,
-            type: "LECTURE",
+
+            type: ClassType.LECTURE,
             instructorId: course.teacherId,
           },
         })
@@ -115,7 +125,8 @@ export default resolver.pipe(
           data: {
             userId: studentId,
             classSessionId: createdSession.id,
-            status: "ABSENT",
+
+            status: AttendanceStatus.ABSENT,
           },
         })
       }
@@ -123,11 +134,15 @@ export default resolver.pipe(
       if (examDate) {
         const createdExam = await db.examSession.create({
           data: {
-            title: `Thi cuối khóa: ${course.title}`,
+            title: `${ENROLLMENT_CONSTANTS.DEFAULTS.EXAM_PREFIX}${course.title}`,
             startTime: examDate,
-            endTime: new Date(examDate.getTime() + 90 * 60000),
+
+            endTime: new Date(
+              examDate.getTime() + ENROLLMENT_CONSTANTS.DEFAULTS.EXAM_DURATION_MINUTES * 60000
+            ),
             courseId: courseId,
-            type: "FINAL",
+
+            type: ExamType.FINAL,
             maxScore: 100,
           },
         })
@@ -136,7 +151,7 @@ export default resolver.pipe(
           data: {
             userId: studentId,
             examSessionId: createdExam.id,
-            status: "ABSENT",
+            status: AttendanceStatus.ABSENT,
           },
         })
       }
@@ -157,8 +172,9 @@ export default resolver.pipe(
       students.map((student) =>
         enrollmentMailer({
           to: student.email,
-          studentName: student.name || "Học viên",
-          teacherName: teacher?.name || "Giáo viên",
+          // 👇 10. Default name từ constants
+          studentName: student.name || ENROLLMENT_CONSTANTS.DEFAULTS.STUDENT_NAME,
+          teacherName: teacher?.name || ENROLLMENT_CONSTANTS.DEFAULTS.TEACHER_NAME,
           courseName: course.title,
           courseDescription: course.description || "",
           courseId,
