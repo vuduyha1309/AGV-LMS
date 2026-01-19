@@ -2,6 +2,7 @@
 
 import { AssignmentStatusType } from "@/types"
 import { AssignmentStatus } from "@prisma/client"
+import { Ctx } from "blitz"
 import db from "db"
 
 interface TeacherAssignmentResult {
@@ -23,16 +24,21 @@ interface GetTeacherAssignmentsParams {
 }
 
 export default async function getTeacherAssignments(
-  params: GetTeacherAssignmentsParams
+  params: GetTeacherAssignmentsParams,
+  ctx: Ctx
 ): Promise<AssignmentStats> {
+  if (!ctx.session?.userId) {
+    throw new Error("Not authenticated")
+  }
+
   try {
     const { status } = params
+    const userId = ctx.session.userId
 
     const allAssignments = await db.assignment.findMany({
       where: {
-        assignmentStatus: {
-          in: [AssignmentStatus.DRAFT, AssignmentStatus.PUBLISHED],
-        },
+        createdBy: userId,
+        assignmentStatus: {},
       },
     })
 
