@@ -3,7 +3,7 @@
 import { CreateAssignmentInput, CreateAssignmentSchema } from "@/app/(dashboard)/data/schema"
 import { DEFAULT_VALUES } from "@/lib/constants/defaults.constants"
 import { resolver } from "@blitzjs/rpc"
-import { AssignmentStatus, AssignmentType, LogAction, EntityType } from "@prisma/client"
+import { AssignmentStatus, AssignmentType, EntityType, LogAction } from "@prisma/client"
 import db from "db"
 
 type Question = NonNullable<CreateAssignmentInput["questions"]>[number]
@@ -74,7 +74,6 @@ export default resolver.pipe(
         tags: input.tags || [],
         rubric: input.rubric || [],
         canSubmitLate: input.canSubmitLate || false,
-        shouldRequireFileUpload: input.shouldRequireFileUpload ?? true,
         AssignmentQuestion: prepareQuestions(
           input.questions,
           input.assignmentType as AssignmentType

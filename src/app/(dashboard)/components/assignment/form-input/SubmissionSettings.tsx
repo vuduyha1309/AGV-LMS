@@ -36,19 +36,15 @@ function SubmissionSettingItem({
 
 interface SubmissionSettingsProps {
   allowLateSubmission: boolean
-  requireFileUpload: boolean
   shouldShuffleQuestions: boolean
   onAllowLateSubmissionChange: (value: boolean) => void
-  onRequireFileUploadChange: (value: boolean) => void
   onShouldShuffleQuestionsChange: (value: boolean) => void
 }
 
 export function SubmissionSettings({
   allowLateSubmission,
-  requireFileUpload,
   shouldShuffleQuestions,
   onAllowLateSubmissionChange,
-  onRequireFileUploadChange,
   onShouldShuffleQuestionsChange,
 }: SubmissionSettingsProps) {
   return (
@@ -58,12 +54,6 @@ export function SubmissionSettings({
         description="Học sinh có thể nộp bài sau hạn chót"
         checked={allowLateSubmission}
         onCheckedChange={onAllowLateSubmissionChange}
-      />
-      <SubmissionSettingItem
-        label="Yêu cầu tải tệp lên"
-        description="Học sinh phải tải tệp lên để nộp bài"
-        checked={requireFileUpload}
-        onCheckedChange={onRequireFileUploadChange}
       />
       <SubmissionSettingItem
         label="Trộn câu hỏi"

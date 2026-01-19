@@ -121,7 +121,6 @@ const getAssignmentDetail = resolver.pipe(async (assignmentId: string, ctx: Ctx)
     rubric: fullAssignment.rubric,
     tags: fullAssignment.tags,
     canSubmitLate: fullAssignment.canSubmitLate,
-    shouldRequireFileUpload: fullAssignment.shouldRequireFileUpload,
     shouldShuffleQuestions: fullAssignment.shouldShuffleQuestions,
     totalEnrolledStudents,
     submissions: fullAssignment.submissions.map(mapSubmissionToDetail),

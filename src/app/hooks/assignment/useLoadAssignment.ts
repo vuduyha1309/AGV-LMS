@@ -2,7 +2,7 @@
 
 import getAssignmentByIdQuery from "@/app/(dashboard)/data/queries/get-assignment-by-id.query"
 import { QUESTION_TYPE } from "@/lib/constants"
-import { ASSIGNMENT_DEFAULTS, ASSIGNMENT_LABELS } from "@/lib/constants/assignment.constants"
+import { ASSIGNMENT_DEFAULTS } from "@/lib/constants/assignment.constants"
 import type { FormData } from "@/lib/types/assignment.types"
 import { useQuery } from "@blitzjs/rpc"
 import type { Assignment, AssignmentQuestion } from "@prisma/client"
@@ -47,17 +47,13 @@ export function useLoadAssignment({ assignmentId, setFormData }: UseLoadAssignme
         },
         answer: (q.answer as string | string[] | null) || null,
         order: q.order || 0,
+        shouldRequireFileUpload: q.shouldRequireFileUpload ?? false,
       }))
 
       const isDefaultTitle =
         data.title === ASSIGNMENT_DEFAULTS.TITLE ||
         data.title?.startsWith(`${ASSIGNMENT_DEFAULTS.TITLE} `)
       const displayTitle = isDefaultTitle ? "" : data.title || ""
-
-      const numberedQuestions = questions.map((q, index) => ({
-        ...q,
-        question: q.question || `${ASSIGNMENT_LABELS.QUESTION_PREFIX} ${index + 1}`,
-      }))
 
       setFormData({
         title: displayTitle,
@@ -67,10 +63,8 @@ export function useLoadAssignment({ assignmentId, setFormData }: UseLoadAssignme
         maxScore: data.maxScore || ASSIGNMENT_DEFAULTS.MAX_SCORE,
         assignmentStatus: data.assignmentStatus,
         tags: (data.tags as string[]) || ASSIGNMENT_DEFAULTS.TAGS,
-        questions: numberedQuestions,
+        questions: questions,
         canSubmitLate: data.canSubmitLate || ASSIGNMENT_DEFAULTS.CAN_SUBMIT_LATE,
-        shouldRequireFileUpload:
-          data.shouldRequireFileUpload || ASSIGNMENT_DEFAULTS.SHOULD_REQUIRE_FILE_UPLOAD,
         shouldShuffleQuestions:
           data.shouldShuffleQuestions || ASSIGNMENT_DEFAULTS.SHOULD_SHUFFLE_QUESTIONS,
       })

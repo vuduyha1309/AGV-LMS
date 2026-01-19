@@ -26,6 +26,7 @@ export function useQuestionMutations() {
           content: question.content,
           answer: answerValue,
           order: question.order,
+          shouldRequireFileUpload: question.shouldRequireFileUpload,
         })
         return { success: true, error: null }
       } catch (error) {

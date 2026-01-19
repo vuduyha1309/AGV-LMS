@@ -15,6 +15,7 @@ const UpdateQuestionInput = z.object({
     .optional(),
   answer: z.record(z.any()).optional(),
   order: z.number().int().optional(),
+  shouldRequireFileUpload: z.boolean().optional(),
 })
 
 export default resolver.pipe(
@@ -36,6 +37,9 @@ export default resolver.pipe(
         content: input.content,
         answer: input.answer,
         order: input.order,
+        ...(input.shouldRequireFileUpload !== undefined && {
+          shouldRequireFileUpload: input.shouldRequireFileUpload,
+        }),
       },
     })
 

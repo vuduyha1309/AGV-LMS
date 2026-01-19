@@ -44,7 +44,6 @@ export function useSaveAssignment({ assignmentId }: UseSaveAssignmentProps) {
         tags: formData.tags,
         rubric: formData.rubric,
         canSubmitLate: formData.canSubmitLate,
-        shouldRequireFileUpload: formData.shouldRequireFileUpload,
         shouldShuffleQuestions: formData.shouldShuffleQuestions,
         assignmentStatus: formData.assignmentStatus,
       })

@@ -31,9 +31,6 @@ export function useEditAssignmentAutosave({
           ...(data.rubric !== undefined && { rubric: data.rubric }),
           ...(data.tags !== undefined && { tags: data.tags }),
           ...(data.canSubmitLate !== undefined && { canSubmitLate: data.canSubmitLate }),
-          ...(data.shouldRequireFileUpload !== undefined && {
-            shouldRequireFileUpload: data.shouldRequireFileUpload,
-          }),
           ...(data.shouldShuffleQuestions !== undefined && {
             shouldShuffleQuestions: data.shouldShuffleQuestions,
           }),

@@ -35,7 +35,6 @@ export default resolver.pipe(
         tags: [],
         rubric: undefined,
         canSubmitLate: ASSIGNMENT_DEFAULTS.CAN_SUBMIT_LATE,
-        shouldRequireFileUpload: ASSIGNMENT_DEFAULTS.SHOULD_REQUIRE_FILE_UPLOAD,
         createdBy: userId,
       },
     })

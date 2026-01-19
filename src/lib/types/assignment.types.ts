@@ -7,6 +7,7 @@ export interface BaseQuizQuestion {
   question: string
   answer: string | string[] | null
   order?: number
+  shouldRequireFileUpload?: boolean
   content: {
     type: typeof QUESTION_TYPE.SINGLE_CHOICE | typeof QUESTION_TYPE.FILL_BLANK
     options: string[]
@@ -45,7 +46,6 @@ export interface FormData {
   questions?: BaseQuizQuestion[]
   assignmentType?: string
   canSubmitLate?: boolean
-  shouldRequireFileUpload?: boolean
   shouldShuffleQuestions?: boolean
   rubric?: RubricItem[]
 }

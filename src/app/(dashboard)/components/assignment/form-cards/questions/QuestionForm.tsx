@@ -5,6 +5,7 @@ import {
   SingleChoiceForm,
 } from "@/app/(dashboard)/components/assignment/form-cards/questions"
 import { Button } from "@/app/components/ui/button"
+import { Switch } from "@/app/components/ui/switch"
 import { Textarea } from "@/app/components/ui/textarea"
 import { useQuestionTypeForm } from "@/app/hooks/assignment/useQuestionTypeForm"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants/icons.constants"
@@ -29,7 +30,14 @@ export function QuestionForm({ question, onUpdate, onDelete }: QuestionFormProps
 
   const handleTypeChange = (newType: QuestionType) => {
     setActiveType(newType)
-    onUpdate({ content: { ...question.content, type: newType } })
+    const updates: Partial<BaseQuizQuestion> = {
+      content: { ...question.content, type: newType },
+    }
+    // Auto-reset shouldRequireFileUpload to false if changing to SINGLE_CHOICE
+    if (newType === QUESTION_TYPE.SINGLE_CHOICE) {
+      updates.shouldRequireFileUpload = false
+    }
+    onUpdate(updates)
   }
 
   const handleFormUpdate = useQuestionTypeForm({ question, onUpdate })
@@ -98,6 +106,21 @@ export function QuestionForm({ question, onUpdate, onDelete }: QuestionFormProps
       </div>
 
       {form}
+
+      {activeType === QUESTION_TYPE.FILL_BLANK && (
+        <div className="flex items-center justify-between gap-4 p-3 bg-gray-50 rounded-lg border border-gray-200">
+          <div className="flex flex-col">
+            <label className="text-sm font-semibold text-gray-700">Yêu cầu tải file</label>
+            <p className="text-xs text-gray-500 mt-1">
+              Học sinh phải tải lên file để trả lời câu hỏi
+            </p>
+          </div>
+          <Switch
+            checked={question.shouldRequireFileUpload ?? false}
+            onCheckedChange={(checked) => onUpdate({ shouldRequireFileUpload: checked })}
+          />
+        </div>
+      )}
     </div>
   )
 }
