@@ -1,7 +1,7 @@
 import { useQuestionMutations } from "@/app/hooks/assignment/useQuestionMutations"
 import { BaseQuizQuestion } from "@/lib/types/assignment.types"
 import { QuestionType } from "@/lib/types/question.types"
-import { useCallback, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 
 export interface Question {
   id: string
@@ -45,6 +45,12 @@ export function useQuestionsManagement({
     removeQuestion: mutateRemoveQuestion,
     handleSave,
   } = useQuestionMutations()
+
+  useEffect(() => {
+    if (initialQuestions && initialQuestions.length > 0) {
+      setQuestions(normalizedQuestions)
+    }
+  }, [initialQuestions, JSON.stringify(normalizedQuestions)])
 
   const addQuestion = async () => {
     if (!assignmentId) return

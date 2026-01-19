@@ -1,0 +1,39 @@
+export const ASSIGNMENT_DEFAULTS = {
+  TITLE: "Bài tập không có tên",
+  DESCRIPTION: null,
+  INSTRUCTIONS: null,
+  DURATION: 60,
+  MAX_SCORE: 100,
+  ASSIGNMENT_STATUS: "DRAFT",
+  TAGS: [],
+  CAN_SUBMIT_LATE: false,
+  SHOULD_REQUIRE_FILE_UPLOAD: true,
+  SHOULD_SHUFFLE_QUESTIONS: false,
+} as const
+
+export const ASSIGNMENT_LABELS = {
+  QUESTION_PREFIX: "Câu",
+  NEW_QUESTION: "Câu hỏi mới",
+  SINGLE_CHOICE: "Lựa chọn đơn",
+  FILL_BLANK: "Điền vào chỗ trống",
+} as const
+
+export const ASSIGNMENT_MESSAGES = {
+  MIN_OPTIONS_REQUIRED: "Phải có ít nhất 2 lựa chọn",
+  ASSIGNMENT_NOT_FOUND: "Không tìm thấy bài tập",
+  NO_PERMISSION: "Bạn không có quyền thực hiện thao tác này",
+  NO_QUESTIONS: "Bài tập phải có ít nhất một câu hỏi",
+  INVALID_DURATION: "Thời lượng phải lớn hơn 0",
+  INVALID_TITLE: "Tiêu đề bài tập là bắt buộc",
+  SUCCESS_CREATED: "Tạo bài tập thành công",
+  SUCCESS_UPDATED: "Cập nhật bài tập thành công",
+  SUCCESS_PUBLISHED: "Công bố bài tập thành công",
+} as const
+
+export const ASSIGNMENT_VALIDATION = {
+  MIN_OPTIONS: 2,
+  MIN_DURATION: 1,
+  MAX_DURATION: 360,
+  MIN_MAX_SCORE: 1,
+  MAX_MAX_SCORE: 1000,
+} as const

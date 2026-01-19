@@ -1,8 +1,9 @@
 "use client"
 
-import { ASSIGNMENT_STATUS, ASSIGNMENT_TABLE_ICONS } from "@/lib/constants"
+import { ASSIGNMENT_STATUS, ASSIGNMENT_TABLE_ICONS, TEACHER_ROUTES } from "@/lib/constants"
 import { formatAssignmentId } from "@/lib/helpers"
 import { formatDurationToHours } from "@/lib/helpers/format-times"
+import { Route } from "next"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 
@@ -86,7 +87,7 @@ export function AssignmentTable({ assignments, loading }: AssignmentTableProps) 
           <div className="col-span-2 flex justify-end">
             <button
               className="font-bold text-xs transition-colors hover:text-primary"
-              onClick={() => router.push(`/teacher/assignment/${assignment.id}`)}
+              onClick={() => router.push(TEACHER_ROUTES.ASSIGNMENT.VIEW(assignment.id) as Route)}
             >
               XEM
             </button>

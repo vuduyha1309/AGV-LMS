@@ -2,19 +2,29 @@
 
 import { ErrorDialog, SuccessDialog } from "@/app/(dashboard)/components/assignment/dialogs"
 import { AssignmentForm } from "@/app/(dashboard)/components/assignment/form-cards/AssignmentForm"
+import { AuthErrorBoundary } from "@/app/components/shared/error/AuthErrorBoundary"
 import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
-import { useCreateAssignmentMutation } from "@/app/hooks/assignment"
-import { useAssignmentAutosave } from "@/app/hooks/assignment/useAssignmentAutosave"
-import { useCreateAssignmentForm } from "@/app/hooks/assignment/useCreateAssignmentForm"
-import { useLoadAssignment } from "@/app/hooks/assignment/useLoadAssignment"
-import { usePublishAssignment } from "@/app/hooks/assignment/usePublishAssignment"
+import {
+  useAssignmentAutosave,
+  useCreateAssignmentForm,
+  useCreateAssignmentMutation,
+  useLoadAssignment,
+  usePublishAssignment,
+} from "@/app/hooks/assignment"
+
+import getCurrentUserQuery from "@/app/users/queries/getCurrentUser"
 import { ASSIGNMENT_PAGE_ICONS, FORM_HEADER_ICONS } from "@/lib/constants"
+import { CLIENT_AUTH } from "@/lib/constants/authorization.constants"
 import type { FormData } from "@/lib/types/assignment.types"
+import { useQuery } from "@blitzjs/rpc"
+import { UserRole } from "@prisma/client"
 import { useRouter } from "next/navigation"
 import { useCallback } from "react"
 
 export default function CreateAssignmentPage() {
   const router = useRouter()
+  const [currentUser] = useQuery(getCurrentUserQuery, null)
+
   const { formData, handleFormChange, setFormData } = useCreateAssignmentForm()
   const {
     assignmentId,
@@ -51,6 +61,16 @@ export default function CreateAssignmentPage() {
     },
     [handleFormChange]
   )
+
+  if (currentUser && currentUser.role !== UserRole.TEACHER) {
+    return (
+      <AuthErrorBoundary
+        error={new Error(CLIENT_AUTH.MESSAGES.WRONG_ROLE)}
+        message={CLIENT_AUTH.MESSAGES.NOT_OWNER}
+        redirectPath={CLIENT_AUTH.REDIRECT.TEACHER_DASHBOARD}
+      />
+    )
+  }
 
   return (
     <div className="space-y-6">
