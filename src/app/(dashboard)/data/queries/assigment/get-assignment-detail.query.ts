@@ -1,6 +1,11 @@
 "use server"
 
+import getCurrentUser from "@/app/users/queries/getCurrentUser"
+import { AUTH_ERRORS } from "@/lib/constants/authorization.constants"
+import { assertOwnership, assertResourceExists } from "@/lib/helpers/authorization.helper"
+import { resolver } from "@blitzjs/rpc"
 import type { AssignmentQuestion, Submission, User } from "@prisma/client"
+import { Ctx } from "blitz"
 import db from "db"
 
 interface SubmissionWithStudent extends Submission {
@@ -35,8 +40,21 @@ function mapSubmissionToDetail(submission: SubmissionWithStudent) {
   }
 }
 
-export default async function getAssignmentDetail(assignmentId: string) {
-  const assignment = await db.assignment.findUniqueOrThrow({
+const getAssignmentDetail = resolver.pipe(async (assignmentId: string, ctx: Ctx) => {
+  const currentUser = await getCurrentUser(null, ctx)
+
+  if (!currentUser?.id) {
+    throw new Error(AUTH_ERRORS.NOT_LOGGED_IN)
+  }
+
+  const assignment = await db.assignment.findUnique({
+    where: { id: assignmentId },
+  })
+
+  assertResourceExists(assignment, AUTH_ERRORS.COURSE_NOT_FOUND)
+  assertOwnership(assignment.createdBy, currentUser.id, AUTH_ERRORS.NOT_AUTHORIZED)
+
+  const fullAssignment = await db.assignment.findUniqueOrThrow({
     where: { id: assignmentId },
     include: {
       lessons: {
@@ -67,9 +85,9 @@ export default async function getAssignmentDetail(assignmentId: string) {
     },
   })
 
-  const uniqueCourseCount = getEnrolledStudentsCountForAssignment(assignment.lessons)
-  const assignmentQuestions: AssignmentQuestion[] = Array.isArray(assignment.AssignmentQuestion)
-    ? assignment.AssignmentQuestion
+  const uniqueCourseCount = getEnrolledStudentsCountForAssignment(fullAssignment.lessons)
+  const assignmentQuestions: AssignmentQuestion[] = Array.isArray(fullAssignment.AssignmentQuestion)
+    ? fullAssignment.AssignmentQuestion
     : []
 
   // if assignment is linked to at least one course, count total enrolled students
@@ -77,7 +95,7 @@ export default async function getAssignmentDetail(assignmentId: string) {
   if (uniqueCourseCount > 0) {
     // extract unique courseIds from all lessons of this assignment
     // assignment can be in multiple lessons across different courses
-    const assignmentCourseIds = assignment.lessons
+    const assignmentCourseIds = fullAssignment.lessons
       .map((lesson) => lesson.module?.courseId)
       .filter((id): id is string => Boolean(id))
 
@@ -94,25 +112,29 @@ export default async function getAssignmentDetail(assignmentId: string) {
   }
 
   return {
-    id: assignment.id,
-    assignmentName: assignment.title,
-    description: assignment.description,
-    instructions: assignment.instructions,
-    duration: assignment.duration,
-    maxScore: assignment.maxScore,
-    rubric: assignment.rubric,
-    tags: assignment.tags,
-    canSubmitLate: assignment.canSubmitLate,
-    shouldRequireFileUpload: assignment.shouldRequireFileUpload,
+    id: fullAssignment.id,
+    assignmentName: fullAssignment.title,
+    description: fullAssignment.description,
+    instructions: fullAssignment.instructions,
+    duration: fullAssignment.duration,
+    maxScore: fullAssignment.maxScore,
+    rubric: fullAssignment.rubric,
+    tags: fullAssignment.tags,
+    canSubmitLate: fullAssignment.canSubmitLate,
+    shouldRequireFileUpload: fullAssignment.shouldRequireFileUpload,
+    shouldShuffleQuestions: fullAssignment.shouldShuffleQuestions,
     totalEnrolledStudents,
-    submissions: assignment.submissions.map(mapSubmissionToDetail),
+    submissions: fullAssignment.submissions.map(mapSubmissionToDetail),
     questions: assignmentQuestions.map((q) => ({
       id: q.id,
       question: q.question,
       content: q.content,
       answer: q.answer,
+      order: q.order,
     })),
   }
-}
+})
+
+export default getAssignmentDetail
 
 export type AssignmentDetail = Awaited<ReturnType<typeof getAssignmentDetail>>

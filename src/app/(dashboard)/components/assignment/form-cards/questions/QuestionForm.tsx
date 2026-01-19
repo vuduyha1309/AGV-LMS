@@ -52,7 +52,7 @@ export function QuestionForm({ question, onUpdate, onDelete }: QuestionFormProps
   return (
     <div className="p-4 border rounded-lg bg-white space-y-4">
       <div className="flex justify-between items-center">
-        <div className="text-sm font-semibold text-gray-900">Câu #{question.id.slice(-4)}</div>
+        <div className="text-sm font-semibold text-gray-900">Câu {question.order || 1}</div>
         <Button
           onClick={onDelete}
           variant="ghost"

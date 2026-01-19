@@ -1,8 +1,8 @@
 "use client"
 
 import updateAssignmentMutation from "@/app/(dashboard)/data/mutations/update-assignment.mutation"
-import type { FormData } from "@/lib/types/assignment.types"
 import { useDebounce } from "@/app/hooks/assignment/useDebounce"
+import type { FormData } from "@/lib/types/assignment.types"
 import { useMutation } from "@blitzjs/rpc"
 import { useCallback, useRef } from "react"
 
@@ -33,6 +33,9 @@ export function useEditAssignmentAutosave({
           ...(data.canSubmitLate !== undefined && { canSubmitLate: data.canSubmitLate }),
           ...(data.shouldRequireFileUpload !== undefined && {
             shouldRequireFileUpload: data.shouldRequireFileUpload,
+          }),
+          ...(data.shouldShuffleQuestions !== undefined && {
+            shouldShuffleQuestions: data.shouldShuffleQuestions,
           }),
         })
       } catch (error) {

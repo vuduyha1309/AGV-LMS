@@ -1,8 +1,8 @@
 "use client"
 
 import updateAssignmentMutation from "@/app/(dashboard)/data/mutations/update-assignment.mutation"
-import type { FormData } from "@/lib/types/assignment.types"
 import { validateAssignmentForPublish } from "@/lib/helpers/validate-assignment"
+import type { FormData } from "@/lib/types/assignment.types"
 import { useMutation } from "@blitzjs/rpc"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
@@ -43,6 +43,7 @@ export function useSaveAssignment({ assignmentId }: UseSaveAssignmentProps) {
         rubric: formData.rubric,
         canSubmitLate: formData.canSubmitLate,
         shouldRequireFileUpload: formData.shouldRequireFileUpload,
+        shouldShuffleQuestions: formData.shouldShuffleQuestions,
         assignmentStatus: formData.assignmentStatus,
       })
 
