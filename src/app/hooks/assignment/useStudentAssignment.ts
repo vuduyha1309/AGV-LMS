@@ -11,7 +11,7 @@ interface StudentAssignment {
   duration: number | null
   courseName: string
   moduleName: string
-  submissionStatus: SubmissionStatus | null
+  submissionStatus: SubmissionStatus
 }
 
 type SubmissionStatusFilter = "all" | SubmissionStatus

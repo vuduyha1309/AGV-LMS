@@ -33,7 +33,6 @@ export async function initializePublicBucket(): Promise<void> {
         STORAGE_BUCKETS.PUBLIC_ASSETS,
         JSON.stringify(PUBLIC_BUCKET_POLICY)
       )
-      console.log(`Bucket ${STORAGE_BUCKETS.PUBLIC_ASSETS} created with public policy`)
     }
   } catch (error) {
     console.error("Error initializing public bucket:", error)
@@ -47,7 +46,6 @@ export async function initializePrivateBucket(): Promise<void> {
     const exists = await minioClient.bucketExists(STORAGE_BUCKETS.PRIVATE_FILES)
     if (!exists) {
       await minioClient.makeBucket(STORAGE_BUCKETS.PRIVATE_FILES, "us-east-1")
-      console.log(`Bucket ${STORAGE_BUCKETS.PRIVATE_FILES} created (private)`)
     }
   } catch (error) {
     console.error("Error initializing private bucket:", error)

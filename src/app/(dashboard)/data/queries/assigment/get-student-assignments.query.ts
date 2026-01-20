@@ -1,9 +1,9 @@
 "use server"
 
+import { AUTH_ERRORS } from "@/lib/constants"
 import { AssignmentStatus, SubmissionStatus } from "@prisma/client"
 import { Ctx } from "blitz"
 import db from "db"
-import { AUTH_ERRORS } from "@/lib/constants"
 
 interface StudentAssignmentResult {
   id: string
@@ -66,6 +66,11 @@ export default async function getStudentAssignments(
                         },
                       },
                     },
+                    userProgress: {
+                      where: {
+                        studentId: userId,
+                      },
+                    },
                   },
                 },
               },
@@ -83,6 +88,16 @@ export default async function getStudentAssignments(
         module.lessons.forEach((lesson) => {
           if (lesson.assignment && lesson.assignmentId) {
             const submission = lesson.assignment.submissions[0]
+            // Check if lesson is completed by student
+            const lessonCompleted = lesson.userProgress.some((p) => p.isCompleted)
+
+            // Determine submission status
+            let submissionStatus = submission?.status || SubmissionStatus.NOT_ASSIGNED
+            if (lessonCompleted && !submission) {
+              submissionStatus = SubmissionStatus.NOT_ASSIGNED
+            } else if (submission) {
+              submissionStatus = submission.status
+            }
 
             assignmentsList.push({
               id: lesson.assignment.id,
@@ -91,7 +106,7 @@ export default async function getStudentAssignments(
               assignmentStatus: lesson.assignment.assignmentStatus,
               courseName,
               moduleName: module.title,
-              submissionStatus: submission?.status || null,
+              submissionStatus,
               submittedAt: submission?.submittedAt || null,
               score: submission?.score || null,
             })
