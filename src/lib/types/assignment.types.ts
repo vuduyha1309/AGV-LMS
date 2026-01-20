@@ -2,29 +2,18 @@ import { QUESTION_TYPE } from "@/lib/constants/options.constants"
 import type { QuestionAnswer, QuestionType } from "@/lib/types/question.types"
 import { AssignmentStatus } from "@prisma/client"
 
-export interface BaseQuestion {
+export interface BaseQuizQuestion {
+  id?: string
   question: string
   answer: string | string[] | null
-}
-
-export interface SingleChoiceQuestion extends BaseQuestion {
-  type: typeof QUESTION_TYPE.SINGLE_CHOICE
+  order?: number
+  shouldRequireFileUpload?: boolean
   content: {
-    type: typeof QUESTION_TYPE.SINGLE_CHOICE
+    type: typeof QUESTION_TYPE.SINGLE_CHOICE | typeof QUESTION_TYPE.FILL_BLANK
     options: string[]
     body: string
   }
-  answer: string
 }
-
-export interface FillBlankQuestion extends BaseQuestion {
-  type: typeof QUESTION_TYPE.FILL_BLANK
-  content: string
-  answer: string
-}
-
-export type QuizQuestion = SingleChoiceQuestion | FillBlankQuestion
-export type AssignmentQuestion = QuizQuestion
 
 export interface QuestionContent {
   type: QuestionType
@@ -54,10 +43,10 @@ export interface FormData {
   maxScore: number
   assignmentStatus: AssignmentStatus
   tags?: string[]
-  questions?: Question[]
+  questions?: BaseQuizQuestion[]
   assignmentType?: string
   canSubmitLate?: boolean
-  shouldRequireFileUpload?: boolean
+  shouldShuffleQuestions?: boolean
   rubric?: RubricItem[]
 }
 

@@ -1,5 +1,6 @@
 "use server"
 
+import { ASSIGNMENT_DEFAULTS } from "@/lib/constants/assignment.constants"
 import { resolver } from "@blitzjs/rpc"
 import { AssignmentStatus } from "@prisma/client"
 import db from "db"
@@ -10,18 +11,30 @@ export default resolver.pipe(
   async (_, ctx) => {
     const userId = ctx.session.userId
 
+    // Count existing assignments with default title (created by this user)
+    const assignmentCount = await db.assignment.count({
+      where: {
+        createdBy: userId,
+        title: {
+          startsWith: ASSIGNMENT_DEFAULTS.TITLE,
+        },
+      },
+    })
+
+    // Generate title with sequential number
+    const titleWithNumber = `${ASSIGNMENT_DEFAULTS.TITLE} ${assignmentCount + 1}`
+
     const assignment = await db.assignment.create({
       data: {
-        title: "Bài tập không có tên",
-        description: null,
-        instructions: null,
+        title: titleWithNumber,
+        description: ASSIGNMENT_DEFAULTS.DESCRIPTION,
+        instructions: ASSIGNMENT_DEFAULTS.INSTRUCTIONS,
         duration: null,
-        maxScore: 100,
-        assignmentStatus: AssignmentStatus.INITIAL,
+        maxScore: ASSIGNMENT_DEFAULTS.MAX_SCORE,
+        assignmentStatus: AssignmentStatus.DRAFT,
         tags: [],
         rubric: undefined,
-        canSubmitLate: false,
-        shouldRequireFileUpload: true,
+        canSubmitLate: ASSIGNMENT_DEFAULTS.CAN_SUBMIT_LATE,
         createdBy: userId,
       },
     })

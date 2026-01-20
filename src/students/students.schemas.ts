@@ -21,6 +21,8 @@ export const StudentItemSchema = z.object({
   joinDate: z.date().or(z.string()),
 
   isMyStudent: z.boolean(),
+  status: z.enum(["ACTIVE", "PENDING", "BLOCKED"]).optional(),
+  isCreatedByMe: z.boolean(),
 })
 
 export type StudentListResult = z.infer<typeof StudentItemSchema>

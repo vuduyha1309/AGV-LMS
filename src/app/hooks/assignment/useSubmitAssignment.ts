@@ -2,12 +2,10 @@ import saveStudentSubmission from "@/app/(dashboard)/data/mutations/submission/s
 import uploadSubmissionFile from "@/app/(dashboard)/data/mutations/submission/upload-submission-file.mutation"
 import { useMutation } from "@blitzjs/rpc"
 
-const getAnswersFromWindow = () => {
+const getFilesFromWindow = () => {
   return (
     (typeof window !== "undefined" &&
-      (
-        window as { getAnswers?: () => { questionId: string; answer: unknown }[] }
-      ).getAnswers?.()) ||
+      (window as { getFiles?: () => { questionId: string; files: File[] }[] }).getFiles?.()) ||
     []
   )
 }
@@ -16,40 +14,49 @@ export const useSubmitAssignment = () => {
   const [uploadFile] = useMutation(uploadSubmissionFile)
   const [saveSubmission] = useMutation(saveStudentSubmission)
 
-  const handleSubmit = async (assignmentId: string, files: File[], notes: string) => {
+  const handleSubmit = async (
+    assignmentId: string,
+    answers: { questionId: string; answer: unknown }[],
+    notes: string
+  ) => {
     try {
-      const answers = getAnswersFromWindow()
+      const filesData = getFilesFromWindow()
 
-      const uploadedFiles: {
+      const submissionFiles: {
+        questionId: string
         fileName: string
         objectKey: string
         fileSize?: number
         fileType?: string
       }[] = []
 
-      for (const file of files) {
-        const arrayBuffer = await file.arrayBuffer()
-        const base64 = Buffer.from(arrayBuffer).toString("base64")
+      // Upload files for each question
+      for (const { questionId, files } of filesData) {
+        for (const file of files) {
+          const arrayBuffer = await file.arrayBuffer()
+          const base64 = Buffer.from(arrayBuffer).toString("base64")
 
-        const result = await uploadFile({
-          fileName: file.name,
-          fileBuffer: base64,
-          contentType: file.type,
-          filePath: `submissions/${assignmentId}`,
-        })
+          const result = await uploadFile({
+            fileName: file.name,
+            fileBuffer: base64,
+            contentType: file.type,
+            filePath: `submissions/${assignmentId}/questions/${questionId}`,
+          })
 
-        uploadedFiles.push({
-          fileName: file.name,
-          objectKey: result.objectKey,
-          fileSize: file.size,
-          fileType: file.type,
-        })
+          submissionFiles.push({
+            questionId,
+            fileName: file.name,
+            objectKey: result.objectKey,
+            fileSize: file.size,
+            fileType: file.type,
+          })
+        }
       }
 
       await saveSubmission({
         assignmentId,
         answers,
-        files: uploadedFiles,
+        files: submissionFiles,
         notes,
       })
 

@@ -3,6 +3,7 @@
 import { GradebookHeader } from "@/app/(dashboard)/components/gradebook/GradebookHeader"
 import { GradebookStats } from "@/app/(dashboard)/components/gradebook/GradebookStats"
 import { GradebookTable } from "@/app/(dashboard)/components/gradebook/GradebookTable"
+import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
 import { useCourseDetail } from "@/app/hooks"
 import { useCourseGradebook } from "@/app/hooks/gradebook"
 import { useParams } from "next/navigation"
@@ -11,17 +12,25 @@ export default function GradebookPage() {
   const params = useParams()
   const courseId = params.courseId as string
 
-  const { course, isLoading: isCourseLoading } = useCourseDetail(courseId)
+  const { course, error, isLoading: isCourseLoading } = useCourseDetail(courseId)
 
-  const { assignments, stats, isLoading, isEmpty, isNotFound, searchTerm, setSearchTerm } =
-    useCourseGradebook({ courseId })
+  const {
+    assignments,
+    stats,
+    isLoading,
+    isEmpty,
+    isNotFound,
+    searchTerm,
+    setSearchTerm,
+    handleViewAssignmentDetail,
+  } = useCourseGradebook({ courseId })
+
+  if (error) {
+    throw error
+  }
 
   if (isCourseLoading) {
-    return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
-      </div>
-    )
+    return <DashboardLoading />
   }
 
   return (
@@ -29,12 +38,12 @@ export default function GradebookPage() {
       {/* Header */}
       <GradebookHeader
         courseName={course?.title ?? "Khóa học"}
-        onExport={() => {
-          // TODO: Export functionality
-        }}
-        onFilter={() => {
-          // TODO: Filter functionality
-        }}
+        // onExport={() => {
+        //   // TODO: Export functionality
+        // }}
+        // onFilter={() => {
+        //   // TODO: Filter functionality
+        // }}
       />
 
       {/* Stats Cards */}
@@ -48,10 +57,7 @@ export default function GradebookPage() {
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}
         isLoading={isLoading}
-        onViewDetail={(lessonId) => {
-          // TODO: Navigate to assignment detail
-          console.log("View detail:", lessonId)
-        }}
+        onViewDetail={handleViewAssignmentDetail}
       />
     </div>
   )

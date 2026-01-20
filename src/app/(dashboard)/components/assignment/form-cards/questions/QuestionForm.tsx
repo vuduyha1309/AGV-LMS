@@ -5,33 +5,62 @@ import {
   SingleChoiceForm,
 } from "@/app/(dashboard)/components/assignment/form-cards/questions"
 import { Button } from "@/app/components/ui/button"
+import { Switch } from "@/app/components/ui/switch"
 import { Textarea } from "@/app/components/ui/textarea"
-import type { Question } from "@/app/hooks/assignment/useQuestionsManagement"
+import { useQuestionTypeForm } from "@/app/hooks/assignment/useQuestionTypeForm"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants/icons.constants"
 import { QUESTION_TYPE } from "@/lib/constants/options.constants"
+import { BaseQuizQuestion } from "@/lib/types/assignment.types"
 import { QuestionType } from "@/lib/types/question.types"
-import { useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 
 interface QuestionFormProps {
-  question: Question
-  onUpdate: (updates: Partial<Question>) => void
+  question: BaseQuizQuestion
+  onUpdate: (updates: Partial<BaseQuizQuestion>) => void
   onDelete: () => void
 }
 
 export function QuestionForm({ question, onUpdate, onDelete }: QuestionFormProps) {
-  const [activeType, setActiveType] = useState<QuestionType>(
-    question.content?.type || QUESTION_TYPE.SINGLE_CHOICE
-  )
+  const currentType = question.content?.type || QUESTION_TYPE.SINGLE_CHOICE
+  const [activeType, setActiveType] = useState<QuestionType>(currentType)
+
+  useEffect(() => {
+    setActiveType(currentType)
+  }, [question.id, currentType])
 
   const handleTypeChange = (newType: QuestionType) => {
     setActiveType(newType)
-    onUpdate({ content: { ...question.content, type: newType } })
+    const updates: Partial<BaseQuizQuestion> = {
+      content: { ...question.content, type: newType },
+    }
+    // Auto-reset shouldRequireFileUpload to false if changing to SINGLE_CHOICE
+    if (newType === QUESTION_TYPE.SINGLE_CHOICE) {
+      updates.shouldRequireFileUpload = false
+    }
+    onUpdate(updates)
+  }
+
+  const handleFormUpdate = useQuestionTypeForm({ question, onUpdate })
+
+  const form = useMemo(() => {
+    if (activeType === QUESTION_TYPE.SINGLE_CHOICE) {
+      return <SingleChoiceForm question={question} onUpdate={handleFormUpdate} />
+    }
+
+    if (activeType === QUESTION_TYPE.FILL_BLANK) {
+      return <FillBlankForm question={question} onUpdate={handleFormUpdate} />
+    }
+
+    return null
+  }, [question, activeType, handleFormUpdate])
+  if (!question.id) {
+    return null
   }
 
   return (
     <div className="p-4 border rounded-lg bg-white space-y-4">
       <div className="flex justify-between items-center">
-        <div className="text-sm font-semibold text-gray-900">Câu #{question.id.slice(-4)}</div>
+        <div className="text-sm font-semibold text-gray-900">Câu {question.order || 1}</div>
         <Button
           onClick={onDelete}
           variant="ghost"
@@ -76,12 +105,21 @@ export function QuestionForm({ question, onUpdate, onDelete }: QuestionFormProps
         />
       </div>
 
-      {question.content?.type === QUESTION_TYPE.SINGLE_CHOICE && (
-        <SingleChoiceForm question={question} onUpdate={onUpdate} />
-      )}
+      {form}
 
-      {question.content?.type === QUESTION_TYPE.FILL_BLANK && (
-        <FillBlankForm question={question} onUpdate={onUpdate} />
+      {activeType === QUESTION_TYPE.FILL_BLANK && (
+        <div className="flex flex-col gap-3 p-3 bg-gray-50 rounded-lg border border-gray-200">
+          <div className="flex flex-col">
+            <label className="text-sm font-semibold text-gray-700">Yêu cầu tải file</label>
+            <p className="text-xs text-gray-500 mt-1">
+              Học sinh phải tải lên file để trả lời câu hỏi
+            </p>
+          </div>
+          <Switch
+            checked={question.shouldRequireFileUpload ?? false}
+            onCheckedChange={(checked) => onUpdate({ shouldRequireFileUpload: checked })}
+          />
+        </div>
       )}
     </div>
   )

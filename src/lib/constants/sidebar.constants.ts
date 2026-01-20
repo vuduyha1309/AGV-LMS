@@ -22,7 +22,8 @@ export const TEACHER_SIDEBAR_ITEMS = {
       ],
     },
     { title: "Sinh viên", url: "/teacher/students", icon: Users, badge: "Mới" },
-    { title: "Bài tập", url: "/teacher/assignment", icon: FileText, badge: "12" },
+    { title: "Bài tập", url: "/teacher/assignments", icon: FileText, badge: "12" },
+
     { title: "Lịch trình", url: "/teacher/schedule", icon: Calendar },
   ],
   system: [

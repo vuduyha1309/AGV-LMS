@@ -1,5 +1,6 @@
 "use server"
 
+import { ASSIGNMENT_DEFAULTS, ASSIGNMENT_MESSAGES } from "@/lib/constants/assignment.constants"
 import { resolver } from "@blitzjs/rpc"
 import { AssignmentStatus } from "@prisma/client"
 import db from "db"
@@ -27,26 +28,29 @@ export default resolver.pipe(
     })
 
     if (!assignment) {
-      throw new Error("Assignment not found or you don't have permission")
+      throw new Error(ASSIGNMENT_MESSAGES.ASSIGNMENT_NOT_FOUND)
     }
 
-    if (assignment.assignmentStatus !== AssignmentStatus.INITIAL) {
-      if (!assignment.title || assignment.title.trim() === "") {
-        throw new Error("Assignment title is required")
+    if (assignment.assignmentStatus !== AssignmentStatus.DRAFT) {
+      const isDefaultTitle =
+        assignment.title === ASSIGNMENT_DEFAULTS.TITLE ||
+        assignment.title?.startsWith(`${ASSIGNMENT_DEFAULTS.TITLE} `)
+
+      if (!assignment.title || (!isDefaultTitle && assignment.title.trim() === "")) {
+        throw new Error(ASSIGNMENT_MESSAGES.INVALID_TITLE)
       }
 
       if (!assignment.duration || assignment.duration <= 0) {
-        throw new Error("Assignment duration must be greater than 0")
+        throw new Error(ASSIGNMENT_MESSAGES.INVALID_DURATION)
       }
 
       if (assignment.AssignmentQuestion.length === 0) {
-        throw new Error("Assignment must have at least one question")
+        throw new Error(ASSIGNMENT_MESSAGES.NO_QUESTIONS)
       }
     }
 
-    // Determine new status: INITIAL → DRAFT, DRAFT → PUBLISHED
     const newStatus =
-      assignment.assignmentStatus === AssignmentStatus.INITIAL
+      assignment.assignmentStatus === AssignmentStatus.DRAFT
         ? AssignmentStatus.DRAFT
         : AssignmentStatus.PUBLISHED
 

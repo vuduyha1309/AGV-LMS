@@ -1,12 +1,13 @@
 "use client"
 
-import { ASSIGNMENT_TABLE_ICONS } from "@/lib/constants"
+import { ASSIGNMENT_TABLE_ICONS, STUDENT_ROUTES } from "@/lib/constants"
 import {
   SUBMISSION_STATUS_COLOR,
   SUBMISSION_STATUS_LABEL,
 } from "@/lib/constants/submission-status.constants"
 import { formatDurationToHours } from "@/lib/helpers/format-times"
 import { SubmissionStatus } from "@prisma/client"
+import { Route } from "next"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 
@@ -28,7 +29,7 @@ interface StudentAssignmentTableProps {
 }
 
 const getSubmissionStatusLabel = (status: SubmissionStatus | null): string => {
-  if (!status) return "Chưa nộp"
+  if (!status) return "Chưa phải làm"
   return SUBMISSION_STATUS_LABEL[status] || status
 }
 
@@ -53,10 +54,16 @@ export function StudentAssignmentTable({ assignments, loading }: StudentAssignme
     return <p className="p-4 text-center text-gray-500">Bạn chưa có bài tập nào</p>
   }
 
+  // Sort assignments by courseName so same course assignments are grouped together
+  const sortedAssignments = [...assignments].sort((a, b) =>
+    a.courseName.localeCompare(b.courseName)
+  )
+
   return (
     <div className="w-full bg-white border border-gray-200 rounded-xl overflow-hidden">
+      {/* Table Header */}
       <div
-        className="grid grid-cols-12 px-3 py-4 border-b border-gray-200 bg-white sticky top-0"
+        className="grid grid-cols-12 px-6 py-4 border-b border-gray-200 bg-white sticky top-0"
         style={{ columnGap: "16px" }}
       >
         <div className="col-span-3 text-sm font-medium text-gray-900">Tên bài tập</div>
@@ -66,57 +73,56 @@ export function StudentAssignmentTable({ assignments, loading }: StudentAssignme
         <div className="col-span-2 text-sm font-medium text-gray-900 text-right">Thao tác</div>
       </div>
 
-      {assignments.map((assignment) => {
-        return (
-          <div
-            key={assignment.id}
-            className="grid grid-cols-12 px-3 py-3 border-b border-gray-100 transition-colors items-center group hover:bg-gray-50"
-            style={{ columnGap: "16px" }}
-          >
-            <div className="col-span-3 flex items-center gap-3">
-              <div className="flex-shrink-0 p-2 flex items-center justify-center rounded-[14px] bg-blue-100 transition-all group-hover:bg-primary-blue">
-                <ASSIGNMENT_TABLE_ICONS.FILE_TEXT
-                  className="w-5 h-5 text-primary-blue transition-all group-hover:text-white"
-                  strokeWidth={1.5}
-                />
-              </div>
-              <div className="min-w-0">
-                <p className="font-bold text-gray-900 text-sm truncate">
-                  {assignment.title || "Untitled Assignment"}
-                </p>
-                <p className="text-xs text-gray-500">{assignment.moduleName}</p>
-              </div>
+      {/* Assignment Rows */}
+      {sortedAssignments.map((assignment) => (
+        <div
+          key={assignment.id}
+          className="grid grid-cols-12 px-6 py-4 border-b border-gray-100 transition-colors items-center group hover:bg-gray-50"
+          style={{ columnGap: "16px" }}
+        >
+          <div className="col-span-3 flex items-center gap-3">
+            <div className="flex-shrink-0 p-2 flex items-center justify-center rounded-[14px] bg-blue-100 transition-all group-hover:bg-primary-blue">
+              <ASSIGNMENT_TABLE_ICONS.FILE_TEXT
+                className="w-5 h-5 text-primary-blue transition-all group-hover:text-white"
+                strokeWidth={1.5}
+              />
             </div>
-
-            <div className="col-span-2 flex items-center text-xs text-gray-600 font-medium truncate">
-              {assignment.courseName}
-            </div>
-
-            <div className="col-span-2 flex items-center text-xs text-gray-600 font-medium">
-              {formatDurationToHours(assignment.duration)}
-            </div>
-
-            <div className="col-span-3 flex items-center">
-              <span
-                className={`inline-block px-3 py-1 text-[11px] font-semibold rounded-full ${getSubmissionStatusColor(
-                  assignment.submissionStatus
-                )}`}
-              >
-                {getSubmissionStatusLabel(assignment.submissionStatus)}
-              </span>
-            </div>
-
-            <div className="col-span-2 flex justify-end">
-              <button
-                className="font-bold text-xs transition-colors hover:text-primary-blue text-primary-blue"
-                onClick={() => router.push(`/student/assignments/${assignment.id}`)}
-              >
-                XEM
-              </button>
+            <div className="min-w-0">
+              <p className="font-bold text-gray-900 text-sm truncate">
+                {assignment.title || "Untitled Assignment"}
+              </p>
+              <p className="text-xs text-gray-500">{assignment.moduleName}</p>
             </div>
           </div>
-        )
-      })}
+
+          <div className="col-span-2 flex items-center text-xs text-gray-600 font-medium truncate">
+            {assignment.courseName}
+          </div>
+
+          <div className="col-span-2 flex items-center text-xs text-gray-600 font-medium">
+            {formatDurationToHours(assignment.duration)}
+          </div>
+
+          <div className="col-span-3 flex items-center">
+            <span
+              className={`inline-block px-3 py-1 text-[11px] font-semibold rounded-full ${getSubmissionStatusColor(
+                assignment.submissionStatus
+              )}`}
+            >
+              {getSubmissionStatusLabel(assignment.submissionStatus)}
+            </span>
+          </div>
+
+          <div className="col-span-2 flex justify-end">
+            <button
+              className="font-bold text-xs transition-colors hover:text-primary-blue text-primary-blue"
+              onClick={() => router.push(STUDENT_ROUTES.ASSIGNMENT.VIEW(assignment.id) as Route)}
+            >
+              XEM
+            </button>
+          </div>
+        </div>
+      ))}
     </div>
   )
 }

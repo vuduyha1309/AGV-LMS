@@ -56,7 +56,6 @@ enum LessonType {
 }
 
 enum AssignmentStatus {
-  INITIAL
   DRAFT
   PUBLISHED
 }
@@ -130,23 +129,29 @@ enum NotificationType {
   SYSTEM
 }
 
+enum UserStatus {
+  ACTIVE
+  PENDING
+  BLOCKED
+}
+
 // --- GROUP 1: USER & AUTH ---
 
 model User {
-  id             String   @id @default(uuid())
+  id             String       @id @default(uuid())
   name           String?
-  email          String   @unique
+  email          String       @unique
   hashedPassword String?
   image          String?
-  role           UserRole @default(STUDENT)
-
+  role           UserRole     @default(STUDENT)
+  status         UserStatus   @default(ACTIVE)
   // Profile Settings
-  bio      String?  @db.Text
-  timezone Timezone @default(ASIA_HO_CHI_MINH)
-  language Language @default(VI)
-
-  coursesOwned Course[]     @relation("CourseTeacher")
-  enrollments  Enrollment[]
+  bio            String?      @db.Text
+  timezone       Timezone     @default(ASIA_HO_CHI_MINH)
+  language       Language     @default(VI)
+  creatorId      String?
+  coursesOwned   Course[]     @relation("CourseTeacher")
+  enrollments    Enrollment[]
 
   comments     Comment[]
   commentLikes CommentLike[]
@@ -256,8 +261,9 @@ model Module {
   position    Int
   isPublished Boolean @default(false)
 
-  lessons  Lesson[]
-  comments Comment[]
+  lessons      Lesson[]
+  comments     Comment[]
+  ClassSession ClassSession[]
 
   @@index([courseId])
   @@map("modules")
@@ -337,37 +343,40 @@ model UserProgress {
 // --- GROUP 4: ASSIGNMENTS & GRADING ---
 
 model Assignment {
-  id                      String               @id @default(uuid())
-  title                   String?
-  description             String?              @db.Text
-  instructions            String?              @db.Text
-  duration                Int?
-  maxScore                Float                @default(100)
-  assignmentStatus        AssignmentStatus     @default(INITIAL)
-  rubric                  Json?
-  tags                    String[]             @default([])
-  canSubmitLate           Boolean              @default(false)
-  shouldRequireFileUpload Boolean?             @default(true)
-  submissions             Submission[]
-  attachments             AssignmentFile[]
-  AssignmentQuestion      AssignmentQuestion[]
-  lessons                 Lesson[]
-  createdBy               String //user id of creator
-  createdAt               DateTime             @default(now())
-  updatedAt               DateTime             @updatedAt
+  id                     String               @id @default(uuid())
+  title                  String?
+  description            String?              @db.Text
+  instructions           String?              @db.Text
+  duration               Int?
+  maxScore               Float                @default(100)
+  assignmentStatus       AssignmentStatus     @default(DRAFT)
+  rubric                 Json?
+  tags                   String[]             @default([])
+  canSubmitLate          Boolean              @default(false)
+  shouldShuffleQuestions Boolean              @default(false)
+  submissions            Submission[]
+  attachments            AssignmentFile[]
+  AssignmentQuestion     AssignmentQuestion[]
+  lessons                Lesson[]
+  createdBy              String
+  createdAt              DateTime             @default(now())
+  updatedAt              DateTime             @updatedAt
 
   @@map("assignments")
 }
 
 model AssignmentQuestion {
-  id               String             @id @default(uuid())
-  assignmentId     String
-  assignment       Assignment         @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
-  question         String? //question text (choose correct answer, fill in blank, etc)
-  content          Json? //question data, (A: "Option 1", B: "Option 2", ____ is the capital of Viet Nam., video, file) 
-  answer           Json? //correct answer data,( A Option 1, "Hanoi", video , voice, ...) 
-  createdAt        DateTime           @default(now())
-  SubmissionAnswer SubmissionAnswer[]
+  id                      String             @id @default(uuid())
+  assignmentId            String
+  assignment              Assignment         @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  question                String? //question text (choose correct answer, fill in blank, etc)
+  content                 Json? //question data, (A: "Option 1", B: "Option 2", ____ is the capital of Viet Nam., video, file) 
+  answer                  Json? //correct answer data,( A Option 1, "Hanoi", video , voice, ...) 
+  order                   Int?
+  shouldRequireFileUpload Boolean            @default(false)
+  createdAt               DateTime           @default(now())
+  SubmissionAnswer        SubmissionAnswer[]
+  SubmissionFile          SubmissionFile[]
 
   @@index([assignmentId])
   @@map("assignment_questions")
@@ -419,6 +428,9 @@ model SubmissionFile {
   submissionId String
   submission   Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
 
+  assignmentQuestionId String?
+  assignmentQuestion   AssignmentQuestion? @relation(fields: [assignmentQuestionId], references: [id], onDelete: SetNull)
+
   fileName  String
   objectKey String  @unique // MinIO object key
   fileSize  Int?
@@ -427,6 +439,7 @@ model SubmissionFile {
   createdAt DateTime @default(now())
 
   @@index([submissionId])
+  @@index([assignmentQuestionId])
   @@map("submission_files")
 }
 
@@ -473,6 +486,9 @@ model ClassSession {
 
   courseId String
   course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  moduleId String?
+  module   Module? @relation(fields: [moduleId], references: [id])
 
   startTime DateTime
   endTime   DateTime

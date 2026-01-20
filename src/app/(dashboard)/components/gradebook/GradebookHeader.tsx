@@ -1,17 +1,17 @@
 "use client"
 
 import { Button } from "@/app/components/ui/button"
-import { GRADEBOOK_ICONS, GRADEBOOK_LABELS } from "@/lib/constants"
+import { GRADEBOOK_LABELS } from "@/lib/constants"
 import { ChevronLeft } from "lucide-react"
 import { useRouter } from "next/navigation"
 
 interface GradebookHeaderProps {
   courseName: string
-  onExport?: () => void
-  onFilter?: () => void
+  // onExport?: () => void
+  // onFilter?: () => void
 }
 
-export function GradebookHeader({ courseName, onExport, onFilter }: GradebookHeaderProps) {
+export function GradebookHeader({ courseName }: GradebookHeaderProps) {
   const router = useRouter()
 
   return (
@@ -32,7 +32,7 @@ export function GradebookHeader({ courseName, onExport, onFilter }: GradebookHea
           </p>
         </div>
       </div>
-      <div className="flex items-center gap-2">
+      {/* <div className="flex items-center gap-2">
         <Button variant="secondary" size="sm" onClick={onExport}>
           <GRADEBOOK_ICONS.EXPORT className="h-4 w-4 mr-2" />
           {GRADEBOOK_LABELS.EXPORT_BTN}
@@ -41,7 +41,7 @@ export function GradebookHeader({ courseName, onExport, onFilter }: GradebookHea
           <GRADEBOOK_ICONS.FILTER className="h-4 w-4 mr-2" />
           {GRADEBOOK_LABELS.FILTER_BTN}
         </Button>
-      </div>
+      </div> */}
     </div>
   )
 }

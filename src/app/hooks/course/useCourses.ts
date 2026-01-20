@@ -1,6 +1,6 @@
 "use client"
 
-import getCourses from "@/app/(dashboard)/data/queries/list-courses.query"
+import getCourses from "@/app/(dashboard)/data/queries/course/list-courses.query"
 import { CourseWithCounts } from "@/app/(dashboard)/data/schema"
 import { ALL_VALUE } from "@/lib/constants"
 import { FilterStatus } from "@/lib/types/course.types"
@@ -31,7 +31,7 @@ export function useCourses(): UseCourses {
 
   const [data, { isLoading, error, refetch }] = useQuery(getCourses, queryParams, {
     suspense: false,
-    staleTime: 1000,
+    staleTime: 5000,
   })
 
   const handleSetSearch = useCallback((value: string) => {

@@ -1,13 +1,12 @@
 "use client"
 
-import { Suspense, useCallback } from "react"
-import { useStudentList } from "@/app/hooks/student/useStudentList"
-import { StudentToolbar } from "@/app/(dashboard)/components/students/StudentToolbar"
-import { StudentTable } from "@/app/(dashboard)/components/students/StudentTable"
 import { AddStudentModal } from "@/app/(dashboard)/components/students/AddStudentModal"
-
-const PAGE_TITLE = "Sinh viên"
-const PAGE_DESCRIPTION = "Quản lý sinh viên đã đăng ký và theo dõi tiến độ của họ."
+import { StudentTable } from "@/app/(dashboard)/components/students/StudentTable"
+import { StudentToolbar } from "@/app/(dashboard)/components/students/StudentToolbar"
+import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
+import { useStudentList } from "@/app/hooks/student/useStudentList"
+import { STUDENT_PAGE, STUDENT_TABS } from "@/lib/constants/student.constants"
+import { Suspense, useCallback } from "react"
 
 const StudentListView = () => {
   const {
@@ -31,24 +30,23 @@ const StudentListView = () => {
 
   return (
     <div className="space-y-8 font-sans p-6 max-w-[1400px] w-full">
-      {/* Header */}
       <div className="flex flex-col gap-1">
         <h2 className="text-[30px] font-bold tracking-tight text-foreground leading-9">
-          {PAGE_TITLE}
+          {STUDENT_PAGE.TITLE}
         </h2>
-        <p className="text-base text-muted-foreground">{PAGE_DESCRIPTION}</p>
+        <p className="text-base text-muted-foreground">{STUDENT_PAGE.DESCRIPTION}</p>
       </div>
 
-      {/* Toolbar */}
       <StudentToolbar
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}
         currentTab={currentTab}
         onTabChange={setCurrentTab}
-        action={<AddStudentModal onSuccess={handleRefreshData} />}
+        action={
+          currentTab === STUDENT_TABS.ALL ? <AddStudentModal onSuccess={handleRefreshData} /> : null
+        }
       />
 
-      {/* Table */}
       <StudentTable
         students={students}
         isEmpty={isEmpty}
@@ -58,6 +56,7 @@ const StudentListView = () => {
         totalPages={totalPages}
         onPageChange={setCurrentPage}
         totalCount={totalCount}
+        currentTab={currentTab}
       />
     </div>
   )
@@ -65,7 +64,7 @@ const StudentListView = () => {
 
 export default function StudentsPage() {
   return (
-    <Suspense fallback={<div>Đang tải danh sách...</div>}>
+    <Suspense fallback={<DashboardLoading />}>
       <StudentListView />
     </Suspense>
   )

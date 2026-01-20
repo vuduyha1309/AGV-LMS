@@ -1,8 +1,14 @@
-import { SUBMISSION_STATUS } from "@/lib/constants"
+import { SaveStatus } from "@/lib/types/autosave.types"
 import { FilterStatus, StudentCourseFilterStatus } from "@/lib/types/course.types"
-import { AssignmentType, CategoryType, CourseLevel, CourseStatus, LessonType } from "@prisma/client"
+import {
+  CategoryType,
+  CourseLevel,
+  CourseStatus,
+  Language,
+  LessonType,
+  Timezone,
+} from "@prisma/client"
 import { FileText, LucideIcon, SquarePen, Video } from "lucide-react"
-import { SaveStatus } from "src/lib/types/autosave.types"
 
 export const CATEGORY_OPTIONS: Record<CategoryType, string> = {
   PROGRAMMING: "Lập Trình",
@@ -29,11 +35,6 @@ export const LESSON_TYPE_OPTIONS: Record<LessonType, { label: string; icon: Luci
   VIDEO: { label: "Video", icon: Video },
   TEXT: { label: "Văn bản", icon: FileText },
   ASSIGNMENT: { label: "Bài tập", icon: SquarePen },
-}
-
-export const ASSIGNMENT_TYPE_OPTIONS: Record<AssignmentType, string> = {
-  FILL_IN_BLANK: "Nhập câu trả lời",
-  QUIZ: "Trắc nghiệm",
 }
 
 export const COURSE_STATUS: Record<CourseStatus, string> = {

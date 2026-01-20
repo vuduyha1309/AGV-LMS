@@ -1,7 +1,7 @@
 "use client"
 
-import type { FormData } from "@/app/hooks/assignment/useCreateAssignmentForm"
 import { useDebounce } from "@/app/hooks/assignment/useDebounce"
+import type { FormData } from "@/lib/types/assignment.types"
 import { useEffect, useRef } from "react"
 
 interface UseAssignmentAutosaveProps {
@@ -30,7 +30,7 @@ export function useAssignmentAutosave({
         maxScore: formData.maxScore,
         tags: formData.tags,
         canSubmitLate: formData.canSubmitLate,
-        shouldRequireFileUpload: formData.shouldRequireFileUpload,
+        shouldShuffleQuestions: formData.shouldShuffleQuestions,
       }
 
       const dataChanged =

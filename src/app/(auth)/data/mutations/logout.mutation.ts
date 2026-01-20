@@ -2,7 +2,7 @@ import { logActivity } from "@/lib/helpers/activity-log"
 import { Ctx } from "blitz"
 import { EntityType, LogAction } from "db"
 
-export default async function logout(_: any, ctx: Ctx) {
+export default async function logout(_: unknown, ctx: Ctx) {
   await logActivity({
     actorId: ctx.session.userId,
     action: LogAction.LOGOUT,

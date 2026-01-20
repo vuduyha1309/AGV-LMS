@@ -1,6 +1,6 @@
-import { useState } from "react"
-import { useQuery } from "@blitzjs/rpc"
 import getStudents from "@/students/queries/get-students.query"
+import { useQuery } from "@blitzjs/rpc"
+import { useState } from "react"
 
 const ITEMS_PER_PAGE = 5
 
@@ -19,13 +19,15 @@ export const useStudentList = () => {
     },
     {
       suspense: false,
-      refetchOnWindowFocus: false,
+      refetchOnWindowFocus: true,
+      refetchInterval: 3000,
     }
   )
 
   const students = data?.students || []
   const totalCount = data?.count || 0
   const totalPages = Math.ceil(totalCount / ITEMS_PER_PAGE)
+
   const handleTabChange = (tab: "MINE" | "ALL") => {
     setCurrentTab(tab)
     setCurrentPage(0)
@@ -48,7 +50,7 @@ export const useStudentList = () => {
     totalCount,
     isLoading,
     refetch,
-    isEmpty: students.length === 0 && searchTerm === "" && currentTab === "MINE",
-    isNotFound: students.length === 0 && searchTerm !== "",
+    isEmpty: !isLoading && students.length === 0 && searchTerm === "",
+    isNotFound: !isLoading && students.length === 0 && searchTerm !== "",
   }
 }

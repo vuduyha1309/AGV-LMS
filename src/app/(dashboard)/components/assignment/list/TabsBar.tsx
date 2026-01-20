@@ -31,7 +31,7 @@ export function TabsBar({ tabs, defaultTab, onTabChange, children }: TabsBarProp
             onClick={() => handleTabChange(tab.id)}
             className={`px-2 py-1 text-sm font-medium transition-all leading-6 ${
               activeTab === tab.id
-                ? "text-tab-text bg-search-bg rounded-md font-bold"
+                ? "text-white bg-blue-600 rounded-md font-bold"
                 : "text-tab-text hover:bg-gray-100"
             }`}
           >

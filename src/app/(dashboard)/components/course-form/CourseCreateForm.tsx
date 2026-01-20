@@ -1,6 +1,6 @@
 "use client"
 
-import { Eye, Loader2, Save } from "lucide-react"
+import { Save } from "lucide-react"
 import { Suspense } from "react"
 
 import { AutoSaveIndicator } from "@/app/(dashboard)/components/course-form/AutoSaveIndicator"
@@ -10,6 +10,7 @@ import { AtomicCurriculumProvider } from "@/app/(dashboard)/components/course-fo
 import { CurriculumTab } from "@/app/(dashboard)/components/course-form/curriculum/CurriculumTab"
 import { SettingsTab } from "@/app/(dashboard)/components/course-form/settings/SettingsTab"
 import { PageHeader } from "@/app/components/shared/component/PageHeader"
+import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
 import { Form } from "@/app/components/ui/form"
 import { Tabs, TabsContent } from "@/app/components/ui/tabs"
 import { useCourseForm } from "@/app/hooks"
@@ -19,6 +20,7 @@ function CourseCreateFormContent() {
     form,
     isSubmitting,
     onSubmit,
+    error,
     courseId,
     isDraftReady,
     isLoadingDraft,
@@ -27,16 +29,12 @@ function CourseCreateFormContent() {
     lastSavedAt,
   } = useCourseForm()
 
+  if (error) {
+    throw error
+  }
   // Loading state when restoring draft from URL
   if (isLoadingDraft) {
-    return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="flex flex-col items-center gap-4">
-          <Loader2 className="h-8 w-8 animate-spin text-primary" />
-          <p className="text-muted-foreground">Đang khôi phục bản nháp...</p>
-        </div>
-      </div>
-    )
+    return <DashboardLoading />
   }
 
   return (
@@ -54,11 +52,6 @@ function CourseCreateFormContent() {
             description="Thiết kế hành trình giáo dục của bạn từ đầu"
             showBackButton
             rightContent={<AutoSaveIndicator status={saveStatus} lastSavedAt={lastSavedAt} />}
-            secondaryAction={{
-              label: "Xem trước",
-              icon: <Eye className="h-4 w-4 mr-2" />,
-              variant: "outline",
-            }}
             primaryAction={{
               label: isSubmitting ? "Đang xử lý..." : "Tạo Khóa Học",
               icon: <Save className="h-4 w-4 mr-2" />,
@@ -103,18 +96,9 @@ function CourseCreateFormContent() {
   )
 }
 
-// Suspense wrapper for useSearchParams
-function CourseCreateFormSuspenseFallback() {
-  return (
-    <div className="flex items-center justify-center min-h-[400px]">
-      <Loader2 className="h-8 w-8 animate-spin text-primary" />
-    </div>
-  )
-}
-
 export function CourseCreateForm() {
   return (
-    <Suspense fallback={<CourseCreateFormSuspenseFallback />}>
+    <Suspense fallback={<DashboardLoading />}>
       <CourseCreateFormContent />
     </Suspense>
   )

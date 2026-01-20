@@ -17,13 +17,6 @@ interface StudentAssignmentStatusCardProps {
 }
 
 const getStatusMessage = (status: SubmissionStatus | null): { title: string; message: string } => {
-  if (!status) {
-    return {
-      title: "Chưa bắt đầu",
-      message: "Bạn chưa học đến bài này",
-    }
-  }
-
   switch (status) {
     case SubmissionStatus.GRADED:
       return {
@@ -39,9 +32,13 @@ const getStatusMessage = (status: SubmissionStatus | null): { title: string; mes
     case SubmissionStatus.NOT_SUBMITTED:
       return {
         title: "Chưa nộp",
-        message: "Bạn chưa nộp bài tập hãy làm bài",
+        message: "Bạn chưa nộp bài tập, hãy làm bài ngay",
       }
     case SubmissionStatus.NOT_ASSIGNED:
+      return {
+        title: "Chưa sẵn sàng",
+        message: "Bạn cần hoàn thành tất cả bài học trước để mở khóa bài tập này",
+      }
     default:
       return {
         title: "Chưa bắt đầu",

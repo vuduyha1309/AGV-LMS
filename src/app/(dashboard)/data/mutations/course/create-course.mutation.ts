@@ -7,7 +7,7 @@ import {
 import { ARRAY_LENGTH, DEFAULT_VALUES, POSITION } from "@/lib/constants"
 import { logActivity } from "@/lib/helpers/activity-log"
 import { resolver } from "@blitzjs/rpc"
-import db, { EntityType, LogAction, Prisma } from "db"
+import db, { EntityType, LogAction, Prisma, UserRole } from "db"
 
 const transformLesson = (
   lesson: LessonInput,
@@ -56,7 +56,7 @@ const buildModulesInput = (
 }
 export default resolver.pipe(
   resolver.zod(CreateCourseSchema),
-  resolver.authorize(),
+  resolver.authorize(UserRole.TEACHER),
 
   async (input, ctx) => {
     const userId = ctx.session.userId

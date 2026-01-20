@@ -9,11 +9,12 @@ const CreateQuestionInput = z.object({
   content: z
     .object({
       type: z.enum([QUESTION_TYPE.SINGLE_CHOICE, QUESTION_TYPE.FILL_BLANK]),
-      options: z.array(z.string()).optional(),
+      options: z.array(z.string()).min(2, "Phải có ít nhất 2 lựa chọn").optional(),
       body: z.string().optional(),
     })
     .optional(),
   answer: z.record(z.any()).optional(),
+  order: z.number().int().optional(),
 })
 
 export default resolver.pipe(
@@ -34,6 +35,7 @@ export default resolver.pipe(
         question: input.question,
         content: input.content,
         answer: input.answer,
+        order: input.order,
       },
     })
 

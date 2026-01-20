@@ -1,0 +1,107 @@
+"use client"
+
+import { ErrorDialog, SuccessDialog } from "@/app/(dashboard)/components/assignment/dialogs"
+import { AssignmentForm } from "@/app/(dashboard)/components/assignment/form-cards/AssignmentForm"
+import { AuthErrorBoundary } from "@/app/components/shared/error/AuthErrorBoundary"
+import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
+import { useEditAssignmentAutosave, useEditAssignmentForm } from "@/app/hooks/assignment"
+import { useSaveAssignment } from "@/app/hooks/assignment/useSaveAssignment"
+import { ASSIGNMENT_PAGE_ICONS, FORM_HEADER_ICONS } from "@/lib/constants"
+import { TEACHER_ROUTES } from "@/lib/constants/routes.constants"
+import type { FormData } from "@/lib/types/assignment.types"
+import { Route } from "next"
+import { useRouter } from "next/navigation"
+import { use, useCallback } from "react"
+
+interface EditAssignmentPageProps {
+  params: Promise<{
+    id: string
+  }>
+}
+
+export default function EditAssignmentPage({ params }: EditAssignmentPageProps) {
+  const { id: assignmentId } = use(params)
+  const router = useRouter()
+
+  const { formData, handleFormChange, isLoading, error } = useEditAssignmentForm({ assignmentId })
+
+  const {
+    isSubmitting,
+    handleSave,
+    showErrorDialog,
+    setShowErrorDialog,
+    errorMessage,
+    showSuccessDialog,
+    setShowSuccessDialog,
+  } = useSaveAssignment({ assignmentId })
+
+  useEditAssignmentAutosave({
+    formData,
+    assignmentId,
+  })
+
+  const handleFormChangeWithDebounce = useCallback(
+    (key: keyof FormData, value: FormData[keyof FormData]) => {
+      handleFormChange(key, value)
+    },
+    [handleFormChange]
+  )
+
+  const handleBack = () => {
+    router.push(TEACHER_ROUTES.ASSIGNMENT.VIEW(assignmentId) as Route)
+  }
+
+  if (isLoading) {
+    return <div className="flex items-center justify-center h-screen">Đang tải...</div>
+  }
+
+  if (error) {
+    return <AuthErrorBoundary error={error} />
+  }
+
+  if (!formData) {
+    return <div className="flex items-center justify-center h-screen">Không tìm thấy bài tập</div>
+  }
+
+  return (
+    <div className="space-y-6">
+      <FormHeaderBase
+        title="Chỉnh sửa bài tập"
+        description="Chỉnh sửa thông tin bài tập"
+        showBackButton={false}
+        showBackButtonText={true}
+        backButtonIcon={FORM_HEADER_ICONS.ARROW_LEFT}
+        onBack={handleBack}
+        actions={[
+          {
+            icon: ASSIGNMENT_PAGE_ICONS.SAVE,
+            label: "Lưu bài tập",
+            onClick: async () => {
+              await handleSave(formData)
+            },
+            isLoading: isSubmitting,
+            loadingText: "Đang lưu...",
+          },
+        ]}
+      />
+      <div className="border-t px-4 lg:px-6 py-8">
+        <div className="space-y-6">
+          <AssignmentForm
+            formData={formData}
+            onFormChange={handleFormChangeWithDebounce}
+            assignmentId={assignmentId}
+            isEditing={true}
+          />
+        </div>
+      </div>
+
+      <ErrorDialog
+        open={showErrorDialog}
+        onOpenChange={setShowErrorDialog}
+        message={errorMessage}
+      />
+
+      <SuccessDialog open={showSuccessDialog} onOpenChange={setShowSuccessDialog} />
+    </div>
+  )
+}

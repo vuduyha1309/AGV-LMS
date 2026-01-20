@@ -1,6 +1,6 @@
 "use client"
 
-import updateProfile from "@/app/(dashboard)/data/mutations/update-profile.mutation"
+import updateProfile from "@/app/(dashboard)/data/mutations/setting/update-profile.mutation"
 import {
   UpdateProfileInput,
   UpdateProfileSchema,
@@ -126,7 +126,7 @@ export function useProfileSettings(): UseProfileSettingsReturn {
     form,
     isLoading,
     isSubmitting,
-    user,
+    user: user ?? null,
     onSubmit,
     // Avatar upload
     avatarInputRef,

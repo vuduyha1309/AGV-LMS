@@ -5,18 +5,28 @@ import { Input } from "@/app/components/ui/input"
 import type { Question } from "@/app/hooks/assignment/useQuestionsManagement"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
 import { QUESTION_TYPE } from "@/lib/constants/options.constants"
+import { indexToLetter } from "@/lib/helpers/upload-assignment-files"
+import { BaseQuizQuestion } from "@/lib/types/assignment.types"
+import { isSingleChoiceAnswer, type SingleChoiceAnswer } from "@/lib/types/question.types"
+import { useCallback } from "react"
 
 interface SingleChoiceFormProps {
-  question: Question
-  onUpdate: (updates: Partial<Question>) => void
+  question: Question | BaseQuizQuestion
+  onUpdate: (updates: Partial<BaseQuizQuestion> | Partial<Question>) => void
 }
 
 export function SingleChoiceForm({ question, onUpdate }: SingleChoiceFormProps) {
-  const opts = question.content?.options || []
+  const contentOptions = question.content?.options
+  const opts: string[] = Array.isArray(contentOptions) ? contentOptions : []
 
   const handleDeleteOption = (idxToDelete: number) => {
+    if (opts.length <= 2) {
+      alert("Phải có ít nhất 2 lựa chọn")
+      return
+    }
     const newOpts = opts.filter((_, idx) => idx !== idxToDelete)
-    const isAnswerDeleted = (question.answer?.index as number) === idxToDelete
+    const isAnswerDeleted =
+      isSingleChoiceAnswer(question.answer) && question.answer.index === idxToDelete
     onUpdate({
       content: {
         type: QUESTION_TYPE.SINGLE_CHOICE,
@@ -26,6 +36,24 @@ export function SingleChoiceForm({ question, onUpdate }: SingleChoiceFormProps) 
       ...(isAnswerDeleted && { answer: undefined }),
     })
   }
+
+  const handleSelectAnswer = useCallback(
+    (value: string, index: number) => {
+      const update: Record<string, SingleChoiceAnswer> = {
+        answer: { value, index },
+      }
+      onUpdate(update as Partial<Question> | Partial<BaseQuizQuestion>)
+    },
+    [onUpdate]
+  )
+
+  const currentAnswer = isSingleChoiceAnswer(question.answer)
+    ? question.answer.value
+    : typeof question.answer === "string"
+    ? question.answer
+    : question.answer && typeof question.answer === "object" && "value" in question.answer
+    ? (question.answer as { value: string }).value
+    : null
 
   return (
     <div className="space-y-3">
@@ -37,12 +65,12 @@ export function SingleChoiceForm({ question, onUpdate }: SingleChoiceFormProps) 
               <input
                 type="radio"
                 name={`answer-${question.id}`}
-                checked={(question.answer?.value as string) === opt}
-                onChange={() => onUpdate({ answer: { value: opt, index: idx } })}
+                checked={currentAnswer === opt}
+                onChange={() => handleSelectAnswer(opt, idx)}
                 className="flex-shrink-0"
               />
               <span className="text-sm font-medium text-gray-600 flex-shrink-0">
-                {String.fromCharCode(65 + idx)}.
+                {indexToLetter(idx)}.
               </span>
               <Input
                 value={opt}
@@ -83,7 +111,7 @@ export function SingleChoiceForm({ question, onUpdate }: SingleChoiceFormProps) 
           })
         }}
         variant="outline"
-        className="w-full text-sm"
+        className="w-1/4 text-sm border-dashed border-gray-400"
       >
         + Thêm lựa chọn
       </Button>

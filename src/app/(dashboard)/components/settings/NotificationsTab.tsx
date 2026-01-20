@@ -1,7 +1,7 @@
 "use client"
 
+import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/app/components/ui/card"
-import { Skeleton } from "@/app/components/ui/skeleton"
 import { Switch } from "@/app/components/ui/switch"
 import { NotificationPreferences, useNotificationSettings } from "@/app/hooks/settings"
 import { NOTIFICATION_ITEMS, SETTINGS_LABELS } from "@/lib/constants"
@@ -26,21 +26,11 @@ function NotificationItem({ label, description, checked, onToggle }: Notificatio
   )
 }
 
-function NotificationItemSkeleton() {
-  return (
-    <div className="flex items-center justify-between py-5 first:pt-0 last:pb-0">
-      <div className="space-y-2">
-        <Skeleton className="h-4 w-32" />
-        <Skeleton className="h-3 w-48" />
-      </div>
-      <Skeleton className="h-6 w-11 rounded-full" />
-    </div>
-  )
-}
-
 export function NotificationsTab() {
   const { preferences, isLoading, togglePreference } = useNotificationSettings()
-
+  if (isLoading) {
+    return <DashboardLoading />
+  }
   return (
     <Card className="flex flex-col rounded-2xl py-6 gap-6">
       {/* Header */}
@@ -55,24 +45,15 @@ export function NotificationsTab() {
       {/* Content */}
       <CardContent className="px-6">
         <div className="space-y-1 divide-y">
-          {isLoading ? (
-            <>
-              <NotificationItemSkeleton />
-              <NotificationItemSkeleton />
-              <NotificationItemSkeleton />
-              <NotificationItemSkeleton />
-            </>
-          ) : (
-            NOTIFICATION_ITEMS.map((item) => (
-              <NotificationItem
-                key={item.key}
-                label={item.label}
-                description={item.description}
-                checked={preferences[item.key as keyof NotificationPreferences]}
-                onToggle={() => togglePreference(item.key)}
-              />
-            ))
-          )}
+          {NOTIFICATION_ITEMS.map((item) => (
+            <NotificationItem
+              key={item.key}
+              label={item.label}
+              description={item.description}
+              checked={preferences[item.key as keyof NotificationPreferences]}
+              onToggle={() => togglePreference(item.key)}
+            />
+          ))}
         </div>
       </CardContent>
     </Card>

@@ -52,13 +52,13 @@ export function CourseTableRow({ course, onEdit, onView }: CourseTableRowProps) 
       <TableCell>
         <div className="flex items-center gap-1.5 text-xs">
           <Users className="h-3 w-3 text-muted-foreground" />
-          <span className="font-bold">{course._count.enrollments}</span> sinh viên
+          <span className="font-bold ">{course._count.enrollments}</span> sinh viên
         </div>
       </TableCell>
 
       {/* Lessons */}
       <TableCell>
-        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+        <div className="flex items-center gap-1.5 text-xs text-muted-foreground whitespace-nowrap">
           <BookOpen className="h-3 w-3" />
           {course.lessonCount} bài học
         </div>

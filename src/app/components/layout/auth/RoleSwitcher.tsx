@@ -19,7 +19,7 @@ export const RoleSwitcher: React.FC<RoleSwitcherProps> = ({ currentRole, onChang
       <button
         type="button"
         onClick={() => onChange("STUDENT")}
-        className={`flex-1 py-2 text-sm rounded-lg transition-all duration-200 ${
+        className={`flex-1 py-2 text-sm rounded-lg transition-colors duration-200 ${
           currentRole === "STUDENT" ? activeClass : inactiveClass
         }`}
       >
@@ -28,7 +28,7 @@ export const RoleSwitcher: React.FC<RoleSwitcherProps> = ({ currentRole, onChang
       <button
         type="button"
         onClick={() => onChange("TEACHER")}
-        className={`flex-1 py-2 text-sm rounded-lg transition-all duration-200 ${
+        className={`flex-1 py-2 text-sm rounded-lg transition-colors duration-200 ${
           currentRole === "TEACHER" ? activeClass : inactiveClass
         }`}
       >

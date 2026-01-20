@@ -11,6 +11,7 @@ import {
 } from "@/app/(dashboard)/components/student-course-detail/context/student-course-detail.context"
 import { StudentCourseDetailHeader } from "@/app/(dashboard)/components/student-course-detail/StudentCourseDetailHeader"
 import { StudentCourseTabs } from "@/app/(dashboard)/components/student-course-detail/StudentCourseTabs"
+import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
 import { STUDENT_ROUTES } from "@/lib/constants"
 import { Route } from "next"
 import { useRouter } from "next/navigation"
@@ -32,6 +33,7 @@ function StudentCourseDetailContent({ courseId }: { courseId: string }) {
   const {
     course,
     isLoading,
+    error,
     selectedLesson,
     setSelectedLesson,
     viewDiscussion,
@@ -51,18 +53,17 @@ function StudentCourseDetailContent({ courseId }: { courseId: string }) {
   }
 
   const handleStartAssignment = () => {
-    // TODO: Navigate to assignment page when available
     if (selectedLesson) {
-      console.log("Start assignment:", selectedLesson.id)
+      router.push(STUDENT_ROUTES.ASSIGNMENT.VIEW(selectedLesson.assignmentId ?? "") as Route)
     }
   }
 
+  if (error) {
+    throw error
+  }
+
   if (isLoading) {
-    return (
-      <div className="flex items-center justify-center py-12">
-        <div className="text-muted-foreground">Đang tải khóa học...</div>
-      </div>
-    )
+    return <DashboardLoading />
   }
 
   if (!course) {

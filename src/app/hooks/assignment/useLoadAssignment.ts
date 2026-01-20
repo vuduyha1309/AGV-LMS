@@ -1,9 +1,11 @@
 "use client"
 
 import getAssignmentByIdQuery from "@/app/(dashboard)/data/queries/get-assignment-by-id.query"
-import type { FormData, Question } from "@/lib/types/assignment.types"
+import { QUESTION_TYPE } from "@/lib/constants"
+import { ASSIGNMENT_DEFAULTS } from "@/lib/constants/assignment.constants"
+import type { FormData } from "@/lib/types/assignment.types"
 import { useQuery } from "@blitzjs/rpc"
-import type { Assignment } from "@prisma/client"
+import type { Assignment, AssignmentQuestion } from "@prisma/client"
 import { useEffect, useRef } from "react"
 
 interface UseLoadAssignmentProps {
@@ -12,32 +14,60 @@ interface UseLoadAssignmentProps {
 }
 
 export function useLoadAssignment({ assignmentId, setFormData }: UseLoadAssignmentProps) {
-  const loadedRef = useRef(false)
+  const loadedRef = useRef<Set<string>>(new Set())
 
-  const [assignment] = useQuery(
+  const [assignment, { refetch }] = useQuery(
     getAssignmentByIdQuery,
     { id: assignmentId || "" },
     {
       enabled: !!assignmentId,
+      staleTime: 0,
+      gcTime: 0,
     }
   )
 
   useEffect(() => {
-    if (!loadedRef.current && assignment) {
-      loadedRef.current = true
-      const data = assignment as Assignment
+    if (assignmentId && !loadedRef.current.has(assignmentId)) {
+      refetch()
+    }
+  }, [assignmentId, refetch])
+
+  useEffect(() => {
+    if (assignment && assignmentId && !loadedRef.current.has(assignmentId)) {
+      loadedRef.current.add(assignmentId)
+      const data = assignment as Assignment & { AssignmentQuestion?: AssignmentQuestion[] }
+
+      const questions = (data.AssignmentQuestion || []).map((q: AssignmentQuestion) => ({
+        id: q.id,
+        question: q.question || "",
+        content: q.content as {
+          type: typeof QUESTION_TYPE.SINGLE_CHOICE | typeof QUESTION_TYPE.FILL_BLANK
+          options: string[]
+          body: string
+        },
+        answer: (q.answer as string | string[] | null) || null,
+        order: q.order || 0,
+        shouldRequireFileUpload: q.shouldRequireFileUpload ?? false,
+      }))
+
+      const isDefaultTitle =
+        data.title === ASSIGNMENT_DEFAULTS.TITLE ||
+        data.title?.startsWith(`${ASSIGNMENT_DEFAULTS.TITLE} `)
+      const displayTitle = isDefaultTitle ? "" : data.title || ""
+
       setFormData({
-        title: data.title || "",
+        title: displayTitle,
         description: data.description || "",
         instructions: data.instructions || "",
-        duration: data.duration || 60,
-        maxScore: data.maxScore || 100,
+        duration: data.duration || ASSIGNMENT_DEFAULTS.DURATION,
+        maxScore: data.maxScore || ASSIGNMENT_DEFAULTS.MAX_SCORE,
         assignmentStatus: data.assignmentStatus,
-        tags: (data.tags as string[]) || [],
-        questions: "questions" in data ? (data.questions as Question[]) : [],
-        canSubmitLate: data.canSubmitLate || false,
-        shouldRequireFileUpload: data.shouldRequireFileUpload || true,
+        tags: (data.tags as string[]) || ASSIGNMENT_DEFAULTS.TAGS,
+        questions: questions,
+        canSubmitLate: data.canSubmitLate || ASSIGNMENT_DEFAULTS.CAN_SUBMIT_LATE,
+        shouldShuffleQuestions:
+          data.shouldShuffleQuestions || ASSIGNMENT_DEFAULTS.SHOULD_SHUFFLE_QUESTIONS,
       })
     }
-  }, [assignment, setFormData])
+  }, [assignment, assignmentId, setFormData])
 }

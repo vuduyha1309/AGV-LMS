@@ -2,10 +2,10 @@
 
 import { ProfileForm } from "@/app/(dashboard)/components/settings/ProfileForm"
 import { ProfileHeader } from "@/app/(dashboard)/components/settings/ProfileHeader"
+import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
 import { Button } from "@/app/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader } from "@/app/components/ui/card"
 import { Form } from "@/app/components/ui/form"
-import { Skeleton } from "@/app/components/ui/skeleton"
 import { useProfileSettings } from "@/app/hooks/settings"
 import { SETTINGS_LABELS } from "@/lib/constants"
 import { UserProfile } from "@/lib/types/settings.types"
@@ -25,30 +25,7 @@ export function ProfileTab() {
   } = useProfileSettings()
 
   if (isLoading) {
-    return (
-      <Card className="rounded-2xl">
-        <CardHeader className="border-b pb-6">
-          <div className="flex items-center gap-4">
-            <Skeleton className="h-24 w-24 rounded-full" />
-            <div className="space-y-2">
-              <Skeleton className="h-6 w-40" />
-              <Skeleton className="h-4 w-32" />
-            </div>
-          </div>
-        </CardHeader>
-        <CardContent className="pt-8 space-y-6">
-          <div className="grid gap-6 md:grid-cols-2">
-            <Skeleton className="h-11 w-full" />
-            <Skeleton className="h-11 w-full" />
-          </div>
-          <Skeleton className="h-24 w-full" />
-          <div className="grid gap-6 md:grid-cols-2">
-            <Skeleton className="h-11 w-full" />
-            <Skeleton className="h-11 w-full" />
-          </div>
-        </CardContent>
-      </Card>
-    )
+    return <DashboardLoading />
   }
 
   return (

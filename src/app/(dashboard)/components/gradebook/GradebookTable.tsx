@@ -2,6 +2,7 @@
 
 import { GradebookRow } from "@/app/(dashboard)/components/gradebook/GradebookRow"
 
+import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
 import { Card, CardContent, CardHeader } from "@/app/components/ui/card"
 import { Input } from "@/app/components/ui/input"
 import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/app/components/ui/table"
@@ -16,7 +17,7 @@ interface GradebookTableProps {
   isNotFound: boolean
   searchTerm: string
   onSearchChange: (value: string) => void
-  onViewDetail?: (lessonId: string) => void
+  onViewDetail?: (assignmentId: string) => void
   isLoading?: boolean
 }
 
@@ -29,6 +30,9 @@ export function GradebookTable({
   onViewDetail,
   isLoading,
 }: GradebookTableProps) {
+  if (isLoading) {
+    return <DashboardLoading />
+  }
   return (
     <Card className="flex flex-col ring-foreground/10 bg-card text-card-foreground gap-6 overflow-hidden rounded-2xl py-6 text-sm">
       {/* Search Header */}

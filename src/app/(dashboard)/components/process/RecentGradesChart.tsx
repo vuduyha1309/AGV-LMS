@@ -1,0 +1,87 @@
+"use client"
+
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/app/components/ui/card"
+import { ChartConfig, ChartContainer, ChartTooltip } from "@/app/components/ui/chart"
+import { STUDENT_PROGRESS_UI } from "@/lib/constants/student-progress.constants"
+import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
+
+interface GradeData {
+  id: string
+  title: string
+  score: number
+  maxScore: number
+  percentage: number
+}
+
+const chartConfig = {
+  score: {
+    label: "Điểm số",
+    color: "hsl(var(--chart-1))",
+  },
+} satisfies ChartConfig
+
+export const RecentGradesCard = ({ grades }: { grades: GradeData[] }) => {
+  const { GRADES } = STUDENT_PROGRESS_UI
+
+  return (
+    <Card className="border shadow-sm h-full bg-card flex flex-col rounded-[22px]">
+      <CardHeader className="px-6 pt-6 pb-0">
+        <CardTitle className="text-base font-medium text-foreground opacity-90">
+          {GRADES.TITLE}
+        </CardTitle>
+        <CardDescription>{GRADES.SUBTITLE}</CardDescription>
+      </CardHeader>
+
+      <CardContent className="p-6 flex-1 min-h-0">
+        {grades.length === 0 ? (
+          <div className="h-full flex flex-col items-center justify-center text-muted-foreground">
+            <span className="text-sm">{GRADES.EMPTY}</span>
+          </div>
+        ) : (
+          <div className="h-full w-full">
+            <ChartContainer config={chartConfig} className="h-full w-full aspect-auto">
+              <BarChart accessibilityLayer data={grades} margin={{ top: 20, bottom: 0 }}>
+                <CartesianGrid vertical={false} strokeDasharray="3 3" />
+
+                <XAxis
+                  dataKey="title"
+                  tickLine={false}
+                  tickMargin={10}
+                  axisLine={false}
+                  tickFormatter={(value) => {
+                    return value.length > 10 ? `${value.slice(0, 10)}...` : value
+                  }}
+                  className="text-[10px]"
+                />
+
+                <ChartTooltip
+                  cursor={false}
+                  content={({ active, payload }) => {
+                    if (active && payload && payload.length) {
+                      const data = payload[0].payload as GradeData
+                      return (
+                        <div className="rounded-lg border bg-background p-2 shadow-sm">
+                          <div className="grid grid-cols-2 gap-2">
+                            <span className="font-medium text-muted-foreground">Bài tập:</span>
+                            <span className="font-bold text-foreground">{data.title}</span>
+                            <span className="font-medium text-muted-foreground">Điểm:</span>
+                            <span className="font-bold text-primary">
+                              {data.score} / {data.maxScore}
+                            </span>
+                          </div>
+                        </div>
+                      )
+                    }
+                    return null
+                  }}
+                />
+
+                <Bar dataKey="score" fill="var(--color-score)" radius={[4, 4, 0, 0]} barSize={40} />
+              </BarChart>
+            </ChartContainer>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  )
+}
