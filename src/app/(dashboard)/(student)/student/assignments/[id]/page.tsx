@@ -12,7 +12,6 @@ import { PromptCard } from "@/app/components/shared/component/PromptCard"
 import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
 import { useSubmitAssignment } from "@/app/hooks/assignment/useSubmitAssignment"
 import { useQuery } from "@blitzjs/rpc"
-import { SubmissionStatus } from "@prisma/client"
 import { use, useRef } from "react"
 
 interface StudentAssignmentDetailPageProps {
@@ -31,7 +30,7 @@ export default function StudentAssignmentDetailPage({ params }: StudentAssignmen
     return <div>Loading...</div>
   }
 
-  const canDoAssignment = assignmentData.submission?.status === SubmissionStatus.NOT_SUBMITTED
+  const canDoAssignment = assignmentData.canAccess && !assignmentData.submission
 
   const onSubmit = async (notes: string) => {
     // Get answers and files from the questions card

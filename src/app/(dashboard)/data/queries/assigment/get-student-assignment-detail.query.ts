@@ -61,6 +61,7 @@ interface StudentAssignmentDetailReturn {
   moduleName: string
   questions: AssignmentQuestion[]
   submission: StudentSubmission | null
+  canAccess: boolean // True if prerequisites met, false if NOT_ASSIGNED
 }
 
 function shuffleArray<T>(array: T[]): T[] {
@@ -178,6 +179,43 @@ export default async function getStudentAssignmentDetail(
       throw new Error("Assignment must be linked to a lesson")
     }
 
+    // Fetch module with all lessons to check prerequisites
+    const moduleData = await db.module.findUniqueOrThrow({
+      where: { id: lesson.module.id },
+      include: {
+        lessons: {
+          include: {
+            assignment: {
+              select: { id: true },
+            },
+            userProgress: {
+              where: { studentId: userId },
+              select: { isCompleted: true },
+            },
+          },
+        },
+      },
+    })
+
+    const lessonsWithAssignments = moduleData.lessons
+      .filter((l) => l.assignment)
+      .sort((a, b) => a.position - b.position)
+
+    const assignmentIndex = lessonsWithAssignments.findIndex(
+      (l) => l.assignment?.id === assignmentId
+    )
+
+    let canAccess = true // Default: can access
+    if (assignmentIndex > 0) {
+      const previousLessonsCompleted = lessonsWithAssignments
+        .slice(0, assignmentIndex)
+        .every((prevLesson) => prevLesson.userProgress.some((p) => p.isCompleted))
+
+      if (!previousLessonsCompleted) {
+        canAccess = false
+      }
+    }
+
     return {
       id: assignment.id,
       title: assignment.title,
@@ -193,6 +231,7 @@ export default async function getStudentAssignmentDetail(
         ? shuffleArray(assignment.AssignmentQuestion)
         : assignment.AssignmentQuestion,
       submission: assignment.submissions[0] ? buildSubmissionData(assignment.submissions[0]) : null,
+      canAccess,
     }
   } catch (error) {
     console.error("Error fetching student assignment detail:", error)

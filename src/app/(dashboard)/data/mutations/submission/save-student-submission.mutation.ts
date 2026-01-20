@@ -54,6 +54,7 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
       }),
     ])
 
+    // Create submission with SUBMITTED status when submitting
     const submission = await db.submission.create({
       data: {
         assignmentId: input.assignmentId,
