@@ -6,10 +6,12 @@ import { Button } from "@/app/components/ui/button"
 import { Card, CardContent } from "@/app/components/ui/card"
 import { Textarea } from "@/app/components/ui/textarea"
 import {
+  ARRAY_LENGTH,
   DISCUSSION_THREAD_LABELS,
   NESTED_COMMENT_CONFIG,
   NESTED_COMMENT_LABELS,
 } from "@/lib/constants"
+import { getInitials } from "@/lib/helpers/name-init"
 import { formatTimeAgo } from "@/lib/helpers/time-format"
 import { ReplyData } from "@/lib/types/discussion.types"
 import { ChevronDown, ChevronUp, CornerDownRight, MessageSquare } from "lucide-react"
@@ -19,16 +21,10 @@ interface DiscussionReplyItemProps {
   reply: ReplyData
   onLike: (id: string) => void
   onReply: (parentId: string, content: string) => Promise<void>
-  getInitials: (name: string | null) => string
 }
 
 // eslint-disable-next-line max-lines-per-function
-export function DiscussionReplyItem({
-  reply,
-  onLike,
-  onReply,
-  getInitials,
-}: DiscussionReplyItemProps) {
+export function DiscussionReplyItem({ reply, onLike, onReply }: DiscussionReplyItemProps) {
   const [showReplyForm, setShowReplyForm] = useState(false)
   const [replyContent, setReplyContent] = useState("")
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -149,7 +145,7 @@ export function DiscussionReplyItem({
       </div>
 
       {/* Nested Replies */}
-      {reply.replies && reply.replies.length > 0 && (
+      {reply.replies && reply.replies.length > ARRAY_LENGTH.HAS_ITEMS && (
         <div className="mt-4">
           {isCollapsed ? (
             <button
@@ -177,7 +173,6 @@ export function DiscussionReplyItem({
                     reply={nestedReply}
                     onLike={onLike}
                     onReply={onReply}
-                    getInitials={getInitials}
                   />
                 ))}
               </div>

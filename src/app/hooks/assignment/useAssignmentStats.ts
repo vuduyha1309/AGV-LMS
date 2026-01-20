@@ -1,5 +1,5 @@
 import type { AssignmentDetail } from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
-import { SUBMISSION_STATUS } from "@/lib/constants"
+import { SubmissionStatus } from "@prisma/client"
 
 type Submission = AssignmentDetail["submissions"][number]
 
@@ -10,7 +10,7 @@ interface AssignmentStats {
 
 export function useAssignmentStats(submissions: Submission[]): AssignmentStats {
   const submittedCount = submissions.filter(
-    (s: Submission) => s.status !== SUBMISSION_STATUS.SUBMITTED
+    (s: Submission) => s.status !== SubmissionStatus.SUBMITTED
   ).length
 
   //only consider submissions that have a grade for average calculation

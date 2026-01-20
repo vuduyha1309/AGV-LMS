@@ -3,6 +3,7 @@
 import { GradebookHeader } from "@/app/(dashboard)/components/gradebook/GradebookHeader"
 import { GradebookStats } from "@/app/(dashboard)/components/gradebook/GradebookStats"
 import { GradebookTable } from "@/app/(dashboard)/components/gradebook/GradebookTable"
+import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
 import { useCourseDetail } from "@/app/hooks"
 import { useCourseGradebook } from "@/app/hooks/gradebook"
 import { useParams } from "next/navigation"
@@ -29,11 +30,7 @@ export default function GradebookPage() {
   }
 
   if (isCourseLoading) {
-    return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
-      </div>
-    )
+    return <DashboardLoading />
   }
 
   return (
@@ -41,12 +38,12 @@ export default function GradebookPage() {
       {/* Header */}
       <GradebookHeader
         courseName={course?.title ?? "Khóa học"}
-        onExport={() => {
-          // TODO: Export functionality
-        }}
-        onFilter={() => {
-          // TODO: Filter functionality
-        }}
+        // onExport={() => {
+        //   // TODO: Export functionality
+        // }}
+        // onFilter={() => {
+        //   // TODO: Filter functionality
+        // }}
       />
 
       {/* Stats Cards */}

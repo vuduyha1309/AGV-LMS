@@ -1,6 +1,0 @@
-export * from "./NotificationsTab"
-export * from "./ProfileForm"
-export * from "./ProfileHeader"
-export * from "./ProfileTab"
-export * from "./SecurityTab"
-export * from "./StudentNotificationsTab"

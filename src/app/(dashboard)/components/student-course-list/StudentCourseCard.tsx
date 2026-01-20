@@ -2,27 +2,23 @@
 
 import { Badge } from "@/app/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card"
+import { useStudentCourseCard } from "@/app/hooks/course"
 import { STUDENT_COURSE_CARD_LABELS } from "@/lib/constants"
 import { formatTimeAgo } from "@/lib/helpers/time-format"
 import { EnrolledCourse } from "@/lib/types/course.types"
 import { Clock, PlayCircle } from "lucide-react"
 import Image from "next/image"
-import { useRouter } from "next/navigation"
 
 interface StudentCourseCardProps {
   course: EnrolledCourse
 }
 
 export function StudentCourseCard({ course }: StudentCourseCardProps) {
-  const router = useRouter()
-  const imageUrl = course.imageUrl || "https://picsum.photos/400/225?random=1"
-  const handleClick = () => {
-    router.push(`/student/courses/${course.courseId}`)
-  }
+  const { imageUrl, handleClick } = useStudentCourseCard(course)
 
   return (
     <Card
-      className="group overflow-hidden flex flex-col hover:shadow-xl transition-all duration-300 cursor-pointer py-0"
+      className="group overflow-hidden flex flex-col hover:shadow-xl transition-shadow duration-300 cursor-pointer py-0"
       onClick={handleClick}
     >
       {/* Image Section */}
@@ -63,7 +59,7 @@ export function StudentCourseCard({ course }: StudentCourseCardProps) {
           </div>
           <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
             <div
-              className="h-full bg-primary transition-all duration-700 ease-out"
+              className="h-full bg-primary transition-[width] duration-700 ease-out"
               style={{ width: `${course.progress}%` }}
             />
           </div>

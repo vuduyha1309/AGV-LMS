@@ -1,6 +1,6 @@
 "use client"
 
-import { NotificationDetailCard } from "@/app/(dashboard)/components/notification"
+import { NotificationDetailCard } from "@/app/(dashboard)/components/notification/NotificationDetailCard"
 import { useNotificationDetail } from "@/app/hooks/notification"
 import { ROLE_ROUTES } from "@/lib/constants"
 import { use } from "react"

@@ -23,8 +23,9 @@ export const COURSE_STATUS_CONFIG: Record<CourseStatus, StatusConfig> = {
 }
 
 export const SUBMISSION_STATUS_CONFIG: Record<SubmissionStatus, StatusConfig> = {
-  PENDING: { label: "Đang chờ", variant: "outline" },
+  NOT_ASSIGNED: { label: "Chưa giao", variant: "outline" },
+  NOT_SUBMITTED: { label: "Chưa nộp", variant: "secondary" },
   SUBMITTED: { label: "Đã nộp", variant: "default" },
-  GRADED: { label: "Đã chấm", variant: "secondary" },
+  GRADED: { label: "Đã chấm", variant: "default" },
   LATE: { label: "Muộn", variant: "destructive" },
 }

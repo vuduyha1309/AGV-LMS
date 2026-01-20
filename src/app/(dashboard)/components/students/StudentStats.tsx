@@ -8,7 +8,7 @@ export const ProgressBar = ({ progress }: { progress: number }) => {
       <span className="text-xs font-bold text-foreground">{progress}%</span>
       <div className="h-1.5 w-full rounded-full bg-secondary overflow-hidden">
         <div
-          className="h-full rounded-full bg-primary transition-all duration-500 ease-out"
+          className="h-full rounded-full bg-primary transition-[width] duration-500 ease-out"
           style={{ width: `${progress}%` }}
         />
       </div>

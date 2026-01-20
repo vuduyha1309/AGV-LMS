@@ -1,5 +1,6 @@
 "use client"
 
+import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
 import { Button } from "@/app/components/ui/button"
 import {
   Card,
@@ -18,6 +19,9 @@ import { Shield } from "lucide-react"
 // eslint-disable-next-line max-lines-per-function
 export function SecurityTab() {
   const { form, isSubmitting, onSubmit } = useSecuritySettings()
+  if (isSubmitting) {
+    return <DashboardLoading />
+  }
 
   return (
     <Form {...form}>

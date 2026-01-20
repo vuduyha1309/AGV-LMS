@@ -16,7 +16,8 @@ interface SingleChoiceFormProps {
 }
 
 export function SingleChoiceForm({ question, onUpdate }: SingleChoiceFormProps) {
-  const opts = Array.isArray(question.content?.options) ? question.content.options : []
+  const contentOptions = question.content?.options
+  const opts: string[] = Array.isArray(contentOptions) ? contentOptions : []
 
   const handleDeleteOption = (idxToDelete: number) => {
     if (opts.length <= 2) {
