@@ -11,6 +11,7 @@ interface SaveStudentSubmissionInput {
     answer: unknown
   }[]
   files: {
+    questionId?: string
     fileName: string
     objectKey: string
     fileSize?: number
@@ -82,6 +83,7 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
       await db.submissionFile.createMany({
         data: input.files.map((file) => ({
           submissionId: submission.id,
+          assignmentQuestionId: file.questionId || null,
           fileName: file.fileName,
           objectKey: file.objectKey,
           fileSize: file.fileSize,

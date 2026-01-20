@@ -369,6 +369,7 @@ model AssignmentQuestion {
   shouldRequireFileUpload Boolean            @default(false)
   createdAt               DateTime           @default(now())
   SubmissionAnswer        SubmissionAnswer[]
+  SubmissionFile          SubmissionFile[]
 
   @@index([assignmentId])
   @@map("assignment_questions")
@@ -420,6 +421,9 @@ model SubmissionFile {
   submissionId String
   submission   Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
 
+  assignmentQuestionId String?
+  assignmentQuestion   AssignmentQuestion? @relation(fields: [assignmentQuestionId], references: [id], onDelete: SetNull)
+
   fileName  String
   objectKey String  @unique // MinIO object key
   fileSize  Int?
@@ -428,6 +432,7 @@ model SubmissionFile {
   createdAt DateTime @default(now())
 
   @@index([submissionId])
+  @@index([assignmentQuestionId])
   @@map("submission_files")
 }
 

@@ -130,6 +130,7 @@ const getAssignmentDetail = resolver.pipe(async (assignmentId: string, ctx: Ctx)
       content: q.content,
       answer: q.answer,
       order: q.order,
+      shouldRequireFileUpload: q.shouldRequireFileUpload,
     })),
   }
 })
