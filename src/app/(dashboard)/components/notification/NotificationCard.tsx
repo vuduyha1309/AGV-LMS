@@ -29,7 +29,7 @@ export function NotificationCard({ notification, linkPrefix }: NotificationCardP
   return (
     <Link href={`${linkPrefix}/${notification.id}` as Route}>
       <Card
-        className={`flex flex-col rounded-2xl py-6 gap-6 transition-all hover:shadow-md cursor-pointer group ${
+        className={`flex flex-col rounded-2xl py-6 gap-6 transition-shadow hover:shadow-md cursor-pointer group ${
           isUnread ? "bg-info/5 border-info/20 ring-1 ring-info/10" : "bg-background"
         }`}
       >

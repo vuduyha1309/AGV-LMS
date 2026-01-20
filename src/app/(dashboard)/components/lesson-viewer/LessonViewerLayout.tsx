@@ -4,12 +4,14 @@ import { LessonContent } from "@/app/(dashboard)/components/lesson-viewer/Lesson
 import { LessonViewerFooter } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerFooter"
 import { LessonViewerHeader } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerHeader"
 import { LessonViewerSidebar } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerSidebar"
+import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
 import { useLessonViewer } from "@/app/hooks"
 import { CourseDetailData, LessonDetail } from "@/lib/types/course.types"
 
 interface LessonViewerLayoutProps {
   lessonId: string
   course: CourseDetailData | null
+  isLoading?: boolean
   setSelectedLesson: (lesson: LessonDetail | null) => void
   onClose: () => void
   onViewDiscussion: () => void
@@ -20,6 +22,7 @@ interface LessonViewerLayoutProps {
 export function LessonViewerLayout({
   lessonId,
   course,
+  isLoading,
   setSelectedLesson,
   onClose,
   onViewDiscussion,
@@ -52,12 +55,8 @@ export function LessonViewerLayout({
     }
   }
 
-  if (!course || !currentLesson) {
-    return (
-      <div className="fixed inset-0 bg-background z-[100] flex items-center justify-center">
-        <p className="text-muted-foreground">Đang tải...</p>
-      </div>
-    )
+  if (!course || !currentLesson || isLoading) {
+    return <DashboardLoading />
   }
 
   return (

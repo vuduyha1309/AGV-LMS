@@ -65,7 +65,8 @@ export function StudentAssignmentQuestionsCard({
 
   // Expose getAnswers function via window (will be called from parent)
   if (typeof window !== "undefined") {
-    ;(window as { getAnswers?: typeof getAnswers }).getAnswers = getAnswers
+    const win = window as { getAnswers?: typeof getAnswers }
+    win.getAnswers = getAnswers
   }
 
   return (

@@ -11,6 +11,7 @@ import {
 } from "@/app/(dashboard)/components/student-course-detail/context/student-course-detail.context"
 import { StudentCourseDetailHeader } from "@/app/(dashboard)/components/student-course-detail/StudentCourseDetailHeader"
 import { StudentCourseTabs } from "@/app/(dashboard)/components/student-course-detail/StudentCourseTabs"
+import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
 import { STUDENT_ROUTES } from "@/lib/constants"
 import { Route } from "next"
 import { useRouter } from "next/navigation"
@@ -62,11 +63,7 @@ function StudentCourseDetailContent({ courseId }: { courseId: string }) {
   }
 
   if (isLoading) {
-    return (
-      <div className="flex items-center justify-center py-12">
-        <div className="text-muted-foreground">Đang tải khóa học...</div>
-      </div>
-    )
+    return <DashboardLoading />
   }
 
   if (!course) {

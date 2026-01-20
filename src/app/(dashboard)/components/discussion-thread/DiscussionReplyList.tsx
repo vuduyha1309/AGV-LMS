@@ -9,15 +9,9 @@ interface DiscussionReplyListProps {
   replies: ReplyData[]
   onLike: (id: string) => void
   onReply: (parentId: string, content: string) => Promise<void>
-  getInitials: (name: string | null) => string
 }
 
-export function DiscussionReplyList({
-  replies,
-  onLike,
-  onReply,
-  getInitials,
-}: DiscussionReplyListProps) {
+export function DiscussionReplyList({ replies, onLike, onReply }: DiscussionReplyListProps) {
   return (
     <div className="space-y-6 pt-4">
       <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground pl-4">
@@ -35,13 +29,7 @@ export function DiscussionReplyList({
       ) : (
         <div className="space-y-6">
           {replies.map((reply) => (
-            <DiscussionReplyItem
-              key={reply.id}
-              reply={reply}
-              onLike={onLike}
-              onReply={onReply}
-              getInitials={getInitials}
-            />
+            <DiscussionReplyItem key={reply.id} reply={reply} onLike={onLike} onReply={onReply} />
           ))}
         </div>
       )}

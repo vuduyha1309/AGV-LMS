@@ -56,7 +56,7 @@ const buildModulesInput = (
 }
 export default resolver.pipe(
   resolver.zod(CreateCourseSchema),
-  resolver.authorize(UserRole.TEACHER, UserRole.STUDENT),
+  resolver.authorize(UserRole.TEACHER),
 
   async (input, ctx) => {
     const userId = ctx.session.userId

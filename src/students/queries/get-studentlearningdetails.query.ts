@@ -77,7 +77,7 @@ export default resolver.pipe(
 
             allAssignments.push({
               id: lesson.assignment.id,
-              title: lesson.assignment.title,
+              title: lesson.assignment.title ?? "",
               maxScore: lesson.assignment.maxScore,
               deadline: null,
               score: submission?.score || null,

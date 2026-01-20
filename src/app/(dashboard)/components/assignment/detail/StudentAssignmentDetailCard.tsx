@@ -28,7 +28,6 @@ export function StudentAssignmentDetailCard({
 }: StudentAssignmentDetailCardProps) {
   const getStatusLabel = (status: AssignmentStatus): string => {
     const statusMap: Record<AssignmentStatus, string> = {
-      INITIAL: "Chưa công khai",
       DRAFT: "Bản nháp",
       PUBLISHED: "Công khai",
     }
@@ -37,7 +36,6 @@ export function StudentAssignmentDetailCard({
 
   const getStatusColor = (status: AssignmentStatus): string => {
     const colorMap: Record<AssignmentStatus, string> = {
-      INITIAL: "bg-gray-100 text-gray-700",
       DRAFT: "bg-yellow-100 text-yellow-700",
       PUBLISHED: "bg-green-100 text-green-700",
     }
