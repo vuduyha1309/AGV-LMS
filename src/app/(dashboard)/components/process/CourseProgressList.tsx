@@ -1,0 +1,50 @@
+"use client"
+
+import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card"
+import { Progress } from "@/app/components/ui/progress"
+import { ScrollArea } from "@/app/components/ui/scroll-area"
+import { PROGRESS_COLORS, STUDENT_PROGRESS_UI } from "@/lib/constants/student-progress.constants"
+
+interface CourseData {
+  id: string
+  title: string
+  progress: number
+}
+
+export const CourseProgressList = ({ courses }: { courses: CourseData[] }) => {
+  const { COURSES } = STUDENT_PROGRESS_UI
+  const COLORS = PROGRESS_COLORS
+
+  return (
+    <Card className="border shadow-sm h-full bg-card flex flex-col rounded-[22px]">
+      <CardHeader className="px-6 pt-6 pb-2">
+        <CardTitle className="text-base font-medium text-foreground opacity-90">
+          {COURSES.TITLE}
+        </CardTitle>
+        <p className="text-sm text-muted-foreground">{COURSES.SUBTITLE}</p>
+      </CardHeader>
+
+      <CardContent className="p-0 flex-1 min-h-0">
+        <ScrollArea className="h-[280px] w-full px-6 pb-6">
+          <div className="space-y-6 pt-2">
+            {courses.length === 0 ? (
+              <div className="text-center text-sm text-muted-foreground py-10">{COURSES.EMPTY}</div>
+            ) : (
+              courses.map((course) => (
+                <div key={course.id} className="space-y-2">
+                  <div className="flex justify-between text-sm">
+                    <span className="font-medium text-foreground truncate pr-4 max-w-[80%]">
+                      {course.title}
+                    </span>
+                    <span className="font-bold text-primary">{course.progress}%</span>
+                  </div>
+                  <Progress value={course.progress} className={`h-2 ${COLORS.PROGRESS_BG}`} />
+                </div>
+              ))
+            )}
+          </div>
+        </ScrollArea>
+      </CardContent>
+    </Card>
+  )
+}

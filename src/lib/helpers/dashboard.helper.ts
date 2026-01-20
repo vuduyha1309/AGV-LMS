@@ -26,6 +26,10 @@ export interface RawEnrollmentInput {
   studentId: string
   courseId: string
   course: RawCourse
+  enrollmentDate: Date
+  lastActiveAt: Date
+  progress: number
+  completedAt: Date | null
   [key: string]: unknown
 }
 
