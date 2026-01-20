@@ -5,6 +5,7 @@ import { Input } from "@/app/components/ui/input"
 import type { Question } from "@/app/hooks/assignment/useQuestionsManagement"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
 import { QUESTION_TYPE } from "@/lib/constants/options.constants"
+import { indexToLetter } from "@/lib/helpers/upload-assignment-files"
 import { BaseQuizQuestion } from "@/lib/types/assignment.types"
 import { isSingleChoiceAnswer, type SingleChoiceAnswer } from "@/lib/types/question.types"
 import { useCallback } from "react"
@@ -68,7 +69,7 @@ export function SingleChoiceForm({ question, onUpdate }: SingleChoiceFormProps) 
                 className="flex-shrink-0"
               />
               <span className="text-sm font-medium text-gray-600 flex-shrink-0">
-                {String.fromCharCode(65 + idx)}.
+                {indexToLetter(idx)}.
               </span>
               <Input
                 value={opt}

@@ -1,5 +1,7 @@
 "use client"
 
+import { indexToLetter } from "@/lib/helpers/upload-assignment-files"
+
 interface OptionRendererProps {
   options: unknown[]
   submittedAnswer: unknown
@@ -13,7 +15,7 @@ export function OptionRenderer({ options, submittedAnswer }: OptionRendererProps
   return (
     <>
       {options.map((option, idx) => {
-        const letter = String.fromCharCode(65 + idx)
+        const letter = indexToLetter(idx)
         const optionStr = String(option)
         const isSelected = isAnswerSelected(submittedAnswer, letter, optionStr)
 

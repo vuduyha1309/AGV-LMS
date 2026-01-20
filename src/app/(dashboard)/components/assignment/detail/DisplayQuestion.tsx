@@ -1,7 +1,10 @@
 "use client"
 
-import { Upload } from "lucide-react"
+import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
+import { formatFileSize, indexToLetter } from "@/lib/helpers/upload-assignment-files"
 import { useState } from "react"
+
+const Upload = ASSIGNMENT_PAGE_ICONS.UPLOAD
 
 interface DisplayQuestionProps {
   content: {
@@ -90,7 +93,7 @@ export function DisplaySingleChoice({
                   isCorrect ? "text-green-700" : "text-blue-700"
                 }`}
               >
-                {String.fromCharCode(65 + idx)}.
+                {indexToLetter(idx)}.
               </span>
               <span className="text-gray-900">{option}</span>
               {isCorrect && (
@@ -195,7 +198,7 @@ export function DisplayFillBlank({
                 <div className="flex items-center gap-2 flex-1 min-w-0">
                   <span className="text-sm text-gray-900 truncate">{file.name}</span>
                   <span className="text-xs text-gray-500 whitespace-nowrap">
-                    ({(file.size / 1024 / 1024).toFixed(2)} MB)
+                    ({formatFileSize(file.size)})
                   </span>
                 </div>
                 <button
