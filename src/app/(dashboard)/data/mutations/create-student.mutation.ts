@@ -1,11 +1,22 @@
-import { resolver } from "@blitzjs/rpc"
-import db from "db"
-import { SecurePassword } from "@blitzjs/auth/secure-password"
+import {
+  CREATE_STUDENT_CONFIG,
+  CREATE_STUDENT_MESSAGES,
+  TOKEN_TYPES,
+} from "@/lib/constants/student.constants"
+import { logActivity } from "@/lib/helpers/activity-log"
 import { CreateStudentSchema } from "@/students/students.schemas"
+import { SecurePassword } from "@blitzjs/auth/secure-password"
+import { resolver } from "@blitzjs/rpc"
+import { EntityType, LogAction, UserRole, UserStatus } from "@prisma/client"
+import crypto from "crypto"
+import db from "db"
+import { sendStudentInvite } from "mailers/send-student-invite.mailer"
 
-import { UserRole, LogAction, EntityType } from "@prisma/client"
+const hashToken = (token: string) => crypto.createHash("sha256").update(token).digest("hex")
 
-const DEFAULT_PASSWORD_PREFIX = "Agv"
+const generateToken = () => {
+  return crypto.randomBytes(CREATE_STUDENT_CONFIG.TOKEN_BYTES).toString("hex")
+}
 
 export default resolver.pipe(
   resolver.zod(CreateStudentSchema),
@@ -14,16 +25,11 @@ export default resolver.pipe(
     const emailLower = email.toLowerCase().trim()
     const teacherId = ctx.session.userId
 
-    const existingUser = await db.user.findUnique({
-      where: { email: emailLower },
-    })
+    const existingUser = await db.user.findUnique({ where: { email: emailLower } })
+    if (existingUser) throw new Error(CREATE_STUDENT_MESSAGES.EMAIL_EXISTED)
 
-    if (existingUser) {
-      throw new Error("Email này đã được sử dụng bởi tài khoản khác.")
-    }
-
-    const tempPassword = DEFAULT_PASSWORD_PREFIX + Math.random().toString(36).slice(-8)
-    const hashedPassword = await SecurePassword.hash(tempPassword)
+    const rawPassword = Math.random().toString(36).slice(-CREATE_STUDENT_CONFIG.PASSWORD_LENGTH)
+    const hashedPassword = await SecurePassword.hash(rawPassword)
 
     const newUser = await db.user.create({
       data: {
@@ -31,21 +37,45 @@ export default resolver.pipe(
         name: emailLower.split("@")[0],
         hashedPassword,
         role: UserRole.STUDENT,
-        image: `https://api.dicebear.com/7.x/avataaars/svg?seed=${emailLower}`,
+        status: UserStatus.PENDING,
+        image: CREATE_STUDENT_CONFIG.DEFAULT_AVATAR(emailLower),
+        creatorId: teacherId,
       },
     })
 
-    // 👇 2. THÊM ĐOẠN NÀY ĐỂ GHI LOG
-    await db.systemActivityLog.create({
+    const verifyToken = generateToken()
+    const hashedToken = hashToken(verifyToken)
+
+    await db.token.create({
       data: {
-        actorId: teacherId,
-        action: LogAction.CREATE,
-        entityType: EntityType.USER,
-        entityId: newUser.id,
-        metadata: {
-          targetEmail: emailLower,
-          description: `Đã thêm sinh viên mới: ${emailLower}`,
-        },
+        userId: newUser.id,
+        type: TOKEN_TYPES.VERIFY_EMAIL,
+        hashedToken,
+        expiresAt: new Date(Date.now() + CREATE_STUDENT_CONFIG.TOKEN_EXPIRATION_MS),
+        sentTo: emailLower,
+      },
+    })
+
+    const origin =
+      process.env.APP_ORIGIN || process.env.BLITZ_DEV_SERVER_ORIGIN || "http://localhost:3000"
+    const verifyLink = `${origin}/verify-email?token=${verifyToken}`
+
+    await sendStudentInvite({
+      to: emailLower,
+      name: newUser.name || CREATE_STUDENT_CONFIG.FALLBACK_NAME,
+      password: rawPassword,
+      verifyLink,
+    })
+
+    await logActivity({
+      actorId: teacherId,
+      action: LogAction.CREATE,
+      entityType: EntityType.USER,
+      entityId: newUser.id,
+      metadata: {
+        email: emailLower,
+        status: UserStatus.PENDING,
+        description: CREATE_STUDENT_MESSAGES.INVITE_LOG_DESC,
       },
     })
 

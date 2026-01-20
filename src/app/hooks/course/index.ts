@@ -12,7 +12,6 @@ export { useTeacherCourseDetailActions } from "./useTeacherCourseDetailActions"
 export { useTeacherCourseListActions } from "./useTeacherCourseListActions"
 export { useTeacherCourses } from "./useTeacherCourses"
 
-// Atomic operations hooks
 export type { ModuleWithLessons } from "@/lib/types/course.types"
 export { useAtomicCurriculum } from "./useAtomicCurriculum"
 export { useSilentDraftInit } from "./useSilentDraftInit"

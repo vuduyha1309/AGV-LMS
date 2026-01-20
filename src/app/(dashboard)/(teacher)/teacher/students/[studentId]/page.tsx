@@ -1,95 +1,33 @@
 "use client"
 
-import { Suspense, useEffect, useState, useMemo } from "react"
-import Link from "next/link"
-import { ArrowLeft } from "lucide-react"
-import { Badge } from "@/app/components/ui/badge"
-
-import { useStudentLearning } from "@/app/hooks/student/useStudentLearning"
-import { calculateAverageScore, getGrade } from "@/lib/helpers/student.helpers"
-
-import { StudentInfoCard } from "@/app/(dashboard)/components/learning-process/StudentInfoCard"
-import { CourseProgressCard } from "@/app/(dashboard)/components/learning-process/CourseProgressCard"
-import { PerformanceCard } from "@/app/(dashboard)/components/learning-process/PerformanceCard"
-import { ModuleProgressCard } from "@/app/(dashboard)/components/learning-process/ModuleProgressCard"
 import { AssignmentResultsCard } from "@/app/(dashboard)/components/learning-process/AssignmentResultsCard"
-import {
-  RecentActivityCard,
-  ActivityItem,
-} from "@/app/(dashboard)/components/learning-process/RecentActivityCard"
+import { CourseProgressCard } from "@/app/(dashboard)/components/learning-process/CourseProgressCard"
+import { ModuleProgressCard } from "@/app/(dashboard)/components/learning-process/ModuleProgressCard"
+import { PerformanceCard } from "@/app/(dashboard)/components/learning-process/PerformanceCard"
+import { RecentActivityCard } from "@/app/(dashboard)/components/learning-process/RecentActivityCard"
+import { StudentInfoCard } from "@/app/(dashboard)/components/learning-process/StudentInfoCard"
+import { Badge } from "@/app/components/ui/badge"
+import { useStudentLearning } from "@/app/hooks/student/useStudentLearning"
+import { useStudentStats } from "@/app/hooks/student/useStudentStats"
+import { ArrowLeft } from "lucide-react"
+import Link from "next/link"
+import { Suspense, useEffect, useState } from "react"
 
-// eslint-disable-next-line max-lines-per-function
 const StudentDetailView = () => {
   const { student, courses, currentCourse, modules, assignments, isLoading, isNotFound, isEmpty } =
     useStudentLearning()
+
+  const statsData = useStudentStats({
+    currentCourse,
+    modules,
+    assignments,
+    courses,
+  })
 
   const [isMounted, setIsMounted] = useState(false)
   useEffect(() => {
     setIsMounted(true)
   }, [])
-  const statsData = useMemo(() => {
-    if (!currentCourse)
-      return {
-        avgScore: 0,
-        grade: "Chưa xếp loại",
-        totalLessons: 0,
-        completedLessons: 0,
-        totalCourses: 0,
-        completedCourses: 0,
-        activities: [],
-      }
-
-    const avgScore = calculateAverageScore(assignments)
-    const grade = getGrade(avgScore)
-
-    const totalLessons = modules.reduce((acc, m) => acc + m.totalLessons, 0)
-    const completedLessons = modules.reduce((acc, m) => acc + m.completedLessons, 0)
-
-    const totalCourses = courses.length
-    const completedCourses = courses.filter((c) => c.totalProgress === 100).length
-
-    const activities: ActivityItem[] = []
-    if (currentCourse.enrollmentDate) {
-      activities.push({
-        id: "enrollment",
-        type: "ENROLLMENT",
-        title: "Tham gia khóa học",
-        description: currentCourse.title,
-        date: currentCourse.enrollmentDate,
-      })
-    }
-    assignments.forEach((assign) => {
-      if (assign.submittedAt) {
-        activities.push({
-          id: `assign-${assign.id}`,
-          type: "ASSIGNMENT",
-          title: "Nộp bài tập",
-          description: `${assign.title} (${
-            assign.score !== null ? `Điểm: ${assign.score}` : "Chờ chấm"
-          })`,
-          date: assign.submittedAt,
-        })
-      }
-    })
-
-    const sortedActivities = activities
-      .sort((a, b) => {
-        const dateA = new Date(a.date || 0).getTime()
-        const dateB = new Date(b.date || 0).getTime()
-        return dateB - dateA
-      })
-      .slice(0, 5)
-
-    return {
-      avgScore,
-      grade,
-      totalLessons,
-      completedLessons,
-      totalCourses,
-      completedCourses,
-      activities: sortedActivities,
-    }
-  }, [currentCourse, modules, assignments, courses])
 
   if (!isMounted || isLoading)
     return <div className="p-10 text-center text-muted-foreground">Đang tải dữ liệu hồ sơ...</div>

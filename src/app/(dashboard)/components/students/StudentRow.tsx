@@ -1,44 +1,52 @@
 "use client"
 
-import { Mail, ChartSpline, Loader2 } from "lucide-react"
-import Link from "next/link"
-import { Route } from "next"
-import { useMutation } from "@blitzjs/rpc"
-import { toast } from "sonner"
+import { ProgressBar, TimeAgoBadge } from "@/app/(dashboard)/components/students/StudentStats"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar"
-import { ProgressBar, TimeAgoBadge } from "@/app/(dashboard)/components/students/StudentStats"
-import type { StudentListResult } from "@/students/students.schemas"
-import resetPasswordMutation from "@/app/(dashboard)/data/mutations/reset-studentpassword.mutation"
-
+import { Badge } from "@/app/components/ui/badge"
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from "@/app/components/ui/tooltip"
+import { useStudentActions } from "@/app/hooks/student/useStudentActions"
+import {
+  DATE_CONFIG,
+  STUDENT_MESSAGES,
+  STUDENT_STATUS_CONFIG,
+} from "@/lib/constants/student.constants"
+import type { StudentListResult } from "@/students/students.schemas"
+import { UserStatus } from "@prisma/client"
+import { ChartSpline, CheckCircle2, Clock, Loader2, Mail, Send } from "lucide-react"
+import Link from "next/link"
+import { useEffect, useState } from "react"
 
-export const StudentRow = ({ student }: { student: StudentListResult }) => {
-  const [resetPassword, { isPending: isLoading }] = useMutation(resetPasswordMutation)
+interface StudentRowProps {
+  student: StudentListResult
+  currentTab: "MINE" | "ALL"
+}
 
-  const handleEmailClick = async () => {
-    if (!student.isMyStudent) {
-      toast.error("Bạn chỉ có thể gửi email cho sinh viên trong khóa học của mình.")
-      return
-    }
+const StatusBadge = ({ status }: { status?: string }) => {
+  const config = STUDENT_STATUS_CONFIG[status || ""] || STUDENT_STATUS_CONFIG.UNKNOWN
+  const Icon =
+    status === UserStatus.ACTIVE ? CheckCircle2 : status === UserStatus.PENDING ? Clock : null
 
-    if (confirm(`Bạn có muốn reset mật khẩu và gửi email mới cho ${student.name}?`)) {
-      try {
-        const newPass = await resetPassword({ studentId: student.id })
-        toast.success("Đã gửi email thành công!", {
-          description: `Mật khẩu mới: ${newPass}`,
-        })
-      } catch (error: unknown) {
-        const errorMessage = error instanceof Error ? error.message : "Đã có lỗi xảy ra"
-        toast.error("Lỗi gửi email: " + errorMessage)
-      }
-    }
-  }
+  return (
+    <Badge className={`gap-1 pl-2 pr-3 py-1 ${config.className}`}>
+      {Icon && <Icon size={14} />}
+      {config.label}
+    </Badge>
+  )
+}
+
+export const StudentRow = ({ student, currentTab }: StudentRowProps) => {
+  const { handleEmailClick, isLoading, canManage } = useStudentActions(student)
+  const [isMounted, setIsMounted] = useState(false)
+
+  useEffect(() => {
+    setIsMounted(true)
+  }, [])
 
   return (
     <tr className="group hover:bg-muted/50 transition-colors border-b border-border last:border-0">
@@ -52,52 +60,60 @@ export const StudentRow = ({ student }: { student: StudentListResult }) => {
           </Avatar>
           <div className="flex flex-col gap-0.5">
             <span className="font-semibold text-foreground text-sm">
-              {student.name || "Chưa đặt tên"}
+              {student.name || STUDENT_MESSAGES.UNKNOWN_NAME}
             </span>
             <span className="text-xs text-muted-foreground">{student.email}</span>
           </div>
         </div>
       </td>
-      <td className="p-6 text-muted-foreground font-medium">
-        {student.joinDate
-          ? new Date(student.joinDate).toLocaleDateString("vi-VN", {
-              year: "numeric",
-              month: "2-digit",
-              day: "2-digit",
-            })
-          : "--"}
-      </td>
-      <td className="p-6">
-        <ProgressBar progress={student.avgProgress} />
-      </td>
-      <td className="p-6">
-        <TimeAgoBadge date={student.lastActive} />
-      </td>
-      <td className="p-6 text-right">
-        <div className="flex items-center justify-end gap-2">
-          <Link
-            href={`/teacher/students/${student.id}` as Route}
-            className="p-2 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-full transition-colors flex items-center justify-center"
-            title="Xem chi tiết tiến độ"
-          >
-            <ChartSpline className="h-4 w-4" />
-          </Link>
 
-          {/* Nút Mail kiêm Reset Password */}
+      <td className="p-6 text-muted-foreground font-medium text-sm">
+        {isMounted && student.joinDate
+          ? new Date(student.joinDate).toLocaleDateString(DATE_CONFIG.LOCALE, DATE_CONFIG.OPTIONS)
+          : STUDENT_MESSAGES.UNKNOWN_DATE}
+      </td>
+
+      {currentTab === "MINE" && (
+        <td className="p-6">
+          <ProgressBar progress={student.avgProgress} />
+        </td>
+      )}
+
+      <td className="p-6">
+        {currentTab === "MINE" ? (
+          <TimeAgoBadge date={student.lastActive} />
+        ) : (
+          <StatusBadge status={student.status} />
+        )}
+      </td>
+
+      <td className="p-6 text-right">
+        <div className="flex items-center justify-end gap-2 transition-opacity">
+          {student.isMyStudent && (
+            <Link
+              href={`/teacher/students/${student.id}`}
+              className="p-2 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-full transition-colors"
+            >
+              <ChartSpline className="h-4 w-4" />
+            </Link>
+          )}
+
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
                 <button
                   onClick={handleEmailClick}
-                  disabled={isLoading || !student.isMyStudent}
+                  disabled={isLoading || !canManage}
                   className={`p-2 rounded-full transition-colors flex items-center justify-center ${
-                    student.isMyStudent
+                    canManage
                       ? "text-muted-foreground hover:text-primary hover:bg-primary/10 cursor-pointer"
                       : "text-muted-foreground/30 cursor-not-allowed"
                   }`}
                 >
                   {isLoading ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : student.status === UserStatus.PENDING ? (
+                    <Send className="h-4 w-4" />
                   ) : (
                     <Mail className="h-4 w-4" />
                   )}
@@ -105,9 +121,11 @@ export const StudentRow = ({ student }: { student: StudentListResult }) => {
               </TooltipTrigger>
               <TooltipContent>
                 <p>
-                  {student.isMyStudent
-                    ? "Gửi lại mật khẩu qua Email"
-                    : "Sinh viên này không thuộc khóa học của bạn"}
+                  {!canManage
+                    ? STUDENT_MESSAGES.NO_ACCESS_TOOLTIP
+                    : student.status === UserStatus.PENDING
+                    ? STUDENT_MESSAGES.RESEND.TOOLTIP
+                    : STUDENT_MESSAGES.RESET_PASSWORD.TOOLTIP}
                 </p>
               </TooltipContent>
             </Tooltip>

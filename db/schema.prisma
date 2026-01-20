@@ -129,23 +129,29 @@ enum NotificationType {
   SYSTEM
 }
 
+enum UserStatus {
+  ACTIVE
+  PENDING
+  BLOCKED
+}
+
 // --- GROUP 1: USER & AUTH ---
 
 model User {
-  id             String   @id @default(uuid())
+  id             String       @id @default(uuid())
   name           String?
-  email          String   @unique
+  email          String       @unique
   hashedPassword String?
   image          String?
-  role           UserRole @default(STUDENT)
-
+  role           UserRole     @default(STUDENT)
+  status         UserStatus   @default(ACTIVE)
   // Profile Settings
-  bio      String?  @db.Text
-  timezone Timezone @default(ASIA_HO_CHI_MINH)
-  language Language @default(VI)
-
-  coursesOwned Course[]     @relation("CourseTeacher")
-  enrollments  Enrollment[]
+  bio            String?      @db.Text
+  timezone       Timezone     @default(ASIA_HO_CHI_MINH)
+  language       Language     @default(VI)
+  creatorId      String?
+  coursesOwned   Course[]     @relation("CourseTeacher")
+  enrollments    Enrollment[]
 
   comments     Comment[]
   commentLikes CommentLike[]
@@ -255,8 +261,9 @@ model Module {
   position    Int
   isPublished Boolean @default(false)
 
-  lessons  Lesson[]
-  comments Comment[]
+  lessons      Lesson[]
+  comments     Comment[]
+  ClassSession ClassSession[]
 
   @@index([courseId])
   @@map("modules")
@@ -479,6 +486,9 @@ model ClassSession {
 
   courseId String
   course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  moduleId String?
+  module   Module? @relation(fields: [moduleId], references: [id])
 
   startTime DateTime
   endTime   DateTime

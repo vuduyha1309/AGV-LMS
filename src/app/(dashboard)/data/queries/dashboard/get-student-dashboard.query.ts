@@ -1,12 +1,10 @@
+import { extractAssignments, flattenEnrollmentLessons } from "@/lib/helpers/dashboard.helper"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
-import { LessonType } from "@prisma/client"
 
-// eslint-disable-next-line max-lines-per-function
 export default resolver.pipe(resolver.authorize(), async (_, ctx) => {
   const studentId = ctx.session.userId
 
-  // 1. QUERY TỔNG HỢP: Lấy Enrollments -> Modules -> Lessons
   const enrollmentsQuery = db.enrollment.findMany({
     where: { studentId },
     include: {
@@ -29,6 +27,7 @@ export default resolver.pipe(resolver.authorize(), async (_, ctx) => {
                   title: true,
                   duration: true,
                   type: true,
+                  position: true,
                 },
               },
             },
@@ -45,14 +44,12 @@ export default resolver.pipe(resolver.authorize(), async (_, ctx) => {
       lessonId: true,
       completedAt: true,
       lesson: {
-        select: {
-          duration: true,
-        },
+        select: { duration: true },
       },
     },
   })
 
-  // 3. SUBMISSIONS (ĐÃ SỬA LỖI TẠI ĐÂY)
+  // 3. SUBMISSIONS
   const submissionsQuery = db.submission.findMany({
     where: { studentId },
     select: {
@@ -63,6 +60,7 @@ export default resolver.pipe(resolver.authorize(), async (_, ctx) => {
     },
   })
 
+  // 4. RECENT ACTIVITIES
   const recentActivitiesQuery = db.systemActivityLog.findMany({
     where: { actorId: studentId },
     orderBy: { createdAt: "desc" },
@@ -77,12 +75,12 @@ export default resolver.pipe(resolver.authorize(), async (_, ctx) => {
     },
   })
 
+  // 5. STUDENT INFO
   const studentQuery = db.user.findUnique({
     where: { id: studentId },
     select: { name: true },
   })
 
-  // Thực thi song song
   const [enrollmentsRaw, userProgress, submissions, recentActivities, student] = await Promise.all([
     enrollmentsQuery,
     progressQuery,
@@ -91,44 +89,9 @@ export default resolver.pipe(resolver.authorize(), async (_, ctx) => {
     studentQuery,
   ])
 
-  // --- XỬ LÝ DỮ LIỆU ---
+  const enrollments = enrollmentsRaw.map(flattenEnrollmentLessons)
 
-  // A. Làm phẳng danh sách bài học cho Dashboard
-  const enrollments = enrollmentsRaw.map((enrollment) => {
-    const allLessons = enrollment.course.modules.flatMap((m) => m.lessons)
-    return {
-      ...enrollment,
-      course: {
-        ...enrollment.course,
-        lessons: allLessons,
-      },
-    }
-  })
-
-  // B. TẠO DANH SÁCH BÀI TẬP TỪ LESSON
-
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const assignments: any[] = []
-
-  enrollmentsRaw.forEach((enrollment) => {
-    enrollment.course.modules.forEach((module) => {
-      module.lessons.forEach((lesson) => {
-        if (lesson.type === LessonType.ASSIGNMENT) {
-          const isCompleted = userProgress.some((p) => p.lessonId === lesson.id)
-
-          assignments.push({
-            id: lesson.id,
-            title: lesson.title,
-            courseTitle: enrollment.course.title,
-            duration: lesson.duration || 0,
-            status: isCompleted ? "COMPLETED" : "PENDING",
-            dueDate: null,
-            createdAt: new Date(),
-          })
-        }
-      })
-    })
-  })
+  const assignments = extractAssignments(enrollmentsRaw, userProgress)
 
   return {
     enrollments,

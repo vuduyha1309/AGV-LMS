@@ -3,7 +3,7 @@
 import { useMutation } from "@blitzjs/rpc"
 import { ArrowLeft, CheckCircle2 } from "lucide-react"
 import Link from "next/link"
-import React, { useState } from "react"
+import React, { useRef, useState } from "react"
 
 import forgotPassword from "@/app/(auth)/data/mutations/forgot-password.mutation"
 import { Button } from "@/app/components/layout/auth/Button"
@@ -15,6 +15,8 @@ export const ForgotPasswordForm = () => {
   const [isSuccess, setIsSuccess] = useState(false)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
 
+  const formRef = useRef<HTMLFormElement>(null)
+
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setIsLoading(true)
@@ -24,15 +26,20 @@ export const ForgotPasswordForm = () => {
     const email = formData.get("email") as string
 
     try {
-      await forgotPasswordMutation({ email })
-      setIsSuccess(true)
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    } catch (error: any) {
-      if (error.message) {
-        setErrorMsg(error.message)
-      } else {
-        setErrorMsg("Có lỗi xảy ra, vui lòng thử lại sau")
+      const result = await forgotPasswordMutation({ email })
+
+      if (result.success === false) {
+        setErrorMsg(result.error || "Có lỗi xảy ra.")
+        setIsLoading(false)
+
+        formRef.current?.reset()
+        return
       }
+
+      setIsSuccess(true)
+    } catch (error) {
+      console.error("System error:", error)
+      setErrorMsg("Lỗi hệ thống. Vui lòng thử lại sau.")
       setIsLoading(false)
     }
   }
@@ -56,7 +63,7 @@ export const ForgotPasswordForm = () => {
 
   return (
     <>
-      <form onSubmit={handleSubmit} className="space-y-5">
+      <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
         <InputField
           name="email"
           label="Địa chỉ Email"
