@@ -1,10 +1,14 @@
+import {
+  SUBMISSION_ERROR_MESSAGES,
+  SUBMISSION_VALIDATION_MESSAGES,
+} from "@/lib/constants/submission.constants"
 import { resolver } from "@blitzjs/rpc"
 import { SubmissionStatus } from "@prisma/client"
 import db from "db"
 import { z } from "zod"
 
 const InitStudentSubmissionSchema = z.object({
-  assignmentId: z.string().min(1, "Assignment ID is required"),
+  assignmentId: z.string().min(1, SUBMISSION_VALIDATION_MESSAGES.ASSIGNMENT_ID_REQUIRED),
 })
 
 export default resolver.pipe(
@@ -12,7 +16,7 @@ export default resolver.pipe(
   resolver.authorize(),
   async ({ assignmentId }, ctx) => {
     if (!ctx.session?.userId) {
-      throw new Error("Not authenticated")
+      throw new Error(SUBMISSION_ERROR_MESSAGES.NOT_AUTHENTICATED)
     }
 
     const userId = ctx.session.userId
@@ -25,7 +29,7 @@ export default resolver.pipe(
       })
 
       if (!assignment) {
-        throw new Error(`Assignment not found: ${assignmentId}`)
+        throw new Error(`${SUBMISSION_ERROR_MESSAGES.ASSIGNMENT_NOT_FOUND}: ${assignmentId}`)
       }
 
       // Check if submission already exists
@@ -53,9 +57,11 @@ export default resolver.pipe(
 
       return submission
     } catch (error) {
-      console.error("Error initializing submission:", error)
+      console.error(SUBMISSION_ERROR_MESSAGES.ERROR_INITIALIZING_SUBMISSION, error)
       throw new Error(
-        `Failed to initialize submission: ${error instanceof Error ? error.message : String(error)}`
+        `${SUBMISSION_ERROR_MESSAGES.FAILED_TO_INITIALIZE_SUBMISSION}: ${
+          error instanceof Error ? error.message : String(error)
+        }`
       )
     }
   }
