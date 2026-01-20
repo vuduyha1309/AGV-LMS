@@ -85,7 +85,6 @@ export default async function getStudentAssignments(
     enrollments.forEach((enrollment) => {
       const courseName = enrollment.course.title
       enrollment.course.modules.forEach((module) => {
-        // Get all lessons with assignments in this module, sorted by position
         const lessonsWithAssignments = module.lessons
           .filter((l) => l.assignment && l.assignmentId)
           .sort((a, b) => a.position - b.position)
@@ -93,24 +92,18 @@ export default async function getStudentAssignments(
         lessonsWithAssignments.forEach((lesson, index) => {
           if (lesson.assignment && lesson.assignmentId) {
             const submission = lesson.assignment.submissions[0]
-            // Check if lesson is completed by student
             const lessonCompleted = lesson.userProgress.some((p) => p.isCompleted)
-            // Check if all previous lessons are completed
             const previousLessonsCompleted = lessonsWithAssignments
               .slice(0, index)
               .every((prevLesson) => prevLesson.userProgress.some((p) => p.isCompleted))
             const allPreviousCompleted = index === 0 || previousLessonsCompleted
 
-            // Determine submission status
             let submissionStatus: SubmissionStatus
             if (submission) {
-              // If already submitted, use submission status
               submissionStatus = submission.status
             } else if (allPreviousCompleted && lessonCompleted) {
-              // If all previous lessons + this lesson completed but not submitted
               submissionStatus = SubmissionStatus.NOT_SUBMITTED
             } else {
-              // If not all prerequisites are completed yet
               submissionStatus = SubmissionStatus.NOT_ASSIGNED
             }
 
