@@ -32,12 +32,12 @@ export function useQuestionsManagement({
   removeQuestion: (id: string) => Promise<void>
   shuffleQuestions: () => void
 } {
-  const normalizedQuestions = initialQuestions.map((q, index) => ({
-    ...q,
-    order: q.order || index + 1,
-  }))
-
-  const [questions, setQuestions] = useState<BaseQuizQuestion[]>(normalizedQuestions)
+  const [questions, setQuestions] = useState<BaseQuizQuestion[]>(() =>
+    initialQuestions.map((q, index) => ({
+      ...q,
+      order: q.order || index + 1,
+    }))
+  )
   const [selectedQuestionId, setSelectedQuestionId] = useState<string | null>(null)
 
   const {
@@ -48,9 +48,14 @@ export function useQuestionsManagement({
 
   useEffect(() => {
     if (initialQuestions && initialQuestions.length > 0) {
-      setQuestions(normalizedQuestions)
+      setQuestions(
+        initialQuestions.map((q, index) => ({
+          ...q,
+          order: q.order || index + 1,
+        }))
+      )
     }
-  }, [initialQuestions, JSON.stringify(normalizedQuestions)])
+  }, [initialQuestions])
 
   const addQuestion = async () => {
     if (!assignmentId) return

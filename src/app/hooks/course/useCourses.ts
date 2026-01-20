@@ -31,7 +31,7 @@ export function useCourses(): UseCourses {
 
   const [data, { isLoading, error, refetch }] = useQuery(getCourses, queryParams, {
     suspense: false,
-    staleTime: 1000,
+    staleTime: 5000,
   })
 
   const handleSetSearch = useCallback((value: string) => {

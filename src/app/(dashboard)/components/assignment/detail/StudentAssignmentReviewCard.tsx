@@ -1,24 +1,24 @@
 "use client"
 
 import { QuestionItem } from "@/app/(dashboard)/components/assignment/detail/QuestionItem"
-
-interface SubmittedAnswer {
-  questionId: string
-  answer: unknown
-}
+import { StudentSubmissionAnswer } from "@/app/(dashboard)/data/queries/assigment/get-student-assignment-detail.query"
 
 interface Question {
   id: string
   question: string | null
   content: unknown
+  shouldRequireFileUpload?: boolean
 }
 
 interface StudentAssignmentReviewCardProps {
   questions: Question[]
-  submittedAnswers: SubmittedAnswer[]
+  submittedAnswers: StudentSubmissionAnswer[]
 }
 
-const getSubmittedAnswer = (questionId: string, submittedAnswers: SubmittedAnswer[]): unknown => {
+const getSubmittedAnswer = (
+  questionId: string,
+  submittedAnswers: StudentSubmissionAnswer[]
+): unknown => {
   return submittedAnswers.find((ans) => ans.questionId === questionId)?.answer
 }
 
@@ -45,6 +45,7 @@ export function StudentAssignmentReviewCard({
             index={index}
             question={question}
             submittedAnswer={getSubmittedAnswer(question.id, submittedAnswers)}
+            submittedFiles={submittedAnswers.find((ans) => ans.questionId === question.id)?.files}
           />
         ))}
       </div>

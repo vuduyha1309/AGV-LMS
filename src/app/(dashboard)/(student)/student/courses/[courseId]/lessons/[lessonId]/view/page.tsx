@@ -29,22 +29,22 @@ function StudentLessonViewPageContent({
   lessonId: string
 }) {
   const router = useRouter()
-  const { course, setSelectedLesson, viewCourseDetail, viewDiscussionOut } =
+  const { course, isLoading, setSelectedLesson, viewCourseDetail, viewDiscussionOut } =
     useStudentCourseDetailContext()
 
   const handleNavigateToLesson = (targetLessonId: string) => {
     router.push(STUDENT_ROUTES.LESSONS.VIEW(courseId, targetLessonId) as Route)
   }
 
-  const handleStartAssignment = (targetLessonId: string) => {
-    // TODO: Navigate to assignment page when available
-    console.log("Start assignment for lesson:", targetLessonId)
+  const handleStartAssignment = (assignmentId: string) => {
+    router.push(STUDENT_ROUTES.ASSIGNMENT.VIEW(assignmentId) as Route)
   }
 
   return (
     <LessonViewerLayout
       lessonId={lessonId}
       course={course}
+      isLoading={isLoading}
       setSelectedLesson={setSelectedLesson}
       onClose={viewCourseDetail}
       onViewDiscussion={viewDiscussionOut}

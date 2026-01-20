@@ -1,11 +1,12 @@
 "use client"
 
-import { useTeacherDashboard } from "@/app/hooks/dashboard/useTeacherDashboard"
-import { PageHeader } from "@/app/components/shared/component/PageHeader"
-import { StatsCards } from "@/app/(dashboard)/components/dashboard/StatsCards"
 import { EnrollmentChart } from "@/app/(dashboard)/components/dashboard/EnrollmentChart"
 import { RightPanel } from "@/app/(dashboard)/components/dashboard/RightPanel"
-import { Calendar, BarChart3, Loader2 } from "lucide-react"
+import { StatsCards } from "@/app/(dashboard)/components/dashboard/StatsCards"
+import { PageHeader } from "@/app/components/shared/component/PageHeader"
+import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
+import { useTeacherDashboard } from "@/app/hooks/dashboard/useTeacherDashboard"
+import { BarChart3, Calendar } from "lucide-react"
 import { useEffect, useState } from "react"
 
 export default function TeacherDashboardPage() {
@@ -19,11 +20,7 @@ export default function TeacherDashboardPage() {
   }, [])
 
   if (!isMounted || isLoading) {
-    return (
-      <div className="h-screen flex items-center justify-center text-muted-foreground gap-2">
-        <Loader2 className="h-5 w-5 animate-spin" /> Đang tải dữ liệu bảng điều khiển...
-      </div>
-    )
+    return <DashboardLoading />
   }
 
   return (

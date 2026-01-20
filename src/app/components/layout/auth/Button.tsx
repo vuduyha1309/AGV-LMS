@@ -23,7 +23,7 @@ export const Button: React.FC<ButtonProps> = ({
         px-[12px]     
         text-[14px] 
         font-medium   
-        hover:opacity-90 transition-all duration-200
+        hover:opacity-90 transition-opacity transition-shadow duration-200
         shadow-md shadow-primary/25 hover:shadow-lg
         focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-1
         disabled:opacity-70 disabled:cursor-not-allowed

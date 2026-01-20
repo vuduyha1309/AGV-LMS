@@ -11,11 +11,9 @@ import { CourseNeedHelp } from "@/app/(dashboard)/components/course-detail/Cours
 import { CourseCurriculum } from "@/app/(dashboard)/components/course-detail/curriculum/CourseCurriculum"
 import { CourseDiscussion } from "@/app/(dashboard)/components/course-detail/discussion/CourseDiscussion"
 import { CourseOverview } from "@/app/(dashboard)/components/course-detail/overview/CourseOverview"
-import { Skeleton } from "@/app/components/ui/skeleton"
-import { TEACHER_ROUTES } from "@/lib/constants"
-import { CourseDetailData } from "@/lib/types/course.types"
-import { Route } from "next"
-import { useParams, useRouter } from "next/navigation"
+import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
+import { useTeacherCourseDetailActions } from "@/app/hooks/course"
+import { useParams } from "next/navigation"
 
 export default function CourseDetailPage() {
   const params = useParams()
@@ -28,9 +26,7 @@ export default function CourseDetailPage() {
   )
 }
 
-// eslint-disable-next-line max-lines-per-function
 function CourseDetailPageContent() {
-  const router = useRouter()
   const {
     course,
     isLoading,
@@ -39,48 +35,28 @@ function CourseDetailPageContent() {
     setSelectedLesson,
     viewDiscussion,
     refetch,
-    // Discussion props
     discussions,
     createTopic,
     isCreating,
     like,
     joinDiscussion,
   } = useCourseDetailContext()
-  const courseData = {
-    ...course,
-    enrollment: null,
-  } as CourseDetailData
 
-  const handleLessonClick = () => {
-    if (selectedLesson) {
-      router.push(TEACHER_ROUTES.LESSONS.VIEW(courseId, selectedLesson.id) as Route)
-    }
-  }
-
-  const handleEditClick = () => {
-    router.push(TEACHER_ROUTES.COURSES.EDIT(courseId) as Route)
-  }
-
-  const handleStudentsClick = () => {
-    router.push(TEACHER_ROUTES.COURSES.STUDENTS(courseId) as Route)
-  }
-
-  const handleGradebookClick = () => {
-    router.push(TEACHER_ROUTES.COURSES.GRADEBOOK(courseId) as Route)
-  }
-  const handleAssignmentClick = () => {
-    if (selectedLesson) {
-      router.push(TEACHER_ROUTES.ASSIGNMENT.VIEW(selectedLesson.assignmentId ?? "") as Route)
-    }
-  }
+  const {
+    handleLessonClick,
+    handleEditClick,
+    handleStudentsClick,
+    handleGradebookClick,
+    handleAssignmentClick,
+  } = useTeacherCourseDetailActions({
+    courseId,
+    course,
+    selectedLessonId: selectedLesson?.id,
+    selectedAssignmentId: selectedLesson?.assignmentId ?? undefined,
+  })
 
   if (isLoading) {
-    return (
-      <div className="space-y-6 px-4 lg:px-6">
-        <Skeleton className="h-10 w-[400px]" />
-        <Skeleton className="h-[400px] w-full rounded-2xl" />
-      </div>
-    )
+    return <DashboardLoading />
   }
 
   if (!course) {
@@ -137,7 +113,7 @@ function CourseDetailPageContent() {
             onJoin={joinDiscussion}
           />
         }
-        infoSlot={<CourseOverview course={courseData} />}
+        infoSlot={<CourseOverview course={{ ...course, enrollment: null }} />}
       />
     </div>
   )

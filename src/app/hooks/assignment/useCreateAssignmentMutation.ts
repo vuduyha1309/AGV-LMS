@@ -46,7 +46,7 @@ export function useCreateAssignmentMutation(): UseCreateAssignmentMutationReturn
         setErrorMessage(message)
         setShowErrorDialog(true)
       })
-  }, [])
+  }, [createEmptyAssignment, router, searchParams])
 
   const autosaveAssignment = useRef<(data: Partial<FormData>) => Promise<void>>(
     async (_data: Partial<FormData>) => {

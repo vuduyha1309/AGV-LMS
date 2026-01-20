@@ -1,6 +1,7 @@
 "use server"
 
 import { CourseWithCounts, GetCoursesSchema } from "@/app/(dashboard)/data/schema"
+import { ARRAY_LENGTH } from "@/lib/constants"
 import { resolver } from "@blitzjs/rpc"
 import { Prisma, UserRole } from "@prisma/client"
 import db from "db"
@@ -17,7 +18,7 @@ export default resolver.pipe(
       teacherId: userId,
     }
 
-    if (search && search.trim().length > 0) {
+    if (search && search.trim().length > ARRAY_LENGTH.HAS_ITEMS) {
       where.title = {
         contains: search.trim(),
         mode: "insensitive",

@@ -3,6 +3,7 @@
 import { AddStudentModal } from "@/app/(dashboard)/components/students/AddStudentModal"
 import { StudentTable } from "@/app/(dashboard)/components/students/StudentTable"
 import { StudentToolbar } from "@/app/(dashboard)/components/students/StudentToolbar"
+import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
 import { useStudentList } from "@/app/hooks/student/useStudentList"
 import { STUDENT_PAGE, STUDENT_TABS } from "@/lib/constants/student.constants"
 import { Suspense, useCallback } from "react"
@@ -63,7 +64,7 @@ const StudentListView = () => {
 
 export default function StudentsPage() {
   return (
-    <Suspense fallback={<div>{STUDENT_PAGE.LOADING}</div>}>
+    <Suspense fallback={<DashboardLoading />}>
       <StudentListView />
     </Suspense>
   )

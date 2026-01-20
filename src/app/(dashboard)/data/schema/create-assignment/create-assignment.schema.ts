@@ -46,7 +46,6 @@ export const CreateAssignmentSchema = z
       )
       .optional(),
     canSubmitLate: z.boolean().default(false),
-    shouldRequireFileUpload: z.boolean().default(true),
     createBy: z.string().optional(),
   })
   .refine(

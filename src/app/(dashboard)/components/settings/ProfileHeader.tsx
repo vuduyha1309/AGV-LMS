@@ -4,6 +4,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar"
 import { Badge } from "@/app/components/ui/badge"
 import { Button } from "@/app/components/ui/button"
 import { UPLOAD_CONFIG } from "@/lib/constants"
+import { getInitials } from "@/lib/helpers/name-init"
 import { UserProfile } from "@/lib/types/settings.types"
 import { Camera, Loader2 } from "lucide-react"
 
@@ -24,16 +25,6 @@ export function ProfileHeader({
   onAvatarClick,
   onAvatarChange,
 }: ProfileHeaderProps) {
-  const getInitials = (name: string | null) => {
-    if (!name) return "?"
-    return name
-      .split(" ")
-      .map((n) => n[0])
-      .join("")
-      .toUpperCase()
-      .slice(0, 2)
-  }
-
   return (
     <div className="flex flex-row items-center gap-4 border-b pb-6 px-6">
       {/* Avatar with camera button */}

@@ -3,6 +3,7 @@
 import { AssignmentInfoCard } from "@/app/(dashboard)/components/assignment/detail/AssignmentInfoCard"
 import { AssignmentStatsCard } from "@/app/(dashboard)/components/assignment/detail/AssignmentStatsCard"
 import { StudentSubmissionsTable } from "@/app/(dashboard)/components/assignment/detail/StudentSubmissionsTable"
+import { TeacherAssignmentQuestionsCard } from "@/app/(dashboard)/components/assignment/detail/TeacherAssignmentQuestionsCard"
 import getAssignmentDetail from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
 import { PromptCard } from "@/app/components/shared/component/PromptCard"
 import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
@@ -48,6 +49,10 @@ export default function AssignmentDetailPage({ params }: AssignmentDetailPagePro
                 router.push(TEACHER_ROUTES.ASSIGNMENT.EDIT(assignmentId) as Route)
               }}
             />
+          </div>
+
+          <div className="bg-background rounded-[22px] p-6 border border-border">
+            <TeacherAssignmentQuestionsCard questions={assignmentData.questions} />
           </div>
 
           <StudentSubmissionsTable submissions={assignmentData.submissions} />

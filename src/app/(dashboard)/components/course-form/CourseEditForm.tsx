@@ -1,6 +1,6 @@
 "use client"
 
-import { Eye, Loader2, Save } from "lucide-react"
+import { Save } from "lucide-react"
 
 import { AutoSaveIndicator } from "@/app/(dashboard)/components/course-form/AutoSaveIndicator"
 import { BasicInfoTab } from "@/app/(dashboard)/components/course-form/BasicInfoTab"
@@ -9,6 +9,7 @@ import { AtomicCurriculumProvider } from "@/app/(dashboard)/components/course-fo
 import { CurriculumTab } from "@/app/(dashboard)/components/course-form/curriculum/CurriculumTab"
 import { SettingsTab } from "@/app/(dashboard)/components/course-form/settings/SettingsTab"
 import { PageHeader } from "@/app/components/shared/component/PageHeader"
+import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
 import { Form } from "@/app/components/ui/form"
 import { Tabs, TabsContent } from "@/app/components/ui/tabs"
 import { useEditCourseForm } from "@/app/hooks/course"
@@ -30,15 +31,8 @@ function CourseEditFormContent({ courseId }: CourseEditFormContentProps) {
     initialModules,
   } = useEditCourseForm(courseId)
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="flex flex-col items-center gap-4">
-          <Loader2 className="h-8 w-8 animate-spin text-primary" />
-          <p className="text-muted-foreground">Đang tải dữ liệu...</p>
-        </div>
-      </div>
-    )
+  if (isLoading || isSubmitting) {
+    return <DashboardLoading />
   }
 
   return (
@@ -56,11 +50,6 @@ function CourseEditFormContent({ courseId }: CourseEditFormContentProps) {
             description={`${COURSE_EDIT_LABELS.ACTIVE_PROJECT} ${courseName}`}
             showBackButton
             rightContent={<AutoSaveIndicator status={saveStatus} lastSavedAt={lastSavedAt} />}
-            secondaryAction={{
-              label: COURSE_EDIT_LABELS.PREVIEW_BUTTON,
-              icon: <Eye className="h-4 w-4 mr-2" />,
-              variant: "outline",
-            }}
             primaryAction={{
               label: isSubmitting
                 ? COURSE_EDIT_LABELS.SAVING_BUTTON

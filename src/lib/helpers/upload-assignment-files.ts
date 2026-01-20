@@ -7,7 +7,20 @@ interface FileUploadHelper {
     assignmentId: string
   }) => Promise<{ objectKey: string }>
 }
-
+/**
+ * Format file size to human-readable format (MB, KB, etc.)
+ */
+export const formatFileSize = (bytes: number, decimals = 2): string => {
+  if (bytes === 0) return "0 Bytes"
+  const k = 1024
+  const sizes = ["Bytes", "KB", "MB", "GB"]
+  const i = Math.floor(Math.log(bytes) / Math.log(k))
+  return (
+    Math.round((bytes / Math.pow(k, i)) * Math.pow(10, decimals)) / Math.pow(10, decimals) +
+    " " +
+    sizes[i]
+  )
+}
 export async function uploadAssignmentFiles(
   files: File[],
   uploadFileMutation: FileUploadHelper["uploadFile"],
@@ -36,4 +49,10 @@ export async function uploadAssignmentFiles(
   }
 
   return uploadedFiles
+}
+
+//convert index to letter (0 -> A, 1 -> B, 2 -> C, etc.)
+
+export const indexToLetter = (index: number): string => {
+  return String.fromCharCode(65 + index)
 }

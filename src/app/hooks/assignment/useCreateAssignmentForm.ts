@@ -1,3 +1,4 @@
+import { ASSIGNMENT_DEFAULTS } from "@/lib/constants/assignment.constants"
 import type {
   AssignmentFileInput,
   BaseQuizQuestion,
@@ -6,7 +7,6 @@ import type {
   RubricItem,
 } from "@/lib/types/assignment.types"
 import { AssignmentStatus } from "@prisma/client"
-import { ASSIGNMENT_DEFAULTS } from "@/lib/constants/assignment.constants"
 import { useState } from "react"
 
 interface UseCreateAssignmentFormReturn {
@@ -36,7 +36,6 @@ const defaultFormData: FormData = {
   tags: [],
   questions: [],
   canSubmitLate: ASSIGNMENT_DEFAULTS.CAN_SUBMIT_LATE,
-  shouldRequireFileUpload: ASSIGNMENT_DEFAULTS.SHOULD_REQUIRE_FILE_UPLOAD,
   shouldShuffleQuestions: ASSIGNMENT_DEFAULTS.SHOULD_SHUFFLE_QUESTIONS,
 }
 

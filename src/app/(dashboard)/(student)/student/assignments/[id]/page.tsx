@@ -13,7 +13,7 @@ import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
 import { useSubmitAssignment } from "@/app/hooks/assignment/useSubmitAssignment"
 import { useQuery } from "@blitzjs/rpc"
 import { SubmissionStatus } from "@prisma/client"
-import { use } from "react"
+import { use, useRef } from "react"
 
 interface StudentAssignmentDetailPageProps {
   params: Promise<{
@@ -25,6 +25,7 @@ export default function StudentAssignmentDetailPage({ params }: StudentAssignmen
   const { id: assignmentId } = use(params)
   const [assignmentData, { isLoading }] = useQuery(getStudentAssignmentDetail, assignmentId)
   const { handleSubmit } = useSubmitAssignment()
+  const questionsCardRef = useRef<HTMLDivElement>(null)
 
   if (isLoading || !assignmentData) {
     return <div>Loading...</div>
@@ -32,8 +33,15 @@ export default function StudentAssignmentDetailPage({ params }: StudentAssignmen
 
   const canDoAssignment = assignmentData.submission?.status === SubmissionStatus.NOT_SUBMITTED
 
-  const onSubmit = async (files: File[], notes: string) => {
-    await handleSubmit(assignmentId, files, notes)
+  const onSubmit = async (notes: string) => {
+    // Get answers and files from the questions card
+    const windowObj = window as {
+      getAnswers?: () => { questionId: string; answer: unknown }[]
+      getFiles?: () => { questionId: string; files: File[] }[]
+    }
+    const answers = windowObj.getAnswers?.() || []
+
+    await handleSubmit(assignmentId, answers, notes)
   }
 
   return (
@@ -58,7 +66,10 @@ export default function StudentAssignmentDetailPage({ params }: StudentAssignmen
 
           {canDoAssignment && (
             <>
-              <StudentAssignmentQuestionsCard questions={assignmentData.questions} />
+              <StudentAssignmentQuestionsCard
+                ref={questionsCardRef}
+                questions={assignmentData.questions}
+              />
               <StudentAssignmentSubmissionCard onSubmit={onSubmit} isLoading={isLoading} />
             </>
           )}

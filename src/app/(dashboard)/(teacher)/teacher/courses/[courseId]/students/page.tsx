@@ -5,6 +5,7 @@ import { CourseStudentsHeader } from "@/app/(dashboard)/components/course-studen
 import { CourseStudentsStats } from "@/app/(dashboard)/components/course-students/CourseStudentsStats"
 import { CourseStudentsTable } from "@/app/(dashboard)/components/course-students/CourseStudentsTable"
 import { CourseStudentsToolbar } from "@/app/(dashboard)/components/course-students/CourseStudentsToolbar"
+import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
 import { useCourseDetail, useCourseStudents } from "@/app/hooks/course"
 import { useEnrollStudents } from "@/app/hooks/enrollment"
 import { useParams } from "next/navigation"
@@ -48,11 +49,7 @@ export default function CourseStudentsPage() {
   }
 
   if (isLoading) {
-    return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
-      </div>
-    )
+    return <DashboardLoading />
   }
 
   return (

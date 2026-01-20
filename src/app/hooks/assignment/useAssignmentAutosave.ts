@@ -30,7 +30,6 @@ export function useAssignmentAutosave({
         maxScore: formData.maxScore,
         tags: formData.tags,
         canSubmitLate: formData.canSubmitLate,
-        shouldRequireFileUpload: formData.shouldRequireFileUpload,
         shouldShuffleQuestions: formData.shouldShuffleQuestions,
       }
 

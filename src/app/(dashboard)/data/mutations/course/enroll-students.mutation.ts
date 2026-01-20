@@ -13,7 +13,7 @@ import db, {
   NotificationType,
   UserRole,
 } from "db"
-import { enrollmentMailer } from "mailers/enrollmentMailer"
+import { enrollmentMailer } from "mailers/enrollment.mailer"
 
 interface BuildEnrollmentNotificationsParams {
   studentIds: string[]

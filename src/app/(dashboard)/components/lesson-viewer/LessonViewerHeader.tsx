@@ -54,7 +54,7 @@ export function LessonViewerHeader({
           </div>
           <div className="h-1 w-32 bg-background/10 rounded-full overflow-hidden">
             <div
-              className="h-full bg-primary transition-all duration-700"
+              className="h-full bg-primary transition-[width] duration-700"
               style={{ width: `${completionPercent}%` }}
             />
           </div>

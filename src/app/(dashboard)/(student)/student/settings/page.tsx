@@ -1,10 +1,8 @@
 "use client"
 
-import {
-  ProfileTab,
-  SecurityTab,
-  StudentNotificationsTab,
-} from "@/app/(dashboard)/components/settings"
+import { ProfileTab } from "@/app/(dashboard)/components/settings/ProfileTab"
+import { SecurityTab } from "@/app/(dashboard)/components/settings/SecurityTab"
+import { StudentNotificationsTab } from "@/app/(dashboard)/components/settings/StudentNotificationsTab"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/app/components/ui/tabs"
 import { SETTINGS_LABELS } from "@/lib/constants"
 import { Bell, Lock, User } from "lucide-react"

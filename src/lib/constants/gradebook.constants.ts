@@ -45,6 +45,7 @@ export const GRADEBOOK_STATS = {
 
 // Assignment status labels
 export const ASSIGNMENT_STATUS_LABELS = {
+  INITIAL: "Bản nháp",
   DRAFT: "Bản nháp",
   PUBLISHED: "Đã xuất bản",
 } as const
