@@ -1,9 +1,9 @@
 "use server"
 
+import { AUTH_ERRORS } from "@/lib/constants"
 import { AssignmentStatus, SubmissionStatus } from "@prisma/client"
 import { Ctx } from "blitz"
 import db from "db"
-import { AUTH_ERRORS } from "@/lib/constants"
 
 interface StudentAssignmentResult {
   id: string
@@ -66,6 +66,11 @@ export default async function getStudentAssignments(
                         },
                       },
                     },
+                    userProgress: {
+                      where: {
+                        studentId: userId,
+                      },
+                    },
                   },
                 },
               },
@@ -80,9 +85,27 @@ export default async function getStudentAssignments(
     enrollments.forEach((enrollment) => {
       const courseName = enrollment.course.title
       enrollment.course.modules.forEach((module) => {
-        module.lessons.forEach((lesson) => {
+        const lessonsWithAssignments = module.lessons
+          .filter((l) => l.assignment && l.assignmentId)
+          .sort((a, b) => a.position - b.position)
+
+        lessonsWithAssignments.forEach((lesson, index) => {
           if (lesson.assignment && lesson.assignmentId) {
             const submission = lesson.assignment.submissions[0]
+            const lessonCompleted = lesson.userProgress.some((p) => p.isCompleted)
+            const previousLessonsCompleted = lessonsWithAssignments
+              .slice(0, index)
+              .every((prevLesson) => prevLesson.userProgress.some((p) => p.isCompleted))
+            const allPreviousCompleted = index === 0 || previousLessonsCompleted
+
+            let submissionStatus: SubmissionStatus
+            if (submission) {
+              submissionStatus = submission.status
+            } else if (allPreviousCompleted && lessonCompleted) {
+              submissionStatus = SubmissionStatus.NOT_SUBMITTED
+            } else {
+              submissionStatus = SubmissionStatus.NOT_ASSIGNED
+            }
 
             assignmentsList.push({
               id: lesson.assignment.id,
@@ -91,7 +114,7 @@ export default async function getStudentAssignments(
               assignmentStatus: lesson.assignment.assignmentStatus,
               courseName,
               moduleName: module.title,
-              submissionStatus: submission?.status || null,
+              submissionStatus,
               submittedAt: submission?.submittedAt || null,
               score: submission?.score || null,
             })
