@@ -1,5 +1,9 @@
 "use server"
 
+import {
+  ASSIGNMENT_ERROR_MESSAGES,
+  FIRST_ASSIGNMENT_INDEX,
+} from "@/lib/constants/assignment.constants"
 import { AssignmentStatus, SubmissionStatus } from "@prisma/client"
 import { Ctx } from "blitz"
 import db from "db"
@@ -167,7 +171,7 @@ export default async function getStudentAssignmentDetail(
   ctx: Ctx
 ): Promise<StudentAssignmentDetailReturn> {
   if (!ctx.session?.userId) {
-    throw new Error("Not authenticated")
+    throw new Error(ASSIGNMENT_ERROR_MESSAGES.NOT_AUTHENTICATED)
   }
 
   try {
@@ -176,18 +180,22 @@ export default async function getStudentAssignmentDetail(
 
     const lesson = assignment.lessons[0]
     if (!lesson || !lesson.module) {
-      throw new Error("Assignment must be linked to a lesson")
+      throw new Error(ASSIGNMENT_ERROR_MESSAGES.ASSIGNMENT_NOT_LINKED_TO_LESSON)
     }
 
-    // Fetch module with all lessons to check prerequisites
+    // fetch module with all lessons to check prerequisites
+    // include module data with: all lessons in the module, assignment id for each lesson (to determine current assignment position), current student's progress for each lesson
     const moduleData = await db.module.findUniqueOrThrow({
       where: { id: lesson.module.id },
       include: {
+        // include all lessons in the module
         lessons: {
           include: {
+            // get assignment id to identify which assignment is in this lesson
             assignment: {
               select: { id: true },
             },
+            // get student's completion status for this lesson
             userProgress: {
               where: { studentId: userId },
               select: { isCompleted: true },
@@ -206,7 +214,7 @@ export default async function getStudentAssignmentDetail(
     )
 
     let canAccess = true // Default: can access
-    if (assignmentIndex > 0) {
+    if (assignmentIndex > FIRST_ASSIGNMENT_INDEX) {
       const previousLessonsCompleted = lessonsWithAssignments
         .slice(0, assignmentIndex)
         .every((prevLesson) => prevLesson.userProgress.some((p) => p.isCompleted))
@@ -234,7 +242,7 @@ export default async function getStudentAssignmentDetail(
       canAccess,
     }
   } catch (error) {
-    console.error("Error fetching student assignment detail:", error)
+    console.error(ASSIGNMENT_ERROR_MESSAGES.ERROR_FETCHING_ASSIGNMENT_DETAIL, error)
     throw error
   }
 }

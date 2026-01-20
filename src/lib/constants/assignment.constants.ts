@@ -41,3 +41,11 @@ export const ASSIGNMENT_VALIDATION = {
 export const ASSIGNMENT_PATTERNS = {
   EXTRACT_NUMBER: /(\d+)$/,
 } as const
+
+export const FIRST_ASSIGNMENT_INDEX = 0
+
+export const ASSIGNMENT_ERROR_MESSAGES = {
+  NOT_AUTHENTICATED: "Not authenticated",
+  ASSIGNMENT_NOT_LINKED_TO_LESSON: "Assignment must be linked to a lesson",
+  ERROR_FETCHING_ASSIGNMENT_DETAIL: "Error fetching student assignment detail",
+} as const
