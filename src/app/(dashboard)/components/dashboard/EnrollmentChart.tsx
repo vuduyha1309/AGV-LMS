@@ -1,6 +1,7 @@
 "use client"
 
 import { Card } from "@/app/components/ui/card"
+import { ENROLLMENT_CHART_UI } from "@/lib/constants/chart.constants"
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
 
 interface EnrollmentChartProps {
@@ -12,9 +13,9 @@ interface EnrollmentChartProps {
 
 export const EnrollmentChart = ({
   data,
-  title = "Số sinh viên đăng ký",
-  subtitle = "Sinh viên đăng ký trong tuần qua",
-  legend = "Học viên",
+  title = ENROLLMENT_CHART_UI.DEFAULTS.TITLE,
+  subtitle = ENROLLMENT_CHART_UI.DEFAULTS.SUBTITLE,
+  legend = ENROLLMENT_CHART_UI.DEFAULTS.LEGEND,
 }: EnrollmentChartProps) => {
   return (
     <Card className="col-span-4 lg:col-span-4 rounded-xl p-5 border-none shadow-sm bg-card flex flex-col justify-between h-fit">
@@ -35,34 +36,41 @@ export const EnrollmentChart = ({
       <div className="h-[300px] w-full">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 0, right: 0, left: -24, bottom: 0 }} barSize={28}>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
+            <CartesianGrid
+              strokeDasharray="3 3"
+              vertical={false}
+              stroke={ENROLLMENT_CHART_UI.STYLES.GRID_COLOR}
+            />
             <XAxis
               dataKey="name"
               tickLine={false}
               axisLine={false}
-              tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}
+              tick={{ fill: ENROLLMENT_CHART_UI.STYLES.TEXT_COLOR, fontSize: 11 }}
               dy={10}
             />
             <YAxis
               tickLine={false}
               axisLine={false}
-              tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}
+              tick={{ fill: ENROLLMENT_CHART_UI.STYLES.TEXT_COLOR, fontSize: 11 }}
               allowDecimals={false}
             />
             <Tooltip
-              cursor={{ fill: "var(--muted)", opacity: 0.1 }}
+              cursor={{ fill: ENROLLMENT_CHART_UI.STYLES.CURSOR_FILL, opacity: 0.1 }}
               contentStyle={{
                 borderRadius: "8px",
                 border: "none",
-                backgroundColor: "var(--popover)",
-                color: "var(--popover-foreground)",
+                backgroundColor: ENROLLMENT_CHART_UI.STYLES.TOOLTIP_BG,
+                color: ENROLLMENT_CHART_UI.STYLES.TOOLTIP_COLOR,
                 boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
                 fontSize: "11px",
               }}
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              formatter={(value: any) => [value, legend]}
+              formatter={(value: number | undefined) => [value ?? 0, legend]}
             />
-            <Bar dataKey="value" fill="var(--accent)" radius={[4, 4, 0, 0]} />
+            <Bar
+              dataKey="value"
+              fill={ENROLLMENT_CHART_UI.STYLES.BAR_COLOR}
+              radius={[4, 4, 0, 0]}
+            />
           </BarChart>
         </ResponsiveContainer>
       </div>

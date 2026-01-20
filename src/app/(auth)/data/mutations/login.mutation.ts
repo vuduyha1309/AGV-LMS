@@ -54,8 +54,7 @@ export default resolver.pipe(resolver.zod(Login), async ({ email, password, role
 
   await ctx.session.$create({
     userId: user.id,
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    role: user.role as any,
+    role: user.role,
   })
 
   await logActivity({

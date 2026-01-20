@@ -77,3 +77,29 @@ export const RESET_PASSWORD_MESSAGES = {
     DESCRIPTION: (email: string) => `Đã cấp lại mật khẩu cho ${email}`,
   },
 } as const
+
+export const DATE_CONFIG = {
+  LOCALE: "vi-VN",
+  OPTIONS: {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  } as const,
+}
+
+export const ADD_STUDENT_UI = {
+  TRIGGER_BTN: "Thêm sinh viên",
+  TITLE: "Thêm sinh viên mới",
+  DESC: "Nhập email sinh viên. Hệ thống sẽ tự động kiểm tra nếu sinh viên đã tồn tại.",
+  FORM: {
+    EMAIL_LABEL: "Email sinh viên",
+    EMAIL_PLACEHOLDER: "sinhvien@example.com",
+    CANCEL_BTN: "Hủy",
+    SUBMIT_BTN: "Thêm sinh viên",
+    LOADING_BTN: "Đang xử lý...",
+  },
+  PREVIEW: {
+    DEFAULT_NAME: "Chưa đặt tên",
+    DEFAULT_AVATAR: "SV",
+  },
+} as const

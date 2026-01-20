@@ -4,14 +4,17 @@ import { DayScheduleCard } from "@/app/(dashboard)/components/schedule/DaySchedu
 import { ExamScheduleCard } from "@/app/(dashboard)/components/schedule/ExamScheduleCard"
 import getTeacherSchedule from "@/app/(dashboard)/data/queries/get-teacher-schedule.query"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/app/components/ui/tabs"
+import { TEACHER_SCHEDULE_UI } from "@/lib/constants/schedule.constants"
+// 👇 Import thêm FormattedExam
 import {
   formatExamData,
   groupSchedulesByDate,
   type ExamItem,
+  type FormattedExam,
   type ScheduleItem,
 } from "@/lib/helpers/schedule.helper"
 import { useQuery } from "@blitzjs/rpc"
-import { Suspense } from "react"
+import React, { Suspense } from "react"
 
 const TeacherScheduleContent = () => {
   const [data] = useQuery(getTeacherSchedule, {})
@@ -20,17 +23,19 @@ const TeacherScheduleContent = () => {
   const exams = (data?.exams || []) as ExamItem[]
 
   const groupedSchedules = groupSchedulesByDate(schedules)
-  const formattedExams = formatExamData(exams)
+
+  // 👇 Khai báo rõ kiểu trả về là FormattedExam[]
+  const formattedExams: FormattedExam[] = formatExamData(exams)
 
   return (
     <Tabs defaultValue="schedule" className="w-full">
       <div className="flex flex-col sm:flex-row justify-between gap-4 mb-6">
         <TabsList className="bg-muted/60 p-1 rounded-[12px]">
           <TabsTrigger value="schedule" className="rounded-[8px] px-4 py-1.5 font-medium">
-            Lịch giảng dạy
+            {TEACHER_SCHEDULE_UI.TABS.SCHEDULE}
           </TabsTrigger>
           <TabsTrigger value="exam" className="rounded-[8px] px-4 py-1.5 font-medium">
-            Lịch coi thi
+            {TEACHER_SCHEDULE_UI.TABS.EXAM}
           </TabsTrigger>
         </TabsList>
       </div>
@@ -42,12 +47,12 @@ const TeacherScheduleContent = () => {
               key={index}
               dayName={day.dayName}
               date={day.date}
-              sessions={day.sessions}
+              sessions={day.sessions as React.ComponentProps<typeof DayScheduleCard>["sessions"]}
             />
           ))
         ) : (
           <div className="text-center py-12 border border-dashed rounded-xl text-muted-foreground">
-            Bạn chưa có lịch dạy nào sắp tới.
+            {TEACHER_SCHEDULE_UI.PAGE.EMPTY_SCHEDULE}
           </div>
         )}
       </TabsContent>
@@ -63,10 +68,12 @@ export default function TeacherSchedulePage() {
   return (
     <div className="w-full p-6 md:p-8 space-y-8 font-sans">
       <div className="flex flex-col gap-1">
-        <h1 className="text-[30px] font-bold tracking-tight">Lịch trình giảng dạy</h1>
-        <p className="text-muted-foreground">Theo dõi toàn bộ lịch dạy và lịch thi của sinh viên</p>
+        <h1 className="text-[30px] font-bold tracking-tight">{TEACHER_SCHEDULE_UI.PAGE.TITLE}</h1>
+        <p className="text-muted-foreground">{TEACHER_SCHEDULE_UI.PAGE.DESC}</p>
       </div>
-      <Suspense fallback={<div className="p-8 text-center">Đang tải dữ liệu...</div>}>
+      <Suspense
+        fallback={<div className="p-8 text-center">{TEACHER_SCHEDULE_UI.PAGE.LOADING}</div>}
+      >
         <TeacherScheduleContent />
       </Suspense>
     </div>

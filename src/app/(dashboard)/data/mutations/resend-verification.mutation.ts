@@ -7,7 +7,7 @@ import { hash256 } from "@blitzjs/auth"
 import { resolver } from "@blitzjs/rpc"
 import { UserStatus } from "@prisma/client"
 import db from "db"
-import { activationMailer } from "mailers/activationMailer"
+import { activationMailer } from "mailers/activation.mailer"
 import { z } from "zod"
 
 const ResendVerification = z.object({

@@ -10,7 +10,7 @@ import { resolver } from "@blitzjs/rpc"
 import { EntityType, LogAction, UserRole, UserStatus } from "@prisma/client"
 import crypto from "crypto"
 import db from "db"
-import { sendStudentInvite } from "mailers/sendStudentInvite"
+import { sendStudentInvite } from "mailers/send-student-invite.mailer"
 
 const hashToken = (token: string) => crypto.createHash("sha256").update(token).digest("hex")
 

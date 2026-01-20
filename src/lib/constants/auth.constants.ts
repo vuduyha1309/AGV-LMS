@@ -93,3 +93,29 @@ export const FORGOT_PASSWORD_CONFIG = {
 export const FORGOT_PASSWORD_MESSAGES = {
   EMAIL_NOT_FOUND: "Email không chính xác hoặc chưa được đăng ký trong hệ thống.",
 } as const
+export const LOGIN_UI = {
+  FORM: {
+    EMAIL_LABEL: "Địa chỉ Email",
+    EMAIL_PLACEHOLDER: "demo@minilms.com",
+    PASSWORD_LABEL: "Mật khẩu",
+    PASSWORD_PLACEHOLDER: "••••••••",
+    FORGOT_PASSWORD: "QUÊN MẬT KHẨU?",
+    BTN_LOADING: "Đang xử lý...",
+    BTN_LOGIN: (roleName: string) => `Đăng nhập với vai trò ${roleName}`,
+  },
+  MESSAGES: {
+    ROLE_ERROR_KEYWORD: "vai trò",
+    AUTH_ERROR_NAME: "AuthenticationError",
+    INVALID_CREDENTIALS: "Email hoặc mật khẩu không chính xác",
+    GENERIC_ERROR: "Đăng nhập thất bại, vui lòng thử lại",
+  },
+  ROLES: {
+    STUDENT: "Sinh viên",
+    TEACHER: "Giảng viên",
+  },
+  ROUTES: {
+    TEACHER_DASHBOARD: "/teacher",
+    STUDENT_DASHBOARD: "/student",
+    FORGOT_PASSWORD: "/forgot-password",
+  },
+} as const

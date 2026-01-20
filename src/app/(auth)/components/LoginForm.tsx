@@ -1,86 +1,30 @@
 "use client"
 
-import { useMutation } from "@blitzjs/rpc"
-import { UserRole } from "@prisma/client"
-import Link from "next/link"
-import { useRouter } from "next/navigation"
-import React, { useState } from "react"
-
-import login from "@/app/(auth)/data/mutations/login.mutation"
 import { Button } from "@/app/components/layout/auth/Button"
 import { InputField } from "@/app/components/layout/auth/InputField"
 import { RoleSwitcher } from "@/app/components/layout/auth/RoleSwitcher"
-
-type LoginRole = typeof UserRole.STUDENT | typeof UserRole.TEACHER
-
-interface StringRouter {
-  push: (href: string) => void
-  replace?: (href: string) => void
-  back?: () => void
-  forward?: () => void
-}
+import { useLoginLogic } from "@/app/hooks/auth/useLogin"
+import { LOGIN_UI } from "@/lib/constants/auth.constants"
+import { UserRole } from "@prisma/client"
+import Link from "next/link"
 
 export const LoginForm = () => {
-  const router = useRouter()
-
-  const [loginMutation] = useMutation(login, {
-    throwOnError: false,
-  })
-
-  const [isLoading, setIsLoading] = useState(false)
-  const [errorMsg, setErrorMsg] = useState<string | null>(null)
-  const [role, setRole] = useState<LoginRole>(UserRole.STUDENT)
-
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    setIsLoading(true)
-    setErrorMsg(null)
-
-    const formData = new FormData(event.currentTarget)
-    const email = formData.get("email") as string
-    const password = formData.get("password") as string
-
-    try {
-      await loginMutation({ email, password, role })
-
-      const safeRouter = router as unknown as StringRouter
-      if (role === UserRole.TEACHER) {
-        safeRouter.push("/teacher")
-      } else {
-        safeRouter.push("/student")
-      }
-
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    } catch (error: any) {
-      if (error.message && error.message.includes("vai trò")) {
-        setErrorMsg(error.message)
-      } else if (error.name === "AuthenticationError") {
-        setErrorMsg("Email hoặc mật khẩu không chính xác")
-      } else {
-        setErrorMsg(error.message || "Đăng nhập thất bại, vui lòng thử lại")
-      }
-
-      setIsLoading(false)
-    }
-  }
-
-  const handleInputChange = () => {
-    if (errorMsg) setErrorMsg(null)
-  }
+  const { role, isLoading, errorMsg, handleRoleChange, handleInputChange, handleSubmit } =
+    useLoginLogic()
 
   return (
     <>
       <RoleSwitcher
         currentRole={role === UserRole.TEACHER ? "TEACHER" : "STUDENT"}
-        onChange={(r) => setRole(r === "TEACHER" ? UserRole.TEACHER : UserRole.STUDENT)}
+        onChange={handleRoleChange}
       />
 
       <form onSubmit={handleSubmit} className="space-y-5">
         <InputField
           name="email"
-          label="Địa chỉ Email"
+          label={LOGIN_UI.FORM.EMAIL_LABEL}
           type="email"
-          placeholder="demo@minilms.com"
+          placeholder={LOGIN_UI.FORM.EMAIL_PLACEHOLDER}
           required
           error={errorMsg ? " " : undefined}
           onChange={handleInputChange}
@@ -88,16 +32,16 @@ export const LoginForm = () => {
 
         <InputField
           name="password"
-          label="Mật khẩu"
+          label={LOGIN_UI.FORM.PASSWORD_LABEL}
           type="password"
-          placeholder="••••••••"
+          placeholder={LOGIN_UI.FORM.PASSWORD_PLACEHOLDER}
           rightLabel={
             <Link
-              href="/forgot-password"
+              href={LOGIN_UI.ROUTES.FORGOT_PASSWORD}
               tabIndex={-1}
               className="hover:underline text-primary text-[11px] font-bold"
             >
-              QUÊN MẬT KHẨU?
+              {LOGIN_UI.FORM.FORGOT_PASSWORD}
             </Link>
           }
           required
@@ -108,8 +52,10 @@ export const LoginForm = () => {
         <div className="pt-2">
           <Button type="submit" fullWidth disabled={isLoading}>
             {isLoading
-              ? "Đang xử lý..."
-              : `Đăng nhập với vai trò ${role === UserRole.STUDENT ? "Sinh viên" : "Giảng viên"}`}
+              ? LOGIN_UI.FORM.BTN_LOADING
+              : LOGIN_UI.FORM.BTN_LOGIN(
+                  role === UserRole.STUDENT ? LOGIN_UI.ROLES.STUDENT : LOGIN_UI.ROLES.TEACHER
+                )}
           </Button>
         </div>
       </form>

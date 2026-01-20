@@ -1,15 +1,11 @@
-// src/lib/helpers/schedule.helper.ts
+import { ExamType, ScheduleType } from "@/lib/constants/schedule.constants"
 
-import { format, isSameDay, parseISO } from "date-fns"
-import { vi } from "date-fns/locale"
-
-// Define types here or import from your schema file
 export interface ScheduleItem {
   id: string
   title: string
-  subTitle?: string
-  startTime: Date | string
-  endTime: Date | string
+  subTitle: string
+  startTime: Date
+  endTime: Date
   location: string
   instructor: string
   type: string
@@ -19,54 +15,100 @@ export interface ExamItem {
   id: string
   title: string
   subTitle?: string
-  startTime: Date | string
-  endTime: Date | string
+  startTime: Date
+  endTime: Date
   location: string
   duration: string
   type: string
 }
 
-const toDate = (d: Date | string) => (typeof d === "string" ? parseISO(d) : d)
-
-export const groupSchedulesByDate = (schedules: ScheduleItem[]) => {
-  if (!schedules || schedules.length === 0) return []
-
-  const uniqueDates = Array.from(
-    new Set(schedules.map((s) => format(toDate(s.startTime), "yyyy-MM-dd")))
-  ).sort()
-
-  return uniqueDates.map((dateStr) => {
-    const dateObj = parseISO(dateStr)
-    const sessionsInDay = schedules.filter((s) => isSameDay(toDate(s.startTime), dateObj))
-
-    return {
-      dayName: format(dateObj, "EEEE", { locale: vi }),
-      date: format(dateObj, "dd/MM/yyyy"),
-      sessions: sessionsInDay.map((s) => ({
-        id: s.id,
-        startTime: format(toDate(s.startTime), "HH:mm"),
-        endTime: format(toDate(s.endTime), "HH:mm"),
-        title: s.title,
-        subTitle: s.subTitle,
-        location: s.location,
-        instructor: s.instructor,
-        type: s.type,
-      })),
-    }
+export interface FormattedExam {
+  id: string
+  title: string
+  subTitle: string | undefined
+  date: string
+  time: string
+  location: string
+  duration: string
+  type: ExamType
+}
+const formatTime = (date: Date) => {
+  return new Date(date).toLocaleTimeString("vi-VN", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
   })
 }
 
-export const formatExamData = (exams: ExamItem[]) => {
-  if (!exams || exams.length === 0) return []
+export const groupSchedulesByDate = (schedules: ScheduleItem[]) => {
+  const groups: Record<string, ScheduleItem[]> = {}
 
-  return exams.map((e) => ({
-    id: e.id,
-    title: e.title,
-    subTitle: e.subTitle,
-    date: format(toDate(e.startTime), "dd/MM/yyyy"),
-    time: `${format(toDate(e.startTime), "HH:mm")} - ${format(toDate(e.endTime), "HH:mm")}`,
-    location: e.location,
-    duration: e.duration,
-    type: e.type,
-  }))
+  schedules.forEach((s) => {
+    const dateKey = new Date(s.startTime).toISOString().split("T")[0]
+
+    if (!groups[dateKey]) {
+      groups[dateKey] = []
+    }
+    groups[dateKey].push(s)
+  })
+
+  return Object.keys(groups)
+    .sort()
+    .map((dateKey) => {
+      const dateObj = new Date(dateKey)
+
+      // Format: "Thứ Hai"
+      const dayName = dateObj.toLocaleDateString("vi-VN", { weekday: "long" })
+      const capitalizedDayName = dayName.charAt(0).toUpperCase() + dayName.slice(1)
+
+      // Format: "20/11"
+      const dateStr = dateObj.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" })
+
+      const sessions =
+        groups[dateKey]?.map((s) => ({
+          id: s.id,
+          title: s.title,
+          subTitle: s.subTitle,
+
+          startTime: formatTime(s.startTime),
+          endTime: formatTime(s.endTime),
+
+          time: formatTime(s.startTime),
+
+          location: s.location,
+          instructor: s.instructor,
+          type: (s.type as ScheduleType) || "LECTURE",
+        })) || []
+
+      return {
+        dayName: capitalizedDayName,
+        date: dateStr,
+        sessions: sessions,
+      }
+    })
+}
+
+export const formatExamData = (exams: ExamItem[]): FormattedExam[] => {
+  return exams.map((exam) => {
+    const startDate = new Date(exam.startTime)
+
+    return {
+      id: exam.id,
+      title: exam.title,
+      subTitle: exam.subTitle,
+      date: startDate.toLocaleDateString("vi-VN", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+      }),
+      time: startDate.toLocaleTimeString("vi-VN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }),
+      location: exam.location,
+      duration: exam.duration,
+      type: (exam.type as ExamType) || "FINAL",
+    }
+  })
 }

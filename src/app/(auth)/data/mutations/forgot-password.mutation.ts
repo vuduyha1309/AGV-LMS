@@ -1,11 +1,10 @@
-import { hash256 } from "@blitzjs/auth"
-import { resolver } from "@blitzjs/rpc"
-// 👇 1. Import Constants
 import {
   AUTH_CONFIG,
   FORGOT_PASSWORD_CONFIG,
   FORGOT_PASSWORD_MESSAGES,
 } from "@/lib/constants/auth.constants"
+import { hash256 } from "@blitzjs/auth"
+import { resolver } from "@blitzjs/rpc"
 import db from "db"
 import { forgotPasswordMailer } from "mailers/forgotPasswordMailer"
 import { z } from "zod"

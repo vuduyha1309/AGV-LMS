@@ -1,5 +1,5 @@
 import { EnrollStudentsSchema } from "@/app/(dashboard)/data/schema"
-import { SchedulerService } from "@/app/hooks/services/scheduler.service"
+import { SchedulerService } from "@/app/hooks/schedule/useScheduler"
 import { NOTIFICATION_MESSAGES } from "@/lib/constants"
 import { ENROLLMENT_CONSTANTS } from "@/lib/constants/enrollment.constants"
 import { logActivity } from "@/lib/helpers/activity-log"
@@ -50,7 +50,6 @@ function buildEnrollmentData(studentIds: string[], courseId: string) {
 export default resolver.pipe(
   resolver.authorize(UserRole.TEACHER),
   resolver.zod(EnrollStudentsSchema),
-  // eslint-disable-next-line max-lines-per-function
   async ({ courseId, studentIds }, ctx) => {
     const course = await db.course.findUnique({
       where: { id: courseId },
@@ -172,7 +171,6 @@ export default resolver.pipe(
       students.map((student) =>
         enrollmentMailer({
           to: student.email,
-          // 👇 10. Default name từ constants
           studentName: student.name || ENROLLMENT_CONSTANTS.DEFAULTS.STUDENT_NAME,
           teacherName: teacher?.name || ENROLLMENT_CONSTANTS.DEFAULTS.TEACHER_NAME,
           courseName: course.title,
@@ -184,7 +182,6 @@ export default resolver.pipe(
       console.error("Failed to send enrollment emails:", err)
     })
 
-    // --- NOTIFICATIONS & LOGS ---
     const notificationData = buildEnrollmentNotifications({
       studentIds,
       courseId,

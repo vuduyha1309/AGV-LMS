@@ -1,13 +1,18 @@
 "use client"
 
+import { ActivityHistoryModal } from "@/app/(dashboard)/components/dashboard/ActivityHistoryModal"
 import { Card } from "@/app/components/ui/card"
+import { RIGHT_PANEL_UI } from "@/lib/constants/dashboard.constants"
+import { ActivityLogItem, getActivityConfig } from "@/lib/helpers/activity-helper"
 import { Activity, ArrowUpRight } from "lucide-react"
-import Link from "next/link"
 import { Route } from "next"
+import Link from "next/link"
 import * as React from "react"
 
-import { getActivityConfig, ActivityLogItem } from "@/lib/helpers/activity-helper"
-import { ActivityHistoryModal } from "@/app/(dashboard)/components/dashboard/ActivityHistoryModal"
+interface ActivityMetadata {
+  description?: string
+  [key: string]: unknown
+}
 
 interface QuickCourse {
   id: string
@@ -20,6 +25,20 @@ interface RightPanelProps {
   quickCourses: QuickCourse[]
 }
 
+function StarIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      {...props}
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      stroke="none"
+    >
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+    </svg>
+  )
+}
+
 export const RightPanel = ({ activities, quickCourses }: RightPanelProps) => {
   return (
     <div className="col-span-4 lg:col-span-3 space-y-6">
@@ -28,7 +47,9 @@ export const RightPanel = ({ activities, quickCourses }: RightPanelProps) => {
         <div className="flex flex-row items-center justify-between mb-6">
           <div className="flex items-center gap-2">
             <Activity className="w-4 h-4 text-primary" />
-            <h3 className="text-base font-semibold text-foreground">Hoạt động gần đây</h3>
+            <h3 className="text-base font-semibold text-foreground">
+              {RIGHT_PANEL_UI.ACTIVITY.TITLE}
+            </h3>
           </div>
 
           <ActivityHistoryModal />
@@ -38,23 +59,20 @@ export const RightPanel = ({ activities, quickCourses }: RightPanelProps) => {
         <div className="space-y-6">
           {activities.length === 0 && (
             <p className="text-sm text-muted-foreground text-center py-4">
-              Chưa có hoạt động nào được ghi nhận.
+              {RIGHT_PANEL_UI.ACTIVITY.EMPTY}
             </p>
           )}
 
           {activities.map((item, index) => {
             const { icon: Icon, color, label, desc } = getActivityConfig(item)
 
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            const meta = item.metadata as any
+            const meta = item.metadata as unknown as ActivityMetadata
             const detailText = meta?.description || desc
 
-            const timeString = new Date(item.createdAt).toLocaleString("vi-VN", {
-              hour: "2-digit",
-              minute: "2-digit",
-              day: "2-digit",
-              month: "2-digit",
-            })
+            const timeString = new Date(item.createdAt).toLocaleString(
+              "vi-VN",
+              RIGHT_PANEL_UI.ACTIVITY.DATE_FORMAT_OPTIONS
+            )
 
             return (
               <div key={item.id} className="flex gap-4 relative">
@@ -90,15 +108,15 @@ export const RightPanel = ({ activities, quickCourses }: RightPanelProps) => {
 
         <div className="relative z-10">
           <div className="flex justify-between items-start mb-2">
-            <h3 className="font-semibold text-lg">Truy cập nhanh</h3>
+            <h3 className="font-semibold text-lg">{RIGHT_PANEL_UI.QUICK_ACCESS.TITLE}</h3>
           </div>
           <p className="text-xs text-slate-400 mb-5 leading-relaxed max-w-[80%]">
-            Chuyển ngay đến các khóa học đang hoạt động (Published) của bạn.
+            {RIGHT_PANEL_UI.QUICK_ACCESS.DESC}
           </p>
 
           <div className="space-y-2">
             {quickCourses.length === 0 && (
-              <p className="text-xs text-slate-500">Chưa có khóa học nào.</p>
+              <p className="text-xs text-slate-500">{RIGHT_PANEL_UI.QUICK_ACCESS.EMPTY}</p>
             )}
 
             {quickCourses.map((course) => (
@@ -115,19 +133,5 @@ export const RightPanel = ({ activities, quickCourses }: RightPanelProps) => {
         </div>
       </div>
     </div>
-  )
-}
-
-function StarIcon(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      {...props}
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      stroke="none"
-    >
-      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-    </svg>
   )
 }
