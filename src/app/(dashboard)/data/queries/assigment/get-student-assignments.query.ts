@@ -3,6 +3,7 @@
 import { AssignmentStatus, SubmissionStatus } from "@prisma/client"
 import { Ctx } from "blitz"
 import db from "db"
+import { AUTH_ERRORS } from "@/lib/constants"
 
 interface StudentAssignmentResult {
   id: string
@@ -29,7 +30,7 @@ export default async function getStudentAssignments(
   ctx: Ctx
 ): Promise<StudentAssignmentsReturn> {
   if (!ctx.session?.userId) {
-    throw new Error("Not authenticated")
+    throw new Error(AUTH_ERRORS.NOT_LOGGED_IN)
   }
 
   try {
@@ -54,6 +55,9 @@ export default async function getStudentAssignments(
                   },
                   include: {
                     assignment: {
+                      where: {
+                        assignmentStatus: AssignmentStatus.PUBLISHED,
+                      },
                       include: {
                         submissions: {
                           where: {

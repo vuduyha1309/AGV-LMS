@@ -33,6 +33,8 @@ export function FormTabs({ formData, onFormChange, assignmentId }: FormTabsProps
       question: q.question || "",
       content: q.content,
       answer: q.answer,
+      order: q.order,
+      shouldRequireFileUpload: q.shouldRequireFileUpload,
     }))
   }, [formData.questions])
 

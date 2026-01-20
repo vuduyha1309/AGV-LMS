@@ -9,11 +9,18 @@ interface AssignmentQuestion {
   question: string | null
   content: unknown
   answer: unknown
+  shouldRequireFileUpload?: boolean
 }
 
-interface StudentSubmissionAnswer {
+export interface StudentSubmissionAnswer {
   questionId: string
   answer: unknown
+  files?: {
+    fileName: string
+    objectKey: string
+    fileSize?: number | null
+    fileType?: string | null
+  }[]
 }
 
 interface StudentSubmission {
@@ -25,6 +32,22 @@ interface StudentSubmission {
   answers: StudentSubmissionAnswer[]
 }
 
+type SubmissionWithAttachments = {
+  id: string
+  status: SubmissionStatus
+  score: number | null
+  feedback: string | null
+  submittedAt: Date
+  answers: { assignmentQuestionId: string; answer: unknown }[]
+  attachments: {
+    fileName: string
+    objectKey: string
+    fileSize: number | null
+    fileType: string | null
+    assignmentQuestionId: string | null
+  }[]
+}
+
 interface StudentAssignmentDetailReturn {
   id: string
   title: string | null
@@ -33,10 +56,109 @@ interface StudentAssignmentDetailReturn {
   duration: number | null
   maxScore: number
   assignmentStatus: AssignmentStatus
+  shouldShuffleQuestions: boolean
   courseName: string
   moduleName: string
   questions: AssignmentQuestion[]
   submission: StudentSubmission | null
+}
+
+function shuffleArray<T>(array: T[]): T[] {
+  const shuffled = [...array]
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+  }
+  return shuffled
+}
+
+async function fetchAssignmentWithSubmission(assignmentId: string, userId: string) {
+  return db.assignment.findUniqueOrThrow({
+    where: { id: assignmentId },
+    include: {
+      lessons: {
+        include: {
+          module: {
+            select: {
+              id: true,
+              title: true,
+              course: {
+                select: {
+                  title: true,
+                },
+              },
+            },
+          },
+        },
+      },
+      AssignmentQuestion: {
+        select: {
+          id: true,
+          question: true,
+          content: true,
+          answer: true,
+          shouldRequireFileUpload: true,
+        },
+      },
+      submissions: {
+        where: {
+          studentId: userId,
+        },
+        select: {
+          id: true,
+          status: true,
+          score: true,
+          feedback: true,
+          submittedAt: true,
+          answers: {
+            select: {
+              assignmentQuestionId: true,
+              answer: true,
+            },
+          },
+          attachments: {
+            select: {
+              fileName: true,
+              objectKey: true,
+              fileSize: true,
+              fileType: true,
+              assignmentQuestionId: true,
+            },
+          },
+        },
+        take: 1,
+        orderBy: {
+          submittedAt: "desc",
+        },
+      },
+    },
+  })
+}
+
+function buildSubmissionData(submission: SubmissionWithAttachments): StudentSubmission {
+  return {
+    id: submission.id,
+    status: submission.status,
+    score: submission.score,
+    feedback: submission.feedback,
+    submittedAt: submission.submittedAt,
+    answers: submission.answers.map((ans) => {
+      const questionFiles = submission.attachments
+        .filter((file) => file.assignmentQuestionId === ans.assignmentQuestionId)
+        .map((file) => ({
+          fileName: file.fileName,
+          objectKey: file.objectKey,
+          fileSize: file.fileSize,
+          fileType: file.fileType,
+        }))
+
+      return {
+        questionId: ans.assignmentQuestionId,
+        answer: ans.answer,
+        ...(questionFiles.length > 0 && { files: questionFiles }),
+      }
+    }),
+  }
 }
 
 export default async function getStudentAssignmentDetail(
@@ -49,57 +171,7 @@ export default async function getStudentAssignmentDetail(
 
   try {
     const userId = ctx.session.userId
-
-    const assignment = await db.assignment.findUniqueOrThrow({
-      where: { id: assignmentId },
-      include: {
-        lessons: {
-          include: {
-            module: {
-              select: {
-                id: true,
-                title: true,
-                course: {
-                  select: {
-                    title: true,
-                  },
-                },
-              },
-            },
-          },
-        },
-        AssignmentQuestion: {
-          select: {
-            id: true,
-            question: true,
-            content: true,
-            answer: true,
-          },
-        },
-        submissions: {
-          where: {
-            studentId: userId,
-          },
-          select: {
-            id: true,
-            status: true,
-            score: true,
-            feedback: true,
-            submittedAt: true,
-            answers: {
-              select: {
-                assignmentQuestionId: true,
-                answer: true,
-              },
-            },
-          },
-          take: 1,
-          orderBy: {
-            submittedAt: "desc",
-          },
-        },
-      },
-    })
+    const assignment = await fetchAssignmentWithSubmission(assignmentId, userId)
 
     const lesson = assignment.lessons[0]
     if (!lesson || !lesson.module) {
@@ -114,22 +186,13 @@ export default async function getStudentAssignmentDetail(
       duration: assignment.duration,
       maxScore: assignment.maxScore,
       assignmentStatus: assignment.assignmentStatus,
+      shouldShuffleQuestions: assignment.shouldShuffleQuestions,
       courseName: lesson.module.course.title,
       moduleName: lesson.module.title,
-      questions: assignment.AssignmentQuestion,
-      submission: assignment.submissions[0]
-        ? {
-            id: assignment.submissions[0].id,
-            status: assignment.submissions[0].status,
-            score: assignment.submissions[0].score,
-            feedback: assignment.submissions[0].feedback,
-            submittedAt: assignment.submissions[0].submittedAt,
-            answers: assignment.submissions[0].answers.map((ans) => ({
-              questionId: ans.assignmentQuestionId,
-              answer: ans.answer,
-            })),
-          }
-        : null,
+      questions: assignment.shouldShuffleQuestions
+        ? shuffleArray(assignment.AssignmentQuestion)
+        : assignment.AssignmentQuestion,
+      submission: assignment.submissions[0] ? buildSubmissionData(assignment.submissions[0]) : null,
     }
   } catch (error) {
     console.error("Error fetching student assignment detail:", error)

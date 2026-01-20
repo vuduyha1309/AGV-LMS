@@ -18,7 +18,6 @@ const UpdateAssignmentAutosaveSchema = z.object({
   maxScore: z.number().optional(),
   tags: z.array(z.string()).optional(),
   canSubmitLate: z.boolean().optional(),
-  shouldRequireFileUpload: z.boolean().optional(),
   shouldShuffleQuestions: z.boolean().optional(),
   rubric: z.any().optional(),
 })

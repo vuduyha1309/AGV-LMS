@@ -336,39 +336,40 @@ model UserProgress {
 // --- GROUP 4: ASSIGNMENTS & GRADING ---
 
 model Assignment {
-  id                      String               @id @default(uuid())
-  title                   String?
-  description             String?              @db.Text
-  instructions            String?              @db.Text
-  duration                Int?
-  maxScore                Float                @default(100)
-  assignmentStatus        AssignmentStatus     @default(DRAFT)
-  rubric                  Json?
-  tags                    String[]             @default([])
-  canSubmitLate           Boolean              @default(false)
-  shouldRequireFileUpload Boolean?             @default(true)
-  shouldShuffleQuestions  Boolean              @default(false)
-  submissions             Submission[]
-  attachments             AssignmentFile[]
-  AssignmentQuestion      AssignmentQuestion[]
-  lessons                 Lesson[]
-  createdBy               String //user id of creator
-  createdAt               DateTime             @default(now())
-  updatedAt               DateTime             @updatedAt
+  id                     String               @id @default(uuid())
+  title                  String?
+  description            String?              @db.Text
+  instructions           String?              @db.Text
+  duration               Int?
+  maxScore               Float                @default(100)
+  assignmentStatus       AssignmentStatus     @default(DRAFT)
+  rubric                 Json?
+  tags                   String[]             @default([])
+  canSubmitLate          Boolean              @default(false)
+  shouldShuffleQuestions Boolean              @default(false)
+  submissions            Submission[]
+  attachments            AssignmentFile[]
+  AssignmentQuestion     AssignmentQuestion[]
+  lessons                Lesson[]
+  createdBy              String
+  createdAt              DateTime             @default(now())
+  updatedAt              DateTime             @updatedAt
 
   @@map("assignments")
 }
 
 model AssignmentQuestion {
-  id               String             @id @default(uuid())
-  assignmentId     String
-  assignment       Assignment         @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
-  question         String? //question text (choose correct answer, fill in blank, etc)
-  content          Json? //question data, (A: "Option 1", B: "Option 2", ____ is the capital of Viet Nam., video, file) 
-  answer           Json? //correct answer data,( A Option 1, "Hanoi", video , voice, ...) 
-  order            Int?
-  createdAt        DateTime           @default(now())
-  SubmissionAnswer SubmissionAnswer[]
+  id                      String             @id @default(uuid())
+  assignmentId            String
+  assignment              Assignment         @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  question                String? //question text (choose correct answer, fill in blank, etc)
+  content                 Json? //question data, (A: "Option 1", B: "Option 2", ____ is the capital of Viet Nam., video, file) 
+  answer                  Json? //correct answer data,( A Option 1, "Hanoi", video , voice, ...) 
+  order                   Int?
+  shouldRequireFileUpload Boolean            @default(false)
+  createdAt               DateTime           @default(now())
+  SubmissionAnswer        SubmissionAnswer[]
+  SubmissionFile          SubmissionFile[]
 
   @@index([assignmentId])
   @@map("assignment_questions")
@@ -420,6 +421,9 @@ model SubmissionFile {
   submissionId String
   submission   Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
 
+  assignmentQuestionId String?
+  assignmentQuestion   AssignmentQuestion? @relation(fields: [assignmentQuestionId], references: [id], onDelete: SetNull)
+
   fileName  String
   objectKey String  @unique // MinIO object key
   fileSize  Int?
@@ -428,6 +432,7 @@ model SubmissionFile {
   createdAt DateTime @default(now())
 
   @@index([submissionId])
+  @@index([assignmentQuestionId])
   @@map("submission_files")
 }
 

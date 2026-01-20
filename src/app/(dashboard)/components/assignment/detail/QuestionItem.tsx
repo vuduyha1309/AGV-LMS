@@ -11,6 +11,12 @@ interface QuestionItemProps {
     content: unknown
   }
   submittedAnswer: unknown
+  submittedFiles?: {
+    fileName: string
+    objectKey: string
+    fileSize?: number | null
+    fileType?: string | null
+  }[]
 }
 
 const getQuestionType = (content: unknown): string | null => {
@@ -35,7 +41,12 @@ const extractOptions = (content: unknown): unknown[] | null => {
   return options.length > 0 ? options : null
 }
 
-export function QuestionItem({ index, question, submittedAnswer }: QuestionItemProps) {
+export function QuestionItem({
+  index,
+  question,
+  submittedAnswer,
+  submittedFiles,
+}: QuestionItemProps) {
   const questionType = getQuestionType(question.content)
   const options = extractOptions(question.content)
 
@@ -66,7 +77,30 @@ export function QuestionItem({ index, question, submittedAnswer }: QuestionItemP
           {(questionType === QUESTION_TYPE.FILL_BLANK ||
             (questionType !== QUESTION_TYPE.SINGLE_CHOICE &&
               questionType !== QUESTION_TYPE.FILL_BLANK)) && (
-            <AnswerDisplay answer={submittedAnswer} />
+            <>
+              <AnswerDisplay answer={submittedAnswer} />
+
+              {submittedFiles && submittedFiles.length > 0 && (
+                <div className="mt-4 space-y-2">
+                  <p className="text-sm font-medium text-gray-700">Các file đã tải lên:</p>
+                  <div className="space-y-1">
+                    {submittedFiles.map((file, idx) => (
+                      <div
+                        key={idx}
+                        className="flex items-center justify-between bg-gray-50 p-2 rounded-lg border border-gray-200"
+                      >
+                        <div className="flex items-center gap-2 flex-1 min-w-0">
+                          <span className="text-sm text-gray-900 truncate">{file.fileName}</span>
+                          <span className="text-xs text-gray-500 whitespace-nowrap">
+                            ({file.fileSize ? (file.fileSize / 1024 / 1024).toFixed(2) : "0"} MB)
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>

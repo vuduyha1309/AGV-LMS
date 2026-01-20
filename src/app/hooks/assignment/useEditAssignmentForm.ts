@@ -92,7 +92,6 @@ export function useEditAssignmentForm({
 
         questions: data.questions ? mapDbQuestionsToQuizQuestions(data.questions) : [],
         canSubmitLate: data.canSubmitLate || false,
-        shouldRequireFileUpload: data.shouldRequireFileUpload ?? true,
         shouldShuffleQuestions: data.shouldShuffleQuestions || false,
         rubric: Array.isArray(data.rubric) ? (data.rubric as unknown as RubricItem[]) : [],
       })

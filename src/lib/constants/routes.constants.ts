@@ -37,7 +37,7 @@ export const STUDENT_ROUTES = {
   },
   DASHBOARD: "/student/dashboard",
   ASSIGNMENT: {
-    VIEW: (assignmentId: string) => `/student/assignment/${assignmentId}`,
+    VIEW: (assignmentId: string) => `/student/assignments/${assignmentId}`,
   },
 } as const
 
