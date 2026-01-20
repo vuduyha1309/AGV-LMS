@@ -5,7 +5,6 @@ import { ExamScheduleCard } from "@/app/(dashboard)/components/schedule/ExamSche
 import getTeacherSchedule from "@/app/(dashboard)/data/queries/get-teacher-schedule.query"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/app/components/ui/tabs"
 import { TEACHER_SCHEDULE_UI } from "@/lib/constants/schedule.constants"
-// 👇 Import thêm FormattedExam
 import {
   formatExamData,
   groupSchedulesByDate,
@@ -24,7 +23,6 @@ const TeacherScheduleContent = () => {
 
   const groupedSchedules = groupSchedulesByDate(schedules)
 
-  // 👇 Khai báo rõ kiểu trả về là FormattedExam[]
   const formattedExams: FormattedExam[] = formatExamData(exams)
 
   return (
