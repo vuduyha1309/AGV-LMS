@@ -39,6 +39,11 @@ export const ASSIGNMENT_ERROR_MESSAGES_SAVE = {
   SAVE_FAILED: "Có lỗi xảy ra khi lưu bài tập",
 } as const
 
+export const RUBRIC_MUTATION_ERRORS = {
+  NOT_FOUND: "Bài tập không tồn tại",
+  RUBRIC_ITEM_NOT_FOUND: "Rubric item does not exist",
+} as const
+
 export const ASSIGNMENT_VALIDATION = {
   MIN_OPTIONS: 2,
   MIN_DURATION: 1,

@@ -1,4 +1,4 @@
-import { ASSIGNMENT_ERROR_MESSAGES } from "@/lib/constants/assignment.constants"
+import { RUBRIC_MUTATION_ERRORS } from "@/lib/constants/assignment.constants"
 import { RubricItem } from "@/lib/types/assignment.types"
 import { resolver } from "@blitzjs/rpc"
 import { Prisma } from "@prisma/client"
@@ -21,7 +21,7 @@ export default resolver.pipe(
     })
 
     if (!assignment) {
-      throw new Error(ASSIGNMENT_ERROR_MESSAGES.NOT_FOUND)
+      throw new Error(RUBRIC_MUTATION_ERRORS.NOT_FOUND)
     }
 
     const currentRubric = (assignment.rubric as unknown as RubricItem[]) || []
