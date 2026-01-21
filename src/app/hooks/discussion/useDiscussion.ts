@@ -21,7 +21,7 @@ interface UseDiscussionReturn {
   createTopic: (content: string) => Promise<void>
   joinDiscussion: (discussionId: string) => void
   like: (discussionId: string) => Promise<void>
-  refetch: () => void
+  refetch: () => Promise<void>
 }
 
 export function useDiscussion({ courseId }: UseDiscussionOptions): UseDiscussionReturn {
@@ -69,8 +69,8 @@ export function useDiscussion({ courseId }: UseDiscussionOptions): UseDiscussion
     [toggleLikeMutation, refetch]
   )
 
-  const handleRefetch = useCallback(() => {
-    void refetch()
+  const handleRefetch = useCallback(async () => {
+    await refetch()
   }, [refetch])
 
   return {
