@@ -35,11 +35,7 @@ export function AssignmentForm({
         isEditing={isEditing}
       />
       <SubmissionSettingsCard
-        canSubmitLate={formData.canSubmitLate ?? false}
         shouldShuffleQuestions={formData.shouldShuffleQuestions ?? false}
-        onCanSubmitLateChange={(value) => {
-          onFormChange("canSubmitLate", value)
-        }}
         onShouldShuffleQuestionsChange={(value) => {
           onFormChange("shouldShuffleQuestions", value)
         }}

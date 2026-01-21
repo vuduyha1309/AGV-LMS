@@ -45,7 +45,6 @@ export const CreateAssignmentSchema = z
         })
       )
       .optional(),
-    canSubmitLate: z.boolean().default(false),
     createBy: z.string().optional(),
   })
   .refine(
