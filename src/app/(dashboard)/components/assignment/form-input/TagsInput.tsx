@@ -56,39 +56,39 @@ export function TagsInput({
         </label>
       )}
 
-      <div className="space-y-2">
-        {value.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-2">
-            {value.map((tag) => (
-              <div
-                key={tag}
-                className="inline-flex items-center gap-2 px-3 py-1 bg-blue-100 text-blue-900 rounded-full text-sm font-medium"
-              >
-                <span>{tag}</span>
-                <button
-                  type="button"
-                  onClick={() => handleRemoveTag(tag)}
-                  className="hover:text-blue-700 focus:outline-none"
-                  aria-label={`Xóa tag ${tag}`}
-                >
-                  <X size={16} />
-                </button>
-              </div>
-            ))}
-          </div>
-        )}
-
-        <input
-          ref={inputRef}
-          type="text"
-          value={inputValue}
-          onChange={(e) => setInputValue(e.target.value)}
-          onKeyDown={handleKeyDown}
-          placeholder={placeholder}
-          className={`w-full px-3 py-2 text-sm bg-input-bg border border-input-border/30 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 hover:border-input-border transition-colors placeholder:text-gray-600 placeholder:font-medium ${
+      <div className="relative">
+        <div
+          className={`flex flex-wrap items-center gap-2 px-3 py-2 bg-input-bg border border-input-border/30 rounded-lg focus-within:ring-2 focus-within:ring-blue-500 hover:border-input-border transition-colors ${
             error ? "border-red-500" : ""
           }`}
-        />
+        >
+          {value.map((tag) => (
+            <div
+              key={tag}
+              className="inline-flex items-center gap-1 px-2 py-1 bg-gray-200 text-gray-700 rounded text-sm font-medium whitespace-nowrap"
+            >
+              <span>{tag}</span>
+              <button
+                type="button"
+                onClick={() => handleRemoveTag(tag)}
+                className="hover:text-gray-600 focus:outline-none ml-1"
+                aria-label={`Xóa tag ${tag}`}
+              >
+                <X size={14} />
+              </button>
+            </div>
+          ))}
+
+          <input
+            ref={inputRef}
+            type="text"
+            value={inputValue}
+            onChange={(e) => setInputValue(e.target.value)}
+            onKeyDown={handleKeyDown}
+            placeholder={placeholder}
+            className="flex-1 min-w-[120px] text-base bg-transparent focus:outline-none placeholder:text-gray-600 placeholder:font-medium"
+          />
+        </div>
       </div>
 
       {error && <p className="text-red-500 text-sm mt-1">{error}</p>}

@@ -3,7 +3,7 @@
 import getAssignmentByIdQuery from "@/app/(dashboard)/data/queries/get-assignment-by-id.query"
 import { QUESTION_TYPE } from "@/lib/constants"
 import { ASSIGNMENT_DEFAULTS } from "@/lib/constants/assignment.constants"
-import type { FormData } from "@/lib/types/assignment.types"
+import type { FormData, RubricItem } from "@/lib/types/assignment.types"
 import { useQuery } from "@blitzjs/rpc"
 import type { Assignment, AssignmentQuestion } from "@prisma/client"
 import { useEffect, useRef } from "react"
@@ -64,7 +64,7 @@ export function useLoadAssignment({ assignmentId, setFormData }: UseLoadAssignme
         assignmentStatus: data.assignmentStatus,
         tags: (data.tags as string[]) || ASSIGNMENT_DEFAULTS.TAGS,
         questions: questions,
-        canSubmitLate: data.canSubmitLate || ASSIGNMENT_DEFAULTS.CAN_SUBMIT_LATE,
+        rubric: (data.rubric as unknown as RubricItem[]) || [],
         shouldShuffleQuestions:
           data.shouldShuffleQuestions || ASSIGNMENT_DEFAULTS.SHOULD_SHUFFLE_QUESTIONS,
       })
