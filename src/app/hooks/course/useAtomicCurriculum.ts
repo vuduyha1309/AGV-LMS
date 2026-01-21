@@ -168,6 +168,9 @@ export function useAtomicCurriculum({
           moduleId,
           title: data?.title ?? `Bài học ${lessonCount + 1}`,
           type: data?.type ?? LessonType.VIDEO,
+          duration: data?.duration,
+          videoUrl: data?.videoUrl,
+          assignmentId: data?.assignmentId,
         })
 
         setModules((prev) =>

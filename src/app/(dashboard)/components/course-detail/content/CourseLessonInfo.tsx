@@ -2,7 +2,7 @@
 
 import { Badge } from "@/app/components/ui/badge"
 import { Button } from "@/app/components/ui/button"
-import { useLessonComplete } from "@/app/hooks"
+import { useLessonCompletion } from "@/app/hooks/lesson/useLessonCompletion"
 import { COURSE_DETAIL_LABELS, LESSON_TYPE_OPTIONS, LESSON_VIEWER_LABELS } from "@/lib/constants"
 import { formatDuration } from "@/lib/helpers/format-times"
 import { isCompletableLesson } from "@/lib/helpers/lesson-type.helpers"
@@ -12,26 +12,25 @@ import { PlayCircle } from "lucide-react"
 interface CourseLessonInfoProps {
   lesson: LessonDetail | null
   description?: string
-  onRefetch?: () => void
+  onMarkComplete?: (lessonId: string) => void
   onStartAssignment?: () => void
 }
 
 export function CourseLessonInfo({
   lesson,
   description,
-  onRefetch,
+  onMarkComplete,
   onStartAssignment,
 }: CourseLessonInfoProps) {
-  const { handleComplete, isCompleting } = useLessonComplete({
-    lessonId: lesson?.id ?? "",
-    onSuccess: onRefetch,
+  const { isCompleted, isCompleting, handleComplete } = useLessonCompletion({
+    lesson,
+    onMarkComplete,
   })
 
   if (!lesson) return null
 
   const lessonTypeInfo = LESSON_TYPE_OPTIONS[lesson.type]
   const durationDisplay = lesson.duration ? formatDuration(lesson.duration) : ""
-  const isCompleted = lesson.userProgress?.[0]?.isCompleted ?? false
   const canComplete = isCompletableLesson(lesson.type)
 
   return (
@@ -44,7 +43,6 @@ export function CourseLessonInfo({
           <h1 className="text-3xl font-bold text-foreground">{lesson.title}</h1>
         </div>
 
-        {/* VIDEO and TEXT lessons */}
         {canComplete ? (
           <Button
             variant={isCompleted ? "outline" : "default"}
@@ -57,7 +55,6 @@ export function CourseLessonInfo({
               : COURSE_DETAIL_LABELS.MARK_COMPLETE}
           </Button>
         ) : (
-          /* Quiz/Assignment lessons */
           <Button
             variant="default"
             className="rounded-3xl px-6 font-bold"

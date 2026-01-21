@@ -1,6 +1,6 @@
 "use client"
 
-import { useLessonComplete } from "@/app/hooks/lesson/useLessonComplete"
+import { useLessonCompletion } from "@/app/hooks/lesson/useLessonCompletion"
 import { ARRAY_LENGTH } from "@/lib/constants"
 import { CourseDetailData, LessonDetail } from "@/lib/types/course.types"
 import { useCallback, useMemo, useState } from "react"
@@ -10,6 +10,7 @@ interface UseLessonViewerProps {
   lessonId: string
   setSelectedLesson: (lesson: LessonDetail | null) => void
   onNavigateToLesson: (lessonId: string) => void
+  onMarkComplete?: (lessonId: string) => void
 }
 
 export function useLessonViewer({
@@ -17,6 +18,7 @@ export function useLessonViewer({
   lessonId,
   setSelectedLesson,
   onNavigateToLesson,
+  onMarkComplete,
 }: UseLessonViewerProps) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true)
 
@@ -79,10 +81,17 @@ export function useLessonViewer({
     [allLessons, setSelectedLesson, onNavigateToLesson]
   )
 
-  // Complete lesson - use shared hook
-  const { handleComplete, isCompleting } = useLessonComplete({
-    lessonId,
-    onSuccess: hasNext ? handleNext : undefined,
+  // Complete lesson
+  const { handleComplete, isCompleting, isCompleted } = useLessonCompletion({
+    lesson: currentLesson,
+    onMarkComplete: (completedLessonId) => {
+      // Update optimistic state
+      onMarkComplete?.(completedLessonId)
+      // Navigate to next if available
+      if (hasNext) {
+        handleNext()
+      }
+    },
   })
 
   // Toggle sidebar
@@ -94,6 +103,7 @@ export function useLessonViewer({
     // State
     isSidebarOpen,
     isCompleting,
+    isCompleted,
     currentLesson,
     currentIndex,
     totalLessons,

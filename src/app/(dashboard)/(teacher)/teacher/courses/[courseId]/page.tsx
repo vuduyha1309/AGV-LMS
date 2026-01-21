@@ -34,7 +34,7 @@ function CourseDetailPageContent() {
     selectedLesson,
     setSelectedLesson,
     viewDiscussion,
-    refetch,
+    markLessonAsCompleted,
     discussions,
     createTopic,
     isCreating,
@@ -88,7 +88,7 @@ function CourseDetailPageContent() {
                 selectedLesson={selectedLesson}
                 description={course.description ?? undefined}
                 onLessonClick={handleLessonClick}
-                onRefetch={refetch}
+                onMarkComplete={markLessonAsCompleted}
                 onStartAssignment={handleAssignmentClick}
               />
             </div>

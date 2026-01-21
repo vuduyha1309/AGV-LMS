@@ -33,11 +33,9 @@ function StudentCourseDetailContent({ courseId }: { courseId: string }) {
   const {
     course,
     isLoading,
-    error,
     selectedLesson,
     setSelectedLesson,
     viewDiscussion,
-    refetch,
     // Discussion props
     discussions,
     createTopic,
@@ -56,10 +54,6 @@ function StudentCourseDetailContent({ courseId }: { courseId: string }) {
     if (selectedLesson) {
       router.push(STUDENT_ROUTES.ASSIGNMENT.VIEW(selectedLesson.assignmentId ?? "") as Route)
     }
-  }
-
-  if (error) {
-    throw error
   }
 
   if (isLoading) {
@@ -89,7 +83,6 @@ function StudentCourseDetailContent({ courseId }: { courseId: string }) {
                 selectedLesson={selectedLesson}
                 description={course.description || undefined}
                 onLessonClick={handleFocusModeClick}
-                onRefetch={refetch}
                 onStartAssignment={handleStartAssignment}
               />
             </div>

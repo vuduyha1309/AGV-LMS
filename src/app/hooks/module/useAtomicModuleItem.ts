@@ -29,6 +29,7 @@ interface UseAtomicModuleItemReturn {
     duration?: number
     content?: string
     videoUrl?: string
+    assignmentId?: string | null
   }) => Promise<void>
   handleCancelLesson: () => void
 }
@@ -106,11 +107,14 @@ export function useAtomicModuleItem({
       duration?: number
       content?: string
       videoUrl?: string
+      assignmentId?: string | null
     }) => {
       await addLesson(module.id, {
-        moduleId: module.id,
         title: lessonData.title,
         type: lessonData.type,
+        duration: lessonData.duration,
+        videoUrl: lessonData.videoUrl,
+        assignmentId: lessonData.assignmentId,
       })
       setIsAddingLesson(false)
     },
