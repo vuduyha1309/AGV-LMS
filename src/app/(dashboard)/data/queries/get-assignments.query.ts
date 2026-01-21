@@ -2,16 +2,19 @@
 
 import { resolver } from "@blitzjs/rpc"
 // import { AssignmentType } from "@prisma/client"
-import db from "db"
+import db, { AssignmentStatus } from "db"
 
 export default resolver.pipe(resolver.authorize(), async () => {
   const assignments = await db.assignment.findMany({
+    where: {
+      assignmentStatus: AssignmentStatus.PUBLISHED,
+    },
     select: {
       id: true,
       title: true,
       duration: true,
       tags: true,
-      // assignmentType: true,
+      assignmentStatus: true,
     },
     orderBy: {
       title: "asc",

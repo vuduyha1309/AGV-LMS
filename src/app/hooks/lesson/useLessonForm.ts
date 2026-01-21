@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form"
 
 import getAssignments from "@/app/(dashboard)/data/queries/get-assignments.query"
 import { LessonInput, LessonInputSchema } from "@/app/(dashboard)/data/schema/create-course.schema"
+import { VIDEO_INPUT_MODE, VideoInputMode } from "@/lib/constants"
 
 interface UseLessonFormLogicProps {
   defaultType: LessonType
@@ -26,6 +27,7 @@ export interface PreviewLesson {
 
 export function useLessonForm({ defaultType, defaultValues, onSave }: UseLessonFormLogicProps) {
   const [showPreview, setShowPreview] = useState(false)
+  const [videoInputMode, setVideoInputMode] = useState<VideoInputMode>(VIDEO_INPUT_MODE.URL)
 
   const form = useForm<LessonInput>({
     resolver: zodResolver(LessonInputSchema),
@@ -132,5 +134,8 @@ export function useLessonForm({ defaultType, defaultValues, onSave }: UseLessonF
     showPreview,
     togglePreview,
     previewLesson,
+    // Video input mode
+    videoInputMode,
+    setVideoInputMode,
   }
 }
