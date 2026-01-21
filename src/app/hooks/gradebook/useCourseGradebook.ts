@@ -1,7 +1,7 @@
 "use client"
 
 import getCourseGradebook from "@/app/(dashboard)/data/queries/course/get-course-gradebook.query"
-import { ARRAY_LENGTH, DEFAULT_STATS, STUDENT_ROUTES } from "@/lib/constants"
+import { ARRAY_LENGTH, DEFAULT_STATS, TEACHER_ROUTES } from "@/lib/constants"
 import { useQuery } from "@blitzjs/rpc"
 import { Route } from "next"
 import { useRouter } from "next/navigation"
@@ -30,7 +30,7 @@ export function useCourseGradebook({ courseId }: UseCourseGradebookProps) {
     (data?.gradebookData.assignments.length ?? ARRAY_LENGTH.EMPTY) === ARRAY_LENGTH.EMPTY
 
   const handleViewAssignmentDetail = (assignmentId: string) => {
-    router.push(STUDENT_ROUTES.ASSIGNMENT.VIEW(assignmentId) as Route)
+    router.push(TEACHER_ROUTES.ASSIGNMENT.VIEW(assignmentId) as Route)
   }
   return {
     assignments: data?.gradebookData.assignments ?? [],

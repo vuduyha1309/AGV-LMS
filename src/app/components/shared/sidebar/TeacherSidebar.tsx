@@ -20,6 +20,7 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/app/components/ui/sidebar"
+import { useNotifications } from "@/app/hooks/notification"
 import { TEACHER_SIDEBAR_ITEMS } from "@/lib/constants/sidebar.constants"
 import { ChevronRight } from "lucide-react"
 import { Route } from "next"
@@ -29,6 +30,8 @@ import { usePathname } from "next/navigation"
 // eslint-disable-next-line max-lines-per-function
 export function TeacherSidebar() {
   const pathname = usePathname()
+  const { notifications } = useNotifications()
+  const unreadCount = notifications.filter((n) => !n.isRead).length
 
   const items = TEACHER_SIDEBAR_ITEMS
 
@@ -114,8 +117,8 @@ export function TeacherSidebar() {
                     <Link href={item.url as Route}>
                       <item.icon />
                       <span>{item.title}</span>
-                      {item.badge && (
-                        <span className="ml-auto text-xs text-muted-foreground">{item.badge}</span>
+                      {item.badgeKey === "notifications" && (
+                        <span className="ml-auto text-xs text-muted-foreground">{unreadCount}</span>
                       )}
                     </Link>
                   </SidebarMenuButton>

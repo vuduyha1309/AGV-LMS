@@ -17,7 +17,7 @@ interface UseCourseDetail {
   activeTab: CourseDetailTab
   setSelectedLesson: (lesson: LessonDetail | null) => void
   setActiveTab: (tab: CourseDetailTab) => void
-  refetch: () => void
+  refetch: () => Promise<void>
   markLessonAsCompleted: (lessonId: string) => void
 }
 
@@ -30,8 +30,6 @@ export function useCourseDetail(courseId: string): UseCourseDetail {
     tabFromUrl || COURSE_DETAIL_TABS.CONTENT.value
   )
 
-  const [completedLessonIds, setCompletedLessonIds] = useState<Set<string>>(new Set())
-
   const [data, { isLoading, error, refetch }] = useQuery(
     getCourseDetail,
     { courseId },
@@ -41,26 +39,9 @@ export function useCourseDetail(courseId: string): UseCourseDetail {
     }
   )
 
-  const courseWithCompletedLessons = useMemo(() => {
-    if (!data) return null
-
-    return {
-      ...data,
-      modules: data.modules.map((module) => ({
-        ...module,
-        lessons: module.lessons.map((lesson) => ({
-          ...lesson,
-          userProgress: completedLessonIds.has(lesson.id)
-            ? [{ isCompleted: true }]
-            : lesson.userProgress,
-        })),
-      })),
-    }
-  }, [data, completedLessonIds])
-
   const allLessons = useMemo(() => {
-    return courseWithCompletedLessons?.modules.flatMap((m) => m.lessons) || []
-  }, [courseWithCompletedLessons])
+    return data?.modules.flatMap((m) => m.lessons) || []
+  }, [data])
 
   const selectedLesson = useMemo(() => {
     if (!selectedLessonId) return null
@@ -84,20 +65,25 @@ export function useCourseDetail(courseId: string): UseCourseDetail {
     setSelectedLessonId(lesson?.id || null)
   }
 
-  // Optimistic update: mark lesson as completed locally
-  const markLessonAsCompleted = useCallback((lessonId: string) => {
-    setCompletedLessonIds((prev) => new Set(prev).add(lessonId))
-  }, [])
+  // Refetch to get updated lock status from server
+  const handleRefetch = useCallback(async () => {
+    await refetch()
+  }, [refetch])
+
+  // Mark lesson as completed and refetch to update lock status
+  const markLessonAsCompleted = useCallback(() => {
+    void refetch()
+  }, [refetch])
 
   return {
-    course: courseWithCompletedLessons,
+    course: data ?? null,
     isLoading,
     error: error,
     selectedLesson,
     activeTab,
     setSelectedLesson: handleSetSelectedLesson,
     setActiveTab,
-    refetch: () => void refetch(),
+    refetch: handleRefetch,
     markLessonAsCompleted,
   }
 }

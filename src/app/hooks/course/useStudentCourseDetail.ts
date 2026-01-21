@@ -41,8 +41,6 @@ export function useStudentCourseDetail(courseId: string): UseStudentCourseDetail
   )
   const [isFocusMode, setFocusMode] = useState(false)
 
-  const [completedLessonIds, setCompletedLessonIds] = useState<Set<string>>(new Set())
-
   const [data, { isLoading, error, refetch }] = useQuery(
     getStudentCourseDetail,
     { courseId },
@@ -52,27 +50,10 @@ export function useStudentCourseDetail(courseId: string): UseStudentCourseDetail
     }
   )
 
-  const courseWithCompletedLessons = useMemo(() => {
-    if (!data) return null
-
-    return {
-      ...data,
-      modules: data.modules.map((module) => ({
-        ...module,
-        lessons: module.lessons.map((lesson) => ({
-          ...lesson,
-          userProgress: completedLessonIds.has(lesson.id)
-            ? [{ isCompleted: true }]
-            : lesson.userProgress,
-        })),
-      })),
-    }
-  }, [data, completedLessonIds])
-
   // Get all lessons flattened
   const allLessons = useMemo(() => {
-    return courseWithCompletedLessons?.modules.flatMap((m) => m.lessons) || []
-  }, [courseWithCompletedLessons])
+    return data?.modules.flatMap((m) => m.lessons) || []
+  }, [data])
 
   const currentLessonIndex = selectedLesson
     ? allLessons.findIndex((l) => l.id === selectedLesson.id)
@@ -87,10 +68,11 @@ export function useStudentCourseDetail(courseId: string): UseStudentCourseDetail
     void refetch()
   }, [refetch])
 
-  // Optimistic update: mark lesson as completed locally
-  const markLessonAsCompleted = useCallback((lessonId: string) => {
-    setCompletedLessonIds((prev) => new Set(prev).add(lessonId))
-  }, [])
+  // Mark lesson as completed and refetch to update lock status
+  const markLessonAsCompleted = useCallback(() => {
+    // Refetch to get new isLocked values from server
+    void refetch()
+  }, [refetch])
 
   const handleSetSelectedLesson = useCallback((lesson: LessonDetail | null) => {
     setSelectedLesson(lesson)
@@ -121,7 +103,7 @@ export function useStudentCourseDetail(courseId: string): UseStudentCourseDetail
   }, [allLessons, currentLessonIndex])
 
   return {
-    course: courseWithCompletedLessons,
+    course: data ?? null,
     isLoading,
     error: error ?? null,
     refetch: handleRefetch,
