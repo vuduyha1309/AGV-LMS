@@ -18,7 +18,7 @@ export default resolver.pipe(
       throw new AuthorizationError(AUTH_ERRORS.NOT_LOGGED_IN)
     }
 
-    const { moduleId, title, type } = input
+    const { moduleId, title, type, duration, videoUrl, assignmentId } = input
 
     // Verify module ownership via course
     const existingModule = await db.module.findFirst({
@@ -47,6 +47,9 @@ export default resolver.pipe(
         moduleId,
         position: newPosition,
         isPublished: false,
+        duration,
+        videoUrl,
+        assignmentId,
       },
       select: {
         id: true,

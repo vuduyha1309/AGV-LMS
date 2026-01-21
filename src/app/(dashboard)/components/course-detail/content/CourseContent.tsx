@@ -9,7 +9,7 @@ interface CourseContentProps {
   selectedLesson: LessonDetail | null
   description?: string
   onLessonClick?: () => void
-  onRefetch?: () => void
+  onMarkComplete?: (lessonId: string) => void
   onStartAssignment?: () => void
 }
 
@@ -17,7 +17,7 @@ export function CourseContent({
   selectedLesson,
   description,
   onLessonClick,
-  onRefetch,
+  onMarkComplete,
   onStartAssignment,
 }: CourseContentProps) {
   const showLessonInfo = selectedLesson?.type
@@ -29,7 +29,7 @@ export function CourseContent({
         <CourseLessonInfo
           lesson={selectedLesson}
           description={description}
-          onRefetch={onRefetch}
+          onMarkComplete={onMarkComplete}
           onStartAssignment={onStartAssignment}
         />
       )}

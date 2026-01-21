@@ -6,6 +6,9 @@ export const CreateLessonSchema = z.object({
   moduleId: z.string().uuid("ID module không hợp lệ"),
   title: z.string().min(1, "Tiêu đề bài học không được để trống").default("Bài học mới"),
   type: z.nativeEnum(LessonType).default(LessonType.VIDEO),
+  duration: z.coerce.number().min(0).optional(),
+  videoUrl: z.string().optional(),
+  assignmentId: z.string().uuid().optional().nullable(),
 })
 
 export type CreateLessonInput = z.infer<typeof CreateLessonSchema>

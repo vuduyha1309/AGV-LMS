@@ -29,8 +29,14 @@ function StudentLessonViewPageContent({
   lessonId: string
 }) {
   const router = useRouter()
-  const { course, isLoading, setSelectedLesson, viewCourseDetail, viewDiscussionOut } =
-    useStudentCourseDetailContext()
+  const {
+    course,
+    isLoading,
+    setSelectedLesson,
+    viewCourseDetail,
+    viewDiscussionOut,
+    markLessonAsCompleted,
+  } = useStudentCourseDetailContext()
 
   const handleNavigateToLesson = (targetLessonId: string) => {
     router.push(STUDENT_ROUTES.LESSONS.VIEW(courseId, targetLessonId) as Route)
@@ -50,6 +56,7 @@ function StudentLessonViewPageContent({
       onViewDiscussion={viewDiscussionOut}
       onNavigateToLesson={handleNavigateToLesson}
       onStartAssignment={handleStartAssignment}
+      onMarkComplete={markLessonAsCompleted}
     />
   )
 }

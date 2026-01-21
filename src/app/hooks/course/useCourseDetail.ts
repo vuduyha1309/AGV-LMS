@@ -5,7 +5,7 @@ import { ARRAY_LENGTH, COURSE_DETAIL_TABS } from "@/lib/constants"
 import { CourseDetailData, LessonDetail } from "@/lib/types/course.types"
 import { useQuery } from "@blitzjs/rpc"
 import { useSearchParams } from "next/navigation"
-import { useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 
 export type CourseDetailTab = (typeof COURSE_DETAIL_TABS)[keyof typeof COURSE_DETAIL_TABS]["value"]
 
@@ -18,6 +18,7 @@ interface UseCourseDetail {
   setSelectedLesson: (lesson: LessonDetail | null) => void
   setActiveTab: (tab: CourseDetailTab) => void
   refetch: () => void
+  markLessonAsCompleted: (lessonId: string) => void
 }
 
 export function useCourseDetail(courseId: string): UseCourseDetail {
@@ -29,6 +30,8 @@ export function useCourseDetail(courseId: string): UseCourseDetail {
     tabFromUrl || COURSE_DETAIL_TABS.CONTENT.value
   )
 
+  const [completedLessonIds, setCompletedLessonIds] = useState<Set<string>>(new Set())
+
   const [data, { isLoading, error, refetch }] = useQuery(
     getCourseDetail,
     { courseId },
@@ -38,9 +41,26 @@ export function useCourseDetail(courseId: string): UseCourseDetail {
     }
   )
 
+  const courseWithCompletedLessons = useMemo(() => {
+    if (!data) return null
+
+    return {
+      ...data,
+      modules: data.modules.map((module) => ({
+        ...module,
+        lessons: module.lessons.map((lesson) => ({
+          ...lesson,
+          userProgress: completedLessonIds.has(lesson.id)
+            ? [{ isCompleted: true }]
+            : lesson.userProgress,
+        })),
+      })),
+    }
+  }, [data, completedLessonIds])
+
   const allLessons = useMemo(() => {
-    return data?.modules.flatMap((m) => m.lessons) || []
-  }, [data])
+    return courseWithCompletedLessons?.modules.flatMap((m) => m.lessons) || []
+  }, [courseWithCompletedLessons])
 
   const selectedLesson = useMemo(() => {
     if (!selectedLessonId) return null
@@ -64,8 +84,13 @@ export function useCourseDetail(courseId: string): UseCourseDetail {
     setSelectedLessonId(lesson?.id || null)
   }
 
+  // Optimistic update: mark lesson as completed locally
+  const markLessonAsCompleted = useCallback((lessonId: string) => {
+    setCompletedLessonIds((prev) => new Set(prev).add(lessonId))
+  }, [])
+
   return {
-    course: data ?? null,
+    course: courseWithCompletedLessons,
     isLoading,
     error: error,
     selectedLesson,
@@ -73,5 +98,6 @@ export function useCourseDetail(courseId: string): UseCourseDetail {
     setSelectedLesson: handleSetSelectedLesson,
     setActiveTab,
     refetch: () => void refetch(),
+    markLessonAsCompleted,
   }
 }

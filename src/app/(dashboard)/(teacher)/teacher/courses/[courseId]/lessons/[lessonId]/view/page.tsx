@@ -21,8 +21,14 @@ export default function LessonViewPage() {
 }
 
 function LessonViewPageContent({ courseId, lessonId }: { courseId: string; lessonId: string }) {
-  const { course, isLoading, setSelectedLesson, viewCourseDetail, viewDiscussionOut } =
-    useCourseDetailContext()
+  const {
+    course,
+    isLoading,
+    setSelectedLesson,
+    viewCourseDetail,
+    viewDiscussionOut,
+    markLessonAsCompleted,
+  } = useCourseDetailContext()
 
   const { handleNavigateToLesson, handleStartAssignment, courseData } = useTeacherLessonViewActions(
     {
@@ -41,6 +47,7 @@ function LessonViewPageContent({ courseId, lessonId }: { courseId: string; lesso
       onViewDiscussion={viewDiscussionOut}
       onNavigateToLesson={handleNavigateToLesson}
       onStartAssignment={handleStartAssignment}
+      onMarkComplete={markLessonAsCompleted}
     />
   )
 }
