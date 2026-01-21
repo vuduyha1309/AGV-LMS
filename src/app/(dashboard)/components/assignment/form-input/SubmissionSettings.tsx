@@ -35,26 +35,16 @@ function SubmissionSettingItem({
 }
 
 interface SubmissionSettingsProps {
-  allowLateSubmission: boolean
   shouldShuffleQuestions: boolean
-  onAllowLateSubmissionChange: (value: boolean) => void
   onShouldShuffleQuestionsChange: (value: boolean) => void
 }
 
 export function SubmissionSettings({
-  allowLateSubmission,
   shouldShuffleQuestions,
-  onAllowLateSubmissionChange,
   onShouldShuffleQuestionsChange,
 }: SubmissionSettingsProps) {
   return (
     <div className="space-y-4">
-      <SubmissionSettingItem
-        label="Cho phép nộp muộn"
-        description="Học sinh có thể nộp bài sau hạn chót"
-        checked={allowLateSubmission}
-        onCheckedChange={onAllowLateSubmissionChange}
-      />
       <SubmissionSettingItem
         label="Trộn câu hỏi"
         description="Các câu hỏi sẽ được hiển thị theo thứ tự ngẫu nhiên cho học sinh"

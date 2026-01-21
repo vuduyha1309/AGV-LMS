@@ -34,7 +34,6 @@ export default resolver.pipe(
         assignmentStatus: AssignmentStatus.DRAFT,
         tags: [],
         rubric: undefined,
-        canSubmitLate: ASSIGNMENT_DEFAULTS.CAN_SUBMIT_LATE,
         createdBy: userId,
       },
     })

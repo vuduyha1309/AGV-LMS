@@ -45,7 +45,6 @@ export interface FormData {
   tags?: string[]
   questions?: BaseQuizQuestion[]
   assignmentType?: string
-  canSubmitLate?: boolean
   shouldShuffleQuestions?: boolean
   rubric?: RubricItem[]
 }

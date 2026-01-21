@@ -35,7 +35,6 @@ const defaultFormData: FormData = {
   assignmentStatus: AssignmentStatus.DRAFT,
   tags: [],
   questions: [],
-  canSubmitLate: ASSIGNMENT_DEFAULTS.CAN_SUBMIT_LATE,
   shouldShuffleQuestions: ASSIGNMENT_DEFAULTS.SHOULD_SHUFFLE_QUESTIONS,
 }
 

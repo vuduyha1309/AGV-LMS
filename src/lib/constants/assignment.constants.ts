@@ -6,7 +6,6 @@ export const ASSIGNMENT_DEFAULTS = {
   MAX_SCORE: 100,
   ASSIGNMENT_STATUS: "DRAFT",
   TAGS: [],
-  CAN_SUBMIT_LATE: false,
   SHOULD_REQUIRE_FILE_UPLOAD: true,
   SHOULD_SHUFFLE_QUESTIONS: false,
 } as const
@@ -30,6 +29,21 @@ export const ASSIGNMENT_MESSAGES = {
   SUCCESS_PUBLISHED: "Công bố bài tập thành công",
 } as const
 
+export const RUBRIC_ERROR_MESSAGES = {
+  SAVE_FAILED: "Lỗi khi lưu tiêu chí",
+  AUTOSAVE_FAILED: "Lỗi khi tự động lưu tiêu chí",
+} as const
+
+export const ASSIGNMENT_ERROR_MESSAGES_SAVE = {
+  VALIDATION_FAILED: "Validation failed",
+  SAVE_FAILED: "Có lỗi xảy ra khi lưu bài tập",
+} as const
+
+export const RUBRIC_MUTATION_ERRORS = {
+  NOT_FOUND: "Bài tập không tồn tại",
+  RUBRIC_ITEM_NOT_FOUND: "Rubric item does not exist",
+} as const
+
 export const ASSIGNMENT_VALIDATION = {
   MIN_OPTIONS: 2,
   MIN_DURATION: 1,
@@ -48,4 +62,5 @@ export const ASSIGNMENT_ERROR_MESSAGES = {
   NOT_AUTHENTICATED: "Not authenticated",
   ASSIGNMENT_NOT_LINKED_TO_LESSON: "Assignment must be linked to a lesson",
   ERROR_FETCHING_ASSIGNMENT_DETAIL: "Error fetching student assignment detail",
+  NOT_FOUND: "Assignment not found",
 } as const
