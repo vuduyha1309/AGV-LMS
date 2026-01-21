@@ -12,7 +12,7 @@ export default function GradebookPage() {
   const params = useParams()
   const courseId = params.courseId as string
 
-  const { course, error, isLoading: isCourseLoading } = useCourseDetail(courseId)
+  const { course, isLoading: isCourseLoading } = useCourseDetail(courseId)
 
   const {
     assignments,
@@ -24,10 +24,6 @@ export default function GradebookPage() {
     setSearchTerm,
     handleViewAssignmentDetail,
   } = useCourseGradebook({ courseId })
-
-  if (error) {
-    throw error
-  }
 
   if (isCourseLoading) {
     return <DashboardLoading />

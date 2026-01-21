@@ -13,6 +13,7 @@ interface UseStudentCourseDetail {
   isLoading: boolean
   error: Error | null
   refetch: () => void
+  markLessonAsCompleted: (lessonId: string) => void
   // Lesson selection
   selectedLesson: LessonDetail | null
   setSelectedLesson: (lesson: LessonDetail | null) => void
@@ -40,6 +41,8 @@ export function useStudentCourseDetail(courseId: string): UseStudentCourseDetail
   )
   const [isFocusMode, setFocusMode] = useState(false)
 
+  const [completedLessonIds, setCompletedLessonIds] = useState<Set<string>>(new Set())
+
   const [data, { isLoading, error, refetch }] = useQuery(
     getStudentCourseDetail,
     { courseId },
@@ -49,10 +52,27 @@ export function useStudentCourseDetail(courseId: string): UseStudentCourseDetail
     }
   )
 
+  const courseWithCompletedLessons = useMemo(() => {
+    if (!data) return null
+
+    return {
+      ...data,
+      modules: data.modules.map((module) => ({
+        ...module,
+        lessons: module.lessons.map((lesson) => ({
+          ...lesson,
+          userProgress: completedLessonIds.has(lesson.id)
+            ? [{ isCompleted: true }]
+            : lesson.userProgress,
+        })),
+      })),
+    }
+  }, [data, completedLessonIds])
+
   // Get all lessons flattened
   const allLessons = useMemo(() => {
-    return data?.modules.flatMap((m) => m.lessons) || []
-  }, [data])
+    return courseWithCompletedLessons?.modules.flatMap((m) => m.lessons) || []
+  }, [courseWithCompletedLessons])
 
   const currentLessonIndex = selectedLesson
     ? allLessons.findIndex((l) => l.id === selectedLesson.id)
@@ -66,6 +86,11 @@ export function useStudentCourseDetail(courseId: string): UseStudentCourseDetail
   const handleRefetch = useCallback(() => {
     void refetch()
   }, [refetch])
+
+  // Optimistic update: mark lesson as completed locally
+  const markLessonAsCompleted = useCallback((lessonId: string) => {
+    setCompletedLessonIds((prev) => new Set(prev).add(lessonId))
+  }, [])
 
   const handleSetSelectedLesson = useCallback((lesson: LessonDetail | null) => {
     setSelectedLesson(lesson)
@@ -96,10 +121,11 @@ export function useStudentCourseDetail(courseId: string): UseStudentCourseDetail
   }, [allLessons, currentLessonIndex])
 
   return {
-    course: data ?? null,
+    course: courseWithCompletedLessons,
     isLoading,
     error: error ?? null,
     refetch: handleRefetch,
+    markLessonAsCompleted,
     selectedLesson,
     setSelectedLesson: handleSetSelectedLesson,
     activeTab,
