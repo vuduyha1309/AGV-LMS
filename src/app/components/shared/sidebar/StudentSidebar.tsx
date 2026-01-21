@@ -14,6 +14,7 @@ import {
 } from "@/app/components/ui/sidebar"
 import { STUDENT_SIDEBAR_ITEMS } from "@/lib/constants/sidebar.constants"
 
+import { useNotifications } from "@/app/hooks/notification"
 import { Route } from "next"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -21,6 +22,8 @@ import { usePathname } from "next/navigation"
 // eslint-disable-next-line max-lines-per-function
 export function StudentSidebar() {
   const pathname = usePathname()
+  const { notifications } = useNotifications()
+  const unreadCount = notifications.filter((n) => !n.isRead).length
   return (
     <Sidebar collapsible="icon" variant="inset">
       {/* --- HEADER: LOGO --- */}
@@ -68,8 +71,8 @@ export function StudentSidebar() {
                     <Link href={item.url as Route}>
                       <item.icon />
                       <span>{item.title}</span>
-                      {item.badge && (
-                        <span className="ml-auto text-xs text-muted-foreground">{item.badge}</span>
+                      {item.badgeKey === "notifications" && (
+                        <span className="ml-auto text-xs text-muted-foreground">{unreadCount}</span>
                       )}
                     </Link>
                   </SidebarMenuButton>

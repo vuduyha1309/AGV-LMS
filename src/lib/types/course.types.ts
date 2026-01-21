@@ -5,6 +5,7 @@ import {
   Course,
   CourseStatus,
   Lesson,
+  LessonType,
   Module,
   User,
   UserProgress,
@@ -126,4 +127,12 @@ export interface EnrolledCourse {
     name: string | null
     image: string | null
   }
+}
+export interface LessonFormData {
+  title: string
+  type: LessonType
+  duration?: number
+  content?: string
+  videoUrl?: string
+  assignmentId?: string | null
 }

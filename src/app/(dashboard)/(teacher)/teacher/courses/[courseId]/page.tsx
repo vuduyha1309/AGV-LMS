@@ -55,16 +55,8 @@ function CourseDetailPageContent() {
     selectedAssignmentId: selectedLesson?.assignmentId ?? undefined,
   })
 
-  if (isLoading) {
+  if (isLoading || !course) {
     return <DashboardLoading />
-  }
-
-  if (!course) {
-    return (
-      <div className="flex items-center justify-center h-[50vh]">
-        <p className="text-muted-foreground">Không tìm thấy khóa học</p>
-      </div>
-    )
   }
 
   return (

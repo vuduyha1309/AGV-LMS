@@ -1,9 +1,12 @@
 "use client"
 
 import { useAtomicCurriculumContext } from "@/app/(dashboard)/components/course-form/curriculum/context/atomic-curriculum.context"
+import { LessonInput } from "@/app/(dashboard)/data/schema/create-course.schema"
 import { ModuleWithLessons } from "@/app/hooks"
-import { LessonType } from "@prisma/client"
-import { useCallback, useState } from "react"
+import { FORM_MODE, FormMode } from "@/lib/constants"
+import { LessonFormData } from "@/lib/types/course.types"
+import { Lesson, LessonType } from "@prisma/client"
+import { useCallback, useMemo, useState } from "react"
 
 interface UseAtomicModuleItemOptions {
   module: ModuleWithLessons
@@ -16,6 +19,7 @@ interface UseAtomicModuleItemReturn {
   isDeleting: boolean
   isUpdating: boolean
   moduleIndex: number
+  editingLesson: Lesson | null
 
   // Handlers
   handleTitleBlur: (e: React.FocusEvent<HTMLInputElement>) => Promise<void>
@@ -23,27 +27,31 @@ interface UseAtomicModuleItemReturn {
   handleMoveUp: () => Promise<void>
   handleMoveDown: () => Promise<void>
   handleSelectLessonType: (type: LessonType) => void
-  handleSaveLesson: (lessonData: {
-    title: string
-    type: LessonType
-    duration?: number
-    content?: string
-    videoUrl?: string
-    assignmentId?: string | null
-  }) => Promise<void>
+  handleSaveLesson: (lessonData: LessonFormData) => Promise<void>
   handleCancelLesson: () => void
+  handleEditLesson: (lesson: Lesson) => void
+  handleUpdateLesson: (lessonData: LessonFormData) => Promise<void>
+  handleCancelEdit: () => void
+
+  // Computed for LessonForm
+  formMode: FormMode
+  lessonFormDefaultValues: Partial<LessonInput> | undefined
+  currentLessonType: LessonType
+  handleFormCancel: () => void
+  handleFormSave: (data: LessonFormData) => Promise<void>
 }
 
 export function useAtomicModuleItem({
   module,
 }: UseAtomicModuleItemOptions): UseAtomicModuleItemReturn {
-  const { updateModule, deleteModule, reorderModules, addLesson, modules } =
+  const { updateModule, deleteModule, reorderModules, addLesson, updateLesson, modules } =
     useAtomicCurriculumContext()
 
   const [isAddingLesson, setIsAddingLesson] = useState(false)
   const [selectedLessonType, setSelectedLessonType] = useState<LessonType>(LessonType.VIDEO)
   const [isDeleting, setIsDeleting] = useState(false)
   const [isUpdating, setIsUpdating] = useState(false)
+  const [editingLesson, setEditingLesson] = useState<Lesson | null>(null)
 
   const moduleIndex = modules.findIndex((m) => m.id === module.id) + 1
 
@@ -99,16 +107,9 @@ export function useAtomicModuleItem({
     setIsAddingLesson(true)
   }, [])
 
-  // Handle save lesson
+  // Handle save lesson (create new)
   const handleSaveLesson = useCallback(
-    async (lessonData: {
-      title: string
-      type: LessonType
-      duration?: number
-      content?: string
-      videoUrl?: string
-      assignmentId?: string | null
-    }) => {
+    async (lessonData: LessonFormData) => {
       await addLesson(module.id, {
         title: lessonData.title,
         type: lessonData.type,
@@ -126,6 +127,54 @@ export function useAtomicModuleItem({
     setIsAddingLesson(false)
   }, [])
 
+  // Handle edit lesson
+  const handleEditLesson = useCallback((lesson: Lesson) => {
+    setEditingLesson(lesson)
+    setIsAddingLesson(false)
+  }, [])
+
+  // Handle update lesson
+  const handleUpdateLesson = useCallback(
+    async (lessonData: LessonFormData) => {
+      if (!editingLesson) return
+
+      await updateLesson(editingLesson.id, module.id, {
+        title: lessonData.title,
+        type: lessonData.type,
+        duration: lessonData.duration,
+        content: lessonData.content,
+        videoUrl: lessonData.videoUrl,
+        assignmentId: lessonData.assignmentId,
+      })
+      setEditingLesson(null)
+    },
+    [editingLesson, module.id, updateLesson]
+  )
+
+  // Handle cancel edit
+  const handleCancelEdit = useCallback(() => {
+    setEditingLesson(null)
+  }, [])
+
+  // Computed properties for LessonForm
+  const formMode: FormMode = editingLesson ? FORM_MODE.EDIT : FORM_MODE.CREATE
+
+  const lessonFormDefaultValues = useMemo(() => {
+    if (!editingLesson) return undefined
+    return {
+      title: editingLesson.title,
+      type: editingLesson.type,
+      duration: editingLesson.duration ?? undefined,
+      content: editingLesson.content ?? undefined,
+      videoUrl: editingLesson.videoUrl ?? undefined,
+      assignmentId: editingLesson.assignmentId ?? undefined,
+    }
+  }, [editingLesson])
+
+  const currentLessonType = editingLesson?.type ?? selectedLessonType
+  const handleFormCancel = editingLesson ? handleCancelEdit : handleCancelLesson
+  const handleFormSave = editingLesson ? handleUpdateLesson : handleSaveLesson
+
   return {
     // State
     isAddingLesson,
@@ -133,6 +182,7 @@ export function useAtomicModuleItem({
     isDeleting,
     isUpdating,
     moduleIndex,
+    editingLesson,
     // Handlers
     handleTitleBlur,
     handleDeleteModule,
@@ -141,5 +191,14 @@ export function useAtomicModuleItem({
     handleSelectLessonType,
     handleSaveLesson,
     handleCancelLesson,
+    handleEditLesson,
+    handleUpdateLesson,
+    handleCancelEdit,
+    // Computed for LessonForm
+    formMode,
+    lessonFormDefaultValues,
+    currentLessonType,
+    handleFormCancel,
+    handleFormSave,
   }
 }

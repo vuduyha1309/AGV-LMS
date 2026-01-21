@@ -35,6 +35,7 @@ function StudentCourseDetailContent({ courseId }: { courseId: string }) {
     isLoading,
     selectedLesson,
     setSelectedLesson,
+    markLessonAsCompleted,
     viewDiscussion,
     // Discussion props
     discussions,
@@ -56,16 +57,8 @@ function StudentCourseDetailContent({ courseId }: { courseId: string }) {
     }
   }
 
-  if (isLoading) {
+  if (isLoading || !course) {
     return <DashboardLoading />
-  }
-
-  if (!course) {
-    return (
-      <div className="flex items-center justify-center h-[50vh]">
-        <p className="text-muted-foreground">Không tìm thấy khóa học</p>
-      </div>
-    )
   }
 
   return (
@@ -83,6 +76,7 @@ function StudentCourseDetailContent({ courseId }: { courseId: string }) {
                 selectedLesson={selectedLesson}
                 description={course.description || undefined}
                 onLessonClick={handleFocusModeClick}
+                onMarkComplete={markLessonAsCompleted}
                 onStartAssignment={handleStartAssignment}
               />
             </div>

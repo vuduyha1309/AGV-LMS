@@ -3,7 +3,7 @@
 import createDiscussion from "@/app/(dashboard)/data/mutations/discussion/create-discussion.mutation"
 import toggleLike from "@/app/(dashboard)/data/mutations/discussion/toggle-like.mutation"
 import getCourseDiscussions from "@/app/(dashboard)/data/queries/discussion/get-course-discussions.query"
-import { TEACHER_ROUTES } from "@/lib/constants"
+import { STUDENT_ROUTES } from "@/lib/constants"
 import { DiscussionSummary } from "@/lib/types/discussion.types"
 import { useMutation, useQuery } from "@blitzjs/rpc"
 import { Route } from "next"
@@ -21,7 +21,7 @@ interface UseDiscussionReturn {
   createTopic: (content: string) => Promise<void>
   joinDiscussion: (discussionId: string) => void
   like: (discussionId: string) => Promise<void>
-  refetch: () => void
+  refetch: () => Promise<void>
 }
 
 export function useDiscussion({ courseId }: UseDiscussionOptions): UseDiscussionReturn {
@@ -52,7 +52,7 @@ export function useDiscussion({ courseId }: UseDiscussionOptions): UseDiscussion
 
   const joinDiscussion = useCallback(
     (discussionId: string) => {
-      router.push(TEACHER_ROUTES.COURSES.DISCUSSION(courseId, discussionId) as Route)
+      router.push(STUDENT_ROUTES.COURSES.DISCUSSION(courseId, discussionId) as Route)
     },
     [courseId, router]
   )
@@ -69,8 +69,8 @@ export function useDiscussion({ courseId }: UseDiscussionOptions): UseDiscussion
     [toggleLikeMutation, refetch]
   )
 
-  const handleRefetch = useCallback(() => {
-    void refetch()
+  const handleRefetch = useCallback(async () => {
+    await refetch()
   }, [refetch])
 
   return {

@@ -1,4 +1,4 @@
-import { LOCK_REASONS, type LockReason } from "@/lib/constants"
+import { ARRAY_LENGTH, LOCK_REASONS, type LockReason } from "@/lib/constants"
 import { ModuleWithLessonsAndProgress } from "@/lib/types/prisma.types"
 import db from "db"
 
@@ -11,6 +11,11 @@ export const ProgressService = {
     let isPreviousModuleCompleted = true
 
     for (const modulee of modules) {
+      // Skip empty modules, inherit lock status from previous module
+      if (modulee.lessons.length === ARRAY_LENGTH.EMPTY) {
+        continue
+      }
+
       // Check Module Lock
       // If the previous module is not completed, this module is locked
       const isModuleLocked = !isPreviousModuleCompleted
@@ -46,6 +51,7 @@ export const ProgressService = {
 
     return lockMap
   },
+
   // Given userId and courseId, determine lock status for all lessons in the course
   async canAccessLesson(userId: string, lessonId: string) {
     // Get the lesson and its module/course info
@@ -82,27 +88,37 @@ export const ProgressService = {
       return { canAccess: true }
     }
 
-    // If no previous lesson in the same module, check previous module
-    const prevModule = await db.module.findFirst({
-      where: {
-        courseId: currentLesson.module.courseId,
-        position: { lt: currentLesson.module.position },
-      },
-      orderBy: { position: "desc" },
-      include: {
-        lessons: {
-          orderBy: { position: "desc" },
-          take: 1, // Check only the last lesson
-          select: { id: true },
+    // If no previous lesson in the same module, find previous module with lessons
+    let currentModulePosition = currentLesson.module.position
+
+    while (currentModulePosition > 0) {
+      const prevModule = await db.module.findFirst({
+        where: {
+          courseId: currentLesson.module.courseId,
+          position: { lt: currentModulePosition },
         },
-      },
-    })
+        orderBy: { position: "desc" },
+        include: {
+          lessons: {
+            orderBy: { position: "desc" },
+            take: 1, // Check only the last lesson
+            select: { id: true },
+          },
+        },
+      })
 
-    if (prevModule) {
-      // If previous module has no lessons, consider it completed
-      if (prevModule.lessons.length === 0) return { canAccess: true }
+      if (!prevModule) {
+        // No previous module => First module with lessons => Access
+        return { canAccess: true }
+      }
 
-      // Check if the last lesson of the previous module is completed
+      // Skip empty modules - continue searching
+      if (prevModule.lessons.length === 0) {
+        currentModulePosition = prevModule.position
+        continue
+      }
+
+      // Found module with lessons - check if last lesson is completed
       const lastLessonPrevModule = prevModule.lessons[0]
       const progress = await db.userProgress.findUnique({
         where: { studentId_lessonId: { studentId: userId, lessonId: lastLessonPrevModule.id } },
@@ -111,9 +127,11 @@ export const ProgressService = {
       if (!progress?.isCompleted) {
         return { canAccess: false, reason: LOCK_REASONS.PREVIOUS_MODULE_INCOMPLETE }
       }
+
+      return { canAccess: true }
     }
 
-    // If no previous module => This is the first lesson of the course => Access
+    // If we've gone through all modules and found none with lessons before
     return { canAccess: true }
   },
 }

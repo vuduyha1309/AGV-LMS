@@ -32,6 +32,28 @@ export const UPLOAD_MESSAGES = {
   OR_CLICK_TO_SELECT: "hoặc click để chọn file",
   SELECT_IMAGE: "Chọn ảnh",
   REMOVE_IMAGE: "Xóa ảnh",
+  // Video
+  DROP_VIDEO_HERE: "Kéo thả video vào đây",
+  SELECT_VIDEO: "Chọn video",
+  REMOVE_VIDEO: "Xóa video",
+  VIDEO_SIZE_HINT: "Tối đa 500MB",
+  NOT_AVAILABLE: "Không hỗ trợ trình duyệt của bạn.",
+  NO_VIDEO: "Chưa có video.",
+} as const
+
+// Video Input Mode
+export const VIDEO_INPUT_MODE = {
+  URL: "url",
+  UPLOAD: "upload",
+} as const
+
+export type VideoInputMode = (typeof VIDEO_INPUT_MODE)[keyof typeof VIDEO_INPUT_MODE]
+
+// Video Input Labels
+export const VIDEO_INPUT_LABELS = {
+  URL_TAB: "URL",
+  UPLOAD_TAB: "Upload",
+  URL_PLACEHOLDER: "https://youtube.com/watch?v=...",
 } as const
 
 // MinIO Configuration

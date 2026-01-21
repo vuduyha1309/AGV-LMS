@@ -28,11 +28,22 @@ export const LESSON_FORM_LABELS = {
     TITLE: "Preview",
   },
   HEADER: {
-    TITLE: "Tạo Bài Học Mới",
-    DESCRIPTION: "Thiết kế nội dung bài học cho khóa học của bạn",
+    CREATE_TITLE: "Tạo Bài Học Mới",
+    EDIT_TITLE: "Chỉnh Sửa Bài Học",
+    CREATE_DESCRIPTION: "Thiết kế nội dung bài học cho khóa học của bạn",
+    EDIT_DESCRIPTION: "Cập nhật thông tin bài học",
   },
   ACTIONS: {
     CANCEL: "Hủy",
     CREATE: "Tạo bài học",
+    SAVE: "Lưu thay đổi",
   },
 } as const
+
+// Form Mode
+export const FORM_MODE = {
+  CREATE: "create",
+  EDIT: "edit",
+} as const
+
+export type FormMode = (typeof FORM_MODE)[keyof typeof FORM_MODE]
