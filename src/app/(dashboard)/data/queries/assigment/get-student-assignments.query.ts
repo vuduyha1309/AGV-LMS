@@ -80,7 +80,7 @@ export default async function getStudentAssignments(
       },
     })
 
-    const assignmentsList: StudentAssignmentResult[] = []
+    const assignmentsMap = new Map<string, StudentAssignmentResult>()
 
     enrollments.forEach((enrollment) => {
       const courseName = enrollment.course.title
@@ -91,8 +91,14 @@ export default async function getStudentAssignments(
 
         lessonsWithAssignments.forEach((lesson, index) => {
           if (lesson.assignment && lesson.assignmentId) {
+            const assignmentId = lesson.assignment.id
+
+            // Skip if assignment already processed
+            if (assignmentsMap.has(assignmentId)) {
+              return
+            }
+
             const submission = lesson.assignment.submissions[0]
-            const lessonCompleted = lesson.userProgress.some((p) => p.isCompleted)
             const previousLessonsCompleted = lessonsWithAssignments
               .slice(0, index)
               .every((prevLesson) => prevLesson.userProgress.some((p) => p.isCompleted))
@@ -101,13 +107,15 @@ export default async function getStudentAssignments(
             let submissionStatus: SubmissionStatus
             if (submission) {
               submissionStatus = submission.status
-            } else if (allPreviousCompleted && lessonCompleted) {
+            } else if (allPreviousCompleted) {
+              // If all previous lessons are completed, assignment is available and can be submitted
               submissionStatus = SubmissionStatus.NOT_SUBMITTED
             } else {
+              // If previous lessons are not completed, assignment is locked
               submissionStatus = SubmissionStatus.NOT_ASSIGNED
             }
 
-            assignmentsList.push({
+            assignmentsMap.set(assignmentId, {
               id: lesson.assignment.id,
               title: lesson.assignment.title,
               duration: lesson.assignment.duration,
@@ -124,7 +132,7 @@ export default async function getStudentAssignments(
     })
 
     return {
-      assignments: assignmentsList,
+      assignments: Array.from(assignmentsMap.values()),
     }
   } catch (error) {
     console.error("Error fetching student assignments:", error)

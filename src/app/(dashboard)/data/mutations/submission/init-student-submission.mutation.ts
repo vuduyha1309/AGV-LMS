@@ -22,15 +22,24 @@ export default resolver.pipe(
     const userId = ctx.session.userId
 
     try {
-      // Verify the assignment exists first
+      // Verify the assignment exists and get its lesson
       const assignment = await db.assignment.findUnique({
         where: { id: assignmentId },
-        select: { id: true },
+        select: {
+          id: true,
+          lessons: {
+            select: { id: true },
+            take: 1,
+          },
+        },
       })
 
       if (!assignment) {
         throw new Error(`${SUBMISSION_ERROR_MESSAGES.ASSIGNMENT_NOT_FOUND}: ${assignmentId}`)
       }
+
+      // Get the first lesson linked to this assignment
+      const lessonId = assignment.lessons[0]?.id
 
       // Check if submission already exists
       const existingSubmission = await db.submission.findFirst({
@@ -49,6 +58,7 @@ export default resolver.pipe(
         data: {
           assignmentId,
           studentId: userId,
+          lessonId, // Include lesson ID
           status: SubmissionStatus.NOT_SUBMITTED,
           feedback: null,
           score: null,

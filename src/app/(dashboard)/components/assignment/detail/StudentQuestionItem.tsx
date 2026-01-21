@@ -28,6 +28,7 @@ interface StudentQuestionItemProps {
   index: number
   onAnswerChange: (questionId: string, answer: unknown) => void
   onFileChange: (questionId: string, files: File[]) => void
+  submittedAnswer?: unknown
 }
 
 export function StudentQuestionItem({
@@ -35,6 +36,7 @@ export function StudentQuestionItem({
   index,
   onAnswerChange,
   onFileChange,
+  submittedAnswer,
 }: StudentQuestionItemProps) {
   const getQuestionType = (content: unknown): string | null => {
     if (typeof content === "object" && content !== null && "type" in content) {
@@ -59,6 +61,7 @@ export function StudentQuestionItem({
               question={question.question}
               questionId={question.id}
               onAnswerChange={(answer) => onAnswerChange(question.id, answer)}
+              correctAnswer={submittedAnswer}
             />
           ) : questionType === QUESTION_TYPE.FILL_BLANK ? (
             <DisplayFillBlank
@@ -68,6 +71,7 @@ export function StudentQuestionItem({
               onAnswerChange={(answer) => onAnswerChange(question.id, answer)}
               onFileChange={(files) => onFileChange(question.id, files)}
               shouldRequireFileUpload={question.shouldRequireFileUpload}
+              correctAnswer={submittedAnswer}
             />
           ) : (
             <div>

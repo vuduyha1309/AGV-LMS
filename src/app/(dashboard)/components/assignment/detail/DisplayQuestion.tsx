@@ -2,7 +2,7 @@
 
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
 import { formatFileSize, indexToLetter } from "@/lib/helpers/upload-assignment-files"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 const Upload = ASSIGNMENT_PAGE_ICONS.UPLOAD
 
@@ -67,7 +67,8 @@ export function DisplaySingleChoice({
       {question && <p className="font-medium text-gray-900 mb-3">{question}</p>}
       <div className="space-y-2">
         {options.map((option, idx) => {
-          const isCorrect = isTeacherView && correctAnswerValue === option
+          const isSelected = correctAnswerValue === option
+          const isCorrect = isTeacherView && isSelected
           return (
             <label
               key={idx}
@@ -85,7 +86,7 @@ export function DisplaySingleChoice({
                 value={option}
                 onChange={(e) => onAnswerChange?.(e.target.value)}
                 disabled={isTeacherView}
-                checked={isTeacherView && isCorrect}
+                checked={isSelected}
                 className="w-4 h-4 flex-shrink-0 accent-primary-blue disabled:cursor-not-allowed"
               />
               <span
@@ -124,6 +125,13 @@ export function DisplayFillBlank({
       ? (correctAnswer as { value: string }).value
       : correctAnswer
 
+  // Load initial answer value when correctAnswer prop changes
+  useEffect(() => {
+    if (correctAnswerValue && typeof correctAnswerValue === "string") {
+      setAnswerValue(correctAnswerValue)
+    }
+  }, [correctAnswerValue])
+
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
       const newFiles = Array.from(e.target.files)
@@ -152,11 +160,7 @@ export function DisplayFillBlank({
           placeholder="Nhập câu trả lời..."
           onChange={(e) => handleAnswerChange(e.target.value)}
           disabled={isTeacherView}
-          value={
-            isTeacherView && typeof correctAnswerValue === "string"
-              ? correctAnswerValue
-              : answerValue
-          }
+          value={answerValue}
           className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:border-transparent transition-all text-gray-900 placeholder-gray-400 ${
             isTeacherView
               ? "border-green-300 bg-green-50 focus:ring-green-500 cursor-not-allowed"
