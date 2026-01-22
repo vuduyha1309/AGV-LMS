@@ -3,6 +3,7 @@
 import { useStudentCourseDetail } from "@/app/hooks/course"
 import { useDiscussion } from "@/app/hooks/discussion"
 import { COURSE_DETAIL_TABS, STUDENT_ROUTES } from "@/lib/constants"
+import { UserRole } from "@prisma/client"
 import { Route } from "next"
 import { useRouter } from "next/navigation"
 import { createContext, ReactNode, useContext } from "react"
@@ -28,7 +29,7 @@ export function StudentCourseDetailProvider({
 }: StudentCourseDetailProviderProps) {
   const router = useRouter()
   const studentCourseDetail = useStudentCourseDetail(courseId)
-  const discussion = useDiscussion({ courseId })
+  const discussion = useDiscussion({ courseId, role: UserRole.STUDENT })
 
   const viewDiscussion = () => {
     studentCourseDetail.setActiveTab(COURSE_DETAIL_TABS.DISCUSSION.value)

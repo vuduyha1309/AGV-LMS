@@ -6,8 +6,10 @@ import { useStudentCourses } from "@/app/hooks/course"
 import { STUDENT_COURSES_LABELS } from "@/lib/constants"
 
 export default function StudentCoursesPage() {
-  const { courses, isLoading, search, status, setSearch, setStatus } = useStudentCourses()
-
+  const { courses, isLoading, error, search, status, setSearch, setStatus } = useStudentCourses()
+  if (error) {
+    throw error
+  }
   return (
     <div className="space-y-6 px-4 lg:px-6">
       {/* Header */}

@@ -12,8 +12,10 @@ export default function GradebookPage() {
   const params = useParams()
   const courseId = params.courseId as string
 
-  const { course, isLoading: isCourseLoading } = useCourseDetail(courseId)
-
+  const { course, isLoading: isCourseLoading, error } = useCourseDetail(courseId)
+  if (error) {
+    throw error
+  }
   const {
     assignments,
     stats,

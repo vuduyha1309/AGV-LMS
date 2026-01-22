@@ -14,7 +14,10 @@ export default function CourseStudentsPage() {
   const params = useParams()
   const courseId = params.courseId as string
 
-  const { course } = useCourseDetail(courseId)
+  const { course, error } = useCourseDetail(courseId)
+  if (error) {
+    throw error
+  }
 
   const {
     students,

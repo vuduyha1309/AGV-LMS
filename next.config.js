@@ -2,8 +2,8 @@ const { withBlitz } = require("@blitzjs/next")
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  serverExternalPackages: ["secure-password"],
   experimental: {
-    serverExternalPackages: ["secure-password"],
     typedRoutes: true,
     optimizePackageImports: ["lucide-react"],
   },
