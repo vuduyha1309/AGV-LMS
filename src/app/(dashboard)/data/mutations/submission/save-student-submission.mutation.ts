@@ -1,6 +1,9 @@
 "use server"
 
-import { SUBMISSION_VALIDATION_MESSAGES } from "@/lib/constants/submission.constants"
+import {
+  SUBMISSION_ERROR_MESSAGES,
+  SUBMISSION_VALIDATION_MESSAGES,
+} from "@/lib/constants/submission.constants"
 import { NotificationType, SubmissionStatus } from "@prisma/client"
 import { Ctx } from "blitz"
 import db from "db"
@@ -23,7 +26,7 @@ interface SaveStudentSubmissionInput {
 
 export default async function saveStudentSubmission(input: SaveStudentSubmissionInput, ctx: Ctx) {
   if (!ctx.session?.userId) {
-    throw new Error("Not authenticated")
+    throw new Error(SUBMISSION_ERROR_MESSAGES.NOT_AUTHENTICATED)
   }
 
   try {
@@ -85,7 +88,7 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
     })
 
     if (!submission) {
-      throw new Error("Submission not found or already submitted")
+      throw new Error(SUBMISSION_ERROR_MESSAGES.ASSIGNMENT_NOT_FOUND)
     }
 
     // Update submission status to SUBMITTED
