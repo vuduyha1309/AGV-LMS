@@ -95,7 +95,7 @@ function UploadingState() {
 
 function PreviewState({ previewUrl, onRemove }: { previewUrl: string; onRemove: () => void }) {
   const embedInfo = previewUrl ? getEmbedUrl(previewUrl) : null
-  if (!embedInfo) return
+  if (!embedInfo) return null
   return (
     <div className="relative w-full h-full min-h-[200px]">
       {embedInfo.type === "iframe" ? (

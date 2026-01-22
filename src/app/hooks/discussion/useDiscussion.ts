@@ -3,15 +3,17 @@
 import createDiscussion from "@/app/(dashboard)/data/mutations/discussion/create-discussion.mutation"
 import toggleLike from "@/app/(dashboard)/data/mutations/discussion/toggle-like.mutation"
 import getCourseDiscussions from "@/app/(dashboard)/data/queries/discussion/get-course-discussions.query"
-import { STUDENT_ROUTES } from "@/lib/constants"
+import { ROLE_DISCUSSION_ROUTES } from "@/lib/constants"
 import { DiscussionSummary } from "@/lib/types/discussion.types"
 import { useMutation, useQuery } from "@blitzjs/rpc"
+import { UserRole } from "@prisma/client"
 import { Route } from "next"
 import { useRouter } from "next/navigation"
 import { useCallback } from "react"
 
 interface UseDiscussionOptions {
   courseId: string
+  role: UserRole
 }
 
 interface UseDiscussionReturn {
@@ -24,7 +26,7 @@ interface UseDiscussionReturn {
   refetch: () => Promise<void>
 }
 
-export function useDiscussion({ courseId }: UseDiscussionOptions): UseDiscussionReturn {
+export function useDiscussion({ courseId, role }: UseDiscussionOptions): UseDiscussionReturn {
   const router = useRouter()
 
   // Fetch discussions
@@ -52,9 +54,11 @@ export function useDiscussion({ courseId }: UseDiscussionOptions): UseDiscussion
 
   const joinDiscussion = useCallback(
     (discussionId: string) => {
-      router.push(STUDENT_ROUTES.COURSES.DISCUSSION(courseId, discussionId) as Route)
+      const getRoute = ROLE_DISCUSSION_ROUTES[role]
+      if (!getRoute) return
+      router.push(getRoute(courseId, discussionId) as Route)
     },
-    [courseId, router]
+    [courseId, router, role]
   )
 
   const like = useCallback(

@@ -8,9 +8,11 @@ import { COURSE_LIST_HEADERS } from "@/lib/constants/course-list.constants"
 import { Plus } from "lucide-react"
 
 export default function TeacherCoursesPage() {
-  const { courses, search, status, setSearch, setStatus } = useCourses()
+  const { courses, search, error, status, setSearch, setStatus } = useCourses()
   const { handleCreateCourse, handleEditCourse, handleViewCourse } = useTeacherCourseListActions()
-
+  if (error) {
+    throw error
+  }
   return (
     <div className="space-y-6 px-4 lg:px-6">
       {/* Header */}

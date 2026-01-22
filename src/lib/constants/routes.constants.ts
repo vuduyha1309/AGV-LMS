@@ -1,4 +1,6 @@
 // ROUTES
+import { UserRole } from "@prisma/client"
+
 export const TEACHER_ROUTES = {
   COURSES: {
     LIST: "/teacher/courses",
@@ -55,3 +57,22 @@ export const ROLE_ROUTES = {
   TEACHER_NOTIFICATIONS: "/teacher/notifications",
   STUDENT_NOTIFICATIONS: "/student/notifications",
 } as const
+
+type DiscussionRouteFunction = (courseId: string, discussionId: string) => string
+type CourseRouteFunction = (id: string) => string
+type LessonRouteFunction = (courseId: string, lessonId: string) => string
+
+export const ROLE_DISCUSSION_ROUTES: Partial<Record<UserRole, DiscussionRouteFunction>> = {
+  [UserRole.TEACHER]: TEACHER_ROUTES.COURSES.DISCUSSION,
+  [UserRole.STUDENT]: STUDENT_ROUTES.COURSES.DISCUSSION,
+}
+
+export const ROLE_COURSE_VIEW_ROUTES: Partial<Record<UserRole, CourseRouteFunction>> = {
+  [UserRole.TEACHER]: TEACHER_ROUTES.COURSES.VIEW,
+  [UserRole.STUDENT]: STUDENT_ROUTES.COURSES.VIEW,
+}
+
+export const ROLE_LESSON_VIEW_ROUTES: Partial<Record<UserRole, LessonRouteFunction>> = {
+  [UserRole.TEACHER]: TEACHER_ROUTES.LESSONS.VIEW,
+  [UserRole.STUDENT]: STUDENT_ROUTES.LESSONS.VIEW,
+}
