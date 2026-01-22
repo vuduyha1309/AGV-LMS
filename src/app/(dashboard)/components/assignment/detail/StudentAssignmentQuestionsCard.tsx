@@ -34,7 +34,6 @@ export const StudentAssignmentQuestionsCard = forwardRef<
   const filesRef = useRef<Map<string, File[]>>(new Map())
   const lastInitialAnswersRef = useRef<string>("")
 
-  // Load initial answers when they become available
   useEffect(() => {
     if (initialAnswers && initialAnswers.length > 0) {
       const currentDataString = JSON.stringify(initialAnswers)

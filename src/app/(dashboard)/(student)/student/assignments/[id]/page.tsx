@@ -38,7 +38,6 @@ export default function StudentAssignmentDetailPage({ params }: StudentAssignmen
     },
   })
 
-  // Load saved answers from submission when data is loaded
   useEffect(() => {
     if (assignmentData?.submission?.answers && assignmentData.submission.answers.length > 0) {
       const loadedAnswers = assignmentData.submission.answers.map((ans) => ({

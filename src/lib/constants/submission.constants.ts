@@ -14,4 +14,5 @@ export const SUBMISSION_ERROR_MESSAGES = {
 
 export const SUBMISSION_VALIDATION_MESSAGES = {
   ASSIGNMENT_ID_REQUIRED: "Assignment ID is required",
+  REQUIRED_FILE_MISSING: "Some questions require file upload",
 } as const

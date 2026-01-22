@@ -68,7 +68,7 @@ export function QuestionItem({
       a.click()
       document.body.removeChild(a)
     } catch (error) {
-      console.error("Error downloading file:", error)
+      console.error(error)
       alert("Không thể tải file. Vui lòng thử lại.")
     } finally {
       setLoadingFiles((prev) => ({ ...prev, [fileKey]: false }))
