@@ -1,8 +1,8 @@
 "use client"
 
-import { useParams } from "next/navigation"
-import { useQuery } from "@blitzjs/rpc"
 import getStudentLearningDetails from "@/students/queries/get-studentlearningdetails.query"
+import { useQuery } from "@blitzjs/rpc"
+import { useParams } from "next/navigation"
 
 export const useStudentLearning = () => {
   const params = useParams()
@@ -24,6 +24,8 @@ export const useStudentLearning = () => {
 
   const courses = data?.courses || []
 
+  const activityLogs = data?.activityLogs || []
+
   const hasCourse = courses.length > 0
   const isEmpty = !isNotFound && !hasCourse
 
@@ -33,6 +35,7 @@ export const useStudentLearning = () => {
   return {
     student,
     courses,
+    activityLogs,
     currentCourse,
     modules: currentCourse?.modules || [],
     assignments: currentCourse?.assignments || [],

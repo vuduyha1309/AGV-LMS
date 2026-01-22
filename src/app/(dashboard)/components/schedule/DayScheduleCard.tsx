@@ -1,7 +1,7 @@
+import { ReportDialog } from "@/app/(dashboard)/components/schedule/ReportDialog"
 import { ScheduleItem } from "@/app/(dashboard)/components/schedule/ScheduleItem"
-import { Button } from "@/app/components/ui/button"
 import { SCHEDULE_UI } from "@/lib/constants/schedule.constants"
-import { Calendar, FileText } from "lucide-react"
+import { Calendar } from "lucide-react"
 import React from "react"
 
 type SessionData = React.ComponentProps<typeof ScheduleItem> & { id: string }
@@ -13,6 +13,13 @@ interface DayScheduleCardProps {
 }
 
 export const DayScheduleCard: React.FC<DayScheduleCardProps> = ({ dayName, date, sessions }) => {
+  const reportDate = new Date()
+  const [day, month] = date.split("/")
+  if (day && month) {
+    reportDate.setDate(parseInt(day))
+    reportDate.setMonth(parseInt(month) - 1)
+  }
+
   return (
     <div className="bg-card rounded-[22px] border border-border/40 shadow-sm p-6 mb-6">
       <div className="flex items-center justify-between mb-4">
@@ -24,14 +31,7 @@ export const DayScheduleCard: React.FC<DayScheduleCardProps> = ({ dayName, date,
           </div>
         </div>
 
-        <Button
-          variant="ghost"
-          size="sm"
-          className="h-8 px-3 rounded-[30px] text-xs text-muted-foreground hover:text-foreground bg-muted/50 hover:bg-muted gap-1.5 border border-transparent"
-        >
-          <FileText size={14} />
-          {SCHEDULE_UI.CARD.REPORT_BTN}
-        </Button>
+        <ReportDialog date={reportDate} />
       </div>
 
       <div className="space-y-0">

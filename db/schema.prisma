@@ -172,7 +172,31 @@ model User {
   sentNotifications     Notification[]       @relation("NotificationSender")
   notificationSetting   NotificationSetting?
 
+  dailyReports DailyReport[]
+
   @@map("users")
+}
+
+model DailyReport {
+  id String @id @default(uuid())
+
+  studentId String
+  student   User   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  date DateTime
+
+  attendanceRate  String?
+  progressSummary String?
+  assignmentData  Json?
+
+  checklist Json?
+  note      String? @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([studentId, date])
+  @@map("daily_reports")
 }
 
 model Session {
