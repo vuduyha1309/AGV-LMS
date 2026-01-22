@@ -30,13 +30,12 @@ export function useEditAssignmentAutosave({
           ...(data.maxScore !== undefined && { maxScore: data.maxScore }),
           ...(data.rubric !== undefined && { rubric: data.rubric }),
           ...(data.tags !== undefined && { tags: data.tags }),
-          ...(data.canSubmitLate !== undefined && { canSubmitLate: data.canSubmitLate }),
           ...(data.shouldShuffleQuestions !== undefined && {
             shouldShuffleQuestions: data.shouldShuffleQuestions,
           }),
         })
       } catch (error) {
-        console.error("Autosave failed:", error)
+        console.error(error)
       }
     },
     [assignmentId, updateAssignment]

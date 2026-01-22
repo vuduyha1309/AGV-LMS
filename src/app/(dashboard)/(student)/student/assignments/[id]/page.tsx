@@ -10,9 +10,11 @@ import {
 import getStudentAssignmentDetail from "@/app/(dashboard)/data/queries/assigment/get-student-assignment-detail.query"
 import { PromptCard } from "@/app/components/shared/component/PromptCard"
 import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
+import { useSubmissionAutosave } from "@/app/hooks/assignment/useSubmissionAutosave"
 import { useSubmitAssignment } from "@/app/hooks/assignment/useSubmitAssignment"
 import { useQuery } from "@blitzjs/rpc"
-import { use, useRef } from "react"
+import { SubmissionStatus } from "@prisma/client"
+import { use, useEffect, useRef, useState } from "react"
 
 interface StudentAssignmentDetailPageProps {
   params: Promise<{
@@ -25,12 +27,34 @@ export default function StudentAssignmentDetailPage({ params }: StudentAssignmen
   const [assignmentData, { isLoading }] = useQuery(getStudentAssignmentDetail, assignmentId)
   const { handleSubmit } = useSubmitAssignment()
   const questionsCardRef = useRef<HTMLDivElement>(null)
+  const [answers, setAnswers] = useState<{ questionId: string; answer: unknown }[]>([])
+
+  useSubmissionAutosave({
+    submissionId: assignmentData?.submission?.id || "",
+    assignmentId,
+    answers,
+    onError: (error) => {
+      console.error(error)
+    },
+  })
+
+  useEffect(() => {
+    if (assignmentData?.submission?.answers && assignmentData.submission.answers.length > 0) {
+      const loadedAnswers = assignmentData.submission.answers.map((ans) => ({
+        questionId: ans.questionId,
+        answer: ans.answer,
+      }))
+      setAnswers(loadedAnswers)
+    }
+  }, [assignmentData?.submission?.id])
 
   if (isLoading || !assignmentData) {
     return <div>Loading...</div>
   }
 
-  const canDoAssignment = assignmentData.canAccess && !assignmentData.submission
+  // Allow doing assignment if canAccess is true AND submission status is NOT_SUBMITTED
+  const canDoAssignment =
+    assignmentData.canAccess && assignmentData.submission?.status === SubmissionStatus.NOT_SUBMITTED
 
   const onSubmit = async (notes: string) => {
     // Get answers and files from the questions card
@@ -68,6 +92,10 @@ export default function StudentAssignmentDetailPage({ params }: StudentAssignmen
               <StudentAssignmentQuestionsCard
                 ref={questionsCardRef}
                 questions={assignmentData.questions}
+                initialAnswers={answers}
+                onAnswersChange={(newAnswers) => {
+                  setAnswers(newAnswers)
+                }}
               />
               <StudentAssignmentSubmissionCard onSubmit={onSubmit} isLoading={isLoading} />
             </>

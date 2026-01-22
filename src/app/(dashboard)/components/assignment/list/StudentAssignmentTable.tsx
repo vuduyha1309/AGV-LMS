@@ -1,11 +1,13 @@
 "use client"
 
+import initStudentSubmission from "@/app/(dashboard)/data/mutations/submission/init-student-submission.mutation"
 import { ASSIGNMENT_TABLE_ICONS, STUDENT_ROUTES } from "@/lib/constants"
 import {
   SUBMISSION_STATUS_COLOR,
   SUBMISSION_STATUS_LABEL,
 } from "@/lib/constants/submission-status.constants"
 import { formatDurationToHours } from "@/lib/helpers/format-times"
+import { useMutation } from "@blitzjs/rpc"
 import { SubmissionStatus } from "@prisma/client"
 import { Route } from "next"
 import { useRouter } from "next/navigation"
@@ -41,10 +43,35 @@ const getSubmissionStatusColor = (status: SubmissionStatus | null): string => {
 export function StudentAssignmentTable({ assignments, loading }: StudentAssignmentTableProps) {
   const router = useRouter()
   const [isLoading, setIsLoading] = useState(true)
+  const [initSubmission] = useMutation(initStudentSubmission)
 
   useEffect(() => {
     setIsLoading(loading)
   }, [loading])
+
+  const handleViewAssignment = async (
+    assignmentId: string,
+    submissionStatus: SubmissionStatus | null
+  ) => {
+    try {
+      // If no submission exists, create one first
+      if (
+        !submissionStatus ||
+        submissionStatus === SubmissionStatus.NOT_ASSIGNED ||
+        submissionStatus === SubmissionStatus.NOT_SUBMITTED
+      ) {
+        // Initialize submission in database
+        await initSubmission({ assignmentId })
+      }
+
+      // Navigate to assignment detail page
+      router.push(STUDENT_ROUTES.ASSIGNMENT.VIEW(assignmentId) as Route)
+    } catch (error) {
+      console.error(error)
+      // Still navigate even if there's an error
+      router.push(STUDENT_ROUTES.ASSIGNMENT.VIEW(assignmentId) as Route)
+    }
+  }
 
   if (isLoading) {
     return <p className="p-4 text-center text-gray-500">Đang tải...</p>
@@ -116,7 +143,7 @@ export function StudentAssignmentTable({ assignments, loading }: StudentAssignme
           <div className="col-span-2 flex justify-end">
             <button
               className="font-bold text-xs transition-colors hover:text-primary-blue text-primary-blue"
-              onClick={() => router.push(STUDENT_ROUTES.ASSIGNMENT.VIEW(assignment.id) as Route)}
+              onClick={() => handleViewAssignment(assignment.id, assignment.submissionStatus)}
             >
               XEM
             </button>

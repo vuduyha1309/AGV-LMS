@@ -3,16 +3,9 @@
 import {
   DisplayFillBlank,
   DisplaySingleChoice,
-} from "@/app/(dashboard)/components/assignment/detail/DisplayQuestion"
+} from "@/app/(dashboard)/components/assignment/detail"
 import { QUESTION_TYPE } from "@/lib/constants/options.constants"
-
-interface Question {
-  id: string
-  question: string | null
-  content: unknown
-  answer: unknown
-  shouldRequireFileUpload?: boolean
-}
+import { Question } from "@/lib/types/question.types"
 
 interface DisplayQuestionProps {
   content: {
@@ -28,6 +21,7 @@ interface StudentQuestionItemProps {
   index: number
   onAnswerChange: (questionId: string, answer: unknown) => void
   onFileChange: (questionId: string, files: File[]) => void
+  submittedAnswer?: unknown
 }
 
 export function StudentQuestionItem({
@@ -35,6 +29,7 @@ export function StudentQuestionItem({
   index,
   onAnswerChange,
   onFileChange,
+  submittedAnswer,
 }: StudentQuestionItemProps) {
   const getQuestionType = (content: unknown): string | null => {
     if (typeof content === "object" && content !== null && "type" in content) {
@@ -59,15 +54,15 @@ export function StudentQuestionItem({
               question={question.question}
               questionId={question.id}
               onAnswerChange={(answer) => onAnswerChange(question.id, answer)}
+              correctAnswer={submittedAnswer}
             />
           ) : questionType === QUESTION_TYPE.FILL_BLANK ? (
             <DisplayFillBlank
-              content={contentObj as DisplayQuestionProps["content"]}
               question={question.question}
-              questionId={question.id}
               onAnswerChange={(answer) => onAnswerChange(question.id, answer)}
               onFileChange={(files) => onFileChange(question.id, files)}
               shouldRequireFileUpload={question.shouldRequireFileUpload}
+              correctAnswer={submittedAnswer}
             />
           ) : (
             <div>

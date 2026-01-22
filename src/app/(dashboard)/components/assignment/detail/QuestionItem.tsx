@@ -1,7 +1,10 @@
 "use client"
 
 import { AnswerDisplay, OptionRenderer } from "@/app/(dashboard)/components/assignment/detail/"
-import { QUESTION_TYPE } from "@/lib/constants"
+import getPresignedUrlMutation from "@/app/(dashboard)/data/mutations/submission/get-presigned-url.mutation"
+import { FILE_UPLOAD_ICONS, QUESTION_TYPE } from "@/lib/constants"
+import { useMutation } from "@blitzjs/rpc"
+import { useState } from "react"
 
 interface QuestionItemProps {
   index: number
@@ -47,8 +50,30 @@ export function QuestionItem({
   submittedAnswer,
   submittedFiles,
 }: QuestionItemProps) {
+  const [loadingFiles, setLoadingFiles] = useState<Record<string, boolean>>({})
+  const [getPresignedUrl] = useMutation(getPresignedUrlMutation)
+
   const questionType = getQuestionType(question.content)
   const options = extractOptions(question.content)
+
+  const handleDownloadClick = async (fileKey: string, objectKey: string, fileName: string) => {
+    setLoadingFiles((prev) => ({ ...prev, [fileKey]: true }))
+    try {
+      const result = await getPresignedUrl(objectKey)
+
+      const a = document.createElement("a")
+      a.href = result.url
+      a.download = fileName
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+    } catch (error) {
+      console.error(error)
+      alert("Không thể tải file. Vui lòng thử lại.")
+    } finally {
+      setLoadingFiles((prev) => ({ ...prev, [fileKey]: false }))
+    }
+  }
 
   return (
     <div className="p-5 border border-gray-200 rounded-lg bg-white space-y-4">
@@ -95,6 +120,19 @@ export function QuestionItem({
                             ({file.fileSize ? (file.fileSize / 1024 / 1024).toFixed(2) : "0"} MB)
                           </span>
                         </div>
+                        <button
+                          onClick={() =>
+                            handleDownloadClick(`file-${idx}`, file.objectKey, file.fileName)
+                          }
+                          disabled={loadingFiles[`file-${idx}`]}
+                          className="ml-2 flex items-center gap-1 text-xs text-blue-600 hover:text-blue-700 font-medium hover:bg-blue-50 px-2 py-1 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                          {(() => {
+                            const DownloadIcon = FILE_UPLOAD_ICONS.DOWNLOAD
+                            return <DownloadIcon size={14} />
+                          })()}
+                          {loadingFiles[`file-${idx}`] ? "Đang tải..." : "Tải xuống"}
+                        </button>
                       </div>
                     ))}
                   </div>

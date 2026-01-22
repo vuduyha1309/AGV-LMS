@@ -15,13 +15,6 @@ interface StudentAssignmentReviewCardProps {
   submittedAnswers: StudentSubmissionAnswer[]
 }
 
-const getSubmittedAnswer = (
-  questionId: string,
-  submittedAnswers: StudentSubmissionAnswer[]
-): unknown => {
-  return submittedAnswers.find((ans) => ans.questionId === questionId)?.answer
-}
-
 export function StudentAssignmentReviewCard({
   questions,
   submittedAnswers,
@@ -39,15 +32,19 @@ export function StudentAssignmentReviewCard({
         </span>
       </div>
       <div className="space-y-4">
-        {questions.map((question, index) => (
-          <QuestionItem
-            key={question.id}
-            index={index}
-            question={question}
-            submittedAnswer={getSubmittedAnswer(question.id, submittedAnswers)}
-            submittedFiles={submittedAnswers.find((ans) => ans.questionId === question.id)?.files}
-          />
-        ))}
+        {questions.map((question, index) => {
+          const answer = submittedAnswers.find((ans) => ans.questionId === question.id)
+
+          return (
+            <QuestionItem
+              key={question.id}
+              index={index}
+              question={question}
+              submittedAnswer={answer?.answer}
+              submittedFiles={answer?.files}
+            />
+          )
+        })}
       </div>
     </div>
   )

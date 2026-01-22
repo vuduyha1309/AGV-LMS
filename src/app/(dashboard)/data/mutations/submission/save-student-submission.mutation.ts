@@ -1,5 +1,9 @@
 "use server"
 
+import {
+  SUBMISSION_ERROR_MESSAGES,
+  SUBMISSION_VALIDATION_MESSAGES,
+} from "@/lib/constants/submission.constants"
 import { NotificationType, SubmissionStatus } from "@prisma/client"
 import { Ctx } from "blitz"
 import db from "db"
@@ -22,7 +26,7 @@ interface SaveStudentSubmissionInput {
 
 export default async function saveStudentSubmission(input: SaveStudentSubmissionInput, ctx: Ctx) {
   if (!ctx.session?.userId) {
-    throw new Error("Not authenticated")
+    throw new Error(SUBMISSION_ERROR_MESSAGES.NOT_AUTHENTICATED)
   }
 
   try {
@@ -47,6 +51,12 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
               },
             },
           },
+          AssignmentQuestion: {
+            select: {
+              id: true,
+              shouldRequireFileUpload: true,
+            },
+          },
         },
       }),
       db.user.findUniqueOrThrow({
@@ -54,11 +64,37 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
       }),
     ])
 
-    // Create submission with SUBMITTED status when submitting
-    const submission = await db.submission.create({
-      data: {
+    // Validate required files: each question with shouldRequireFileUpload=true must have at least 1 file
+    const questionsRequiringFile = assignment.AssignmentQuestion.filter(
+      (q) => q.shouldRequireFileUpload === true
+    )
+
+    if (questionsRequiringFile.length > 0) {
+      for (const question of questionsRequiringFile) {
+        const hasFile = input.files.some((f) => f.questionId === question.id && f.objectKey)
+        if (!hasFile) {
+          throw new Error(SUBMISSION_VALIDATION_MESSAGES.REQUIRED_FILE_MISSING)
+        }
+      }
+    }
+
+    // Find existing submission (NOT_SUBMITTED status) for this assignment and student
+    const submission = await db.submission.findFirst({
+      where: {
         assignmentId: input.assignmentId,
         studentId: studentId,
+        status: SubmissionStatus.NOT_SUBMITTED,
+      },
+    })
+
+    if (!submission) {
+      throw new Error(SUBMISSION_ERROR_MESSAGES.ASSIGNMENT_NOT_FOUND)
+    }
+
+    // Update submission status to SUBMITTED
+    const updatedSubmission = await db.submission.update({
+      where: { id: submission.id },
+      data: {
         status: SubmissionStatus.SUBMITTED,
         submittedAt: new Date(),
       },
@@ -67,13 +103,13 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
     if (input.answers.length > 0) {
       await db.submissionAnswer.deleteMany({
         where: {
-          submissionId: submission.id,
+          submissionId: updatedSubmission.id,
         },
       })
 
       await db.submissionAnswer.createMany({
         data: input.answers.map((answer) => ({
-          submissionId: submission.id,
+          submissionId: updatedSubmission.id,
           assignmentQuestionId: answer.questionId,
           answer: JSON.parse(JSON.stringify(answer.answer)),
         })),
@@ -83,13 +119,36 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
     if (input.files.length > 0) {
       await db.submissionFile.createMany({
         data: input.files.map((file) => ({
-          submissionId: submission.id,
+          submissionId: updatedSubmission.id,
           assignmentQuestionId: file.questionId || null,
           fileName: file.fileName,
           objectKey: file.objectKey,
           fileSize: file.fileSize,
           fileType: file.fileType,
         })),
+      })
+    }
+
+    // Mark lesson as completed in user progress
+    const lessonId = assignment.lessons[0]?.id
+    if (lessonId) {
+      await db.userProgress.upsert({
+        where: {
+          studentId_lessonId: {
+            studentId: studentId,
+            lessonId: lessonId,
+          },
+        },
+        update: {
+          isCompleted: true,
+          completedAt: new Date(),
+        },
+        create: {
+          studentId: studentId,
+          lessonId: lessonId,
+          isCompleted: true,
+          completedAt: new Date(),
+        },
       })
     }
 
@@ -102,22 +161,22 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
           userId: courseTeacherId,
           senderId: studentId,
           courseId: courseId,
-          submissionId: submission.id,
+          submissionId: updatedSubmission.id,
           type: NotificationType.ASSIGNMENT_SUBMITTED,
           title: `${student.name} đã nộp bài tập`,
           message: `${student.name} đã nộp bài tập "${assignment.title}"`,
-          linkUrl: `/teacher/assignments/${input.assignmentId}/submissions/${submission.id}`,
+          linkUrl: `/teacher/assignments/${input.assignmentId}/submissions/${updatedSubmission.id}`,
         },
       })
     }
 
     return {
       success: true,
-      submissionId: submission.id,
-      status: submission.status,
+      submissionId: updatedSubmission.id,
+      status: updatedSubmission.status,
     }
   } catch (error) {
-    console.error("Error saving student submission:", error)
+    console.error(error)
     throw error
   }
 }

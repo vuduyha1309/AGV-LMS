@@ -10,7 +10,7 @@ interface UseAssignmentAutosaveProps {
   autosaveAssignment: React.MutableRefObject<(data: Partial<FormData>) => Promise<void>>
 }
 
-export function useAssignmentAutosave({
+export function useAssignmentAutoSave({
   formData,
   assignmentId,
   autosaveAssignment,
@@ -29,7 +29,6 @@ export function useAssignmentAutosave({
         duration: formData.duration,
         maxScore: formData.maxScore,
         tags: formData.tags,
-        canSubmitLate: formData.canSubmitLate,
         shouldShuffleQuestions: formData.shouldShuffleQuestions,
       }
 

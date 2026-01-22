@@ -8,8 +8,15 @@ export { StudentAssignmentQuestionsCard } from "./StudentAssignmentQuestionsCard
 export { StudentAssignmentStatusCard } from "./StudentAssignmentStatusCard"
 export { StudentAssignmentSubmissionCard } from "./StudentAssignmentSubmissionCard"
 
-export { DisplayFillBlank, DisplaySingleChoice } from "./DisplayQuestion"
+export { DisplayFillBlank } from "./DisplayFillBlank"
+export { DisplaySingleChoice } from "./DisplaySingleChoice"
 
+export type { DisplayFillBlankProps } from "./DisplayFillBlank"
+export type { DisplaySingleChoiceProps } from "./DisplaySingleChoice"
+
+export { AnswerInput } from "./AnswerInput"
 export { AssignmentStatsCard } from "./AssignmentStatsCard"
+export { FileListDisplay } from "./FileListDisplay"
+export { FileUploadArea } from "./FileUploadArea"
 export { StudentAssignmentDetailCard } from "./StudentAssignmentDetailCard"
 export { StudentSubmissionsTable } from "./StudentSubmissionsTable"
