@@ -1,9 +1,9 @@
 "use client"
 
-import { useEffect, useState } from "react"
 import { AnswerInput } from "@/app/(dashboard)/components/assignment/detail/AnswerInput"
 import { FileListDisplay } from "@/app/(dashboard)/components/assignment/detail/FileListDisplay"
 import { FileUploadArea } from "@/app/(dashboard)/components/assignment/detail/FileUploadArea"
+import { useEffect, useState } from "react"
 
 export interface DisplayFillBlankProps {
   question: string | null
@@ -11,6 +11,7 @@ export interface DisplayFillBlankProps {
   onFileChange?: (files: File[]) => void
   isTeacherView?: boolean
   correctAnswer?: unknown
+  submittedAnswer?: unknown
   shouldRequireFileUpload?: boolean
 }
 
@@ -20,6 +21,7 @@ export function DisplayFillBlank({
   onFileChange,
   isTeacherView,
   correctAnswer,
+  submittedAnswer,
   shouldRequireFileUpload,
 }: DisplayFillBlankProps) {
   const [files, setFiles] = useState<File[]>([])
@@ -28,12 +30,18 @@ export function DisplayFillBlank({
     typeof correctAnswer === "object" && correctAnswer !== null && "value" in correctAnswer
       ? (correctAnswer as { value: string }).value
       : correctAnswer
+  const submittedAnswerValue =
+    typeof submittedAnswer === "object" && submittedAnswer !== null && "value" in submittedAnswer
+      ? (submittedAnswer as { value: string }).value
+      : submittedAnswer
 
   useEffect(() => {
-    if (correctAnswerValue && typeof correctAnswerValue === "string") {
+    if (isTeacherView && submittedAnswerValue && typeof submittedAnswerValue === "string") {
+      setAnswerValue(submittedAnswerValue)
+    } else if (!isTeacherView && correctAnswerValue && typeof correctAnswerValue === "string") {
       setAnswerValue(correctAnswerValue)
     }
-  }, [correctAnswerValue])
+  }, [correctAnswerValue, submittedAnswerValue, isTeacherView])
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -60,6 +68,7 @@ export function DisplayFillBlank({
         value={answerValue}
         question={question}
         isTeacherView={isTeacherView}
+        correctAnswer={typeof correctAnswerValue === "string" ? correctAnswerValue : undefined}
         onChange={handleAnswerChange}
       />
       <FileUploadArea

@@ -27,6 +27,7 @@ export const ASSIGNMENT_MESSAGES = {
   SUCCESS_CREATED: "Tạo bài tập thành công",
   SUCCESS_UPDATED: "Cập nhật bài tập thành công",
   SUCCESS_PUBLISHED: "Công bố bài tập thành công",
+  SUCCESS_UPDATED_EDIT: "Bài tập đã được cập nhật thành công!",
 } as const
 
 export const RUBRIC_ERROR_MESSAGES = {
@@ -51,7 +52,10 @@ export const ASSIGNMENT_VALIDATION = {
   MIN_MAX_SCORE: 1,
   MAX_MAX_SCORE: 1000,
 } as const
-
+export const UPLOAD_FILE_ERROR_MESSAGES = {
+  UPLOAD_FAILED: "Lỗi khi tải lên tệp",
+  DOWLOAD_FAILED: "Lỗi khi tải xuống tệp",
+}
 export const ASSIGNMENT_PATTERNS = {
   EXTRACT_NUMBER: /(\d+)$/,
 } as const

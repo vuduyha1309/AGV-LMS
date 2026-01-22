@@ -2,7 +2,10 @@
 
 import updateAssignmentMutation from "@/app/(dashboard)/data/mutations/update-assignment.mutation"
 import { TEACHER_ROUTES } from "@/lib/constants"
-import { ASSIGNMENT_ERROR_MESSAGES_SAVE } from "@/lib/constants/assignment.constants"
+import {
+  ASSIGNMENT_ERROR_MESSAGES_SAVE,
+  ASSIGNMENT_MESSAGES,
+} from "@/lib/constants/assignment.constants"
 import { validateAssignmentForPublish } from "@/lib/helpers/validate-assignment"
 import type { FormData } from "@/lib/types/assignment.types"
 import { useMutation } from "@blitzjs/rpc"
@@ -20,6 +23,7 @@ export function useSaveAssignment({ assignmentId }: UseSaveAssignmentProps) {
   const [showErrorDialog, setShowErrorDialog] = useState(false)
   const [errorMessage, setErrorMessage] = useState("")
   const [showSuccessDialog, setShowSuccessDialog] = useState(false)
+  const [successMessage, setSuccessMessage] = useState(ASSIGNMENT_MESSAGES.SUCCESS_UPDATED_EDIT)
 
   const [updateAssignment] = useMutation(updateAssignmentMutation)
 
@@ -71,5 +75,7 @@ export function useSaveAssignment({ assignmentId }: UseSaveAssignmentProps) {
     errorMessage,
     showSuccessDialog,
     setShowSuccessDialog,
+    successMessage,
+    setSuccessMessage,
   }
 }

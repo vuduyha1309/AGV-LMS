@@ -55,7 +55,10 @@ export default function AssignmentDetailPage({ params }: AssignmentDetailPagePro
             <TeacherAssignmentQuestionsCard questions={assignmentData.questions} />
           </div>
 
-          <StudentSubmissionsTable submissions={assignmentData.submissions} />
+          <StudentSubmissionsTable
+            submissions={assignmentData.submissions}
+            assignmentId={assignmentId}
+          />
         </div>
 
         <div className="col-span-4 space-y-6">

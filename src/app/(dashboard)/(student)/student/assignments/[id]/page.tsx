@@ -46,6 +46,7 @@ export default function StudentAssignmentDetailPage({ params }: StudentAssignmen
       }))
       setAnswers(loadedAnswers)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [assignmentData?.submission?.id])
 
   if (isLoading || !assignmentData) {

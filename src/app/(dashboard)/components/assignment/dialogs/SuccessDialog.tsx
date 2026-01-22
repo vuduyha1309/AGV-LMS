@@ -10,17 +10,16 @@ import {
 interface SuccessDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
+  message?: string
 }
 
-export function SuccessDialog({ open, onOpenChange }: SuccessDialogProps) {
+export function SuccessDialog({ open, onOpenChange, message }: SuccessDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="bg-green-50 border-green-200">
         <DialogHeader>
           <DialogTitle className="text-green-600">Thành công</DialogTitle>
-          <DialogDescription className="text-green-700">
-            Bài tập đã được tạo thành công!
-          </DialogDescription>
+          <DialogDescription className="text-green-700">{message}</DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <button
