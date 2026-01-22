@@ -109,7 +109,7 @@ export function BasicInfoTab({ form, mode = FORM_MODE.CREATE }: BasicInfoTabProp
               render={({ field }) => (
                 <FormItem className="space-y-2.5">
                   <FormLabelCaps asFormLabel>Danh Mục</FormLabelCaps>
-                  <Select onValueChange={field.onChange} value={field.value}>
+                  <Select key={field.value} onValueChange={field.onChange} value={field.value}>
                     <FormControl>
                       <SelectTrigger className="flex h-12 w-full rounded-xl border border-input bg-background px-3 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-primary">
                         <SelectValue placeholder="Chọn danh mục..." />
@@ -143,7 +143,7 @@ export function BasicInfoTab({ form, mode = FORM_MODE.CREATE }: BasicInfoTabProp
               render={({ field }) => (
                 <FormItem className="space-y-2.5">
                   <FormLabelCaps asFormLabel>Mức Độ Khó</FormLabelCaps>
-                  <Select onValueChange={field.onChange} value={field.value}>
+                  <Select key={field.value} onValueChange={field.onChange} value={field.value}>
                     <FormControl>
                       <SelectTrigger className="flex h-12 w-full rounded-xl border border-border bg-background px-3 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-primary">
                         <SelectValue placeholder="Chọn mức độ..." />

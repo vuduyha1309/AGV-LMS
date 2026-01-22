@@ -2,6 +2,7 @@
 
 import updateAssignmentMutation from "@/app/(dashboard)/data/mutations/update-assignment.mutation"
 import { TEACHER_ROUTES } from "@/lib/constants"
+import { ASSIGNMENT_ERROR_MESSAGES_SAVE } from "@/lib/constants/assignment.constants"
 import { validateAssignmentForPublish } from "@/lib/helpers/validate-assignment"
 import type { FormData } from "@/lib/types/assignment.types"
 import { useMutation } from "@blitzjs/rpc"
@@ -27,7 +28,7 @@ export function useSaveAssignment({ assignmentId }: UseSaveAssignmentProps) {
 
     const validation = validateAssignmentForPublish(formData)
     if (!validation.valid) {
-      setErrorMessage(validation.message || "Validation failed")
+      setErrorMessage(validation.message || ASSIGNMENT_ERROR_MESSAGES_SAVE.VALIDATION_FAILED)
       setShowErrorDialog(true)
       return
     }
@@ -43,7 +44,6 @@ export function useSaveAssignment({ assignmentId }: UseSaveAssignmentProps) {
         maxScore: formData.maxScore,
         tags: formData.tags,
         rubric: formData.rubric,
-        canSubmitLate: formData.canSubmitLate,
         shouldShuffleQuestions: formData.shouldShuffleQuestions,
         assignmentStatus: formData.assignmentStatus,
       })
@@ -53,7 +53,8 @@ export function useSaveAssignment({ assignmentId }: UseSaveAssignmentProps) {
         router.push(TEACHER_ROUTES.ASSIGNMENT.EDIT(assignmentId) as Route)
       }, 1500)
     } catch (error) {
-      const message = error instanceof Error ? error.message : "Có lỗi xảy ra khi lưu bài tập"
+      const message =
+        error instanceof Error ? error.message : ASSIGNMENT_ERROR_MESSAGES_SAVE.SAVE_FAILED
       setErrorMessage(message)
       setShowErrorDialog(true)
       console.error("Save error:", error)

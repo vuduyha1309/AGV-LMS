@@ -5,7 +5,7 @@ import { ARRAY_LENGTH, COURSE_DETAIL_TABS } from "@/lib/constants"
 import { CourseDetailData, LessonDetail } from "@/lib/types/course.types"
 import { useQuery } from "@blitzjs/rpc"
 import { useSearchParams } from "next/navigation"
-import { useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 
 export type CourseDetailTab = (typeof COURSE_DETAIL_TABS)[keyof typeof COURSE_DETAIL_TABS]["value"]
 
@@ -17,7 +17,8 @@ interface UseCourseDetail {
   activeTab: CourseDetailTab
   setSelectedLesson: (lesson: LessonDetail | null) => void
   setActiveTab: (tab: CourseDetailTab) => void
-  refetch: () => void
+  refetch: () => Promise<void>
+  markLessonAsCompleted: (lessonId: string) => void
 }
 
 export function useCourseDetail(courseId: string): UseCourseDetail {
@@ -64,6 +65,16 @@ export function useCourseDetail(courseId: string): UseCourseDetail {
     setSelectedLessonId(lesson?.id || null)
   }
 
+  // Refetch to get updated lock status from server
+  const handleRefetch = useCallback(async () => {
+    await refetch()
+  }, [refetch])
+
+  // Mark lesson as completed and refetch to update lock status
+  const markLessonAsCompleted = useCallback(() => {
+    void refetch()
+  }, [refetch])
+
   return {
     course: data ?? null,
     isLoading,
@@ -72,6 +83,7 @@ export function useCourseDetail(courseId: string): UseCourseDetail {
     activeTab,
     setSelectedLesson: handleSetSelectedLesson,
     setActiveTab,
-    refetch: () => void refetch(),
+    refetch: handleRefetch,
+    markLessonAsCompleted,
   }
 }

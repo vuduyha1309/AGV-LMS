@@ -15,22 +15,28 @@ interface AtomicModuleItemProps {
   isLast?: boolean
 }
 
-// eslint-disable-next-line max-lines-per-function
 export function AtomicModuleItem({ module, isFirst, isLast }: AtomicModuleItemProps) {
   const {
     isAddingLesson,
-    selectedLessonType,
     isDeleting,
     isUpdating,
     moduleIndex,
+    editingLesson,
     handleTitleBlur,
     handleDeleteModule,
     handleMoveUp,
     handleMoveDown,
     handleSelectLessonType,
-    handleSaveLesson,
-    handleCancelLesson,
+    handleEditLesson,
+    // Computed for LessonForm
+    formMode,
+    lessonFormDefaultValues,
+    currentLessonType,
+    handleFormCancel,
+    handleFormSave,
   } = useAtomicModuleItem({ module })
+
+  const isFormOpen = isAddingLesson || !!editingLesson
 
   return (
     <div className="group flex flex-col bg-card border border-border rounded-3xl shadow-sm overflow-hidden transition-all hover:border-primary/40 hover:shadow-md">
@@ -91,12 +97,14 @@ export function AtomicModuleItem({ module, isFirst, isLast }: AtomicModuleItemPr
 
       {/* --- Module Content --- */}
       <div className="p-0 bg-background/50">
-        {isAddingLesson ? (
+        {isFormOpen ? (
           <div className="p-4 md:p-6 bg-muted/5">
             <LessonForm
-              defaultType={selectedLessonType}
-              onCancel={handleCancelLesson}
-              onSave={handleSaveLesson}
+              mode={formMode}
+              defaultType={currentLessonType}
+              defaultValues={lessonFormDefaultValues}
+              onCancel={handleFormCancel}
+              onSave={handleFormSave}
             />
           </div>
         ) : (
@@ -104,8 +112,15 @@ export function AtomicModuleItem({ module, isFirst, isLast }: AtomicModuleItemPr
             {/* Lesson List */}
             {module.lessons.length > ARRAY_LENGTH.EMPTY ? (
               <div className="divide-y divide-border/40">
-                {module.lessons.map((lesson) => (
-                  <AtomicLessonItem key={lesson.id} lesson={lesson} moduleId={module.id} />
+                {module.lessons.map((lesson, index) => (
+                  <AtomicLessonItem
+                    key={lesson.id}
+                    lesson={lesson}
+                    moduleId={module.id}
+                    isFirst={index === 0}
+                    isLast={index === module.lessons.length - 1}
+                    onEdit={handleEditLesson}
+                  />
                 ))}
               </div>
             ) : (

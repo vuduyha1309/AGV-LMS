@@ -4,8 +4,8 @@ import { useMutation, useQuery } from "@blitzjs/rpc"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { CategoryType, CourseLevel, CourseStatus } from "@prisma/client"
 import { useRouter, useSearchParams } from "next/navigation"
-import { useCallback, useEffect } from "react"
-import { useForm, UseFormReturn } from "react-hook-form"
+import { useCallback, useEffect, useState } from "react"
+import { useForm, UseFormReturn, useWatch } from "react-hook-form"
 import { toast } from "sonner"
 
 import publishCourse from "@/app/(dashboard)/data/mutations/course/publish-course.mutation"
@@ -77,6 +77,9 @@ export function useCourseForm(): UseCourseFormReturn {
     { enabled: !!draftIdFromUrl }
   )
 
+  // Track if form has been initialized with draft data
+  const [isFormReady, setIsFormReady] = useState(!draftIdFromUrl)
+
   const form = useForm<CreateCourseInput>({
     resolver: zodResolver(CreateCourseSchema),
     defaultValues: {
@@ -104,12 +107,16 @@ export function useCourseForm(): UseCourseFormReturn {
         modules: [],
         maxStudents: draftData.maxStudents ?? 100,
       })
+      setIsFormReady(true)
     }
   }, [draftData, form])
 
+  // useWatch - reactive form values
+  const watchedFormData = useWatch({ control: form.control })
+
   // Auto-save hook - debounce 3s
   const { saveStatus, lastSavedAt } = useAutoSave({
-    data: form.watch(),
+    data: watchedFormData,
     onSave: async (data) => {
       if (!courseId) return
 
@@ -125,7 +132,7 @@ export function useCourseForm(): UseCourseFormReturn {
         },
       })
     },
-    enabled: !!courseId && !isLoadingDraft,
+    enabled: !!courseId && !isLoadingDraft && isFormReady,
   })
 
   // Handle title change - trigger silent draft init

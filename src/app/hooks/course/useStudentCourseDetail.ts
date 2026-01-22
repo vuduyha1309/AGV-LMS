@@ -13,6 +13,7 @@ interface UseStudentCourseDetail {
   isLoading: boolean
   error: Error | null
   refetch: () => void
+  markLessonAsCompleted: (lessonId: string) => void
   // Lesson selection
   selectedLesson: LessonDetail | null
   setSelectedLesson: (lesson: LessonDetail | null) => void
@@ -67,6 +68,12 @@ export function useStudentCourseDetail(courseId: string): UseStudentCourseDetail
     void refetch()
   }, [refetch])
 
+  // Mark lesson as completed and refetch to update lock status
+  const markLessonAsCompleted = useCallback(() => {
+    // Refetch to get new isLocked values from server
+    void refetch()
+  }, [refetch])
+
   const handleSetSelectedLesson = useCallback((lesson: LessonDetail | null) => {
     setSelectedLesson(lesson)
   }, [])
@@ -100,6 +107,7 @@ export function useStudentCourseDetail(courseId: string): UseStudentCourseDetail
     isLoading,
     error: error ?? null,
     refetch: handleRefetch,
+    markLessonAsCompleted,
     selectedLesson,
     setSelectedLesson: handleSetSelectedLesson,
     activeTab,

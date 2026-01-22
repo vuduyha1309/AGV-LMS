@@ -34,7 +34,7 @@ function CourseDetailPageContent() {
     selectedLesson,
     setSelectedLesson,
     viewDiscussion,
-    refetch,
+    markLessonAsCompleted,
     discussions,
     createTopic,
     isCreating,
@@ -55,16 +55,8 @@ function CourseDetailPageContent() {
     selectedAssignmentId: selectedLesson?.assignmentId ?? undefined,
   })
 
-  if (isLoading) {
+  if (isLoading || !course) {
     return <DashboardLoading />
-  }
-
-  if (!course) {
-    return (
-      <div className="flex items-center justify-center h-[50vh]">
-        <p className="text-muted-foreground">Không tìm thấy khóa học</p>
-      </div>
-    )
   }
 
   return (
@@ -88,7 +80,7 @@ function CourseDetailPageContent() {
                 selectedLesson={selectedLesson}
                 description={course.description ?? undefined}
                 onLessonClick={handleLessonClick}
-                onRefetch={refetch}
+                onMarkComplete={markLessonAsCompleted}
                 onStartAssignment={handleAssignmentClick}
               />
             </div>

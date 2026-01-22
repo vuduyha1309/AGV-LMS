@@ -27,7 +27,7 @@ export const TEACHER_SIDEBAR_ITEMS = {
     { title: "Lịch trình", url: "/teacher/schedule", icon: Calendar },
   ],
   system: [
-    { title: "Thông báo", url: "/teacher/notifications", icon: Bell, badge: "3" },
+    { title: "Thông báo", url: "/teacher/notifications", icon: Bell, badgeKey: "notifications" },
     { title: "Cài đặt", url: "/teacher/settings", icon: Settings },
   ],
 }
@@ -42,7 +42,7 @@ export const STUDENT_SIDEBAR_ITEMS = {
     { title: "Lịch trình", url: "/student/schedule", icon: Calendar },
   ],
   system: [
-    { title: "Thông báo", url: "/student/notifications", icon: Bell, badge: "3" },
+    { title: "Thông báo", url: "/student/notifications", icon: Bell, badgeKey: "notifications" },
     { title: "Cài đặt", url: "/student/settings", icon: Settings },
   ],
 }

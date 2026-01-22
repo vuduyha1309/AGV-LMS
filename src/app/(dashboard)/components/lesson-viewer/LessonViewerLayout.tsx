@@ -17,6 +17,7 @@ interface LessonViewerLayoutProps {
   onViewDiscussion: () => void
   onNavigateToLesson: (lessonId: string) => void
   onStartAssignment?: (assignmentId: string) => void
+  onMarkComplete?: (lessonId: string) => void
 }
 
 export function LessonViewerLayout({
@@ -28,6 +29,7 @@ export function LessonViewerLayout({
   onViewDiscussion,
   onNavigateToLesson,
   onStartAssignment,
+  onMarkComplete,
 }: LessonViewerLayoutProps) {
   const {
     isSidebarOpen,
@@ -47,6 +49,7 @@ export function LessonViewerLayout({
     lessonId,
     setSelectedLesson,
     onNavigateToLesson,
+    onMarkComplete,
   })
 
   const handleStartAssignment = () => {
