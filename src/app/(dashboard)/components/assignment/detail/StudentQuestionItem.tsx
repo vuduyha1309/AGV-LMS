@@ -3,16 +3,9 @@
 import {
   DisplayFillBlank,
   DisplaySingleChoice,
-} from "@/app/(dashboard)/components/assignment/detail/DisplayQuestion"
+} from "@/app/(dashboard)/components/assignment/detail"
 import { QUESTION_TYPE } from "@/lib/constants/options.constants"
-
-interface Question {
-  id: string
-  question: string | null
-  content: unknown
-  answer: unknown
-  shouldRequireFileUpload?: boolean
-}
+import { Question } from "@/lib/types/question.types"
 
 interface DisplayQuestionProps {
   content: {
@@ -65,9 +58,7 @@ export function StudentQuestionItem({
             />
           ) : questionType === QUESTION_TYPE.FILL_BLANK ? (
             <DisplayFillBlank
-              content={contentObj as DisplayQuestionProps["content"]}
               question={question.question}
-              questionId={question.id}
               onAnswerChange={(answer) => onAnswerChange(question.id, answer)}
               onFileChange={(files) => onFileChange(question.id, files)}
               shouldRequireFileUpload={question.shouldRequireFileUpload}

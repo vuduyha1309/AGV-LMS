@@ -5,7 +5,7 @@ import { AssignmentForm } from "@/app/(dashboard)/components/assignment/form-car
 import { AuthErrorBoundary } from "@/app/components/shared/error/AuthErrorBoundary"
 import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
 import {
-  useAssignmentAutosave,
+  useAssignmentAutoSave,
   useCreateAssignmentForm,
   useCreateAssignmentMutation,
   useLoadAssignment,
@@ -49,7 +49,7 @@ export default function CreateAssignmentPage() {
     setFormData,
   })
 
-  useAssignmentAutosave({
+  useAssignmentAutoSave({
     formData,
     assignmentId,
     autosaveAssignment,

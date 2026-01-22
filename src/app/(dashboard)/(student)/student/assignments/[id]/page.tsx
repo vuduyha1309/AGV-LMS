@@ -29,21 +29,18 @@ export default function StudentAssignmentDetailPage({ params }: StudentAssignmen
   const questionsCardRef = useRef<HTMLDivElement>(null)
   const [answers, setAnswers] = useState<{ questionId: string; answer: unknown }[]>([])
 
-  // Use autosave hook (must be called at top level)
   useSubmissionAutosave({
     submissionId: assignmentData?.submission?.id || "",
     assignmentId,
     answers,
     onError: (error) => {
-      console.error("Autosave error:", error)
+      console.error(error)
     },
   })
 
   // Load saved answers from submission when data is loaded
   useEffect(() => {
     if (assignmentData?.submission?.answers && assignmentData.submission.answers.length > 0) {
-      // Map submission answers to component format
-      // Note: submission.answers has questionId (as returned from query), not assignmentQuestionId
       const loadedAnswers = assignmentData.submission.answers.map((ans) => ({
         questionId: ans.questionId,
         answer: ans.answer,

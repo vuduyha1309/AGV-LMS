@@ -141,15 +141,21 @@ async function fetchAssignmentWithSubmission(assignmentId: string, userId: strin
 }
 
 function buildSubmissionData(submission: SubmissionWithAttachments): StudentSubmission {
-  return {
-    id: submission.id,
-    status: submission.status,
-    score: submission.score,
-    feedback: submission.feedback,
-    submittedAt: submission.submittedAt,
-    answers: submission.answers.map((ans) => {
+  // Map to track which questions have answers
+  const answersMap = new Map(submission.answers.map((ans) => [ans.assignmentQuestionId, ans]))
+
+  // Collect all question IDs from answers and attachments
+  const allQuestionIds = new Set([
+    ...submission.answers.map((ans) => ans.assignmentQuestionId),
+    ...submission.attachments.map((file) => file.assignmentQuestionId).filter(Boolean),
+  ])
+
+  const answers = Array.from(allQuestionIds)
+    .filter((questionId): questionId is string => questionId !== null)
+    .map((questionId) => {
+      const answerEntry = answersMap.get(questionId)
       const questionFiles = submission.attachments
-        .filter((file) => file.assignmentQuestionId === ans.assignmentQuestionId)
+        .filter((file) => file.assignmentQuestionId === questionId)
         .map((file) => ({
           fileName: file.fileName,
           objectKey: file.objectKey,
@@ -158,11 +164,19 @@ function buildSubmissionData(submission: SubmissionWithAttachments): StudentSubm
         }))
 
       return {
-        questionId: ans.assignmentQuestionId,
-        answer: ans.answer,
+        questionId,
+        answer: answerEntry?.answer ?? null,
         ...(questionFiles.length > 0 && { files: questionFiles }),
       }
-    }),
+    })
+
+  return {
+    id: submission.id,
+    status: submission.status,
+    score: submission.score,
+    feedback: submission.feedback,
+    submittedAt: submission.submittedAt,
+    answers,
   }
 }
 
@@ -213,7 +227,7 @@ export default async function getStudentAssignmentDetail(
       (l) => l.assignment?.id === assignmentId
     )
 
-    let canAccess = true // Default: can access
+    let canAccess = true
     if (assignmentIndex > FIRST_ASSIGNMENT_INDEX) {
       const previousLessonsCompleted = lessonsWithAssignments
         .slice(0, assignmentIndex)

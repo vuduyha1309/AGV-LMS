@@ -57,8 +57,8 @@ export function StudentAssignmentTable({ assignments, loading }: StudentAssignme
       // If no submission exists, create one first
       if (
         !submissionStatus ||
-        submissionStatus === "NOT_ASSIGNED" ||
-        submissionStatus === "NOT_SUBMITTED"
+        submissionStatus === SubmissionStatus.NOT_ASSIGNED ||
+        submissionStatus === SubmissionStatus.NOT_SUBMITTED
       ) {
         // Initialize submission in database
         await initSubmission({ assignmentId })
@@ -67,7 +67,7 @@ export function StudentAssignmentTable({ assignments, loading }: StudentAssignme
       // Navigate to assignment detail page
       router.push(STUDENT_ROUTES.ASSIGNMENT.VIEW(assignmentId) as Route)
     } catch (error) {
-      console.error("Error initializing submission:", error)
+      console.error(error)
       // Still navigate even if there's an error
       router.push(STUDENT_ROUTES.ASSIGNMENT.VIEW(assignmentId) as Route)
     }

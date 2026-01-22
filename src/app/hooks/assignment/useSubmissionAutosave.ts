@@ -38,7 +38,7 @@ export function useSubmissionAutosave({
       } catch (error) {
         const errorMessage = error instanceof Error ? error.message : "Autosave failed"
         onError?.(errorMessage)
-        console.error("Autosave error:", error)
+        console.error(error)
       }
     },
     [autosave, submissionId, assignmentId, onError, onSuccess]

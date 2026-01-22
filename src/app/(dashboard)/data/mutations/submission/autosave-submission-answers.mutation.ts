@@ -1,5 +1,6 @@
 "use server"
 
+import { SUBMISSION_ERROR_MESSAGES } from "@/lib/constants/submission.constants"
 import { Ctx } from "blitz"
 import db from "db"
 
@@ -17,7 +18,7 @@ export default async function autosaveSubmissionAnswers(
   ctx: Ctx
 ) {
   if (!ctx.session?.userId) {
-    throw new Error("Not authenticated")
+    throw new Error(SUBMISSION_ERROR_MESSAGES.NOT_AUTHENTICATED)
   }
 
   try {
@@ -29,7 +30,7 @@ export default async function autosaveSubmissionAnswers(
     })
 
     if (submission.studentId !== studentId) {
-      throw new Error("Unauthorized")
+      throw new Error(SUBMISSION_ERROR_MESSAGES.UNAUTHORIZED)
     }
 
     // Delete existing answers
@@ -54,7 +55,9 @@ export default async function autosaveSubmissionAnswers(
   } catch (error) {
     console.error("Error autosaving submission answers:", error)
     throw new Error(
-      `Failed to autosave answers: ${error instanceof Error ? error.message : String(error)}`
+      `${SUBMISSION_ERROR_MESSAGES.FAILED_TO_AUTOSAVE_ANSWERS}: ${
+        error instanceof Error ? error.message : String(error)
+      }`
     )
   }
 }

@@ -1,5 +1,5 @@
 export { useAssignment } from "./useAssignment"
-export { useAssignmentAutosave } from "./useAssignmentAutosave"
+export { useAssignmentAutoSave } from "./useAssignmentAutoSave"
 export { useAssignmentStats } from "./useAssignmentStats"
 export { useCreateAssignmentForm } from "./useCreateAssignmentForm"
 export { useCreateAssignmentMutation } from "./useCreateAssignmentMutation"

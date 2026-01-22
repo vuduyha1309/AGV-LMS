@@ -135,7 +135,7 @@ export default async function getStudentAssignments(
       assignments: Array.from(assignmentsMap.values()),
     }
   } catch (error) {
-    console.error("Error fetching student assignments:", error)
+    console.error(error)
     throw error
   }
 }

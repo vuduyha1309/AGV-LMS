@@ -5,6 +5,11 @@ export const SUBMISSION_ERROR_MESSAGES = {
   ASSIGNMENT_NOT_FOUND: "Assignment not found",
   ERROR_INITIALIZING_SUBMISSION: "Error initializing submission",
   FAILED_TO_INITIALIZE_SUBMISSION: "Failed to initialize submission",
+  UNAUTHORIZED: "Unauthorized",
+  FAILED_TO_UPLOAD_FILE: "Failed to upload submission file",
+  FAILED_TO_GENERATE_PRESIGNED_URL: "Failed to generate presigned URL",
+  PRESIGNED_URL_KEY_REQUIRED: "objectKey is required",
+  FAILED_TO_AUTOSAVE_ANSWERS: "Failed to autosave answers",
 } as const
 
 export const SUBMISSION_VALIDATION_MESSAGES = {
