@@ -1,79 +1,82 @@
 "use client"
 
-import { DayScheduleCard } from "@/app/(dashboard)/components/schedule/DayScheduleCard"
-import { ExamScheduleCard } from "@/app/(dashboard)/components/schedule/ExamScheduleCard"
-import getTeacherSchedule from "@/app/(dashboard)/data/queries/get-teacher-schedule.query"
+import { TeacherReportTable } from "@/app/(dashboard)/components/schedule/TeacherReportTable"
+import getTeacherReports from "@/app/(dashboard)/data/queries/get-teacher-reports.query"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/app/components/ui/tabs"
-import { TEACHER_SCHEDULE_UI } from "@/lib/constants/schedule.constants"
-import {
-  formatExamData,
-  groupSchedulesByDate,
-  type ExamItem,
-  type FormattedExam,
-  type ScheduleItem,
-} from "@/lib/helpers/schedule.helper"
+import { AssignmentStat, ChecklistState } from "@/lib/types/report.types"
 import { useQuery } from "@blitzjs/rpc"
-import React, { Suspense } from "react"
+import { Suspense, useState } from "react"
 
-const TeacherScheduleContent = () => {
-  const [data] = useQuery(getTeacherSchedule, {})
+import { DatePicker } from "@/app/components/ui/date-picker"
 
-  const schedules = (data?.schedules || []) as ScheduleItem[]
-  const exams = (data?.exams || []) as ExamItem[]
+const ReportContent = ({ date }: { date: Date }) => {
+  const [reports] = useQuery(getTeacherReports, { date })
 
-  const groupedSchedules = groupSchedulesByDate(schedules)
+  const formattedReports = (reports || []).map((r) => ({
+    id: r.id,
+    student: {
+      name: r.student.name || "Không tên",
+      email: r.student.email || "",
+      avatarUrl: r.student.image || undefined,
+    },
+    attendanceRate: r.attendanceRate || "0/0",
+    progressSummary: r.progressSummary || "0/0",
+    checklist: r.checklist as unknown as ChecklistState,
+    assignmentData: r.assignmentData as unknown as AssignmentStat[],
+    createdAt: r.createdAt,
+  }))
 
-  const formattedExams: FormattedExam[] = formatExamData(exams)
-
-  return (
-    <Tabs defaultValue="schedule" className="w-full">
-      <div className="flex flex-col sm:flex-row justify-between gap-4 mb-6">
-        <TabsList className="bg-muted/60 p-1 rounded-[12px]">
-          <TabsTrigger value="schedule" className="rounded-[8px] px-4 py-1.5 font-medium">
-            {TEACHER_SCHEDULE_UI.TABS.SCHEDULE}
-          </TabsTrigger>
-          <TabsTrigger value="exam" className="rounded-[8px] px-4 py-1.5 font-medium">
-            {TEACHER_SCHEDULE_UI.TABS.EXAM}
-          </TabsTrigger>
-        </TabsList>
-      </div>
-
-      <TabsContent value="schedule" className="space-y-6 mt-0">
-        {groupedSchedules.length > 0 ? (
-          groupedSchedules.map((day, index) => (
-            <DayScheduleCard
-              key={index}
-              dayName={day.dayName}
-              date={day.date}
-              sessions={day.sessions as React.ComponentProps<typeof DayScheduleCard>["sessions"]}
-            />
-          ))
-        ) : (
-          <div className="text-center py-12 border border-dashed rounded-xl text-muted-foreground">
-            {TEACHER_SCHEDULE_UI.PAGE.EMPTY_SCHEDULE}
-          </div>
-        )}
-      </TabsContent>
-
-      <TabsContent value="exam" className="mt-6">
-        <ExamScheduleCard exams={formattedExams} />
-      </TabsContent>
-    </Tabs>
-  )
+  return <TeacherReportTable reports={formattedReports} />
 }
 
 export default function TeacherSchedulePage() {
+  const [date, setDate] = useState<Date | undefined>(new Date())
+
   return (
     <div className="w-full p-6 md:p-8 space-y-8 font-sans">
       <div className="flex flex-col gap-1">
-        <h1 className="text-[30px] font-bold tracking-tight">{TEACHER_SCHEDULE_UI.PAGE.TITLE}</h1>
-        <p className="text-muted-foreground">{TEACHER_SCHEDULE_UI.PAGE.DESC}</p>
+        <h1 className="text-[30px] font-bold tracking-tight text-foreground">
+          Quản lý Lịch trình & Báo cáo
+        </h1>
+        <p className="text-muted-foreground">Theo dõi toàn bộ lịch dạy và lịch thi của sinh viên</p>
       </div>
-      <Suspense
-        fallback={<div className="p-8 text-center">{TEACHER_SCHEDULE_UI.PAGE.LOADING}</div>}
-      >
-        <TeacherScheduleContent />
-      </Suspense>
+
+      <Tabs defaultValue="report" className="w-full">
+        <div className="flex flex-col sm:flex-row justify-between gap-4 mb-6">
+          <TabsList className="bg-muted/60 p-1 rounded-[var(--radius)]">
+            <TabsTrigger value="report" className="rounded-[8px] px-4 py-1.5 font-medium">
+              Báo cáo ngày
+            </TabsTrigger>
+            <TabsTrigger value="exam" className="rounded-[8px] px-4 py-1.5 font-medium">
+              Lịch coi thi
+            </TabsTrigger>
+          </TabsList>
+
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-muted-foreground">Lọc theo ngày:</span>
+
+            <DatePicker date={date} setDate={setDate} />
+          </div>
+        </div>
+
+        <TabsContent value="report" className="mt-6">
+          <Suspense
+            fallback={
+              <div className="w-full h-40 flex items-center justify-center text-muted-foreground bg-muted/10 rounded-[22px] border border-dashed">
+                Đang tải dữ liệu báo cáo...
+              </div>
+            }
+          >
+            <ReportContent date={date || new Date()} />
+          </Suspense>
+        </TabsContent>
+
+        <TabsContent value="exam" className="mt-6">
+          <div className="text-center text-muted-foreground py-10 bg-muted/10 rounded-[22px] border border-dashed">
+            Chức năng lịch coi thi đang phát triển
+          </div>
+        </TabsContent>
+      </Tabs>
     </div>
   )
 }

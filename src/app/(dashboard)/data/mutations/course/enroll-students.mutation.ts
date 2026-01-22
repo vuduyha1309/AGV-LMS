@@ -50,6 +50,7 @@ function buildEnrollmentData(studentIds: string[], courseId: string) {
 export default resolver.pipe(
   resolver.authorize(UserRole.TEACHER),
   resolver.zod(EnrollStudentsSchema),
+
   async ({ courseId, studentIds }, ctx) => {
     const course = await db.course.findUnique({
       where: { id: courseId },
@@ -69,6 +70,7 @@ export default resolver.pipe(
 
     if (!course) throw new Error(ENROLLMENT_CONSTANTS.ERRORS.COURSE_NOT_FOUND)
 
+    // Flatten lessons
     const allLessons = course.modules.flatMap((m) =>
       m.lessons.map((l) => ({
         ...l,
@@ -85,7 +87,7 @@ export default resolver.pipe(
     const today = new Date()
 
     for (const studentId of studentIds) {
-      const busySchedules = await db.attendance.findMany({
+      const existingAttendances = await db.attendance.findMany({
         where: {
           userId: studentId,
           OR: [
@@ -96,11 +98,19 @@ export default resolver.pipe(
         include: { classSession: true, examSession: true },
       })
 
-      const busyDates = busySchedules
-        .map((att) => att.classSession?.startTime || att.examSession?.startTime)
-        .filter((d): d is Date => !!d)
+      const busySlots = existingAttendances
+        .map((att) => {
+          if (att.classSession) {
+            return { start: att.classSession.startTime, end: att.classSession.endTime }
+          }
+          if (att.examSession) {
+            return { start: att.examSession.startTime, end: att.examSession.endTime }
+          }
+          return null
+        })
+        .filter((slot): slot is { start: Date; end: Date } => slot !== null)
 
-      const { sessions, examDate } = SchedulerService.generateSchedule(allLessons, today, busyDates)
+      const { sessions, examDate } = SchedulerService.generateSchedule(allLessons, today, busySlots)
 
       for (const session of sessions) {
         const createdSession = await db.classSession.create({
@@ -114,7 +124,6 @@ export default resolver.pipe(
             endTime: session.endTime,
             courseId: courseId,
             moduleId: session.moduleId,
-
             type: ClassType.LECTURE,
             instructorId: course.teacherId,
           },
@@ -124,7 +133,6 @@ export default resolver.pipe(
           data: {
             userId: studentId,
             classSessionId: createdSession.id,
-
             status: AttendanceStatus.ABSENT,
           },
         })
@@ -135,12 +143,8 @@ export default resolver.pipe(
           data: {
             title: `${ENROLLMENT_CONSTANTS.DEFAULTS.EXAM_PREFIX}${course.title}`,
             startTime: examDate,
-
-            endTime: new Date(
-              examDate.getTime() + ENROLLMENT_CONSTANTS.DEFAULTS.EXAM_DURATION_MINUTES * 60000
-            ),
+            endTime: new Date(examDate.getTime() + 90 * 60000),
             courseId: courseId,
-
             type: ExamType.FINAL,
             maxScore: 100,
           },
@@ -166,7 +170,6 @@ export default resolver.pipe(
         select: { name: true },
       }),
     ])
-
     Promise.all(
       students.map((student) =>
         enrollmentMailer({

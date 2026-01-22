@@ -3,17 +3,37 @@ import { calculateAverageScore, getGrade } from "@/lib/helpers/student.helpers"
 import { AssignmentInput, UseStudentStatsProps } from "@/lib/types/student-stats.types"
 import { useMemo } from "react"
 
+interface ActivityLogMetadata {
+  title?: string
+  description?: string
+  score?: number
+  [key: string]: unknown
+}
+
+interface ActivityLogData {
+  id: string
+  action: string
+  entityType: string
+  createdAt: Date
+  metadata: unknown
+}
+
+interface ExtendedStatsProps extends UseStudentStatsProps {
+  activityLogs?: ActivityLogData[]
+}
+
 export const useStudentStats = ({
   currentCourse,
   modules,
   assignments,
   courses,
-}: UseStudentStatsProps) => {
+  activityLogs = [],
+}: ExtendedStatsProps) => {
   return useMemo(() => {
     if (!currentCourse) {
       return {
         avgScore: 0,
-        grade: "Chưa xếp loại",
+        grade: "Mới bắt đầu",
         totalLessons: 0,
         completedLessons: 0,
         totalCourses: 0,
@@ -22,13 +42,15 @@ export const useStudentStats = ({
       }
     }
 
+    // --- Logic Assignment ---
     const sanitizedAssignments = assignments.map((a: AssignmentInput) => ({
       ...a,
       score: a.score ?? null,
     }))
 
+    const gradedAssignmentsCount = sanitizedAssignments.filter((a) => a.score !== null).length
     const avgScore = calculateAverageScore(sanitizedAssignments)
-    const grade = getGrade(avgScore)
+    const grade = gradedAssignmentsCount > 0 ? getGrade(avgScore) : "Mới bắt đầu"
 
     const totalLessons = modules.reduce((acc, m) => acc + m.totalLessons, 0)
     const completedLessons = modules.reduce((acc, m) => acc + m.completedLessons, 0)
@@ -36,41 +58,29 @@ export const useStudentStats = ({
     const totalCourses = courses.length
     const completedCourses = courses.filter((c) => c.totalProgress === 100).length
 
-    const activities: ActivityItem[] = []
+    const activities: ActivityItem[] = activityLogs.map((log) => {
+      const metadata = log.metadata as ActivityLogMetadata | null
 
-    if (currentCourse.enrollmentDate) {
-      activities.push({
-        id: "enrollment",
-        type: "ENROLLMENT",
-        title: "Tham gia khóa học",
-        description: currentCourse.title || "",
-        date: currentCourse.enrollmentDate,
-      })
-    }
+      let type: "LESSON" | "ASSIGNMENT" | "ENROLLMENT" = "LESSON"
+      if (log.entityType === "ASSIGNMENT") type = "ASSIGNMENT"
+      if (log.entityType === "COURSE" || log.action === "ENROLLED") type = "ENROLLMENT"
 
-    assignments.forEach((assign) => {
-      if (assign.submittedAt) {
-        const hasScore = assign.score !== null && assign.score !== undefined
+      let description = metadata?.description || ""
 
-        activities.push({
-          id: `assign-${assign.id}`,
-          type: "ASSIGNMENT",
-          title: "Nộp bài tập",
-          description: `${assign.title} (${
-            hasScore ? `Điểm: ${assign.score}/${assign.maxScore}` : "Chờ chấm"
-          })`,
-          date: assign.submittedAt,
-        })
+      if (!description) {
+        if (log.action === "COMPLETED") description = "Đã hoàn thành bài học"
+        if (log.action === "SUBMITTED") description = "Đã nộp bài tập"
+        if (log.action === "GRADED") description = `Đã được chấm điểm: ${metadata?.score ?? 0}`
+      }
+
+      return {
+        id: log.id,
+        type: type,
+        title: metadata?.title || "Hoạt động hệ thống",
+        description: description,
+        date: log.createdAt,
       }
     })
-
-    const sortedActivities = activities
-      .sort((a, b) => {
-        const dateA = new Date(a.date || 0).getTime()
-        const dateB = new Date(b.date || 0).getTime()
-        return dateB - dateA
-      })
-      .slice(0, 5)
 
     return {
       avgScore,
@@ -79,7 +89,7 @@ export const useStudentStats = ({
       completedLessons,
       totalCourses,
       completedCourses,
-      activities: sortedActivities,
+      activities,
     }
-  }, [currentCourse, modules, assignments, courses])
+  }, [currentCourse, modules, assignments, courses, activityLogs])
 }
