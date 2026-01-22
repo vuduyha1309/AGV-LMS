@@ -3,7 +3,7 @@
 import {
   DisplayFillBlank,
   DisplaySingleChoice,
-} from "@/app/(dashboard)/components/assignment/detail/DisplayQuestion"
+} from "@/app/(dashboard)/components/assignment/detail"
 import { QUESTION_TYPE } from "@/lib/constants/options.constants"
 
 interface Question {
@@ -70,15 +70,7 @@ export function TeacherAssignmentQuestionsCard({ questions }: TeacherAssignmentQ
                   ) : questionType === QUESTION_TYPE.FILL_BLANK ? (
                     <div className="space-y-3">
                       <DisplayFillBlank
-                        content={
-                          contentObj as {
-                            type?: string
-                            options?: string[]
-                            body?: string
-                          }
-                        }
                         question={question.question}
-                        questionId={question.id}
                         isTeacherView={true}
                         correctAnswer={question.answer}
                         shouldRequireFileUpload={question.shouldRequireFileUpload}

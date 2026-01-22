@@ -1,5 +1,6 @@
 import { uploadFile } from "@/app/hooks/services/minio"
 import { STORAGE_BUCKETS } from "@/lib/constants"
+import { SUBMISSION_ERROR_MESSAGES } from "@/lib/constants/submission.constants"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
 import { z } from "zod"
@@ -38,7 +39,7 @@ export default resolver.pipe(
       }
     } catch (error) {
       console.error("Submission file upload error:", error)
-      throw new Error("Failed to upload submission file")
+      throw new Error(SUBMISSION_ERROR_MESSAGES.FAILED_TO_UPLOAD_FILE)
     }
   }
 )

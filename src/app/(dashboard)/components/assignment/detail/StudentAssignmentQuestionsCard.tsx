@@ -1,7 +1,7 @@
 "use client"
 
 import { StudentQuestionItem } from "@/app/(dashboard)/components/assignment/detail/StudentQuestionItem"
-import { forwardRef, useRef } from "react"
+import { forwardRef, useEffect, useRef } from "react"
 
 interface Question {
   id: string
@@ -15,17 +15,39 @@ interface StudentAssignmentQuestionsCardProps {
   questions: Question[]
   onAnswersChange?: (answers: { questionId: string; answer: unknown }[]) => void
   onFilesChange?: (files: { questionId: string; files: File[] }[]) => void
+  initialAnswers?: { questionId: string; answer: unknown }[]
 }
 
 export const StudentAssignmentQuestionsCard = forwardRef<
   HTMLDivElement,
   StudentAssignmentQuestionsCardProps
 >(function StudentAssignmentQuestionsCard(
-  { questions, onAnswersChange, onFilesChange }: StudentAssignmentQuestionsCardProps,
+  {
+    questions,
+    onAnswersChange,
+    onFilesChange,
+    initialAnswers,
+  }: StudentAssignmentQuestionsCardProps,
   ref
 ) {
   const answersRef = useRef<Map<string, unknown>>(new Map())
   const filesRef = useRef<Map<string, File[]>>(new Map())
+  const lastInitialAnswersRef = useRef<string>("")
+
+  useEffect(() => {
+    if (initialAnswers && initialAnswers.length > 0) {
+      const currentDataString = JSON.stringify(initialAnswers)
+
+      // Only update if data changed
+      if (currentDataString !== lastInitialAnswersRef.current) {
+        lastInitialAnswersRef.current = currentDataString
+        answersRef.current.clear()
+        for (const { questionId, answer } of initialAnswers) {
+          answersRef.current.set(questionId, answer)
+        }
+      }
+    }
+  }, [initialAnswers])
 
   if (!questions || questions.length === 0) {
     return null
@@ -86,15 +108,21 @@ export const StudentAssignmentQuestionsCard = forwardRef<
         </span>
       </div>
       <div className="space-y-4">
-        {questions.map((question, index) => (
-          <StudentQuestionItem
-            key={question.id}
-            question={question}
-            index={index + 1}
-            onAnswerChange={handleAnswerChange}
-            onFileChange={handleFileChange}
-          />
-        ))}
+        {questions.map((question, index) => {
+          const submittedAnswer = initialAnswers?.find(
+            (ans) => ans.questionId === question.id
+          )?.answer
+          return (
+            <StudentQuestionItem
+              key={question.id}
+              question={question}
+              index={index + 1}
+              onAnswerChange={handleAnswerChange}
+              onFileChange={handleFileChange}
+              submittedAnswer={submittedAnswer}
+            />
+          )
+        })}
       </div>
     </div>
   )

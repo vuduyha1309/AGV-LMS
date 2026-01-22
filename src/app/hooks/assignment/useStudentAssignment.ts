@@ -5,14 +5,14 @@ import { useState } from "react"
 import getStudentAssignments from "@/app/(dashboard)/data/queries/assigment/get-student-assignments.query"
 import { STUDENT_ASSIGNMENT_TABS } from "@/lib/constants/submission-status.constants"
 
-interface StudentAssignment {
-  id: string
-  title: string | null
-  duration: number | null
-  courseName: string
-  moduleName: string
-  submissionStatus: SubmissionStatus
-}
+// interface StudentAssignment {
+//   id: string
+//   title: string | null
+//   duration: number | null
+//   courseName: string
+//   moduleName: string
+//   submissionStatus: SubmissionStatus
+// }
 
 type SubmissionStatusFilter = "all" | SubmissionStatus
 
@@ -27,7 +27,9 @@ export function useStudentAssignment(courseId?: string) {
 
   const assignments = stats?.assignments || []
 
-  const filteredAssignments = assignments.filter((assignment: StudentAssignment) => {
+  const filteredAssignments = assignments.filter((assignment) => {
+    if (assignment.submissionStatus === null) return false
+
     const statusMatch = activeStatus === "all" || assignment.submissionStatus === activeStatus
 
     const searchMatch =

@@ -63,7 +63,14 @@ export const ASSIGNMENT_PAGE_ICONS = {
   EYE_OFF: EyeOff,
   X: X,
   STAR: Star,
+  DOWNLOAD: Download,
 }
+
+export const FILE_UPLOAD_ICONS = {
+  UPLOAD: Upload,
+  TRASH: Trash2,
+  DOWNLOAD: Download,
+} as const
 
 export const LESSON_TYPE_ICONS = {
   VIDEO: CirclePlay,

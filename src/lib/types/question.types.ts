@@ -44,3 +44,10 @@ export function isFillBlankAnswer(answer: unknown): answer is FillBlankAnswer {
   )
 }
 export type QuestionType = (typeof QUESTION_TYPE)[keyof typeof QUESTION_TYPE]
+export interface Question {
+  id: string
+  question: string | null
+  content: unknown
+  answer: unknown
+  shouldRequireFileUpload?: boolean
+}
