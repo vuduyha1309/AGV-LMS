@@ -3,12 +3,12 @@ import { SchedulerService } from "@/app/hooks/schedule/useScheduler"
 import { NOTIFICATION_MESSAGES } from "@/lib/constants"
 import { ENROLLMENT_CONSTANTS } from "@/lib/constants/enrollment.constants"
 import { logActivity } from "@/lib/helpers/activity-log"
+import { LessonInput } from "@/lib/types/scheduler.types"
 import { resolver } from "@blitzjs/rpc"
 import db, {
   AttendanceStatus,
   ClassType,
   EntityType,
-  ExamType,
   LogAction,
   NotificationType,
   UserRole,
@@ -59,7 +59,6 @@ export default resolver.pipe(
           orderBy: { position: "asc" },
           include: {
             lessons: {
-              where: { isPublished: true },
               orderBy: { position: "asc" },
               select: { id: true, title: true, duration: true },
             },
@@ -70,95 +69,79 @@ export default resolver.pipe(
 
     if (!course) throw new Error(ENROLLMENT_CONSTANTS.ERRORS.COURSE_NOT_FOUND)
 
-    // Flatten lessons
-    const allLessons = course.modules.flatMap((m) =>
+    const allLessons: LessonInput[] = course.modules.flatMap((m) =>
       m.lessons.map((l) => ({
-        ...l,
+        id: l.id,
+        title: l.title,
+        duration: l.duration ?? 45,
         moduleId: m.id,
       }))
     )
 
-    const enrollmentData = buildEnrollmentData(studentIds, courseId)
-    const enrollments = await db.enrollment.createMany({
-      data: enrollmentData,
-      skipDuplicates: true,
-    })
+    if (allLessons.length === 0) {
+      throw new Error(
+        "Khóa học này chưa có nội dung bài học nào. Vui lòng thêm bài học trước khi ghi danh sinh viên để hệ thống có thể xếp lịch."
+      )
+    }
 
-    const today = new Date()
-
-    for (const studentId of studentIds) {
-      const existingAttendances = await db.attendance.findMany({
-        where: {
-          userId: studentId,
-          OR: [
-            { classSession: { startTime: { gte: today } } },
-            { examSession: { startTime: { gte: today } } },
-          ],
-        },
-        include: { classSession: true, examSession: true },
+    const transactionResult = await db.$transaction(async (tx) => {
+      const enrollmentData = buildEnrollmentData(studentIds, courseId)
+      const enrollments = await tx.enrollment.createMany({
+        data: enrollmentData,
+        skipDuplicates: true,
       })
 
-      const busySlots = existingAttendances
-        .map((att) => {
-          if (att.classSession) {
-            return { start: att.classSession.startTime, end: att.classSession.endTime }
-          }
-          if (att.examSession) {
-            return { start: att.examSession.startTime, end: att.examSession.endTime }
-          }
-          return null
-        })
-        .filter((slot): slot is { start: Date; end: Date } => slot !== null)
+      const today = new Date()
 
-      const { sessions, examDate } = SchedulerService.generateSchedule(allLessons, today, busySlots)
-
-      for (const session of sessions) {
-        const createdSession = await db.classSession.create({
-          data: {
-            title:
-              session.lessons.length > 1
-                ? `${session.lessons[0]?.title} (+${session.lessons.length - 1} bài khác)`
-                : session.lessons[0]?.title || ENROLLMENT_CONSTANTS.DEFAULTS.SESSION_TITLE,
-            description: session.lessons.map((l) => l.title).join("\n"),
-            startTime: session.startTime,
-            endTime: session.endTime,
-            courseId: courseId,
-            moduleId: session.moduleId,
-            type: ClassType.LECTURE,
-            instructorId: course.teacherId,
-          },
-        })
-
-        await db.attendance.create({
-          data: {
+      for (const studentId of studentIds) {
+        const existingAttendances = await tx.attendance.findMany({
+          where: {
             userId: studentId,
-            classSessionId: createdSession.id,
-            status: AttendanceStatus.ABSENT,
+            classSession: { startTime: { gte: today } },
           },
+          include: { classSession: true },
         })
+
+        const busySlots = existingAttendances
+          .map((att) => {
+            if (att.classSession) {
+              return { start: att.classSession.startTime, end: att.classSession.endTime }
+            }
+            return null
+          })
+          .filter((slot): slot is { start: Date; end: Date } => slot !== null)
+
+        const { sessions } = SchedulerService.generateSchedule(allLessons, today, busySlots)
+
+        for (const session of sessions) {
+          const createdSession = await tx.classSession.create({
+            data: {
+              title:
+                session.lessons.length > 1
+                  ? `${session.lessons[0]?.title} (+${session.lessons.length - 1} bài khác)`
+                  : session.lessons[0]?.title || ENROLLMENT_CONSTANTS.DEFAULTS.SESSION_TITLE,
+              description: session.lessons.map((l) => l.title).join("\n"),
+              startTime: session.startTime,
+              endTime: session.endTime,
+              courseId: courseId,
+              moduleId: session.moduleId,
+              type: ClassType.LECTURE,
+              instructorId: course.teacherId,
+            },
+          })
+
+          await tx.attendance.create({
+            data: {
+              userId: studentId,
+              classSessionId: createdSession.id,
+              status: AttendanceStatus.ABSENT,
+            },
+          })
+        }
       }
 
-      if (examDate) {
-        const createdExam = await db.examSession.create({
-          data: {
-            title: `${ENROLLMENT_CONSTANTS.DEFAULTS.EXAM_PREFIX}${course.title}`,
-            startTime: examDate,
-            endTime: new Date(examDate.getTime() + 90 * 60000),
-            courseId: courseId,
-            type: ExamType.FINAL,
-            maxScore: 100,
-          },
-        })
-
-        await db.attendance.create({
-          data: {
-            userId: studentId,
-            examSessionId: createdExam.id,
-            status: AttendanceStatus.ABSENT,
-          },
-        })
-      }
-    }
+      return enrollments
+    })
 
     const [students, teacher] = await Promise.all([
       db.user.findMany({
@@ -170,6 +153,7 @@ export default resolver.pipe(
         select: { name: true },
       }),
     ])
+
     Promise.all(
       students.map((student) =>
         enrollmentMailer({
@@ -199,7 +183,7 @@ export default resolver.pipe(
       entityType: EntityType.COURSE,
       entityId: courseId,
       metadata: {
-        studentCount: enrollments.count,
+        studentCount: transactionResult.count,
         studentIds,
         autoScheduled: true,
       },
@@ -208,7 +192,7 @@ export default resolver.pipe(
     })
 
     return {
-      count: enrollments.count,
+      count: transactionResult.count,
       success: true,
     }
   }

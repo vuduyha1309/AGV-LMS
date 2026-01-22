@@ -20,3 +20,18 @@ export interface ReportStats {
     checklist: unknown
   }
 }
+export interface StudentInfo {
+  name: string
+  avatarUrl?: string
+  email: string
+}
+
+export interface TeacherReportItem {
+  id: string
+  student: StudentInfo
+  attendanceRate: string
+  progressSummary: string
+  assignmentData: AssignmentStat[]
+  checklist: ChecklistState
+  createdAt: Date
+}

@@ -1,42 +1,27 @@
+import {
+  BusySlot,
+  LessonInput,
+  ScheduledSession,
+  ScheduleResult,
+} from "@/lib/types/scheduler.types"
 import { addDays, addMinutes, getDay, isAfter, setHours, setMinutes } from "date-fns"
 
 const CONFIG = {
-  SESSION_MAX_DURATION: 120,
   START_HOUR: 8,
   END_HOUR: 22,
   TIME_STEP: 30,
-  EXAM_GAP_DAYS: 7,
-}
-
-export interface LessonInput {
-  id: string
-  title: string
-  duration: number | null
-  moduleId: string
-}
-
-export interface ScheduledSession {
-  startTime: Date
-  endTime: Date
-  lessons: LessonInput[]
-  moduleId: string
-}
-
-interface BusySlot {
-  start: Date
-  end: Date
+  BREAK_TIME: 15,
 }
 
 export const SchedulerService = {
-  isSlotBusy: (candidateStart: Date, busySlots: BusySlot[]) => {
-    const candidateEnd = addMinutes(candidateStart, CONFIG.SESSION_MAX_DURATION)
-
+  isSlotBusy: (candidateStart: Date, duration: number, busySlots: BusySlot[]): boolean => {
+    const candidateEnd = addMinutes(candidateStart, duration)
     return busySlots.some((slot) => {
       return candidateStart < slot.end && candidateEnd > slot.start
     })
   },
 
-  findNextAvailableSlot: (startFromDate: Date, busySlots: BusySlot[]): Date => {
+  findNextAvailableSlot: (startFromDate: Date, duration: number, busySlots: BusySlot[]): Date => {
     let checkDate = new Date(startFromDate)
 
     const minutes = checkDate.getMinutes()
@@ -45,10 +30,10 @@ export const SchedulerService = {
       checkDate = addMinutes(checkDate, CONFIG.TIME_STEP - remainder)
     }
 
-    const slotFound = false
-
-    while (!slotFound) {
+    // eslint-disable-next-line no-constant-condition
+    while (true) {
       const day = getDay(checkDate)
+
       if (day === 0 || day === 6) {
         checkDate = addDays(checkDate, 1)
         checkDate = setHours(setMinutes(checkDate, 0), CONFIG.START_HOUR)
@@ -61,7 +46,7 @@ export const SchedulerService = {
         checkDate = setHours(setMinutes(checkDate, 0), CONFIG.START_HOUR)
       }
 
-      const expectedEndTime = addMinutes(checkDate, CONFIG.SESSION_MAX_DURATION)
+      const expectedEndTime = addMinutes(checkDate, duration)
       const limitTime = setHours(setMinutes(checkDate, 0), CONFIG.END_HOUR)
 
       if (isAfter(expectedEndTime, limitTime)) {
@@ -70,74 +55,47 @@ export const SchedulerService = {
         continue
       }
 
-      if (!SchedulerService.isSlotBusy(checkDate, busySlots)) {
+      if (!SchedulerService.isSlotBusy(checkDate, duration, busySlots)) {
         return checkDate
       }
 
       checkDate = addMinutes(checkDate, CONFIG.TIME_STEP)
     }
-
-    return checkDate
   },
 
   generateSchedule: (
     lessons: LessonInput[],
     startFromDate: Date,
     existingBusySlots: BusySlot[]
-  ) => {
+  ): Omit<ScheduleResult, "examDate"> => {
+    // Trả về sessions thôi
     const sessions: ScheduledSession[] = []
     const busySlots = [...existingBusySlots]
 
-    let currentSessionLessons: LessonInput[] = []
-    let currentDuration = 0
-
-    let currentDate = SchedulerService.findNextAvailableSlot(startFromDate, busySlots)
+    let searchPointer = new Date(startFromDate)
 
     for (const lesson of lessons) {
-      const lessonTime = lesson.duration || 45
+      const lessonDuration = lesson.duration || 45
 
-      if (currentDuration + lessonTime > CONFIG.SESSION_MAX_DURATION) {
-        if (currentSessionLessons.length > 0) {
-          const sessionEndTime = addMinutes(currentDate, currentDuration)
+      const startTime = SchedulerService.findNextAvailableSlot(
+        searchPointer,
+        lessonDuration,
+        busySlots
+      )
 
-          sessions.push({
-            startTime: currentDate,
-            endTime: sessionEndTime,
-            lessons: [...currentSessionLessons],
-            moduleId: currentSessionLessons[0]?.moduleId || "",
-          })
+      const endTime = addMinutes(startTime, lessonDuration)
 
-          busySlots.push({ start: currentDate, end: sessionEndTime })
-        }
-
-        currentDuration = 0
-        currentSessionLessons = []
-
-        const nextStartMin = addMinutes(currentDate, CONFIG.SESSION_MAX_DURATION + 15)
-        currentDate = SchedulerService.findNextAvailableSlot(nextStartMin, busySlots)
-      }
-
-      currentSessionLessons.push(lesson)
-      currentDuration += lessonTime
-    }
-
-    if (currentSessionLessons.length > 0) {
-      const sessionEndTime = addMinutes(currentDate, currentDuration)
       sessions.push({
-        startTime: currentDate,
-        endTime: sessionEndTime,
-        lessons: [...currentSessionLessons],
-        moduleId: currentSessionLessons[0]?.moduleId || "",
+        startTime: startTime,
+        endTime: endTime,
+        lessons: [lesson],
+        moduleId: lesson.moduleId,
       })
-      busySlots.push({ start: currentDate, end: sessionEndTime })
+
+      busySlots.push({ start: startTime, end: endTime })
+      searchPointer = addMinutes(endTime, CONFIG.BREAK_TIME)
     }
 
-    let examDate = addDays(currentDate, CONFIG.EXAM_GAP_DAYS)
-    while (getDay(examDate) === 0 || getDay(examDate) === 6) {
-      examDate = addDays(examDate, 1)
-    }
-    examDate = setHours(setMinutes(examDate, 0), CONFIG.START_HOUR)
-
-    return { sessions, examDate }
+    return { sessions }
   },
 }
