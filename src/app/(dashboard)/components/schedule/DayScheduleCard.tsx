@@ -14,10 +14,25 @@ interface DayScheduleCardProps {
 
 export const DayScheduleCard: React.FC<DayScheduleCardProps> = ({ dayName, date, sessions }) => {
   const reportDate = new Date()
-  const [day, month] = date.split("/")
-  if (day && month) {
-    reportDate.setDate(parseInt(day))
-    reportDate.setMonth(parseInt(month) - 1)
+
+  try {
+    const separator = date.includes("/") ? "/" : "-"
+    const parts = date.split(separator)
+
+    if (parts.length >= 2) {
+      const day = parseInt(parts[0], 10)
+      const month = parseInt(parts[1], 10)
+      const year = parts.length === 3 ? parseInt(parts[2], 10) : new Date().getFullYear()
+
+      if (!isNaN(day) && !isNaN(month)) {
+        reportDate.setFullYear(year)
+        reportDate.setMonth(month - 1)
+        reportDate.setDate(day)
+        reportDate.setHours(12, 0, 0, 0)
+      }
+    }
+  } catch (e) {
+    console.error("Lỗi parse ngày:", e)
   }
 
   return (

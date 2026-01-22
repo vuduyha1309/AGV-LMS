@@ -14,6 +14,7 @@ export default resolver.pipe(
 
     const startOfDay = new Date(date)
     startOfDay.setHours(0, 0, 0, 0)
+
     const endOfDay = new Date(date)
     endOfDay.setHours(23, 59, 59, 999)
 
@@ -22,26 +23,30 @@ export default resolver.pipe(
         userId,
         classSession: { startTime: { gte: startOfDay, lte: endOfDay } },
       },
+      include: { classSession: true },
     })
-    const totalSessions = attendances.length
+
+    const scheduledLessonsCount = attendances.length
     const presentSessions = attendances.filter((a) => a.status === "PRESENT").length
+
+    const completedTodayCount = await db.userProgress.count({
+      where: {
+        studentId: userId,
+        isCompleted: true,
+        completedAt: { gte: startOfDay, lte: endOfDay },
+      },
+    })
+
+    const progressSummary = `${completedTodayCount}/${scheduledLessonsCount}`
 
     const submissions = await db.submission.findMany({
       where: {
         studentId: userId,
-        OR: [
-          { submittedAt: { gte: startOfDay, lte: endOfDay } },
-          { gradedAt: { gte: startOfDay, lte: endOfDay } },
-        ],
+
+        submittedAt: { gte: startOfDay, lte: endOfDay },
       },
       include: { assignment: true },
     })
-
-    const assignmentData = submissions.map((sub) => ({
-      title: sub.assignment.title || "Bài tập",
-      score: sub.score,
-      maxScore: sub.assignment.maxScore,
-    }))
 
     const existingReport = await db.dailyReport.findFirst({
       where: {
@@ -51,10 +56,15 @@ export default resolver.pipe(
     })
 
     return {
-      attendanceRate: `${presentSessions}/${totalSessions}`,
-      presentPercent: totalSessions > 0 ? (presentSessions / totalSessions) * 100 : 0,
-      progressSummary: "Đang cập nhật",
-      assignmentData,
+      attendanceRate: `${presentSessions}/${scheduledLessonsCount}`,
+      presentPercent:
+        scheduledLessonsCount > 0 ? (presentSessions / scheduledLessonsCount) * 100 : 0,
+      progressSummary,
+      assignmentData: submissions.map((s) => ({
+        title: s.assignment.title,
+        score: s.score,
+        maxScore: s.assignment.maxScore,
+      })),
       existingReport,
     }
   }

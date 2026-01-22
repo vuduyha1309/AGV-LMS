@@ -38,7 +38,8 @@ export default function TeacherSchedulePage() {
         <h1 className="text-[30px] font-bold tracking-tight text-foreground">
           Quản lý Lịch trình & Báo cáo
         </h1>
-        <p className="text-muted-foreground">Theo dõi toàn bộ lịch dạy và lịch thi của sinh viên</p>
+
+        <p className="text-muted-foreground">Theo dõi báo cáo hàng ngày của sinh viên</p>
       </div>
 
       <Tabs defaultValue="report" className="w-full">
@@ -47,14 +48,10 @@ export default function TeacherSchedulePage() {
             <TabsTrigger value="report" className="rounded-[8px] px-4 py-1.5 font-medium">
               Báo cáo ngày
             </TabsTrigger>
-            <TabsTrigger value="exam" className="rounded-[8px] px-4 py-1.5 font-medium">
-              Lịch coi thi
-            </TabsTrigger>
           </TabsList>
 
           <div className="flex items-center gap-2">
             <span className="text-sm text-muted-foreground">Lọc theo ngày:</span>
-
             <DatePicker date={date} setDate={setDate} />
           </div>
         </div>
@@ -69,12 +66,6 @@ export default function TeacherSchedulePage() {
           >
             <ReportContent date={date || new Date()} />
           </Suspense>
-        </TabsContent>
-
-        <TabsContent value="exam" className="mt-6">
-          <div className="text-center text-muted-foreground py-10 bg-muted/10 rounded-[22px] border border-dashed">
-            Chức năng lịch coi thi đang phát triển
-          </div>
         </TabsContent>
       </Tabs>
     </div>

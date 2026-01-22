@@ -43,3 +43,30 @@ export const REPORT_CONFIG = {
     },
   ] as const,
 }
+
+export const TEACHER_REPORT_CONFIG = {
+  CHECKLIST_MAPPING: {
+    attendance: {
+      label: "Tham gia đầy đủ",
+      className: "text-[var(--info)] bg-[var(--info)]/10 border-[var(--info)]/20",
+    },
+    assignment: {
+      label: "Đã nộp bài tập",
+      className: "text-[var(--completed)] bg-[var(--completed)]/10 border-[var(--completed)]/20",
+    },
+    study: {
+      label: "Ôn tập bài cũ",
+      className: "text-primary bg-primary/10 border-primary/20",
+    },
+    participation: {
+      label: "Thảo luận tích cực",
+      className: "text-[var(--warning)] bg-[var(--warning)]/10 border-[var(--warning)]/20",
+    },
+  } as Record<string, { label: string; className: string }>,
+
+  MESSAGES: {
+    EMPTY_DATA: "Chưa có báo cáo nào hôm nay",
+    NO_ASSIGNMENT: "Không có bài tập",
+    NO_CHECKLIST: "Không ghi nhận",
+  },
+}
