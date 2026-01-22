@@ -11,7 +11,6 @@ import {
 } from "@/app/components/ui/table"
 import { AssignmentStat, ChecklistState } from "@/lib/types/report.types"
 
-// Định nghĩa dữ liệu đầu vào
 interface ReportData {
   id: string
   student: {
@@ -30,7 +29,6 @@ interface Props {
   reports: ReportData[]
 }
 
-// 1. Cấu hình Mapping: Từ key -> Text hiển thị & Màu sắc
 const CHECKLIST_MAPPING: Record<string, { label: string; className: string }> = {
   attendance: {
     label: "Tham gia đầy đủ",
@@ -59,7 +57,6 @@ export const TeacherReportTable = ({ reports }: Props) => {
             <TableHead className="w-[220px]">Sinh viên</TableHead>
             <TableHead className="w-[150px]">Điểm danh / Tiến độ</TableHead>
             <TableHead className="w-[200px]">Kết quả học tập</TableHead>
-            {/* Cột Checklist mở rộng width để chứa text */}
             <TableHead>Hoạt động đã thực hiện</TableHead>
             <TableHead className="text-right w-[100px]">Thời gian</TableHead>
           </TableRow>
@@ -68,7 +65,6 @@ export const TeacherReportTable = ({ reports }: Props) => {
           {reports.length > 0 ? (
             reports.map((report) => (
               <TableRow key={report.id} className="hover:bg-muted/10 transition-colors">
-                {/* 1. Cột Sinh viên */}
                 <TableCell>
                   <div className="flex items-center gap-3">
                     <Avatar className="h-9 w-9 border border-border">
@@ -86,7 +82,6 @@ export const TeacherReportTable = ({ reports }: Props) => {
                   </div>
                 </TableCell>
 
-                {/* 2. Cột Điểm danh & Tiến độ */}
                 <TableCell>
                   <div className="flex flex-col gap-1.5">
                     <div className="flex items-center gap-2 text-xs">
@@ -110,7 +105,6 @@ export const TeacherReportTable = ({ reports }: Props) => {
                   </div>
                 </TableCell>
 
-                {/* 3. Cột Kết quả bài tập */}
                 <TableCell>
                   <div className="flex flex-col gap-1.5">
                     {report.assignmentData && report.assignmentData.length > 0 ? (
@@ -141,11 +135,9 @@ export const TeacherReportTable = ({ reports }: Props) => {
                   </div>
                 </TableCell>
 
-                {/* 4. Cột Checklist (HIỂN THỊ TEXT TAG) */}
                 <TableCell>
                   <div className="flex flex-wrap gap-2">
                     {Object.keys(CHECKLIST_MAPPING).map((key) => {
-                      // Kiểm tra xem key này có được tick true trong report không
                       const isChecked = report.checklist?.[key as keyof ChecklistState]
 
                       if (!isChecked) return null
@@ -165,7 +157,6 @@ export const TeacherReportTable = ({ reports }: Props) => {
                       )
                     })}
 
-                    {/* Hiển thị nếu không tick cái nào */}
                     {!Object.values(report.checklist || {}).some(Boolean) && (
                       <span className="text-[10px] text-muted-foreground italic">
                         Không ghi nhận
@@ -174,7 +165,6 @@ export const TeacherReportTable = ({ reports }: Props) => {
                   </div>
                 </TableCell>
 
-                {/* 5. Cột Thời gian */}
                 <TableCell className="text-right">
                   <span className="text-xs font-medium text-muted-foreground bg-muted/50 px-2 py-1 rounded-md border border-border/50">
                     {new Date(report.createdAt).toLocaleTimeString("vi-VN", {
