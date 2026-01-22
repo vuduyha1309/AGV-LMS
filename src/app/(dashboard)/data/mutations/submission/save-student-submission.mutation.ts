@@ -1,5 +1,6 @@
 "use server"
 
+import { SUBMISSION_NOTIFICATIONS } from "@/lib/constants/grading.constants"
 import {
   SUBMISSION_ERROR_MESSAGES,
   SUBMISSION_VALIDATION_MESSAGES,
@@ -163,8 +164,11 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
           courseId: courseId,
           submissionId: updatedSubmission.id,
           type: NotificationType.ASSIGNMENT_SUBMITTED,
-          title: `${student.name} đã nộp bài tập`,
-          message: `${student.name} đã nộp bài tập "${assignment.title}"`,
+          title: SUBMISSION_NOTIFICATIONS.SUBMITTED_TITLE(student.name || "Sinh viên"),
+          message: SUBMISSION_NOTIFICATIONS.SUBMITTED_MESSAGE(
+            student.name || "Sinh viên",
+            assignment.title || "Bài tập"
+          ),
           linkUrl: `/teacher/assignments/${input.assignmentId}/submissions/${updatedSubmission.id}`,
         },
       })

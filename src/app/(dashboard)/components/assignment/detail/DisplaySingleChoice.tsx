@@ -13,6 +13,7 @@ export interface DisplaySingleChoiceProps {
   onAnswerChange?: (answer: unknown) => void
   isTeacherView?: boolean
   correctAnswer?: unknown
+  submittedAnswer?: unknown
 }
 
 export function DisplaySingleChoice({
@@ -22,6 +23,7 @@ export function DisplaySingleChoice({
   onAnswerChange,
   isTeacherView,
   correctAnswer,
+  submittedAnswer,
 }: DisplaySingleChoiceProps) {
   let options: string[] = []
 
@@ -41,6 +43,10 @@ export function DisplaySingleChoice({
     typeof correctAnswer === "object" && correctAnswer !== null && "value" in correctAnswer
       ? (correctAnswer as { value: string }).value
       : correctAnswer
+  const submittedAnswerValue =
+    typeof submittedAnswer === "object" && submittedAnswer !== null && "value" in submittedAnswer
+      ? (submittedAnswer as { value: string }).value
+      : submittedAnswer
 
   if (options.length === 0) {
     return (
@@ -62,7 +68,10 @@ export function DisplaySingleChoice({
       <div className="space-y-2">
         {options.map((option, idx) => {
           const isSelected = correctAnswerValue === option
+          const isSubmitted = isTeacherView && submittedAnswerValue === option
           const isCorrect = isTeacherView && isSelected
+          const isWrong = isTeacherView && isSubmitted && !isCorrect
+
           return (
             <label
               key={idx}
@@ -70,7 +79,9 @@ export function DisplaySingleChoice({
                 isTeacherView
                   ? isCorrect
                     ? "bg-green-50 border-green-300"
-                    : "border-gray-200 hover:bg-gray-50"
+                    : isWrong
+                    ? "bg-red-50 border-red-300"
+                    : "border-gray-200"
                   : "border-gray-200 hover:bg-blue-50 hover:border-blue-300"
               }`}
             >
@@ -85,17 +96,24 @@ export function DisplaySingleChoice({
               />
               <span
                 className={`font-semibold flex-shrink-0 min-w-fit ${
-                  isCorrect ? "text-green-700" : "text-blue-700"
+                  isCorrect ? "text-green-700" : isWrong ? "text-red-700" : "text-blue-700"
                 }`}
               >
                 {indexToLetter(idx)}.
               </span>
               <span className="text-gray-900">{option}</span>
-              {isCorrect && (
-                <span className="ml-auto text-sm font-semibold text-green-700 bg-green-100 px-2 py-1 rounded">
-                  Đúng
-                </span>
-              )}
+              <div className="ml-auto flex items-center gap-2">
+                {isSubmitted && (
+                  <span className="text-sm font-semibold text-blue-700 bg-blue-100 px-2 py-1 rounded">
+                    Sinh viên chọn
+                  </span>
+                )}
+                {isCorrect && (
+                  <span className="text-sm font-semibold text-green-700 bg-green-100 px-2 py-1 rounded">
+                    Đúng
+                  </span>
+                )}
+              </div>
             </label>
           )
         })}

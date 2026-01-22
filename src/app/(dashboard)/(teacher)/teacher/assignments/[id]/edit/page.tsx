@@ -33,6 +33,7 @@ export default function EditAssignmentPage({ params }: EditAssignmentPageProps) 
     errorMessage,
     showSuccessDialog,
     setShowSuccessDialog,
+    successMessage,
   } = useSaveAssignment({ assignmentId })
 
   useEditAssignmentAutosave({
@@ -101,7 +102,11 @@ export default function EditAssignmentPage({ params }: EditAssignmentPageProps) 
         message={errorMessage}
       />
 
-      <SuccessDialog open={showSuccessDialog} onOpenChange={setShowSuccessDialog} />
+      <SuccessDialog
+        open={showSuccessDialog}
+        onOpenChange={setShowSuccessDialog}
+        message={successMessage}
+      />
     </div>
   )
 }

@@ -28,6 +28,15 @@ export const formatTimeVN = (date: Date) => {
     minute: "2-digit",
   })
 }
+
+export const formatDateWithTimeVN = (date: Date | null | undefined): string => {
+  if (!date) return ""
+  try {
+    return new Date(date).toLocaleString("vi-VN")
+  } catch {
+    return ""
+  }
+}
 export function parseInputValueToDate(dateString: string): Date | null {
   if (!dateString) return null
   return new Date(dateString)

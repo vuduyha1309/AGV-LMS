@@ -1,13 +1,15 @@
 "use client"
 
 import type { AssignmentDetail } from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
-import { SUBMISSION_STATUS } from "@/lib/constants"
+import { SUBMISSION_STATUS, TEACHER_ROUTES } from "@/lib/constants"
 import { formatDateWithTime } from "@/lib/helpers"
 import type { SubmissionStatus } from "@prisma/client"
-import Link from "next/link"
+import { Route } from "next"
+import { useRouter } from "next/navigation"
 
 type StudentSubmissionsTableProps = {
   submissions: AssignmentDetail["submissions"]
+  assignmentId: string
   loading?: boolean
 }
 
@@ -24,8 +26,14 @@ function getStatusColor(status: SubmissionStatus): string {
 
 export function StudentSubmissionsTable({
   submissions,
+  assignmentId,
   loading = false,
 }: StudentSubmissionsTableProps) {
+  const router = useRouter()
+
+  const handleGradeClick = (submissionId: string) => {
+    router.push(TEACHER_ROUTES.ASSIGNMENT.SUBMISSION.GRADE(assignmentId, submissionId) as Route)
+  }
   if (loading) {
     return <div className="text-center py-8 text-muted-foreground">Loading...</div>
   }
@@ -85,14 +93,20 @@ export function StudentSubmissionsTable({
                 {submission.grade !== null ? `${submission.grade}/100` : "-"}
               </div>
               <div className="col-span-2 text-right">
-                {submission.status === "SUBMITTED" ? (
-                  <Link href="#" className="text-xs font-black no-underline ">
+                {submission.status === SUBMISSION_STATUS.SUBMITTED ? (
+                  <button
+                    onClick={() => handleGradeClick(submission.id)}
+                    className="text-xs font-black text-blue-600 hover:text-blue-700 no-underline cursor-pointer"
+                  >
                     Grade Now
-                  </Link>
+                  </button>
                 ) : (
-                  <Link href="#" className="text-xs font-black no-underline ">
+                  <button
+                    onClick={() => handleGradeClick(submission.id)}
+                    className="text-xs font-black text-gray-600 hover:text-gray-700 no-underline cursor-pointer"
+                  >
                     View Review
-                  </Link>
+                  </button>
                 )}
               </div>
             </div>
