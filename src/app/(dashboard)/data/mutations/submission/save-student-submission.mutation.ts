@@ -1,6 +1,7 @@
 "use server"
 
 import { SUBMISSION_NOTIFICATIONS } from "@/lib/constants/grading.constants"
+import { TEACHER_ROUTES } from "@/lib/constants/routes.constants"
 import {
   SUBMISSION_ERROR_MESSAGES,
   SUBMISSION_VALIDATION_MESSAGES,
@@ -94,52 +95,52 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
       throw new Error(SUBMISSION_ERROR_MESSAGES.ASSIGNMENT_NOT_FOUND)
     }
 
-    // Mark submission as submitted with timestamp
-    const updatedSubmission = await db.submission.update({
-      where: { id: submission.id },
-      data: {
-        status: SubmissionStatus.SUBMITTED,
-        submittedAt: new Date(),
-      },
-    })
-
-    // Save student answers (delete old ones first in case of resubmission)
-    if (input.answers.length > 0) {
-      await db.submissionAnswer.deleteMany({
-        where: {
-          submissionId: updatedSubmission.id,
+    const result = await db.$transaction(async (tx) => {
+      // Mark submission as submitted with timestamp
+      const updatedSubmission = await tx.submission.update({
+        where: { id: submission.id },
+        data: {
+          status: SubmissionStatus.SUBMITTED,
+          submittedAt: new Date(),
         },
       })
 
-      await db.submissionAnswer.createMany({
-        data: input.answers.map((answer) => ({
-          submissionId: updatedSubmission.id,
-          assignmentQuestionId: answer.questionId,
-          answer: JSON.parse(JSON.stringify(answer.answer)),
-        })),
-      })
-    }
+      // Save student answers (delete old ones first in case of resubmission)
+      if (input.answers.length > 0) {
+        await tx.submissionAnswer.deleteMany({
+          where: {
+            submissionId: updatedSubmission.id,
+          },
+        })
 
-    if (input.files.length > 0) {
-      await db.submissionFile.createMany({
-        data: input.files.map((file) => ({
-          submissionId: updatedSubmission.id,
-          assignmentQuestionId: file.questionId || null,
-          fileName: file.fileName,
-          objectKey: file.objectKey,
-          fileSize: file.fileSize,
-          fileType: file.fileType,
-        })),
-      })
-    }
+        await tx.submissionAnswer.createMany({
+          data: input.answers.map((answer) => ({
+            submissionId: updatedSubmission.id,
+            assignmentQuestionId: answer.questionId,
+            answer: JSON.parse(JSON.stringify(answer.answer)),
+          })),
+        })
+      }
 
-    // Mark lessons as completed when student submits assignment
-    // An assignment can link to multiple lessons (video, text, assignment itself)
-    if (assignment.lessons.length > 0) {
-      try {
+      if (input.files.length > 0) {
+        await tx.submissionFile.createMany({
+          data: input.files.map((file) => ({
+            submissionId: updatedSubmission.id,
+            assignmentQuestionId: file.questionId || null,
+            fileName: file.fileName,
+            objectKey: file.objectKey,
+            fileSize: file.fileSize,
+            fileType: file.fileType,
+          })),
+        })
+      }
+
+      // Mark lessons as completed when student submits assignment
+      // An assignment can link to multiple lessons (video, text, assignment itself)
+      if (assignment.lessons.length > 0) {
         for (const lesson of assignment.lessons) {
           if (lesson.module?.course?.id) {
-            await db.userProgress.upsert({
+            await tx.userProgress.upsert({
               where: {
                 studentId_lessonId: {
                   studentId: studentId,
@@ -159,11 +160,10 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
             })
           }
         }
-      } catch (err) {
-        console.error(err)
-        throw err
       }
-    }
+
+      return updatedSubmission
+    })
 
     const courseTeacherId = assignment.lessons[0]?.module?.course?.teacherId
     const courseId = assignment.lessons[0]?.module?.course?.id
@@ -174,22 +174,22 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
           userId: courseTeacherId,
           senderId: studentId,
           courseId: courseId,
-          submissionId: updatedSubmission.id,
+          submissionId: result.id,
           type: NotificationType.ASSIGNMENT_SUBMITTED,
           title: SUBMISSION_NOTIFICATIONS.SUBMITTED_TITLE(student.name || "Sinh viên"),
           message: SUBMISSION_NOTIFICATIONS.SUBMITTED_MESSAGE(
             student.name || "Sinh viên",
             assignment.title || "Bài tập"
           ),
-          linkUrl: `/teacher/assignments/${input.assignmentId}/submissions/${updatedSubmission.id}`,
+          linkUrl: TEACHER_ROUTES.ASSIGNMENT.SUBMISSION.GRADE(input.assignmentId, result.id),
         },
       })
     }
 
     return {
       success: true,
-      submissionId: updatedSubmission.id,
-      status: updatedSubmission.status,
+      submissionId: result.id,
+      status: result.status,
     }
   } catch (error) {
     console.error(error)
