@@ -12,11 +12,10 @@ import publishCourse from "@/app/(dashboard)/data/mutations/course/publish-cours
 import updateCourseDraft from "@/app/(dashboard)/data/mutations/course/update-course-draft.mutation"
 import getCourseEdit from "@/app/(dashboard)/data/queries/course/get-course-edit.query"
 import { CreateCourseInput, CreateCourseSchema } from "@/app/(dashboard)/data/schema"
+import { ARRAY_LENGTH, DRAFT_URL_PARAMS, TEACHER_ROUTES } from "@/lib/constants"
 import { SaveStatus, useAutoSave } from "@/lib/hooks/common"
 import { useSilentDraftInit } from "@/lib/hooks/course"
-import { ARRAY_LENGTH, DRAFT_URL_PARAMS, TEACHER_ROUTES } from "@/lib/constants"
 import { ModuleWithLessons } from "@/lib/types/course.types"
-import { Route } from "next"
 
 interface UseCourseFormReturn {
   form: UseFormReturn<CreateCourseInput>
@@ -49,14 +48,10 @@ export function useCourseForm(): UseCourseFormReturn {
   const [updateCourseDraftMutation, { error }] = useMutation(updateCourseDraft)
 
   // Callback to update URL when draft is created
-  const handleDraftCreated = useCallback(
-    (newCourseId: string) => {
-      router.replace(TEACHER_ROUTES.COURSES.CREATE_WITH_DRAFT(newCourseId) as Route, {
-        scroll: false,
-      })
-    },
-    [router]
-  )
+  const handleDraftCreated = useCallback((newCourseId: string) => {
+    const url = TEACHER_ROUTES.COURSES.CREATE_WITH_DRAFT(newCourseId)
+    window.history.replaceState({ ...window.history.state, as: url, url }, "", url)
+  }, [])
 
   // Silent Draft
   const {

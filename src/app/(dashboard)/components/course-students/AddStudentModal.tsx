@@ -126,13 +126,18 @@ export function AddStudentModal({
         </div>
 
         <DialogFooter className="gap-2">
-          <Button variant="outline" onClick={onClose} disabled={isEnrolling}>
+          <Button
+            variant="outline"
+            className="rounded-full"
+            onClick={onClose}
+            disabled={isEnrolling}
+          >
             {ADD_STUDENT_MODAL.CANCEL_BTN}
           </Button>
           <Button
             onClick={onEnroll}
             disabled={selectedCount === 0 || isEnrolling}
-            className="min-w-[100px]"
+            className="rounded-full min-w-[100px]"
           >
             <COURSE_STUDENTS_ICONS.ADD_STUDENT className="h-4 w-4 mr-2" />
             {ADD_STUDENT_MODAL.SUBMIT_BTN(selectedCount)}

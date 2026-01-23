@@ -75,8 +75,8 @@ export const CREATE_ASSIGNMENT_TABS_ARRAY = [
 
 // Filter Options
 export const STUDENT_COURSE_FILTER_OPTIONS: Record<StudentCourseFilterStatus, string> = {
-  ALL: "Tất cả trạng thái",
   IN_PROGRESS: "Đang học",
+  ALL: "Tất cả trạng thái",
   COMPLETED: "Hoàn thành",
 } as const
 export const ASSIGNMENT_TABS = [

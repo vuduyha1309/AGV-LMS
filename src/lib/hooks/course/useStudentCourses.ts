@@ -18,7 +18,9 @@ interface UseStudentCourses {
 
 export function useStudentCourses(): UseStudentCourses {
   const [search, setSearch] = useState("")
-  const [status, setStatus] = useState<StudentCourseFilterStatus>(StudentCourseFilterStatus.ALL)
+  const [status, setStatus] = useState<StudentCourseFilterStatus>(
+    StudentCourseFilterStatus.IN_PROGRESS
+  )
 
   const deferredSearch = useDeferredValue(search)
 

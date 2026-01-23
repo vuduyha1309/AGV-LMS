@@ -5,7 +5,6 @@ import { CourseStudentsHeader } from "@/app/(dashboard)/components/course-studen
 import { CourseStudentsStats } from "@/app/(dashboard)/components/course-students/CourseStudentsStats"
 import { CourseStudentsTable } from "@/app/(dashboard)/components/course-students/CourseStudentsTable"
 import { CourseStudentsToolbar } from "@/app/(dashboard)/components/course-students/CourseStudentsToolbar"
-import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { useCourseDetail, useCourseStudents } from "@/lib/hooks/course"
 import { useEnrollStudents } from "@/lib/hooks/enrollment"
 import { useParams } from "next/navigation"
@@ -22,7 +21,6 @@ export default function CourseStudentsPage() {
   const {
     students,
     stats,
-    isLoading,
     isEmpty,
     isNotFound,
     searchTerm,
@@ -46,10 +44,6 @@ export default function CourseStudentsPage() {
     handleEnroll,
     selectedCount,
   } = useEnrollStudents({ courseId, onSuccess: refetch })
-
-  if (isLoading) {
-    return <DashboardLoading />
-  }
 
   return (
     <div className="space-y-6 px-4 lg:px-6">
