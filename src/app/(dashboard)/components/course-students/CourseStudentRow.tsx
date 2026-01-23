@@ -13,15 +13,15 @@ function getStatusBadge(status: DerivedEnrollmentStatus) {
   switch (status) {
     case ENROLLMENT_STATUS.ACTIVE_ONLY.value:
       return (
-        <Badge variant="secondary" className="text-[9px] font-bold uppercase tracking-wider">
+        <Badge variant="default" className="text-[9px] font-bold uppercase tracking-wider">
           {ENROLLMENT_STATUS.ACTIVE_ONLY.label}
         </Badge>
       )
     case ENROLLMENT_STATUS.COMPLETED.value:
       return (
         <Badge
-          variant="secondary"
-          className="text-[9px] font-bold uppercase tracking-wider bg-chart-1/10 text-chart-1"
+          variant="success"
+          className="text-[9px] font-bold uppercase tracking-wider text-primary-foreground"
         >
           {ENROLLMENT_STATUS.COMPLETED.label}
         </Badge>

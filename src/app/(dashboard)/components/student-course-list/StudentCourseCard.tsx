@@ -2,9 +2,9 @@
 
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { useStudentCourseCard } from "@/lib/hooks/course"
 import { STUDENT_COURSE_CARD_LABELS } from "@/lib/constants"
 import { formatTimeAgo } from "@/lib/helpers/time-format"
+import { useStudentCourseCard } from "@/lib/hooks/course"
 import { EnrolledCourse } from "@/lib/types/course.types"
 import { Clock, PlayCircle } from "lucide-react"
 import Image from "next/image"
@@ -18,7 +18,7 @@ export function StudentCourseCard({ course }: StudentCourseCardProps) {
 
   return (
     <Card
-      className="group overflow-hidden flex flex-col hover:shadow-xl transition-shadow duration-300 cursor-pointer py-0"
+      className="group overflow-hidden flex flex-col hover:shadow-xl transition-shadow duration-300 cursor-pointer py-0 h-full"
       onClick={handleClick}
     >
       {/* Image Section */}
@@ -26,9 +26,9 @@ export function StudentCourseCard({ course }: StudentCourseCardProps) {
         <Image
           src={imageUrl}
           alt={course.title}
-          width={320}
-          height={180}
+          fill
           className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
         <div className="absolute bottom-4 left-4 right-4 flex justify-between items-center">

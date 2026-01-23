@@ -2,8 +2,7 @@
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { useLessonCompletion } from "@/lib/hooks/lesson/useLessonCompletion"
-import { COURSE_DETAIL_LABELS, LESSON_TYPE_OPTIONS, LESSON_VIEWER_LABELS } from "@/lib/constants"
+import { LESSON_TYPE_OPTIONS, LESSON_VIEWER_LABELS } from "@/lib/constants"
 import { formatDuration } from "@/lib/helpers/format-times"
 import { isCompletableLesson } from "@/lib/helpers/lesson-type.helpers"
 import { LessonDetail } from "@/lib/types/course.types"
@@ -12,21 +11,16 @@ import { PlayCircle } from "lucide-react"
 interface CourseLessonInfoProps {
   lesson: LessonDetail | null
   description?: string
-  onMarkComplete?: (lessonId: string) => void
   onStartAssignment?: () => void
+  onNavigation?: () => void
 }
 
 export function CourseLessonInfo({
   lesson,
   description,
-  onMarkComplete,
   onStartAssignment,
+  onNavigation,
 }: CourseLessonInfoProps) {
-  const { isCompleted, isCompleting, handleComplete } = useLessonCompletion({
-    lesson,
-    onMarkComplete,
-  })
-
   if (!lesson) return null
 
   const lessonTypeInfo = LESSON_TYPE_OPTIONS[lesson.type]
@@ -44,15 +38,9 @@ export function CourseLessonInfo({
         </div>
 
         {canComplete ? (
-          <Button
-            variant={isCompleted ? "outline" : "default"}
-            className="rounded-3xl px-6 font-bold"
-            onClick={handleComplete}
-            disabled={isCompleting || isCompleted}
-          >
-            {isCompleted
-              ? COURSE_DETAIL_LABELS.ALREADY_COMPLETED
-              : COURSE_DETAIL_LABELS.MARK_COMPLETE}
+          <Button variant="default" className="rounded-3xl px-6 font-bold" onClick={onNavigation}>
+            <PlayCircle className="h-4 w-4 mr-2" />
+            {LESSON_VIEWER_LABELS.ACTIONS.CONTINUE_LEARNING}
           </Button>
         ) : (
           <Button

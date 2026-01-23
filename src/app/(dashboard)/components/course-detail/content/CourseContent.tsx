@@ -9,28 +9,30 @@ interface CourseContentProps {
   selectedLesson: LessonDetail | null
   description?: string
   onLessonClick?: () => void
-  onMarkComplete?: (lessonId: string) => void
   onStartAssignment?: () => void
+  hidePreview?: boolean
 }
 
 export function CourseContent({
   selectedLesson,
   description,
   onLessonClick,
-  onMarkComplete,
   onStartAssignment,
+  hidePreview = false,
 }: CourseContentProps) {
   const showLessonInfo = selectedLesson?.type
 
   return (
     <Card className="flex flex-col border shadow-sm bg-transparent gap-6 p-0">
-      <LessonContentRenderer lesson={selectedLesson} onLessonClick={onLessonClick} />
+      {!hidePreview && (
+        <LessonContentRenderer lesson={selectedLesson} onLessonClick={onLessonClick} />
+      )}
       {showLessonInfo && (
         <CourseLessonInfo
           lesson={selectedLesson}
           description={description}
-          onMarkComplete={onMarkComplete}
           onStartAssignment={onStartAssignment}
+          onNavigation={onLessonClick}
         />
       )}
     </Card>

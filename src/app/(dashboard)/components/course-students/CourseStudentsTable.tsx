@@ -28,10 +28,10 @@ export function CourseStudentsTable({
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>{COURSE_STUDENTS_TABLE_HEADERS.STUDENT}</TableHead>
-              <TableHead>{COURSE_STUDENTS_TABLE_HEADERS.JOIN_DATE}</TableHead>
-              <TableHead>{COURSE_STUDENTS_TABLE_HEADERS.PROGRESS}</TableHead>
-              <TableHead>{COURSE_STUDENTS_TABLE_HEADERS.STATUS}</TableHead>
+              <TableHead className="w-4/12">{COURSE_STUDENTS_TABLE_HEADERS.STUDENT}</TableHead>
+              <TableHead className="w-2/12">{COURSE_STUDENTS_TABLE_HEADERS.JOIN_DATE}</TableHead>
+              <TableHead className="w-4/12">{COURSE_STUDENTS_TABLE_HEADERS.PROGRESS}</TableHead>
+              <TableHead className="w-2/12"> {COURSE_STUDENTS_TABLE_HEADERS.STATUS}</TableHead>
               {/* <TableHead className="text-right">{COURSE_STUDENTS_TABLE_HEADERS.ACTIONS}</TableHead> */}
             </TableRow>
           </TableHeader>

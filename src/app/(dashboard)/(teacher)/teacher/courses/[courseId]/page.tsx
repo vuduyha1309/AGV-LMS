@@ -34,7 +34,6 @@ function CourseDetailPageContent() {
     selectedLesson,
     setSelectedLesson,
     viewDiscussion,
-    markLessonAsCompleted,
     discussions,
     createTopic,
     isCreating,
@@ -80,8 +79,8 @@ function CourseDetailPageContent() {
                 selectedLesson={selectedLesson}
                 description={course.description ?? undefined}
                 onLessonClick={handleLessonClick}
-                onMarkComplete={markLessonAsCompleted}
                 onStartAssignment={handleAssignmentClick}
+                hidePreview={true}
               />
             </div>
 

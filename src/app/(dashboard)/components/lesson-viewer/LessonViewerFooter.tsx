@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button"
 import { LESSON_VIEWER_LABELS } from "@/lib/constants"
-import { ChevronLeft, ChevronRight, Download, HelpCircle } from "lucide-react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 
 interface LessonViewerFooterProps {
   onPrevious: () => void
@@ -29,25 +29,6 @@ export function LessonViewerFooter({
         <ChevronLeft className="h-4 w-4" />
         {LESSON_VIEWER_LABELS.FOOTER.PREVIOUS}
       </Button>
-
-      {/* Center Actions */}
-      <div className="hidden sm:flex items-center gap-4">
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-10 w-10 text-muted-foreground hover:text-primary hover:bg-primary/5"
-        >
-          <Download className="h-4 w-4" />
-        </Button>
-        <div className="h-8 w-px bg-border" />
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-10 w-10 text-muted-foreground hover:text-primary hover:bg-primary/5"
-        >
-          <HelpCircle className="h-4 w-4" />
-        </Button>
-      </div>
 
       {/* Next Button */}
       <Button

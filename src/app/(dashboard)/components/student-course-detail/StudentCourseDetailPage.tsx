@@ -35,7 +35,6 @@ function StudentCourseDetailContent({ courseId }: { courseId: string }) {
     isLoading,
     selectedLesson,
     setSelectedLesson,
-    markLessonAsCompleted,
     viewDiscussion,
     // Discussion props
     discussions,
@@ -76,8 +75,8 @@ function StudentCourseDetailContent({ courseId }: { courseId: string }) {
                 selectedLesson={selectedLesson}
                 description={course.description || undefined}
                 onLessonClick={handleFocusModeClick}
-                onMarkComplete={markLessonAsCompleted}
                 onStartAssignment={handleStartAssignment}
+                hidePreview={true}
               />
             </div>
 
