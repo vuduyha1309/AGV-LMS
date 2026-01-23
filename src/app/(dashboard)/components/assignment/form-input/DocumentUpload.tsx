@@ -1,6 +1,6 @@
 "use client"
 
-import { useDocumentUpload } from "@/lib/hooks/useDocumentUpload"
+import { useDocumentUpload } from "@/lib/hooks/assignment/useDocumentUpload"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
 
 export interface DocumentUploadProps {
