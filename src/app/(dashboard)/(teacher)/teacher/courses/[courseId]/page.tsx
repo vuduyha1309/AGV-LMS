@@ -11,8 +11,8 @@ import { CourseNeedHelp } from "@/app/(dashboard)/components/course-detail/Cours
 import { CourseCurriculum } from "@/app/(dashboard)/components/course-detail/curriculum/CourseCurriculum"
 import { CourseDiscussion } from "@/app/(dashboard)/components/course-detail/discussion/CourseDiscussion"
 import { CourseOverview } from "@/app/(dashboard)/components/course-detail/overview/CourseOverview"
-import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
-import { useTeacherCourseDetailActions } from "@/app/hooks/course"
+import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
+import { useTeacherCourseDetailActions } from "@/lib/hooks/course"
 import { useParams } from "next/navigation"
 
 export default function CourseDetailPage() {

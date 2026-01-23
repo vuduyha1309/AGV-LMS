@@ -1,10 +1,10 @@
 "use client"
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar"
-import { Badge } from "@/app/components/ui/badge"
-import { Button } from "@/app/components/ui/button"
-import { Card, CardContent } from "@/app/components/ui/card"
-import { Textarea } from "@/app/components/ui/textarea"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import { Textarea } from "@/components/ui/textarea"
 import {
   ARRAY_LENGTH,
   DISCUSSION_THREAD_LABELS,

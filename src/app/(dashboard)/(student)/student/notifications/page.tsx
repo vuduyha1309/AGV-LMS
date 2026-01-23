@@ -1,9 +1,9 @@
 "use client"
 
 import { NotificationList } from "@/app/(dashboard)/components/notification/NotificationList"
-import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
-import { Button } from "@/app/components/ui/button"
-import { useNotifications } from "@/app/hooks/notification"
+import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
+import { Button } from "@/components/ui/button"
+import { useNotifications } from "@/lib/hooks/notification"
 import { ROLE_ROUTES } from "@/lib/constants"
 import { NOTIFICATION_PAGE_LABELS } from "@/lib/constants/notification.constants"
 import { Check } from "lucide-react"

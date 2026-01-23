@@ -1,7 +1,7 @@
 "use server"
 
 import { GetCourseDetailSchema } from "@/app/(dashboard)/data/schema/course-detail.schema"
-import { ProgressService } from "@/app/hooks/services/progress.service"
+import { ProgressService } from "@/lib/hooks/services/progress.service"
 import { AUTH_ERRORS } from "@/lib/constants"
 import { assertOwnership, assertResourceExists } from "@/lib/helpers/authorization.helper"
 import { resolver } from "@blitzjs/rpc"

@@ -1,4 +1,4 @@
-import { TripleCircleIcon } from "@/app/components/ui/triple-circle-icon"
+import { TripleCircleIcon } from "@/components/ui/triple-circle-icon"
 import {
   ArrowLeft,
   Calendar,

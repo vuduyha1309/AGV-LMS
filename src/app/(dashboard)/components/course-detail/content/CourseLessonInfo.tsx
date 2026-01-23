@@ -1,8 +1,8 @@
 "use client"
 
-import { Badge } from "@/app/components/ui/badge"
-import { Button } from "@/app/components/ui/button"
-import { useLessonCompletion } from "@/app/hooks/lesson/useLessonCompletion"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { useLessonCompletion } from "@/lib/hooks/lesson/useLessonCompletion"
 import { COURSE_DETAIL_LABELS, LESSON_TYPE_OPTIONS, LESSON_VIEWER_LABELS } from "@/lib/constants"
 import { formatDuration } from "@/lib/helpers/format-times"
 import { isCompletableLesson } from "@/lib/helpers/lesson-type.helpers"

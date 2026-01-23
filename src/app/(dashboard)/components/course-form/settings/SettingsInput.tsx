@@ -1,8 +1,8 @@
 "use client"
 
-import { FormLabelCaps } from "@/app/components/shared/component/FormLabelCaps"
-import { FormControl, FormField, FormItem, FormMessage } from "@/app/components/ui/form"
-import { Input } from "@/app/components/ui/input"
+import { FormLabelCaps } from "@/components/shared/component/FormLabelCaps"
+import { FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form"
+import { Input } from "@/components/ui/input"
 import { BaseSettingsFieldProps } from "@/lib/types/course.types"
 
 interface SettingsInputProps extends BaseSettingsFieldProps {

@@ -3,9 +3,9 @@
 import { GradebookHeader } from "@/app/(dashboard)/components/gradebook/GradebookHeader"
 import { GradebookStats } from "@/app/(dashboard)/components/gradebook/GradebookStats"
 import { GradebookTable } from "@/app/(dashboard)/components/gradebook/GradebookTable"
-import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
-import { useCourseDetail } from "@/app/hooks"
-import { useCourseGradebook } from "@/app/hooks/gradebook"
+import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
+import { useCourseDetail } from "@/lib/hooks"
+import { useCourseGradebook } from "@/lib/hooks/gradebook"
 import { useParams } from "next/navigation"
 
 export default function GradebookPage() {

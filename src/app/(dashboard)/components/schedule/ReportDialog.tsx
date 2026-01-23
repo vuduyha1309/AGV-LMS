@@ -6,7 +6,7 @@ import { useEffect, useState } from "react"
 import { toast } from "sonner"
 
 // UI Components
-import { Button } from "@/app/components/ui/button"
+import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -15,7 +15,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/app/components/ui/dialog"
+} from "@/components/ui/dialog"
 
 // Custom Components
 import { ReportAssignments } from "@/app/(dashboard)/components/schedule/report/ReportAssignments"

@@ -2,7 +2,7 @@
 
 import { StudentCourseGrid } from "@/app/(dashboard)/components/student-course-list/StudentCourseGrid"
 import { StudentSearchFilterBar } from "@/app/(dashboard)/components/student-course-list/StudentSearchFilterBar"
-import { useStudentCourses } from "@/app/hooks/course"
+import { useStudentCourses } from "@/lib/hooks/course"
 import { STUDENT_COURSES_LABELS } from "@/lib/constants"
 
 export default function StudentCoursesPage() {

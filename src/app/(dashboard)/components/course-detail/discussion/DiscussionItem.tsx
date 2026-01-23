@@ -1,9 +1,9 @@
 "use client"
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar"
-import { Badge } from "@/app/components/ui/badge"
-import { Card, CardContent } from "@/app/components/ui/card"
-import { useDiscussionItem } from "@/app/hooks/discussion"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Badge } from "@/components/ui/badge"
+import { Card, CardContent } from "@/components/ui/card"
+import { useDiscussionItem } from "@/lib/hooks/discussion"
 import { DISCUSSION_LABELS } from "@/lib/constants"
 import { DiscussionSummary } from "@/lib/types/discussion.types"
 import { ArrowRight, ThumbsUp } from "lucide-react"

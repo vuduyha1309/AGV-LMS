@@ -1,5 +1,5 @@
 import { CreateReplySchema } from "@/app/(dashboard)/data/schema/discussion.schema"
-import { NotificationService } from "@/app/hooks/services/notification.service"
+import { NotificationService } from "@/lib/hooks/services/notification.service"
 import { AUTH_ERRORS, NOTIFICATION_MESSAGES } from "@/lib/constants"
 import { resolver } from "@blitzjs/rpc"
 import { EntityType, LogAction } from "@prisma/client"

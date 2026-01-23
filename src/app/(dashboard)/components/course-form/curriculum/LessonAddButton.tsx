@@ -1,10 +1,10 @@
-import { Button } from "@/app/components/ui/button"
+import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/app/components/ui/dropdown-menu"
+} from "@/components/ui/dropdown-menu"
 import { LESSON_TYPE_OPTIONS } from "@/lib/constants"
 import { LessonType } from "@prisma/client"
 import { Plus } from "lucide-react"

@@ -1,6 +1,6 @@
 "use client"
 
-import { Button } from "@/app/components/ui/button"
+import { Button } from "@/components/ui/button"
 import { LESSON_TYPE_ICONS, LESSON_VIEWER_LABELS } from "@/lib/constants"
 import { getEmbedUrl } from "@/lib/helpers/video-embed"
 import { LessonDetail } from "@/lib/types/course.types"

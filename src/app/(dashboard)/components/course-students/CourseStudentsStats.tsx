@@ -1,6 +1,6 @@
 "use client"
 
-import { Card, CardContent } from "@/app/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 import { COURSE_STUDENTS_STATS } from "@/lib/constants"
 import { CourseStudentsStats as StatsType } from "@/lib/types/course.types"
 

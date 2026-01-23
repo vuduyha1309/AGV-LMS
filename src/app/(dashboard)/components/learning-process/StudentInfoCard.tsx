@@ -1,7 +1,7 @@
 "use client"
 
-import { Card, CardContent } from "@/app/components/ui/card"
-import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar"
+import { Card, CardContent } from "@/components/ui/card"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
 interface Props {
   student: { name: string | null; email: string; image: string | null }

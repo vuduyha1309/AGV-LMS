@@ -1,5 +1,5 @@
 import { EnrollStudentsSchema } from "@/app/(dashboard)/data/schema"
-import { SchedulerService } from "@/app/hooks/schedule/useScheduler"
+import { SchedulerService } from "@/lib/hooks/schedule/useScheduler"
 import { NOTIFICATION_MESSAGES } from "@/lib/constants"
 import { ENROLLMENT_CONSTANTS } from "@/lib/constants/enrollment.constants"
 import { logActivity } from "@/lib/helpers/activity-log"

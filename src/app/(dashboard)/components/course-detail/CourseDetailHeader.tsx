@@ -1,6 +1,6 @@
 "use client"
 
-import { Button } from "@/app/components/ui/button"
+import { Button } from "@/components/ui/button"
 import { COURSE_DETAIL_ACTIONS, COURSE_STATUS_ACTIONS } from "@/lib/constants"
 import { CourseStatus } from "@prisma/client"
 import { ChevronLeft } from "lucide-react"

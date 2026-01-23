@@ -1,13 +1,13 @@
 "use client"
 
-import { Badge } from "@/app/components/ui/badge"
+import { Badge } from "@/components/ui/badge"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/app/components/ui/select"
+} from "@/components/ui/select"
 import { ArrowLeft, BookOpen } from "lucide-react"
 import Link from "next/link"
 

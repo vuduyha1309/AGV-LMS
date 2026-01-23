@@ -1,6 +1,6 @@
 "use client"
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { COURSE_OVERVIEW_LABELS } from "@/lib/constants"
 import { formatDate } from "@/lib/helpers/format-date"
 import { CourseDetailData } from "@/lib/types/course.types"

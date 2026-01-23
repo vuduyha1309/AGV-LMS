@@ -2,8 +2,8 @@
 
 import { CourseTable } from "@/app/(dashboard)/components/course-list/CourseTable"
 import { SearchFilterBar } from "@/app/(dashboard)/components/course-list/SearchFilterBar"
-import { PageHeader } from "@/app/components/shared/component/PageHeader"
-import { useCourses, useTeacherCourseListActions } from "@/app/hooks"
+import { PageHeader } from "@/components/shared/component/PageHeader"
+import { useCourses, useTeacherCourseListActions } from "@/lib/hooks"
 import { COURSE_LIST_HEADERS } from "@/lib/constants/course-list.constants"
 import { Plus } from "lucide-react"
 

@@ -4,10 +4,10 @@ import {
   FillBlankForm,
   SingleChoiceForm,
 } from "@/app/(dashboard)/components/assignment/form-cards/questions"
-import { Button } from "@/app/components/ui/button"
-import { Switch } from "@/app/components/ui/switch"
-import { Textarea } from "@/app/components/ui/textarea"
-import { useQuestionTypeForm } from "@/app/hooks/assignment/useQuestionTypeForm"
+import { Button } from "@/components/ui/button"
+import { Switch } from "@/components/ui/switch"
+import { Textarea } from "@/components/ui/textarea"
+import { useQuestionTypeForm } from "@/lib/hooks/assignment/useQuestionTypeForm"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants/icons.constants"
 import { QUESTION_TYPE } from "@/lib/constants/options.constants"
 import { BaseQuizQuestion } from "@/lib/types/assignment.types"

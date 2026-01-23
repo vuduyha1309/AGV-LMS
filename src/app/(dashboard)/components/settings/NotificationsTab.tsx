@@ -1,9 +1,9 @@
 "use client"
 
-import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/app/components/ui/card"
-import { Switch } from "@/app/components/ui/switch"
-import { NotificationPreferences, useNotificationSettings } from "@/app/hooks/settings"
+import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Switch } from "@/components/ui/switch"
+import { NotificationPreferences, useNotificationSettings } from "@/lib/hooks/settings"
 import { NOTIFICATION_ITEMS, SETTINGS_LABELS } from "@/lib/constants"
 import { Bell } from "lucide-react"
 

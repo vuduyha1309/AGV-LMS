@@ -1,6 +1,6 @@
 "use client"
 
-import { Button } from "@/app/components/ui/button"
+import { Button } from "@/components/ui/button"
 import { STUDENT_COURSE_DETAIL_LABELS } from "@/lib/constants"
 import { ChevronLeft, Maximize2 } from "lucide-react"
 import { useRouter } from "next/navigation"

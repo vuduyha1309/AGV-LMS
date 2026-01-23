@@ -8,7 +8,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/app/components/ui/table"
+} from "@/components/ui/table"
 import { TEACHER_REPORT_CONFIG } from "@/lib/constants/report.constants"
 import { TeacherReportItem } from "@/lib/types/report.types"
 

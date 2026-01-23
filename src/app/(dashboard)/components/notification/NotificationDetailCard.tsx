@@ -1,8 +1,8 @@
 "use client"
 
-import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
-import { Button } from "@/app/components/ui/button"
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/app/components/ui/card"
+import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { NOTIFICATION_ICONS } from "@/lib/constants"
 import {
   NOTIFICATION_COLOR_MAP,

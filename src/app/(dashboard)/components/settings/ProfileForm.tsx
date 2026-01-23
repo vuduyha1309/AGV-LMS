@@ -1,16 +1,16 @@
 "use client"
 
 import { UpdateProfileInput } from "@/app/(dashboard)/data/schema/settings.schema"
-import { FormControl, FormField, FormItem, FormLabel } from "@/app/components/ui/form"
-import { Input } from "@/app/components/ui/input"
+import { FormControl, FormField, FormItem, FormLabel } from "@/components/ui/form"
+import { Input } from "@/components/ui/input"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/app/components/ui/select"
-import { Textarea } from "@/app/components/ui/textarea"
+} from "@/components/ui/select"
+import { Textarea } from "@/components/ui/textarea"
 import { LANGUAGE_OPTIONS, SETTINGS_LABELS, TIMEZONE_OPTIONS } from "@/lib/constants"
 import { UseFormReturn } from "react-hook-form"
 

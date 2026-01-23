@@ -1,9 +1,9 @@
 "use client"
 
-import { Button } from "@/app/components/layout/auth/Button"
-import { InputField } from "@/app/components/layout/auth/InputField"
-import { RoleSwitcher } from "@/app/components/layout/auth/RoleSwitcher"
-import { useLoginLogic } from "@/app/hooks/auth/useLogin"
+import { Button } from "@/components/layout/auth/Button"
+import { InputField } from "@/components/layout/auth/InputField"
+import { RoleSwitcher } from "@/components/layout/auth/RoleSwitcher"
+import { useLoginLogic } from "@/lib/hooks/auth/useLogin"
 import { LOGIN_UI } from "@/lib/constants/auth.constants"
 import { UserRole } from "@prisma/client"
 import Link from "next/link"

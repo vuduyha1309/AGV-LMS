@@ -3,9 +3,9 @@
 import { CheckCircle2, Eye, EyeOff } from "lucide-react"
 import Link from "next/link"
 
-import { Button } from "@/app/components/layout/auth/Button"
-import { InputField } from "@/app/components/layout/auth/InputField"
-import { useResetPasswordLogic } from "@/app/hooks/auth/useResetPassword"
+import { Button } from "@/components/layout/auth/Button"
+import { InputField } from "@/components/layout/auth/InputField"
+import { useResetPasswordLogic } from "@/lib/hooks/auth/useResetPassword"
 import { RESET_PASSWORD_UI, VERIFY_EMAIL_UI } from "@/lib/constants/auth.constants"
 
 const SuccessView = () => (

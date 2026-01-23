@@ -2,7 +2,7 @@
 
 import { ErrorDialog } from "@/app/(dashboard)/components/assignment/dialogs"
 import { ConfirmGradingModal } from "@/app/(dashboard)/components/assignment/grading/ConfirmGradingModal"
-import { useGradingForm } from "@/app/hooks/grading/useGradingForm"
+import { useGradingForm } from "@/lib/hooks/grading/useGradingForm"
 
 interface GradingFormProps {
   submissionId: string

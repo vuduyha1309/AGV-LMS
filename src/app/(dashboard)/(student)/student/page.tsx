@@ -1,8 +1,8 @@
 "use client"
 
-import { PageHeader } from "@/app/components/shared/component/PageHeader"
-import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
-import { useStudentDashboard } from "@/app/hooks/dashboard/useStudentDashboard"
+import { PageHeader } from "@/components/shared/component/PageHeader"
+import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
+import { useStudentDashboard } from "@/lib/hooks/dashboard/useStudentDashboard"
 import { BarChart3, Calendar } from "lucide-react"
 import { useEffect, useState } from "react"
 

@@ -2,9 +2,9 @@
 
 import { AtomicModuleItem } from "@/app/(dashboard)/components/course-form/curriculum/AtomicModuleItem"
 import { useAtomicCurriculumContext } from "@/app/(dashboard)/components/course-form/curriculum/context/atomic-curriculum.context"
-import { DashboardCard } from "@/app/components/shared/component/DashboardCard"
-import { Button } from "@/app/components/ui/button"
-import { CardContent, CardDescription, CardHeader, CardTitle } from "@/app/components/ui/card"
+import { DashboardCard } from "@/components/shared/component/DashboardCard"
+import { Button } from "@/components/ui/button"
+import { CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { ARRAY_LENGTH, CURRICULUM_LABELS } from "@/lib/constants"
 import { LayoutGrid, Loader2, Plus } from "lucide-react"
 

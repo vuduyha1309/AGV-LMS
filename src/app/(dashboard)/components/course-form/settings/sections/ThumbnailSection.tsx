@@ -1,9 +1,9 @@
 "use client"
 
 import { CreateCourseInput } from "@/app/(dashboard)/data/schema"
-import { FormLabelCaps } from "@/app/components/shared/component/FormLabelCaps"
-import { ImageUpload } from "@/app/components/shared/component/ImageUpload"
-import { FormControl, FormField, FormItem, FormMessage } from "@/app/components/ui/form"
+import { FormLabelCaps } from "@/components/shared/component/FormLabelCaps"
+import { ImageUpload } from "@/components/shared/component/ImageUpload"
+import { FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form"
 import { SETTINGS_CONFIG } from "@/lib/constants"
 import { Control } from "react-hook-form"
 

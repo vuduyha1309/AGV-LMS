@@ -1,6 +1,6 @@
 "use client"
 
-import { Switch } from "@/app/components/ui/switch"
+import { Switch } from "@/components/ui/switch"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
 
 interface SubmissionSettingItemProps {

@@ -1,8 +1,8 @@
 "use client"
 import { CourseTableRow } from "@/app/(dashboard)/components/course-list/CourseTableRow"
 import { CourseWithCounts } from "@/app/(dashboard)/data/schema"
-import { DashboardCard } from "@/app/components/shared/component/DashboardCard"
-import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/app/components/ui/table"
+import { DashboardCard } from "@/components/shared/component/DashboardCard"
+import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { ARRAY_LENGTH } from "@/lib/constants"
 import { COURSE_LIST_LABELS } from "@/lib/constants/course-list.constants"
 

@@ -1,4 +1,4 @@
-import { StatusConfig } from "@/app/components/shared/component/StatusBadge"
+import { StatusConfig } from "@/components/shared/component/StatusBadge"
 import { CourseStatus, SubmissionStatus } from "@prisma/client"
 
 export const COURSE_LIST_HEADERS = {

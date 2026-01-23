@@ -1,7 +1,7 @@
 "use client"
 
-import { Button } from "@/app/components/ui/button"
-import { useAtomicLessonItem } from "@/app/hooks"
+import { Button } from "@/components/ui/button"
+import { useAtomicLessonItem } from "@/lib/hooks"
 import { CURRICULUM_LABELS } from "@/lib/constants"
 import { Lesson } from "@prisma/client"
 import { ArrowDown, ArrowUp, Clock, Loader2, Pencil, Trash2 } from "lucide-react"

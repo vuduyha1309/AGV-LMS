@@ -1,7 +1,7 @@
 "use client"
 
 import { NotificationCard } from "@/app/(dashboard)/components/notification/NotificationCard"
-import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
+import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { ARRAY_LENGTH } from "@/lib/constants"
 import { NOTIFICATION_PAGE_LABELS } from "@/lib/constants/notification.constants"
 import { NotificationData } from "@/lib/types/notification.types"

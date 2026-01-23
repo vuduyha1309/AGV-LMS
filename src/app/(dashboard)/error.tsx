@@ -1,8 +1,8 @@
 "use client"
 
-import { AuthErrorBoundary } from "@/app/components/shared/error/AuthErrorBoundary"
-import { Button } from "@/app/components/ui/button"
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/app/components/ui/card"
+import { AuthErrorBoundary } from "@/components/shared/error/AuthErrorBoundary"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { CLIENT_AUTH } from "@/lib/constants"
 import { AlertTriangle } from "lucide-react"
 import { useEffect } from "react"

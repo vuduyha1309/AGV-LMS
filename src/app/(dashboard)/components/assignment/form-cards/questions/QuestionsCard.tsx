@@ -2,8 +2,8 @@
 
 import { ErrorDialog } from "@/app/(dashboard)/components/assignment/dialogs"
 import { QuestionForm } from "@/app/(dashboard)/components/assignment/form-cards/questions/QuestionForm"
-import { Button } from "@/app/components/ui/button"
-import { useQuestionsAutosave, useQuestionsManagement } from "@/app/hooks/assignment"
+import { Button } from "@/components/ui/button"
+import { useQuestionsAutosave, useQuestionsManagement } from "@/lib/hooks/assignment"
 import { BaseQuizQuestion } from "@/lib/types/assignment.types"
 import { useState } from "react"
 

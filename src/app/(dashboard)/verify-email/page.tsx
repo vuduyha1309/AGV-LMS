@@ -1,6 +1,6 @@
 "use client"
 
-import { VerifyEmailForm } from "@/app/components/layout/auth/VerifyEmailForm"
+import { VerifyEmailForm } from "@/components/layout/auth/VerifyEmailForm"
 import { Loader2 } from "lucide-react"
 import { Suspense } from "react"
 

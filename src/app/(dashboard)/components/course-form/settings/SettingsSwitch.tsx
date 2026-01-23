@@ -1,7 +1,7 @@
 "use client"
 
-import { FormControl, FormField, FormItem, FormLabel } from "@/app/components/ui/form"
-import { Switch } from "@/app/components/ui/switch"
+import { FormControl, FormField, FormItem, FormLabel } from "@/components/ui/form"
+import { Switch } from "@/components/ui/switch"
 import { BaseSettingsFieldProps } from "@/lib/types/course.types"
 
 interface SettingsSwitchProps extends BaseSettingsFieldProps {

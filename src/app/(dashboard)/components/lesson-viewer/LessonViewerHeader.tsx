@@ -1,6 +1,6 @@
 "use client"
 
-import { Button } from "@/app/components/ui/button"
+import { Button } from "@/components/ui/button"
 import { LESSON_VIEWER_LABELS } from "@/lib/constants"
 import { List, X } from "lucide-react"
 

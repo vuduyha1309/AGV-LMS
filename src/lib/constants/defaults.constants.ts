@@ -1,4 +1,4 @@
-import { NotificationPreferences } from "@/app/hooks/settings"
+import { NotificationPreferences } from "@/lib/hooks/settings"
 
 // DEFAULT CONSTANTS
 export const ARRAY_LENGTH = {

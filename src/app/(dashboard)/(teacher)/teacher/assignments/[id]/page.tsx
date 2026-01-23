@@ -5,9 +5,9 @@ import { AssignmentStatsCard } from "@/app/(dashboard)/components/assignment/det
 import { StudentSubmissionsTable } from "@/app/(dashboard)/components/assignment/detail/StudentSubmissionsTable"
 import { TeacherAssignmentQuestionsCard } from "@/app/(dashboard)/components/assignment/detail/TeacherAssignmentQuestionsCard"
 import getAssignmentDetail from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
-import { PromptCard } from "@/app/components/shared/component/PromptCard"
-import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
-import { useAssignmentStats } from "@/app/hooks"
+import { PromptCard } from "@/components/shared/component/PromptCard"
+import { FormHeaderBase } from "@/components/shared/header/FormHeaderBase"
+import { useAssignmentStats } from "@/lib/hooks"
 
 import { TEACHER_ROUTES } from "@/lib/constants"
 import { useQuery } from "@blitzjs/rpc"

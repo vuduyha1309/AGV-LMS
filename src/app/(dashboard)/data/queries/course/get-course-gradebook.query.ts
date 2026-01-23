@@ -1,5 +1,5 @@
 import { GetCourseGradebookSchema } from "@/app/(dashboard)/data/schema"
-import { GradingService } from "@/app/hooks/services/grading.service"
+import { GradingService } from "@/lib/hooks/services/grading.service"
 import { resolver } from "@blitzjs/rpc"
 import { UserRole } from "@prisma/client"
 

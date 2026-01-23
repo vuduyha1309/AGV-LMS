@@ -1,4 +1,4 @@
-import { Checkbox } from "@/app/components/ui/checkbox"
+import { Checkbox } from "@/components/ui/checkbox"
 import { REPORT_CONFIG } from "@/lib/constants/report.constants"
 import { ChecklistState } from "@/lib/types/report.types"
 import { BookOpen, CheckCircle2, Clock, FileText, LucideIcon, MessageCircle } from "lucide-react"

@@ -2,7 +2,7 @@
 
 import { createContext, ReactNode, useContext } from "react"
 
-import { ModuleWithLessons, useAtomicCurriculum } from "@/app/hooks"
+import { ModuleWithLessons, useAtomicCurriculum } from "@/lib/hooks"
 
 type AtomicCurriculumContextType = ReturnType<typeof useAtomicCurriculum>
 

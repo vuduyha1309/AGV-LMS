@@ -2,15 +2,15 @@
 
 import { ErrorDialog, SuccessDialog } from "@/app/(dashboard)/components/assignment/dialogs"
 import { AssignmentForm } from "@/app/(dashboard)/components/assignment/form-cards/AssignmentForm"
-import { AuthErrorBoundary } from "@/app/components/shared/error/AuthErrorBoundary"
-import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
+import { AuthErrorBoundary } from "@/components/shared/error/AuthErrorBoundary"
+import { FormHeaderBase } from "@/components/shared/header/FormHeaderBase"
 import {
   useAssignmentAutoSave,
   useCreateAssignmentForm,
   useCreateAssignmentMutation,
   useLoadAssignment,
   usePublishAssignment,
-} from "@/app/hooks/assignment"
+} from "@/lib/hooks/assignment"
 
 import getCurrentUserQuery from "@/app/users/queries/getCurrentUser"
 import { ASSIGNMENT_PAGE_ICONS, FORM_HEADER_ICONS } from "@/lib/constants"

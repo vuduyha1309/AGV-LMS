@@ -1,7 +1,7 @@
 "use client"
 
 import { LessonItem } from "@/app/(dashboard)/components/course-detail/curriculum/LessonItem"
-import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { COURSE_DETAIL_LABELS } from "@/lib/constants"
 import { LessonDetail, ModuleDetail } from "@/lib/types/course.types"
 

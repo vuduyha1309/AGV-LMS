@@ -3,9 +3,9 @@
 import { AtomicLessonItem } from "@/app/(dashboard)/components/course-form/curriculum/AtomicLessonItem"
 import { AddLessonButton } from "@/app/(dashboard)/components/course-form/curriculum/LessonAddButton"
 import { LessonForm } from "@/app/(dashboard)/components/course-form/curriculum/LessonForm"
-import { Button } from "@/app/components/ui/button"
-import { Input } from "@/app/components/ui/input"
-import { ModuleWithLessons, useAtomicModuleItem } from "@/app/hooks"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { ModuleWithLessons, useAtomicModuleItem } from "@/lib/hooks"
 import { ARRAY_LENGTH, CURRICULUM_LABELS } from "@/lib/constants"
 import { ArrowDown, ArrowUp, Loader2, Trash2 } from "lucide-react"
 

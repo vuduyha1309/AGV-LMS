@@ -1,7 +1,7 @@
 "use client"
 
-import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
-import { Button } from "@/app/components/ui/button"
+import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
+import { Button } from "@/components/ui/button"
 import {
   Card,
   CardContent,
@@ -9,10 +9,10 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/app/components/ui/card"
-import { Form, FormControl, FormField, FormItem, FormLabel } from "@/app/components/ui/form"
-import { Input } from "@/app/components/ui/input"
-import { useSecuritySettings } from "@/app/hooks/settings"
+} from "@/components/ui/card"
+import { Form, FormControl, FormField, FormItem, FormLabel } from "@/components/ui/form"
+import { Input } from "@/components/ui/input"
+import { useSecuritySettings } from "@/lib/hooks/settings"
 import { SETTINGS_LABELS } from "@/lib/constants"
 import { Shield } from "lucide-react"
 

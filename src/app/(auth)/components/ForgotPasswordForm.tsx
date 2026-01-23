@@ -6,8 +6,8 @@ import Link from "next/link"
 import React, { useRef, useState } from "react"
 
 import forgotPassword from "@/app/(auth)/data/mutations/forgot-password.mutation"
-import { Button } from "@/app/components/layout/auth/Button"
-import { InputField } from "@/app/components/layout/auth/InputField"
+import { Button } from "@/components/layout/auth/Button"
+import { InputField } from "@/components/layout/auth/InputField"
 
 export const ForgotPasswordForm = () => {
   const [forgotPasswordMutation] = useMutation(forgotPassword)

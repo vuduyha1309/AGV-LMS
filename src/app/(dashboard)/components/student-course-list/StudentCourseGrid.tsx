@@ -1,7 +1,7 @@
 "use client"
 
 import { StudentCourseCard } from "@/app/(dashboard)/components/student-course-list/StudentCourseCard"
-import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
+import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { EnrolledCourse } from "@/lib/types/course.types"
 
 interface StudentCourseGridProps {

@@ -1,5 +1,5 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar"
-import { TableCell, TableRow } from "@/app/components/ui/table"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { TableCell, TableRow } from "@/components/ui/table"
 import { TEACHER_REPORT_CONFIG } from "@/lib/constants/report.constants"
 import { ChecklistState, TeacherReportItem } from "@/lib/types/report.types"
 

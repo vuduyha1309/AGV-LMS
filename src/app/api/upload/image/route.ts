@@ -1,5 +1,5 @@
-import { getPublicUrl, uploadToPublicBucket } from "@/app/hooks/services/minio"
 import { STORAGE_PATHS, UPLOAD_CONFIG, UPLOAD_MESSAGES } from "@/lib/constants"
+import { getPublicUrl, uploadToPublicBucket } from "@/lib/hooks/services/minio"
 import { NextRequest, NextResponse } from "next/server"
 import { v4 as uuidv4 } from "uuid"
 

@@ -1,8 +1,8 @@
 "use client"
 
-import { Button } from "@/app/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card"
-import { Textarea } from "@/app/components/ui/textarea"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Textarea } from "@/components/ui/textarea"
 import { DISCUSSION_LABELS } from "@/lib/constants"
 import { useState } from "react"
 

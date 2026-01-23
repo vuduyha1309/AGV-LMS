@@ -2,7 +2,7 @@ import { AssignmentFormCard } from "@/app/(dashboard)/components/assignment/form
 import { AssignmentInput } from "@/app/(dashboard)/components/assignment/form-input/AssignmentInput"
 import { AssignmentSelect } from "@/app/(dashboard)/components/assignment/form-input/AssignmentSelect"
 import { AssignmentTextarea } from "@/app/(dashboard)/components/assignment/form-input/AssignmentTextarea"
-import { Button } from "@/app/components/ui/button"
+import { Button } from "@/components/ui/button"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
 import { formatDateToInputValue, parseInputValueToDate } from "@/lib/helpers"
 import type { Course } from "@prisma/client"

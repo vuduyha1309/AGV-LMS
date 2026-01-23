@@ -12,8 +12,8 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/app/components/ui/dialog"
-import { ScrollArea } from "@/app/components/ui/scroll-area"
+} from "@/components/ui/dialog"
+import { ScrollArea } from "@/components/ui/scroll-area"
 
 export const ActivityHistoryModal = () => {
   const [isOpen, setIsOpen] = useState(false)

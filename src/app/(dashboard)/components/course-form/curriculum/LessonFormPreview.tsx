@@ -1,8 +1,8 @@
 "use client"
 
 import { LessonPreview } from "@/app/(dashboard)/components/course-form/curriculum/LessonPreview"
-import { Button } from "@/app/components/ui/button"
-import { PreviewLesson } from "@/app/hooks/lesson/useLessonForm"
+import { Button } from "@/components/ui/button"
+import { PreviewLesson } from "@/lib/hooks/lesson/useLessonForm"
 import { LESSON_FORM_LABELS } from "@/lib/constants"
 import { Eye, EyeOff } from "lucide-react"
 

@@ -1,6 +1,6 @@
 "use client"
 
-import { Card, CardContent } from "@/app/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 import { STUDENT_PROGRESS_UI } from "@/lib/constants/student-progress.constants"
 import { TrendingUp } from "lucide-react"
 

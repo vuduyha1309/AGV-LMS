@@ -3,9 +3,9 @@
 import { EnrollmentChart } from "@/app/(dashboard)/components/dashboard/EnrollmentChart"
 import { RightPanel } from "@/app/(dashboard)/components/dashboard/RightPanel"
 import { StatsCards } from "@/app/(dashboard)/components/dashboard/StatsCards"
-import { PageHeader } from "@/app/components/shared/component/PageHeader"
-import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
-import { useTeacherDashboard } from "@/app/hooks/dashboard/useTeacherDashboard"
+import { PageHeader } from "@/components/shared/component/PageHeader"
+import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
+import { useTeacherDashboard } from "@/lib/hooks/dashboard/useTeacherDashboard"
 import { BarChart3, Calendar } from "lucide-react"
 import { useEffect, useState } from "react"
 

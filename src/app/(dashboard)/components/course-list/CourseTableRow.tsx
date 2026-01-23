@@ -1,8 +1,8 @@
 "use client"
 import { CourseWithCounts } from "@/app/(dashboard)/data/schema"
-import { CourseStatusBadge } from "@/app/components/shared/component/StatusBadge"
-import { Button } from "@/app/components/ui/button"
-import { TableCell, TableRow } from "@/app/components/ui/table"
+import { CourseStatusBadge } from "@/components/shared/component/StatusBadge"
+import { Button } from "@/components/ui/button"
+import { TableCell, TableRow } from "@/components/ui/table"
 import { BookOpen, ExternalLink, SquarePen, Users } from "lucide-react"
 import Image from "next/image"
 
