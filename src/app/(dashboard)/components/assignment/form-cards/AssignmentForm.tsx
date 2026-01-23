@@ -5,7 +5,7 @@ import {
   FormTabs,
   SubmissionSettingsCard,
 } from "@/app/(dashboard)/components/assignment/form-cards"
-import { useTeacherCourses } from "@/app/hooks"
+import { useTeacherCourses } from "@/lib/hooks"
 import type { FormData } from "@/lib/types/assignment.types"
 
 interface AssignmentFormProps {

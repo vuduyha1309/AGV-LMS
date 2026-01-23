@@ -2,10 +2,10 @@
 
 import { GradebookRow } from "@/app/(dashboard)/components/gradebook/GradebookRow"
 
-import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
-import { Card, CardContent, CardHeader } from "@/app/components/ui/card"
-import { Input } from "@/app/components/ui/input"
-import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/app/components/ui/table"
+import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { GRADEBOOK_LABELS, GRADEBOOK_TABLE_HEADERS } from "@/lib/constants"
 import { GradebookAssignmentResult } from "@/lib/types/course.types"
 import { cn } from "@/lib/utils"

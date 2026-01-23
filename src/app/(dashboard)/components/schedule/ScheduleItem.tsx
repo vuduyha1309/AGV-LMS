@@ -1,4 +1,4 @@
-import { Badge } from "@/app/components/ui/badge"
+import { Badge } from "@/components/ui/badge"
 import { SCHEDULE_CONFIG, type ScheduleType } from "@/lib/constants/schedule.constants"
 import { Clock, MapPin, User } from "lucide-react"
 import React from "react"

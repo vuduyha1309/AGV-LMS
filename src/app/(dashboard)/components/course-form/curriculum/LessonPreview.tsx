@@ -1,8 +1,8 @@
 "use client"
 
-import { Badge } from "@/app/components/ui/badge"
-import { Card } from "@/app/components/ui/card"
-import { PreviewLesson } from "@/app/hooks/lesson/useLessonForm"
+import { Badge } from "@/components/ui/badge"
+import { Card } from "@/components/ui/card"
+import { PreviewLesson } from "@/lib/hooks/lesson/useLessonForm"
 import {
   CURRICULUM_LABELS,
   LESSON_TYPE_CONTENT_LABELS,

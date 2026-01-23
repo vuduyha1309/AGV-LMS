@@ -1,0 +1,215 @@
+"use client"
+
+import { useMutation, useQuery } from "@blitzjs/rpc"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { CategoryType, CourseLevel, CourseStatus } from "@prisma/client"
+import { useRouter, useSearchParams } from "next/navigation"
+import { useCallback, useEffect, useState } from "react"
+import { useForm, UseFormReturn, useWatch } from "react-hook-form"
+import { toast } from "sonner"
+
+import publishCourse from "@/app/(dashboard)/data/mutations/course/publish-course.mutation"
+import updateCourseDraft from "@/app/(dashboard)/data/mutations/course/update-course-draft.mutation"
+import getCourseEdit from "@/app/(dashboard)/data/queries/course/get-course-edit.query"
+import { CreateCourseInput, CreateCourseSchema } from "@/app/(dashboard)/data/schema"
+import { SaveStatus, useAutoSave } from "@/lib/hooks/common"
+import { useSilentDraftInit } from "@/lib/hooks/course"
+import { ARRAY_LENGTH, DRAFT_URL_PARAMS, TEACHER_ROUTES } from "@/lib/constants"
+import { ModuleWithLessons } from "@/lib/types/course.types"
+import { Route } from "next"
+
+interface UseCourseFormReturn {
+  form: UseFormReturn<CreateCourseInput>
+  isSubmitting: boolean
+  onSubmit: () => void
+  error: Error | null
+  // Silent Draft
+  courseId: string | null
+  isCreatingDraft: boolean
+  isDraftReady: boolean
+  isLoadingDraft: boolean
+  // Initial modules for curriculum
+  initialModules: ModuleWithLessons[]
+  // Auto-save
+  saveStatus: SaveStatus
+  lastSavedAt: Date | null
+  // Title change handler for silent draft init
+  handleTitleChange: (title: string) => Promise<void>
+}
+
+// eslint-disable-next-line max-lines-per-function
+export function useCourseForm(): UseCourseFormReturn {
+  const router = useRouter()
+  const searchParams = useSearchParams()
+
+  // Read draftId from URL
+  const draftIdFromUrl = searchParams.get(DRAFT_URL_PARAMS.DRAFT_ID)
+
+  const [publishCourseMutation, { isPending: isPublishing }] = useMutation(publishCourse)
+  const [updateCourseDraftMutation, { error }] = useMutation(updateCourseDraft)
+
+  // Callback to update URL when draft is created
+  const handleDraftCreated = useCallback(
+    (newCourseId: string) => {
+      router.replace(TEACHER_ROUTES.COURSES.CREATE_WITH_DRAFT(newCourseId) as Route, {
+        scroll: false,
+      })
+    },
+    [router]
+  )
+
+  // Silent Draft
+  const {
+    courseId,
+    isInitializing: isCreatingDraft,
+    isReady: isDraftReady,
+    initDraft,
+  } = useSilentDraftInit({
+    initialDraftId: draftIdFromUrl,
+    onDraftCreated: handleDraftCreated,
+  })
+
+  // Fetch draft data if draftId exists in URL
+  const [draftData, { isLoading: isLoadingDraft }] = useQuery(
+    getCourseEdit,
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+    { courseId: draftIdFromUrl! },
+    { enabled: !!draftIdFromUrl }
+  )
+
+  // Track if form has been initialized with draft data
+  const [isFormReady, setIsFormReady] = useState(!draftIdFromUrl)
+
+  const form = useForm<CreateCourseInput>({
+    resolver: zodResolver(CreateCourseSchema),
+    defaultValues: {
+      title: "",
+      description: "",
+      imageUrl: "",
+      status: CourseStatus.DRAFT,
+      level: CourseLevel.BEGINNER,
+      categoryType: CategoryType.OTHER,
+      modules: [],
+      maxStudents: 100,
+    },
+  })
+
+  // Reset form with draft data when loaded
+  useEffect(() => {
+    if (draftData) {
+      form.reset({
+        title: draftData.title,
+        description: draftData.description ?? "",
+        imageUrl: draftData.imageUrl ?? "",
+        status: draftData.status,
+        level: draftData.level,
+        categoryType: draftData.categoryType,
+        modules: [],
+        maxStudents: draftData.maxStudents ?? 100,
+      })
+      setIsFormReady(true)
+    }
+  }, [draftData, form])
+
+  // useWatch - reactive form values
+  const watchedFormData = useWatch({ control: form.control })
+
+  // Auto-save hook - debounce 3s
+  const { saveStatus, lastSavedAt } = useAutoSave({
+    data: watchedFormData,
+    onSave: async (data) => {
+      if (!courseId) return
+
+      await updateCourseDraftMutation({
+        courseId,
+        formData: {
+          title: data.title,
+          description: data.description,
+          categoryType: data.categoryType,
+          level: data.level,
+          imageUrl: data.imageUrl,
+          maxStudents: data.maxStudents,
+        },
+      })
+    },
+    enabled: !!courseId && !isLoadingDraft && isFormReady,
+  })
+
+  // Handle title change - trigger silent draft init
+  const handleTitleChange = useCallback(
+    async (title: string) => {
+      if (!courseId && title.length > ARRAY_LENGTH.HAS_ITEMS) {
+        await initDraft(title)
+      }
+    },
+    [courseId, initDraft]
+  )
+
+  // Watch title field and init draft on first input
+  useEffect(() => {
+    const subscription = form.watch((value, { name }) => {
+      if (name === "title" && value.title && !courseId && !draftIdFromUrl) {
+        void handleTitleChange(value.title)
+      }
+    })
+    return () => subscription.unsubscribe()
+  }, [form, courseId, handleTitleChange, draftIdFromUrl])
+
+  // Submit = Publish course
+  const handleSubmit = useCallback(
+    async (values: CreateCourseInput) => {
+      if (!courseId) {
+        toast.error("Đang tạo khóa học, vui lòng đợi...")
+        return
+      }
+
+      try {
+        // Final update before publish - bao gồm status
+        await updateCourseDraftMutation({
+          courseId,
+          formData: {
+            title: values.title,
+            description: values.description,
+            categoryType: values.categoryType,
+            level: values.level,
+            imageUrl: values.imageUrl,
+            maxStudents: values.maxStudents,
+            status: values.status,
+          },
+        })
+
+        // Publish course với targetStatus từ form
+        await publishCourseMutation({ courseId, targetStatus: values.status })
+
+        toast.success("Tạo khóa học thành công!")
+        router.push(TEACHER_ROUTES.COURSES.LIST)
+      } catch (error) {
+        console.error("Create course error:", error)
+        toast.error("Có lỗi xảy ra khi tạo khóa học")
+      }
+    },
+    [updateCourseDraftMutation, publishCourseMutation, router, courseId]
+  )
+
+  const onSubmit = useCallback(() => {
+    form.handleSubmit(handleSubmit)()
+  }, [form, handleSubmit])
+
+  return {
+    form,
+    isSubmitting: isPublishing || form.formState.isSubmitting || isCreatingDraft,
+    onSubmit,
+    error,
+    // Silent Draft
+    courseId,
+    isCreatingDraft,
+    isDraftReady,
+    isLoadingDraft,
+    // Initial modules for curriculum (from draft data)
+    initialModules: (draftData?.modules ?? []) as ModuleWithLessons[],
+    // Auto-save
+    saveStatus,
+    lastSavedAt,
+    handleTitleChange,
+  }
+}

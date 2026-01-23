@@ -1,18 +1,18 @@
 "use client"
 
-import { DashboardCard } from "@/app/components/shared/component/DashboardCard"
-import { FormLabelCaps } from "@/app/components/shared/component/FormLabelCaps"
-import { CardContent, CardDescription, CardHeader, CardTitle } from "@/app/components/ui/card"
-import { FormControl, FormField, FormItem, FormMessage } from "@/app/components/ui/form"
-import { Input } from "@/app/components/ui/input"
+import { DashboardCard } from "@/components/shared/component/DashboardCard"
+import { FormLabelCaps } from "@/components/shared/component/FormLabelCaps"
+import { CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form"
+import { Input } from "@/components/ui/input"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/app/components/ui/select"
-import { Textarea } from "@/app/components/ui/textarea"
+} from "@/components/ui/select"
+import { Textarea } from "@/components/ui/textarea"
 import { UseFormReturn } from "react-hook-form"
 
 // Import Type & Constants

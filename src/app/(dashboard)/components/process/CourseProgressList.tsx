@@ -1,8 +1,8 @@
 "use client"
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card"
-import { Progress } from "@/app/components/ui/progress"
-import { ScrollArea } from "@/app/components/ui/scroll-area"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Progress } from "@/components/ui/progress"
+import { ScrollArea } from "@/components/ui/scroll-area"
 import { PROGRESS_COLORS, STUDENT_PROGRESS_UI } from "@/lib/constants/student-progress.constants"
 
 interface CourseData {

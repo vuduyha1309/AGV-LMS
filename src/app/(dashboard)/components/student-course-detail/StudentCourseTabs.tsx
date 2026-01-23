@@ -1,8 +1,8 @@
 "use client"
 
 import { useStudentCourseDetailContext } from "@/app/(dashboard)/components/student-course-detail/context/student-course-detail.context"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/app/components/ui/tabs"
-import { CourseDetailTab } from "@/app/hooks"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { CourseDetailTab } from "@/lib/hooks"
 import { COURSE_DETAIL_TABS } from "@/lib/constants"
 import { ReactNode } from "react"
 

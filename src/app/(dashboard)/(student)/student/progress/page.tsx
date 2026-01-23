@@ -4,8 +4,8 @@ import { CourseProgressList } from "@/app/(dashboard)/components/process/CourseP
 import { LearningStreakCard } from "@/app/(dashboard)/components/process/LearningStreakCard"
 import { OverallProgressCard } from "@/app/(dashboard)/components/process/OverallProgressCard"
 import { RecentGradesCard } from "@/app/(dashboard)/components/process/RecentGradesChart"
-import { Skeleton } from "@/app/components/ui/skeleton"
-import { useStudentProgress } from "@/app/hooks/student/useStudentProgress"
+import { Skeleton } from "@/components/ui/skeleton"
+import { useStudentProgress } from "@/lib/hooks/student/useStudentProgress"
 import { STUDENT_PROGRESS_UI } from "@/lib/constants/student-progress.constants"
 import { Suspense } from "react"
 

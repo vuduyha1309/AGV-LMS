@@ -2,12 +2,12 @@
 
 import { TeacherReportTable } from "@/app/(dashboard)/components/schedule/TeacherReportTable"
 import getTeacherReports from "@/app/(dashboard)/data/queries/get-teacher-reports.query"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/app/components/ui/tabs"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { AssignmentStat, ChecklistState } from "@/lib/types/report.types"
 import { useQuery } from "@blitzjs/rpc"
 import { Suspense, useState } from "react"
 
-import { DatePicker } from "@/app/components/ui/date-picker"
+import { DatePicker } from "@/components/ui/date-picker"
 
 const ReportContent = ({ date }: { date: Date }) => {
   const [reports] = useQuery(getTeacherReports, { date })

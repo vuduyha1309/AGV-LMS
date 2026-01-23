@@ -3,8 +3,8 @@
 import { SearchFilterBar } from "@/app/(dashboard)/components/assignment/list/SearchFilterBar"
 import { StudentAssignmentTable } from "@/app/(dashboard)/components/assignment/list/StudentAssignmentTable"
 import { TabsBar } from "@/app/(dashboard)/components/assignment/list/TabsBar"
-import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
-import { useStudentAssignment } from "@/app/hooks"
+import { FormHeaderBase } from "@/components/shared/header/FormHeaderBase"
+import { useStudentAssignment } from "@/lib/hooks"
 import { SubmissionStatus } from "@prisma/client"
 
 export default function StudentAssignmentPage() {

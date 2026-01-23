@@ -1,7 +1,7 @@
 "use client"
 
-import { Input } from "@/app/components/ui/input"
-import type { Question } from "@/app/hooks/assignment/useQuestionsManagement"
+import { Input } from "@/components/ui/input"
+import type { Question } from "@/lib/hooks/assignment/useQuestionsManagement"
 import { BaseQuizQuestion } from "@/lib/types/assignment.types"
 import { isFillBlankAnswer, type FillBlankAnswer } from "@/lib/types/question.types"
 import { useCallback } from "react"

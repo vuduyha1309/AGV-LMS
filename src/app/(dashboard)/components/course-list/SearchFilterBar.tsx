@@ -1,7 +1,7 @@
 "use client"
 
-import { Badge } from "@/app/components/ui/badge"
-import { Input } from "@/app/components/ui/input"
+import { Badge } from "@/components/ui/badge"
+import { Input } from "@/components/ui/input"
 import { COURSE_FILTER_OPTIONS } from "@/lib/constants"
 import { FilterStatus } from "@/lib/types/course.types"
 import { cn } from "@/lib/utils"

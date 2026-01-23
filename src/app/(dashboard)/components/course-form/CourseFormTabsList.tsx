@@ -1,6 +1,6 @@
 "use client"
 
-import { TabsList, TabsTrigger } from "@/app/components/ui/tabs"
+import { TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { LayoutGrid, PanelsTopLeft, Settings } from "lucide-react"
 
 export default function CourseFormTabsList() {

@@ -9,7 +9,7 @@ import { PerformanceCard } from "@/app/(dashboard)/components/learning-process/P
 import { RecentActivityCard } from "@/app/(dashboard)/components/learning-process/RecentActivityCard"
 import { StudentDetailHeader } from "@/app/(dashboard)/components/learning-process/StudentDetailHeader"
 import { StudentInfoCard } from "@/app/(dashboard)/components/learning-process/StudentInfoCard"
-import { useStudentDetailLogic } from "@/app/hooks/student/useStudentDetail"
+import { useStudentDetailLogic } from "@/lib/hooks/student/useStudentDetail"
 
 const StudentDetailView = () => {
   const {

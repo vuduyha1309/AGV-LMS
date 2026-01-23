@@ -1,10 +1,10 @@
 "use client"
 
-import { useAddStudent } from "@/app/hooks/student/useAddStudent"
+import { useAddStudent } from "@/lib/hooks/student/useAddStudent"
 import { Loader2, Plus } from "lucide-react"
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar"
-import { Button } from "@/app/components/ui/button"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -13,7 +13,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/app/components/ui/dialog"
+} from "@/components/ui/dialog"
 import {
   Form,
   FormControl,
@@ -21,8 +21,8 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/app/components/ui/form"
-import { Input } from "@/app/components/ui/input"
+} from "@/components/ui/form"
+import { Input } from "@/components/ui/input"
 import { ADD_STUDENT_UI } from "@/lib/constants/student.constants"
 
 interface StudentPreview {

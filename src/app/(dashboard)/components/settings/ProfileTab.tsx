@@ -2,11 +2,11 @@
 
 import { ProfileForm } from "@/app/(dashboard)/components/settings/ProfileForm"
 import { ProfileHeader } from "@/app/(dashboard)/components/settings/ProfileHeader"
-import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
-import { Button } from "@/app/components/ui/button"
-import { Card, CardContent, CardFooter, CardHeader } from "@/app/components/ui/card"
-import { Form } from "@/app/components/ui/form"
-import { useProfileSettings } from "@/app/hooks/settings"
+import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
+import { Form } from "@/components/ui/form"
+import { useProfileSettings } from "@/lib/hooks/settings"
 import { SETTINGS_LABELS } from "@/lib/constants"
 import { UserProfile } from "@/lib/types/settings.types"
 

@@ -1,7 +1,7 @@
 "use client"
 
-import { Badge } from "@/app/components/ui/badge"
-import { Button } from "@/app/components/ui/button"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { ASSIGNMENT_STATUS_LABELS, GRADEBOOK_LABELS } from "@/lib/constants"
 import { GradebookAssignmentResult } from "@/lib/types/course.types"
 import { cn } from "@/lib/utils"

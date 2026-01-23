@@ -1,8 +1,8 @@
 "use client"
 
-import { VideoUpload } from "@/app/components/shared/component/VideoUpload"
-import { Input } from "@/app/components/ui/input"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/app/components/ui/tabs"
+import { VideoUpload } from "@/components/shared/component/VideoUpload"
+import { Input } from "@/components/ui/input"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { VIDEO_INPUT_LABELS, VIDEO_INPUT_MODE, VideoInputMode } from "@/lib/constants"
 import { Link, Upload } from "lucide-react"
 

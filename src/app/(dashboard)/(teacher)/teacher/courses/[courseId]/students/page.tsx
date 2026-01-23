@@ -5,9 +5,9 @@ import { CourseStudentsHeader } from "@/app/(dashboard)/components/course-studen
 import { CourseStudentsStats } from "@/app/(dashboard)/components/course-students/CourseStudentsStats"
 import { CourseStudentsTable } from "@/app/(dashboard)/components/course-students/CourseStudentsTable"
 import { CourseStudentsToolbar } from "@/app/(dashboard)/components/course-students/CourseStudentsToolbar"
-import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
-import { useCourseDetail, useCourseStudents } from "@/app/hooks/course"
-import { useEnrollStudents } from "@/app/hooks/enrollment"
+import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
+import { useCourseDetail, useCourseStudents } from "@/lib/hooks/course"
+import { useEnrollStudents } from "@/lib/hooks/enrollment"
 import { useParams } from "next/navigation"
 
 export default function CourseStudentsPage() {

@@ -3,8 +3,8 @@
 import { LogisticsSection } from "@/app/(dashboard)/components/course-form/settings/sections/LogisticsSection"
 import { ThumbnailSection } from "@/app/(dashboard)/components/course-form/settings/sections/ThumbnailSection"
 import { CreateCourseInput } from "@/app/(dashboard)/data/schema"
-import { DashboardCard } from "@/app/components/shared/component/DashboardCard"
-import { CardContent, CardDescription, CardHeader, CardTitle } from "@/app/components/ui/card"
+import { DashboardCard } from "@/components/shared/component/DashboardCard"
+import { CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { UseFormReturn } from "react-hook-form"
 
 interface SettingsTabProps {

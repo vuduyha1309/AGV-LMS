@@ -1,6 +1,6 @@
 "use client"
 
-import { Card } from "@/app/components/ui/card"
+import { Card } from "@/components/ui/card"
 import { ENROLLMENT_CHART_UI } from "@/lib/constants/chart.constants"
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
 

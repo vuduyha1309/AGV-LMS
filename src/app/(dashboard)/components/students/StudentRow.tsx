@@ -2,15 +2,10 @@
 
 import { ProgressBar, TimeAgoBadge } from "@/app/(dashboard)/components/students/StudentStats"
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar"
-import { Badge } from "@/app/components/ui/badge"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/app/components/ui/tooltip"
-import { useStudentActions } from "@/app/hooks/student/useStudentActions"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Badge } from "@/components/ui/badge"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+import { useStudentActions } from "@/lib/hooks/student/useStudentActions"
 import {
   DATE_CONFIG,
   STUDENT_MESSAGES,

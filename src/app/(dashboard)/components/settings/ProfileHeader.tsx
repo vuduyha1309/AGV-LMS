@@ -1,8 +1,8 @@
 "use client"
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar"
-import { Badge } from "@/app/components/ui/badge"
-import { Button } from "@/app/components/ui/button"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { UPLOAD_CONFIG } from "@/lib/constants"
 import { getInitials } from "@/lib/helpers/name-init"
 import { UserProfile } from "@/lib/types/settings.types"

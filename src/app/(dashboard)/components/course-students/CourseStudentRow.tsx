@@ -1,7 +1,7 @@
 "use client"
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar"
-import { Badge } from "@/app/components/ui/badge"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Badge } from "@/components/ui/badge"
 import { ENROLLMENT_STATUS } from "@/lib/constants"
 import { CourseStudentResult, DerivedEnrollmentStatus } from "@/lib/types/course.types"
 

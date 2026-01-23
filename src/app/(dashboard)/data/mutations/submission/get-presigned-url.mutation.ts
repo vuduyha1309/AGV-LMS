@@ -1,4 +1,4 @@
-import { getPresignedUrl } from "@/app/hooks/services/minio"
+import { getPresignedUrl } from "@/lib/hooks/services/minio"
 import { SUBMISSION_ERROR_MESSAGES } from "@/lib/constants/submission.constants"
 import { Ctx } from "blitz"
 

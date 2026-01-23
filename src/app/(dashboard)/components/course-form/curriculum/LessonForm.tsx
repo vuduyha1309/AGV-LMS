@@ -16,17 +16,17 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/app/components/ui/form"
-import { Input } from "@/app/components/ui/input"
+} from "@/components/ui/form"
+import { Input } from "@/components/ui/input"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/app/components/ui/select"
-import { Textarea } from "@/app/components/ui/textarea"
-import { useLessonForm } from "@/app/hooks"
+} from "@/components/ui/select"
+import { Textarea } from "@/components/ui/textarea"
+import { useLessonForm } from "@/lib/hooks"
 import { ARRAY_LENGTH, CURRICULUM_LABELS, FORM_MODE, FormMode } from "@/lib/constants"
 
 interface LessonFormProps {

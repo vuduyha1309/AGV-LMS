@@ -1,7 +1,7 @@
 "use client"
 
 import { ActivityHistoryModal } from "@/app/(dashboard)/components/dashboard/ActivityHistoryModal"
-import { Card } from "@/app/components/ui/card"
+import { Card } from "@/components/ui/card"
 import { RIGHT_PANEL_UI } from "@/lib/constants/dashboard.constants"
 import { ActivityLogItem, getActivityConfig } from "@/lib/helpers/activity-helper"
 import { Activity, ArrowUpRight } from "lucide-react"

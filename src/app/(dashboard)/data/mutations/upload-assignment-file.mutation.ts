@@ -1,4 +1,4 @@
-import { uploadFile } from "@/app/hooks/services/minio"
+import { uploadFile } from "@/lib/hooks/services/minio"
 import { STORAGE_BUCKETS } from "@/lib/constants"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"

@@ -1,7 +1,7 @@
 "use client"
 
-import { useStudentCourseDetail } from "@/app/hooks/course"
-import { useDiscussion } from "@/app/hooks/discussion"
+import { useStudentCourseDetail } from "@/lib/hooks/course"
+import { useDiscussion } from "@/lib/hooks/discussion"
 import { COURSE_DETAIL_TABS, STUDENT_ROUTES } from "@/lib/constants"
 import { UserRole } from "@prisma/client"
 import { Route } from "next"

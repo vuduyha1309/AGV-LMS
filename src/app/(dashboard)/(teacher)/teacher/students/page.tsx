@@ -3,8 +3,8 @@
 import { AddStudentModal } from "@/app/(dashboard)/components/students/AddStudentModal"
 import { StudentTable } from "@/app/(dashboard)/components/students/StudentTable"
 import { StudentToolbar } from "@/app/(dashboard)/components/students/StudentToolbar"
-import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
-import { useStudentList } from "@/app/hooks/student/useStudentList"
+import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
+import { useStudentList } from "@/lib/hooks/student/useStudentList"
 import { STUDENT_PAGE, STUDENT_TABS } from "@/lib/constants/student.constants"
 import { Suspense, useCallback } from "react"
 

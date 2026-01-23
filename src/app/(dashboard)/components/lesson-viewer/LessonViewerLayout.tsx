@@ -4,8 +4,8 @@ import { LessonContent } from "@/app/(dashboard)/components/lesson-viewer/Lesson
 import { LessonViewerFooter } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerFooter"
 import { LessonViewerHeader } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerHeader"
 import { LessonViewerSidebar } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerSidebar"
-import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
-import { useLessonViewer } from "@/app/hooks"
+import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
+import { useLessonViewer } from "@/lib/hooks"
 import { CourseDetailData, LessonDetail } from "@/lib/types/course.types"
 
 interface LessonViewerLayoutProps {

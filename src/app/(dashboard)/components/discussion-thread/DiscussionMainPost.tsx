@@ -1,8 +1,8 @@
 "use client"
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar"
-import { Button } from "@/app/components/ui/button"
-import { Card, CardContent, CardHeader } from "@/app/components/ui/card"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { DISCUSSION_THREAD_LABELS } from "@/lib/constants"
 import { getInitials } from "@/lib/helpers/name-init"
 import { formatTimeAgo } from "@/lib/helpers/time-format"

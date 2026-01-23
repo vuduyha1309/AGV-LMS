@@ -1,7 +1,7 @@
 "use client"
 
-import { Button } from "@/app/components/ui/button"
-import { Progress } from "@/app/components/ui/progress"
+import { Button } from "@/components/ui/button"
+import { Progress } from "@/components/ui/progress"
 import { Play } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"

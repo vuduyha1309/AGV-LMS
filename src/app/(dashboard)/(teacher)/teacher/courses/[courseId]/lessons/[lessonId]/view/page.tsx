@@ -5,7 +5,7 @@ import {
   useCourseDetailContext,
 } from "@/app/(dashboard)/components/course-detail/context/course-detail.context"
 import { LessonViewerLayout } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerLayout"
-import { useTeacherLessonViewActions } from "@/app/hooks/lesson"
+import { useTeacherLessonViewActions } from "@/lib/hooks/lesson"
 import { useParams } from "next/navigation"
 
 export default function LessonViewPage() {

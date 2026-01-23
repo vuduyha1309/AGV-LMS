@@ -1,6 +1,6 @@
 "use client"
 
-import { Button } from "@/app/components/ui/button"
+import { Button } from "@/components/ui/button"
 import { FORM_MODE, FormMode, LESSON_FORM_LABELS } from "@/lib/constants"
 import { ChevronLeft } from "lucide-react"
 

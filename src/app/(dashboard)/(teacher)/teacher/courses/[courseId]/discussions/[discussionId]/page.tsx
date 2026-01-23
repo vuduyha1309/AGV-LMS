@@ -4,8 +4,8 @@ import { DiscussionMainPost } from "@/app/(dashboard)/components/discussion-thre
 import { DiscussionReplyInput } from "@/app/(dashboard)/components/discussion-thread/DiscussionReplyInput"
 import { DiscussionReplyList } from "@/app/(dashboard)/components/discussion-thread/DiscussionReplyList"
 import { DiscussionThreadHeader } from "@/app/(dashboard)/components/discussion-thread/DiscussionThreadHeader"
-import { DashboardLoading } from "@/app/components/shared/loading/DashboardLoading"
-import { useDiscussionDetail } from "@/app/hooks/discussion"
+import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
+import { useDiscussionDetail } from "@/lib/hooks/discussion"
 import { useParams } from "next/navigation"
 
 export default function DiscussionDetailPage() {

@@ -1,8 +1,8 @@
 "use client"
 
-import { Button } from "@/app/components/ui/button"
-import { Input } from "@/app/components/ui/input"
-import type { Question } from "@/app/hooks/assignment/useQuestionsManagement"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import type { Question } from "@/lib/hooks/assignment/useQuestionsManagement"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
 import { QUESTION_TYPE } from "@/lib/constants/options.constants"
 import { indexToLetter } from "@/lib/helpers/upload-assignment-files"

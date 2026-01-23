@@ -1,8 +1,8 @@
 "use client"
 
 import { CourseStudentRow } from "@/app/(dashboard)/components/course-students/CourseStudentRow"
-import { Card, CardContent, CardHeader } from "@/app/components/ui/card"
-import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/app/components/ui/table"
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
+import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { COURSE_STUDENTS_LABELS, COURSE_STUDENTS_TABLE_HEADERS } from "@/lib/constants"
 import { CourseStudentResult } from "@/lib/types/course.types"
 

@@ -1,7 +1,7 @@
 "use server"
 
 import { CourseDraftMetadataType, PublishCourseSchema } from "@/app/(dashboard)/data/schema"
-import { NotificationService } from "@/app/hooks/services/notification.service"
+import { NotificationService } from "@/lib/hooks/services/notification.service"
 import { AUTH_ERRORS } from "@/lib/constants"
 import { logActivity } from "@/lib/helpers/activity-log"
 import { assertResourceExists } from "@/lib/helpers/authorization.helper"

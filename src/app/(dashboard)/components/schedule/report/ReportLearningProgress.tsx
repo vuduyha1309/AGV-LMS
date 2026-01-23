@@ -1,4 +1,4 @@
-import { Progress } from "@/app/components/ui/progress"
+import { Progress } from "@/components/ui/progress"
 import { REPORT_CONFIG } from "@/lib/constants/report.constants"
 import { parseLearningProgress } from "@/lib/helpers/report.helper"
 import { BookOpen } from "lucide-react"

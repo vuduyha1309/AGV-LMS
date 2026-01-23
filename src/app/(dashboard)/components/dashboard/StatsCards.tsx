@@ -1,6 +1,6 @@
 "use client"
 
-import { Card } from "@/app/components/ui/card"
+import { Card } from "@/components/ui/card"
 import { BookOpen, Users, Star, TrendingUp, LucideIcon } from "lucide-react"
 
 interface StatsCardsProps {

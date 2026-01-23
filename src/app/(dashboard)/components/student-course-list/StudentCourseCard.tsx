@@ -1,8 +1,8 @@
 "use client"
 
-import { Badge } from "@/app/components/ui/badge"
-import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card"
-import { useStudentCourseCard } from "@/app/hooks/course"
+import { Badge } from "@/components/ui/badge"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { useStudentCourseCard } from "@/lib/hooks/course"
 import { STUDENT_COURSE_CARD_LABELS } from "@/lib/constants"
 import { formatTimeAgo } from "@/lib/helpers/time-format"
 import { EnrolledCourse } from "@/lib/types/course.types"

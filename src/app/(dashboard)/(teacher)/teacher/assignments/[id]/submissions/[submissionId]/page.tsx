@@ -4,7 +4,7 @@ import { GradingCard } from "@/app/(dashboard)/components/assignment/grading/Gra
 import { GradingReviewCard } from "@/app/(dashboard)/components/assignment/grading/GradingReviewCard"
 import { StudentInfoCard } from "@/app/(dashboard)/components/assignment/grading/StudentInfoCard"
 import getTeacherSubmissionDetail from "@/app/(dashboard)/data/queries/submission/get-teacher-submission-detail.query"
-import { FormHeaderBase } from "@/app/components/shared/header/FormHeaderBase"
+import { FormHeaderBase } from "@/components/shared/header/FormHeaderBase"
 import { FORM_HEADER_ICONS } from "@/lib/constants"
 import { useQuery } from "@blitzjs/rpc"
 import { useRouter } from "next/navigation"

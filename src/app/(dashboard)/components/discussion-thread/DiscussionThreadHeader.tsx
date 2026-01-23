@@ -1,6 +1,6 @@
 "use client"
 
-import { Button } from "@/app/components/ui/button"
+import { Button } from "@/components/ui/button"
 import { DISCUSSION_THREAD_LABELS } from "@/lib/constants"
 import { ChevronLeft } from "lucide-react"
 import { useRouter } from "next/navigation"

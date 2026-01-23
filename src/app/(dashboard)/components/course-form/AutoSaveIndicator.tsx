@@ -1,6 +1,6 @@
 "use client"
 
-import { SaveStatus } from "@/app/hooks/common"
+import { SaveStatus } from "@/lib/hooks/common"
 import { AUTOSAVE_MESSAGES, SAVE_STATUS } from "@/lib/constants"
 import { formatTimeVN } from "@/lib/helpers/format-times"
 import { cn } from "@/lib/utils"

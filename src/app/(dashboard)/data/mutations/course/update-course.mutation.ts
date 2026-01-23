@@ -1,6 +1,6 @@
 import { UpdateCourseSchema } from "@/app/(dashboard)/data/schema"
-import { syncCourseModulesAndLessons } from "@/app/hooks/services/course.service"
-import { NotificationService } from "@/app/hooks/services/notification.service"
+import { syncCourseModulesAndLessons } from "@/lib/hooks/services/course.service"
+import { NotificationService } from "@/lib/hooks/services/notification.service"
 import { AUTH_ERRORS } from "@/lib/constants"
 import { logActivity } from "@/lib/helpers/activity-log"
 import { assertResourceExists } from "@/lib/helpers/authorization.helper"

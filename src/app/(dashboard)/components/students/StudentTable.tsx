@@ -1,7 +1,7 @@
 "use client"
 
 import { StudentRow } from "@/app/(dashboard)/components/students/StudentRow"
-import { Button } from "@/app/components/ui/button"
+import { Button } from "@/components/ui/button"
 import type { StudentListResult } from "@/students/students.schemas"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 

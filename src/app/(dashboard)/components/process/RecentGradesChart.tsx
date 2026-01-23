@@ -1,7 +1,7 @@
 "use client"
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/app/components/ui/card"
-import { ChartConfig, ChartContainer, ChartTooltip } from "@/app/components/ui/chart"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { ChartConfig, ChartContainer, ChartTooltip } from "@/components/ui/chart"
 import { STUDENT_PROGRESS_UI } from "@/lib/constants/student-progress.constants"
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 
