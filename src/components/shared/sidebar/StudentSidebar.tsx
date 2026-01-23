@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/sidebar"
 import { STUDENT_SIDEBAR_ITEMS } from "@/lib/constants/sidebar.constants"
 
+import { ROLE_ROUTES } from "@/lib/constants"
 import { useNotifications } from "@/lib/hooks/notification"
 import { Route } from "next"
 import Link from "next/link"
@@ -40,7 +41,11 @@ export function StudentSidebar() {
                   <SidebarMenuButton
                     asChild
                     tooltip={item.title}
-                    isActive={pathname.startsWith(item.url)}
+                    isActive={
+                      item.url === ROLE_ROUTES.STUDENT
+                        ? pathname === item.url
+                        : pathname.startsWith(item.url)
+                    }
                   >
                     <Link href={item.url as Route}>
                       {item.icon && <item.icon />}
