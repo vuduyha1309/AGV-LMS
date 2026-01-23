@@ -16,8 +16,9 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/components/ui/sidebar"
-import { useNotifications } from "@/lib/hooks/notification"
+import { ROLE_ROUTES } from "@/lib/constants"
 import { TEACHER_SIDEBAR_ITEMS } from "@/lib/constants/sidebar.constants"
+import { useNotifications } from "@/lib/hooks/notification"
 import { ChevronRight } from "lucide-react"
 import { Route } from "next"
 import Link from "next/link"
@@ -64,10 +65,7 @@ export function TeacherSidebar() {
                         <SidebarMenuSub>
                           {item.items.map((subItem) => (
                             <SidebarMenuSubItem key={subItem.title}>
-                              <SidebarMenuSubButton
-                                asChild
-                                isActive={pathname.startsWith(subItem.url)}
-                              >
+                              <SidebarMenuSubButton asChild isActive={false}>
                                 <Link href={subItem.url as Route}>
                                   <span>{subItem.title}</span>
                                 </Link>
@@ -83,7 +81,11 @@ export function TeacherSidebar() {
                     <SidebarMenuButton
                       asChild
                       tooltip={item.title}
-                      isActive={pathname.startsWith(item.url)}
+                      isActive={
+                        item.url === ROLE_ROUTES.TEACHER
+                          ? pathname === item.url
+                          : pathname.startsWith(item.url)
+                      }
                     >
                       <Link href={item.url as Route}>
                         {item.icon && <item.icon />}

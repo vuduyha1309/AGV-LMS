@@ -61,6 +61,6 @@ export const MINIO_CONFIG = {
   ENDPOINT: process.env.MINIO_ENDPOINT || "localhost",
   PORT: parseInt(process.env.MINIO_API_PORT || "9000"),
   USE_SSL: process.env.MINIO_USE_SSL === "true",
-  ACCESS_KEY: process.env.MINIO_ROOT_USER || "",
-  SECRET_KEY: process.env.MINIO_ROOT_PASSWORD || "",
+  ACCESS_KEY: process.env.MINIO_ACCESS_KEY || "",
+  SECRET_KEY: process.env.MINIO_SECRET_KEY || "",
 } as const
