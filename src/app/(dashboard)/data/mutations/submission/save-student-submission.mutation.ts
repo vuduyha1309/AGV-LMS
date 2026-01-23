@@ -33,6 +33,8 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
   try {
     const studentId = ctx.session.userId
 
+    // Fetch assignment with ALL lessons linked to it (not just first one)
+    // We'll mark all of them as completed when student submits
     const [assignment, student] = await Promise.all([
       db.assignment.findUniqueOrThrow({
         where: { id: input.assignmentId },
@@ -65,7 +67,7 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
       }),
     ])
 
-    // Validate required files: each question with shouldRequireFileUpload=true must have at least 1 file
+    // Validate required files before accepting submission
     const questionsRequiringFile = assignment.AssignmentQuestion.filter(
       (q) => q.shouldRequireFileUpload === true
     )
@@ -79,7 +81,7 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
       }
     }
 
-    // Find existing submission (NOT_SUBMITTED status) for this assignment and student
+    // Find draft submission (auto-created when lesson created with ASSIGNMENT type)
     const submission = await db.submission.findFirst({
       where: {
         assignmentId: input.assignmentId,
@@ -92,7 +94,7 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
       throw new Error(SUBMISSION_ERROR_MESSAGES.ASSIGNMENT_NOT_FOUND)
     }
 
-    // Update submission status to SUBMITTED
+    // Mark submission as submitted with timestamp
     const updatedSubmission = await db.submission.update({
       where: { id: submission.id },
       data: {
@@ -101,6 +103,7 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
       },
     })
 
+    // Save student answers (delete old ones first in case of resubmission)
     if (input.answers.length > 0) {
       await db.submissionAnswer.deleteMany({
         where: {
@@ -130,27 +133,36 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
       })
     }
 
-    // Mark lesson as completed in user progress
-    const lessonId = assignment.lessons[0]?.id
-    if (lessonId) {
-      await db.userProgress.upsert({
-        where: {
-          studentId_lessonId: {
-            studentId: studentId,
-            lessonId: lessonId,
-          },
-        },
-        update: {
-          isCompleted: true,
-          completedAt: new Date(),
-        },
-        create: {
-          studentId: studentId,
-          lessonId: lessonId,
-          isCompleted: true,
-          completedAt: new Date(),
-        },
-      })
+    // Mark lessons as completed when student submits assignment
+    // An assignment can link to multiple lessons (video, text, assignment itself)
+    if (assignment.lessons.length > 0) {
+      try {
+        for (const lesson of assignment.lessons) {
+          if (lesson.module?.course?.id) {
+            await db.userProgress.upsert({
+              where: {
+                studentId_lessonId: {
+                  studentId: studentId,
+                  lessonId: lesson.id,
+                },
+              },
+              update: {
+                isCompleted: true,
+                completedAt: new Date(),
+              },
+              create: {
+                studentId: studentId,
+                lessonId: lesson.id,
+                isCompleted: true,
+                completedAt: new Date(),
+              },
+            })
+          }
+        }
+      } catch (err) {
+        console.error(err)
+        throw err
+      }
     }
 
     const courseTeacherId = assignment.lessons[0]?.module?.course?.teacherId
