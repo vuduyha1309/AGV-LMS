@@ -1,6 +1,7 @@
 "use server"
 
 import { SUBMISSION_NOTIFICATIONS } from "@/lib/constants/grading.constants"
+import { TEACHER_ROUTES } from "@/lib/constants/routes.constants"
 import {
   SUBMISSION_ERROR_MESSAGES,
   SUBMISSION_VALIDATION_MESSAGES,
@@ -180,7 +181,7 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
             student.name || "Sinh viên",
             assignment.title || "Bài tập"
           ),
-          linkUrl: `/teacher/assignments/${input.assignmentId}/submissions/${result.id}`,
+          linkUrl: TEACHER_ROUTES.ASSIGNMENT.SUBMISSION.GRADE(input.assignmentId, result.id),
         },
       })
     }
