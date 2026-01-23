@@ -16,17 +16,7 @@ interface UseLessonFormLogicProps {
   onSave: (data: Omit<LessonInput, "id">) => void
 }
 
-export interface PreviewLesson {
-  id: string
-  title: string
-  type: LessonType
-  duration: number
-  content: string | null
-  videoUrl: string | null
-}
-
 export function useLessonForm({ defaultType, defaultValues, onSave }: UseLessonFormLogicProps) {
-  const [showPreview, setShowPreview] = useState(false)
   const [videoInputMode, setVideoInputMode] = useState<VideoInputMode>(VIDEO_INPUT_MODE.URL)
 
   const form = useForm<LessonInput>({
@@ -43,10 +33,6 @@ export function useLessonForm({ defaultType, defaultValues, onSave }: UseLessonF
   })
 
   const currentType = form.watch("type")
-  const watchedTitle = form.watch("title")
-  const watchedDuration = form.watch("duration")
-  const watchedContent = form.watch("content")
-  const watchedVideoUrl = form.watch("videoUrl")
 
   // Check if current type is assignment
   const isAssignment = currentType === LessonType.ASSIGNMENT
@@ -84,24 +70,6 @@ export function useLessonForm({ defaultType, defaultValues, onSave }: UseLessonF
     [assignments, form]
   )
 
-  // Toggle preview visibility
-  const togglePreview = useCallback(() => {
-    setShowPreview((prev) => !prev)
-  }, [])
-
-  // Create preview lesson from form values
-  const previewLesson: PreviewLesson = useMemo(
-    () => ({
-      id: "",
-      title: watchedTitle || "Tiêu đề bài học",
-      type: currentType,
-      duration: watchedDuration || 0,
-      content: watchedContent || null,
-      videoUrl: watchedVideoUrl || null,
-    }),
-    [watchedTitle, currentType, watchedDuration, watchedContent, watchedVideoUrl]
-  )
-
   const onSubmit = useCallback(
     (values: LessonInput) => {
       onSave({
@@ -130,10 +98,6 @@ export function useLessonForm({ defaultType, defaultValues, onSave }: UseLessonF
     assignmentOptions,
     handleAssignmentSelect,
     isLoadingAssignments: !assignments && isAssignment,
-    // Preview related
-    showPreview,
-    togglePreview,
-    previewLesson,
     // Video input mode
     videoInputMode,
     setVideoInputMode,

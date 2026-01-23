@@ -2,13 +2,14 @@
 
 import { Button } from "@/components/ui/button"
 import { LESSON_VIEWER_LABELS } from "@/lib/constants"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react"
 
 interface LessonViewerFooterProps {
   onPrevious: () => void
   onNext: () => void
   hasPrevious: boolean
   hasNext: boolean
+  onToggleCollapse: () => void
 }
 
 export function LessonViewerFooter({
@@ -16,6 +17,7 @@ export function LessonViewerFooter({
   onNext,
   hasPrevious,
   hasNext,
+  onToggleCollapse,
 }: LessonViewerFooterProps) {
   return (
     <footer className="h-20 bg-card border-t border-border px-8 flex items-center justify-between shrink-0 shadow-[0_-10px_20px_-5px_hsl(var(--foreground)/0.05)]">
@@ -39,6 +41,17 @@ export function LessonViewerFooter({
       >
         {LESSON_VIEWER_LABELS.FOOTER.NEXT}
         <ChevronRight className="h-4 w-4" />
+      </Button>
+
+      {/* Collapse Button */}
+      <Button
+        variant="secondary"
+        size="icon"
+        className="absolute left-1/2 -translate-x-1/2 h-8 w-8 rounded-full text-muted-foreground hover:bg-muted"
+        onClick={onToggleCollapse}
+        title={LESSON_VIEWER_LABELS.FOOTER.COLLAPSE}
+      >
+        <ChevronDown className="h-4 w-4" />
       </Button>
     </footer>
   )

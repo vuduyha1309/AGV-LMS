@@ -4,10 +4,10 @@ import { LessonType } from "@prisma/client"
 
 import { LessonFormActions } from "@/app/(dashboard)/components/course-form/curriculum/LessonFormActions"
 import { LessonFormHeader } from "@/app/(dashboard)/components/course-form/curriculum/LessonFormHeader"
-import { LessonFormPreview } from "@/app/(dashboard)/components/course-form/curriculum/LessonFormPreview"
 import { LessonTypeSelector } from "@/app/(dashboard)/components/course-form/curriculum/LessonTypeSelector"
 import { VideoUploadSection } from "@/app/(dashboard)/components/course-form/curriculum/VideoUploadSection"
 import { LessonInput } from "@/app/(dashboard)/data/schema/create-course.schema"
+import { MarkdownEditor } from "@/components/shared/markdown/MarkdownEditor"
 
 import {
   Form,
@@ -25,9 +25,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
+import {
+  ARRAY_LENGTH,
+  CURRICULUM_LABELS,
+  FORM_MODE,
+  FormMode,
+  LESSON_FORM_LABELS,
+} from "@/lib/constants"
 import { useLessonForm } from "@/lib/hooks"
-import { ARRAY_LENGTH, CURRICULUM_LABELS, FORM_MODE, FormMode } from "@/lib/constants"
 
 interface LessonFormProps {
   mode?: FormMode
@@ -53,9 +58,6 @@ export function LessonForm({
     assignmentOptions,
     handleAssignmentSelect,
     isLoadingAssignments,
-    showPreview,
-    togglePreview,
-    previewLesson,
     videoInputMode,
     setVideoInputMode,
   } = useLessonForm({ defaultType, defaultValues, onSave })
@@ -135,10 +137,10 @@ export function LessonForm({
                     Nội dung bài học *
                   </FormLabel>
                   <FormControl>
-                    <Textarea
-                      {...field}
-                      placeholder="Nhập nội dung bài học (có thể dùng Markdown)"
-                      className="min-h-[120px] bg-input/30 border-input rounded-2xl resize-none"
+                    <MarkdownEditor
+                      value={field.value || ""}
+                      onChange={field.onChange}
+                      placeholder={LESSON_FORM_LABELS.MARKDOWN.PLACEHOLDER}
                     />
                   </FormControl>
                   <FormMessage />
@@ -218,12 +220,6 @@ export function LessonForm({
                 </FormItem>
               )
             }}
-          />
-
-          <LessonFormPreview
-            showPreview={showPreview}
-            togglePreview={togglePreview}
-            previewLesson={previewLesson}
           />
 
           <LessonFormActions
