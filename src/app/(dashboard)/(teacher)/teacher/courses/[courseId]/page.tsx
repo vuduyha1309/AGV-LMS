@@ -30,6 +30,7 @@ function CourseDetailPageContent() {
   const {
     course,
     isLoading,
+    error,
     courseId,
     selectedLesson,
     setSelectedLesson,
@@ -53,6 +54,10 @@ function CourseDetailPageContent() {
     selectedLessonId: selectedLesson?.id,
     selectedAssignmentId: selectedLesson?.assignmentId ?? undefined,
   })
+
+  if (error) {
+    throw error
+  }
 
   if (isLoading || !course) {
     return <DashboardLoading />
