@@ -3,6 +3,7 @@
 import { CreateLessonSchema } from "@/app/(dashboard)/data/schema"
 import { AUTH_ERRORS } from "@/lib/constants"
 import { assertResourceExists } from "@/lib/helpers/authorization.helper"
+import { AssignmentService } from "@/lib/hooks/services/assignment.service"
 import { resolver } from "@blitzjs/rpc"
 import { AuthorizationError } from "blitz"
 import db, { UserRole } from "db"
@@ -18,7 +19,7 @@ export default resolver.pipe(
       throw new AuthorizationError(AUTH_ERRORS.NOT_LOGGED_IN)
     }
 
-    const { moduleId, title, type, duration, videoUrl, assignmentId } = input
+    const { moduleId, ...lessonData } = input
 
     // Verify module ownership via course
     const existingModule = await db.module.findFirst({
@@ -26,7 +27,7 @@ export default resolver.pipe(
         id: moduleId,
         course: { teacherId },
       },
-      select: { id: true },
+      select: { id: true, courseId: true },
     })
 
     assertResourceExists(existingModule, AUTH_ERRORS.MODULE_NOT_FOUND)
@@ -40,30 +41,38 @@ export default resolver.pipe(
     const newPosition = (maxPositionResult._max.position ?? -1) + 1
 
     // Create lesson
-    const lesson = await db.lesson.create({
-      data: {
-        title,
-        type,
-        moduleId,
-        position: newPosition,
-        isPublished: false,
-        duration,
-        videoUrl,
-        assignmentId,
-      },
-      select: {
-        id: true,
-        title: true,
-        type: true,
-        position: true,
-        duration: true,
-        content: true,
-        videoUrl: true,
-        assignmentId: true,
-        isPublished: true,
-      },
+    const result = await db.$transaction(async (tx) => {
+      // Logic checking duplication move to its own service
+      if (lessonData.assignmentId) {
+        await AssignmentService.checkDuplicateAssignmentInCourse(
+          existingModule.courseId,
+          lessonData.assignmentId
+        )
+      }
+
+      const lesson = await tx.lesson.create({
+        data: {
+          ...lessonData,
+          moduleId,
+          position: newPosition,
+          isPublished: false,
+        },
+        select: {
+          id: true,
+          title: true,
+          type: true,
+          position: true,
+          duration: true,
+          content: true,
+          videoUrl: true,
+          assignmentId: true,
+          isPublished: true,
+        },
+      })
+
+      return lesson
     })
 
-    return lesson
+    return result
   }
 )

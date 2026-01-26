@@ -11,12 +11,18 @@ import { LessonInput, LessonInputSchema } from "@/app/(dashboard)/data/schema/cr
 import { VIDEO_INPUT_MODE, VideoInputMode } from "@/lib/constants"
 
 interface UseLessonFormLogicProps {
+  courseId: string
   defaultType: LessonType
   defaultValues?: Partial<LessonInput>
   onSave: (data: Omit<LessonInput, "id">) => void
 }
 
-export function useLessonForm({ defaultType, defaultValues, onSave }: UseLessonFormLogicProps) {
+export function useLessonForm({
+  courseId,
+  defaultType,
+  defaultValues,
+  onSave,
+}: UseLessonFormLogicProps) {
   const [videoInputMode, setVideoInputMode] = useState<VideoInputMode>(VIDEO_INPUT_MODE.URL)
 
   const form = useForm<LessonInput>({
@@ -40,7 +46,10 @@ export function useLessonForm({ defaultType, defaultValues, onSave }: UseLessonF
   // Fetch assignments when type is ASSIGNMENT
   const [assignments] = useQuery(
     getAssignments,
-    {},
+    {
+      excludeCourseId: courseId,
+      includeAssignmentId: defaultValues?.assignmentId || undefined,
+    },
     {
       suspense: false,
       enabled: isAssignment,
@@ -72,13 +81,14 @@ export function useLessonForm({ defaultType, defaultValues, onSave }: UseLessonF
 
   const onSubmit = useCallback(
     (values: LessonInput) => {
+      const { title, type, duration, content, videoUrl, assignmentId } = values
       onSave({
-        title: values.title,
-        type: values.type,
-        duration: values.duration || undefined,
-        content: values.content || undefined,
-        videoUrl: values.videoUrl || undefined,
-        assignmentId: values.assignmentId || undefined,
+        title,
+        type,
+        duration: duration || undefined,
+        content: content || undefined,
+        videoUrl: videoUrl || undefined,
+        assignmentId: assignmentId || undefined,
       })
     },
     [onSave]

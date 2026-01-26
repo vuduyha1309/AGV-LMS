@@ -8,6 +8,7 @@ export const CreateLessonSchema = z.object({
   type: z.nativeEnum(LessonType).default(LessonType.VIDEO),
   duration: z.coerce.number().min(0).optional(),
   videoUrl: z.string().optional(),
+  content: z.string().optional(),
   assignmentId: z.string().uuid().optional().nullable(),
 })
 
