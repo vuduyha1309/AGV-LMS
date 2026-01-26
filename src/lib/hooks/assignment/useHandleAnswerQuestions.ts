@@ -1,5 +1,3 @@
-// lib/hooks/assignment/useHandleAnswerQuestions.ts
-
 import { useCallback, useEffect, useRef } from "react"
 
 interface Answer {

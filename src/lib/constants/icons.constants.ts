@@ -2,7 +2,9 @@ import { TripleCircleIcon } from "@/components/ui/triple-circle-icon"
 import {
   ArrowLeft,
   Calendar,
+  ChevronDown,
   ChevronLeft,
+  ChevronUp,
   CircleCheckBig,
   CirclePlay,
   Clipboard,
@@ -49,6 +51,8 @@ export const FORM_HEADER_ICONS = {
 }
 
 export const ASSIGNMENT_PAGE_ICONS = {
+  CHEVRON_UP: ChevronUp,
+  CHEVRON_DOWN: ChevronDown,
   PLUS: Plus,
   SAVE: Save,
   FILE_TEXT: FileText,

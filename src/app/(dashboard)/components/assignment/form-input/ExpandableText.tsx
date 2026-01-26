@@ -1,8 +1,7 @@
 "use client"
 
-import { ChevronDown, ChevronUp } from "lucide-react"
+import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
 import { useState } from "react"
-
 interface ExpandableTextProps {
   text: string | null
   maxLines?: number
@@ -32,12 +31,12 @@ export function ExpandableText({ text, maxLines = 5, className = "" }: Expandabl
       >
         {isExpanded ? (
           <>
-            <ChevronUp className="h-4 w-4" />
+            <ASSIGNMENT_PAGE_ICONS.CHEVRON_UP className="h-4 w-4" />
             Thu gọn
           </>
         ) : (
           <>
-            <ChevronDown className="h-4 w-4" />
+            <ASSIGNMENT_PAGE_ICONS.CHEVRON_DOWN className="h-4 w-4" />
             Xem thêm
           </>
         )}

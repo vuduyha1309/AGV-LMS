@@ -4,7 +4,7 @@ import {
   DisplayFillBlank,
   DisplaySingleChoice,
 } from "@/app/(dashboard)/components/assignment/detail"
-import { ExpandableText } from "@/app/(dashboard)/components/shared/ExpandableText"
+import { ExpandableText } from "@/app/(dashboard)/components/assignment/form-input/ExpandableText"
 import { QUESTION_TYPE } from "@/lib/constants/options.constants"
 
 interface Question {

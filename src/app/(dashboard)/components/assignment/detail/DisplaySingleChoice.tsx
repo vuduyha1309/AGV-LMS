@@ -1,6 +1,6 @@
 "use client"
 
-import { ExpandableText } from "@/app/(dashboard)/components/shared/ExpandableText"
+import { ExpandableText } from "@/app/(dashboard)/components/assignment/form-input/ExpandableText"
 import { extractAnswerValue, extractOptions } from "@/lib/helpers/assignment.helpers"
 import { indexToLetter } from "@/lib/helpers/upload-assignment-files"
 import { Check } from "lucide-react"

@@ -1,6 +1,6 @@
 "use client"
 
-import { ExpandableText } from "@/app/(dashboard)/components/shared/ExpandableText"
+import { ExpandableText } from "@/app/(dashboard)/components/assignment/form-input/ExpandableText"
 
 interface AnswerInputProps {
   value: string
