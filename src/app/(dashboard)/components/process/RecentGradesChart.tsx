@@ -16,7 +16,7 @@ interface GradeData {
 const chartConfig = {
   score: {
     label: "Điểm số",
-    color: "hsl(var(--chart-1))",
+    color: "hsl(var(--primary))",
   },
 } satisfies ChartConfig
 
@@ -42,14 +42,12 @@ export const RecentGradesCard = ({ grades }: { grades: GradeData[] }) => {
             <ChartContainer config={chartConfig} className="h-full w-full aspect-auto">
               <BarChart accessibilityLayer data={grades} margin={{ top: 20, bottom: 0 }}>
                 <CartesianGrid vertical={false} strokeDasharray="3 3" />
-
                 <XAxis
                   dataKey="title"
                   tickLine={false}
-                  tickMargin={10}
                   axisLine={false}
                   tickFormatter={(value) => {
-                    return value.length > 10 ? `${value.slice(0, 10)}...` : value
+                    return value.length > 8 ? `${value.slice(0, 8)}..` : value
                   }}
                   className="text-[10px]"
                 />
@@ -76,7 +74,13 @@ export const RecentGradesCard = ({ grades }: { grades: GradeData[] }) => {
                   }}
                 />
 
-                <Bar dataKey="score" fill="var(--color-score)" radius={[4, 4, 0, 0]} barSize={40} />
+                <Bar
+                  dataKey="score"
+                  fill="hsl(var(--primary))"
+                  radius={[4, 4, 0, 0]}
+                  barSize={40}
+                  style={{ fill: "hsl(var(--primary))" }}
+                />
               </BarChart>
             </ChartContainer>
           </div>

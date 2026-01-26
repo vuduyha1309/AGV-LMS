@@ -5,8 +5,8 @@ import { LearningStreakCard } from "@/app/(dashboard)/components/process/Learnin
 import { OverallProgressCard } from "@/app/(dashboard)/components/process/OverallProgressCard"
 import { RecentGradesCard } from "@/app/(dashboard)/components/process/RecentGradesChart"
 import { Skeleton } from "@/components/ui/skeleton"
-import { useStudentProgress } from "@/lib/hooks/student/useStudentProgress"
 import { STUDENT_PROGRESS_UI } from "@/lib/constants/student-progress.constants"
+import { useStudentProgress } from "@/lib/hooks/student/useStudentProgress"
 import { Suspense } from "react"
 
 const ProgressSkeleton = () => {
@@ -33,20 +33,21 @@ const StudentProgressView = () => {
   return (
     <div className="space-y-8">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="h-[172px]">
+        <div className="h-[172px] min-w-0">
           <OverallProgressCard percentage={data.overallProgress} />
         </div>
 
-        <div className="h-[172px]">
+        <div className="h-[172px] min-w-0">
           <LearningStreakCard streak={data.learningStreak} />
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="h-[400px]">
+        <div className="h-[400px] min-w-0">
           <CourseProgressList courses={data.courseDetails} />
         </div>
-        <div className="h-[400px]">
+
+        <div className="h-[400px] min-w-0">
           <RecentGradesCard grades={data.recentGrades} />
         </div>
       </div>
