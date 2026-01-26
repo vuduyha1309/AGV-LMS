@@ -1,4 +1,7 @@
-import { GetStudentsSchema, PaginatedStudentResult } from "@/students/students.schemas"
+import {
+  GetStudentsSchema,
+  PaginatedStudentResult,
+} from "@/app/(dashboard)/data/schema/students.schemas"
 import { resolver } from "@blitzjs/rpc"
 import { Prisma, UserRole } from "@prisma/client"
 import db from "db"

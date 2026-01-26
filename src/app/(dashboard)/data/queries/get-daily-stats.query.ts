@@ -1,6 +1,11 @@
-import { AssignmentStat, LessonProgressStat } from "@/lib/types/report.types"
+import {
+  calculateLateDays,
+  checkIsScheduledToday,
+  formatGradedAssignment,
+  formatSubmittedAssignment,
+} from "@/lib/helpers/daily-stats.helper"
+import { LessonProgressStat } from "@/lib/types/daily-stats.types"
 import { resolver } from "@blitzjs/rpc"
-import { differenceInCalendarDays } from "date-fns"
 import db from "db"
 import { z } from "zod"
 
@@ -13,21 +18,28 @@ export default resolver.pipe(
   resolver.zod(GetDailyStatsSchema),
   async ({ date }, ctx) => {
     const userId = ctx.session.userId
+
+    // 1. Setup Time Range
     const startOfDay = new Date(date)
     startOfDay.setHours(0, 0, 0, 0)
     const endOfDay = new Date(date)
     endOfDay.setHours(23, 59, 59, 999)
+
+    // 2. Fetch Scheduled Sessions
     const scheduledSessions = await db.attendance.findMany({
       where: {
         userId,
         classSession: { startTime: { gte: startOfDay, lte: endOfDay } },
       },
       include: {
-        classSession: { include: { course: { select: { id: true, teacherId: true } } } },
+        classSession: {
+          include: { course: { select: { id: true, teacherId: true } } },
+        },
       },
     })
     const scheduledCount = scheduledSessions.length
 
+    // 3. Fetch Completed Lessons
     const completedProgress = await db.userProgress.findMany({
       where: {
         studentId: userId,
@@ -39,6 +51,7 @@ export default resolver.pipe(
       },
     })
 
+    // Xử lý logic Completed Lessons
     const completedLessonsData: LessonProgressStat[] = await Promise.all(
       completedProgress.map(async (p) => {
         const completedDate = p.completedAt || new Date()
@@ -53,11 +66,8 @@ export default resolver.pipe(
           orderBy: { startTime: "desc" },
         })
 
-        let lateDays = 0
-        if (lastScheduledSession) {
-          const diff = differenceInCalendarDays(completedDate, lastScheduledSession.startTime)
-          if (diff > 0) lateDays = diff
-        }
+        const lateDays = calculateLateDays(completedDate, lastScheduledSession?.startTime)
+        const isScheduledToday = checkIsScheduledToday(courseId, scheduledSessions)
 
         return {
           id: p.lessonId,
@@ -65,12 +75,13 @@ export default resolver.pipe(
           courseId: courseId,
           teacherId: p.lesson.module.course.teacherId,
           completedAt: completedDate.toISOString(),
-          isScheduledToday: scheduledSessions.some((s) => s.classSession?.courseId === courseId),
+          isScheduledToday,
           lateDays,
         }
       })
     )
 
+    // 4. Fetch & Format Assignments
     const submittedAssignments = await db.submission.findMany({
       where: { studentId: userId, submittedAt: { gte: startOfDay, lte: endOfDay } },
       include: {
@@ -80,22 +91,12 @@ export default resolver.pipe(
       },
     })
 
-    const submittedData: AssignmentStat[] = submittedAssignments.map((s) => {
-      const linkedLesson = s.assignment.lessons[0]
-      const course = linkedLesson?.module.course
-      return {
-        id: s.assignmentId,
-        title: s.assignment.title || "Bài tập",
-        score: s.score,
-        maxScore: s.assignment.maxScore,
-        courseId: course?.id || "",
-        teacherId: course?.teacherId || s.assignment.createdBy,
-        submittedAt: s.submittedAt.toISOString(),
-      }
-    })
-
     const gradedAssignments = await db.submission.findMany({
-      where: { studentId: userId, status: "GRADED", gradedAt: { gte: startOfDay, lte: endOfDay } },
+      where: {
+        studentId: userId,
+        status: "GRADED",
+        gradedAt: { gte: startOfDay, lte: endOfDay },
+      },
       include: {
         assignment: {
           include: { lessons: { include: { module: { include: { course: true } } } } },
@@ -103,24 +104,15 @@ export default resolver.pipe(
       },
     })
 
-    const gradedData: AssignmentStat[] = gradedAssignments.map((s) => {
-      const linkedLesson = s.assignment.lessons[0]
-      const course = linkedLesson?.module.course
-      return {
-        id: s.assignmentId,
-        title: s.assignment.title || "Bài tập",
-        score: s.score,
-        maxScore: s.assignment.maxScore,
-        courseId: course?.id || "",
-        teacherId: course?.teacherId || s.assignment.createdBy,
-        gradedAt: s.gradedAt?.toISOString(),
-      }
-    })
+    const submittedData = submittedAssignments.map(formatSubmittedAssignment)
+    const gradedData = gradedAssignments.map(formatGradedAssignment)
 
+    // 5. Check Existing Report
     const existingReport = await db.dailyReport.findFirst({
       where: { studentId: userId, date: { gte: startOfDay, lte: endOfDay } },
     })
 
+    // 6. Return Result
     return {
       stats: {
         scheduledCount,

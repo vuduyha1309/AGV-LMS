@@ -1,10 +1,10 @@
+import { CreateStudentSchema } from "@/app/(dashboard)/data/schema/students.schemas"
 import {
   CREATE_STUDENT_CONFIG,
   CREATE_STUDENT_MESSAGES,
   TOKEN_TYPES,
 } from "@/lib/constants/student.constants"
 import { logActivity } from "@/lib/helpers/activity-log"
-import { CreateStudentSchema } from "@/students/students.schemas"
 import { SecurePassword } from "@blitzjs/auth/secure-password"
 import { resolver } from "@blitzjs/rpc"
 import { EntityType, LogAction, UserRole, UserStatus } from "@prisma/client"

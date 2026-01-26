@@ -2,16 +2,16 @@
 
 import { ProgressBar, TimeAgoBadge } from "@/app/(dashboard)/components/students/StudentStats"
 
+import type { StudentListResult } from "@/app/(dashboard)/data/schema/students.schemas"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
-import { useStudentActions } from "@/lib/hooks/student/useStudentActions"
 import {
   DATE_CONFIG,
   STUDENT_MESSAGES,
   STUDENT_STATUS_CONFIG,
 } from "@/lib/constants/student.constants"
-import type { StudentListResult } from "@/students/students.schemas"
+import { useStudentActions } from "@/lib/hooks/student/useStudentActions"
 import { UserStatus } from "@prisma/client"
 import { ChartSpline, CheckCircle2, Clock, Loader2, Mail, Send } from "lucide-react"
 import Link from "next/link"

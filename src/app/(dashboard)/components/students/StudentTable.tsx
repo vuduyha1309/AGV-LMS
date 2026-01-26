@@ -1,8 +1,8 @@
 "use client"
 
 import { StudentRow } from "@/app/(dashboard)/components/students/StudentRow"
+import type { StudentListResult } from "@/app/(dashboard)/data/schema/students.schemas"
 import { Button } from "@/components/ui/button"
-import type { StudentListResult } from "@/students/students.schemas"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
 interface StudentTableProps {
