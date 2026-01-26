@@ -27,7 +27,7 @@ export function TagsInput({
 
   const handleAddTag = () => {
     const trimmedValue = inputValue.trim()
-    if (trimmedValue && !value.includes(trimmedValue)) {
+    if (trimmedValue && !value.includes(trimmedValue) && value.length < 4) {
       onChange([...value, trimmedValue])
       setInputValue("")
     }
@@ -86,7 +86,10 @@ export function TagsInput({
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={placeholder}
-            className="flex-1 min-w-[120px] text-base bg-transparent focus:outline-none placeholder:text-gray-600 placeholder:font-medium"
+            disabled={value.length >= 4}
+            className={`flex-1 min-w-[120px] text-base bg-transparent focus:outline-none placeholder:text-gray-600 placeholder:font-medium ${
+              value.length >= 4 ? "cursor-not-allowed opacity-50" : ""
+            }`}
           />
         </div>
       </div>
