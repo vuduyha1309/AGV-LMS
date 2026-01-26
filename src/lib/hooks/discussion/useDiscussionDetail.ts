@@ -1,5 +1,3 @@
-"use client"
-
 import createReply from "@/app/(dashboard)/data/mutations/discussion/create-reply.mutation"
 import toggleLike from "@/app/(dashboard)/data/mutations/discussion/toggle-like.mutation"
 import getDiscussionDetail from "@/app/(dashboard)/data/queries/discussion/get-discussion-detail.query"

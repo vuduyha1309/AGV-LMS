@@ -1,5 +1,3 @@
-"use client"
-
 import { useQuery } from "@blitzjs/rpc"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { LessonType } from "@prisma/client"

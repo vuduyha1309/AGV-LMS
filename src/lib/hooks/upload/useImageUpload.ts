@@ -1,7 +1,5 @@
-"use client"
-
-import { useUploadImage } from "@/lib/hooks/upload"
 import { UPLOAD_CONFIG } from "@/lib/constants"
+import { useUploadImage } from "@/lib/hooks/upload"
 import { useCallback, useRef, useState } from "react"
 
 interface UseImageUploadOptions {

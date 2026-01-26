@@ -1,4 +1,3 @@
-"use client"
 import settingPassword from "@/app/(dashboard)/data/mutations/setting/setting-password.mutation"
 import {
   ChangePasswordInput,

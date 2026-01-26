@@ -1,5 +1,3 @@
-"use client"
-
 import markNotificationsRead from "@/app/(dashboard)/data/mutations/notification/mark-notifications-read.mutation"
 import getNotifications from "@/app/(dashboard)/data/queries/notification/get-notifications.query"
 import { NotificationData } from "@/lib/types/notification.types"

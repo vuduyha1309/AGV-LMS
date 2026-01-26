@@ -1,5 +1,3 @@
-"use client"
-
 import { useMutation, useQuery } from "@blitzjs/rpc"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { CategoryType, CourseLevel, CourseStatus } from "@prisma/client"
@@ -12,8 +10,8 @@ import publishCourse from "@/app/(dashboard)/data/mutations/course/publish-cours
 import updateCourseDraft from "@/app/(dashboard)/data/mutations/course/update-course-draft.mutation"
 import getCourseEdit from "@/app/(dashboard)/data/queries/course/get-course-edit.query"
 import { CreateCourseInput, CreateCourseSchema } from "@/app/(dashboard)/data/schema"
-import { SaveStatus, useAutoSave } from "@/lib/hooks/common"
 import { COURSE_EDIT_MESSAGES, TEACHER_ROUTES } from "@/lib/constants"
+import { SaveStatus, useAutoSave } from "@/lib/hooks/common"
 import { ModuleWithLessons } from "@/lib/types/course.types"
 import { Route } from "next"
 

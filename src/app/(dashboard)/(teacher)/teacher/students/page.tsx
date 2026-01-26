@@ -31,10 +31,8 @@ const StudentListView = () => {
   return (
     <div className="space-y-8 font-sans p-6 max-w-[1400px] w-full mx-auto min-w-0">
       <div className="flex flex-col gap-1">
-        <h2 className="text-[30px] font-bold tracking-tight text-foreground leading-9">
-          {STUDENT_PAGE.TITLE}
-        </h2>
-        <p className="text-base text-muted-foreground">{STUDENT_PAGE.DESCRIPTION}</p>
+        <h2 className="text-3xl font-bold tracking-tight">{STUDENT_PAGE.TITLE}</h2>
+        <p className="text-muted-foreground">{STUDENT_PAGE.DESCRIPTION}</p>
       </div>
 
       <div className="min-w-0">

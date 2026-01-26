@@ -1,5 +1,3 @@
-"use client"
-
 import updateAssignmentMutation from "@/app/(dashboard)/data/mutations/update-assignment.mutation"
 import { TEACHER_ROUTES } from "@/lib/constants"
 import { ASSIGNMENT_VALIDATION_ERRORS } from "@/lib/constants/assignment-validation"

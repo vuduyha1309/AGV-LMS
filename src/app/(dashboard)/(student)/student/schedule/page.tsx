@@ -108,6 +108,7 @@ export default function StudentSchedulePage() {
           </h1>
           <p className="text-muted-foreground">{STUDENT_SCHEDULE_UI.PAGE.DESC}</p>
         </div>
+
         <div className="flex-shrink-0">
           <ReportDialog date={today} />
         </div>

@@ -1,5 +1,3 @@
-"use client"
-
 import getCourseDetail from "@/app/(dashboard)/data/queries/course/get-course-detail.query"
 import { ARRAY_LENGTH, COURSE_DETAIL_TABS } from "@/lib/constants"
 import { CourseDetailData, LessonDetail } from "@/lib/types/course.types"

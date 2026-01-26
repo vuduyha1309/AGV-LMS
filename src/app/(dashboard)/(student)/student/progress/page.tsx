@@ -59,10 +59,10 @@ export default function StudentProgressPage() {
   const { PAGE } = STUDENT_PROGRESS_UI
 
   return (
-    <div className="p-6 bg-background min-h-screen font-sans text-foreground">
+    <div className="space-y-6 px-4 lg:px-6">
       <div className="max-w-[1400px] mx-auto space-y-8">
         <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">{PAGE.TITLE}</h1>
+          <h1 className="text-3xl font-bold tracking-tight">{PAGE.TITLE}</h1>
           <p className="text-muted-foreground">{PAGE.DESCRIPTION}</p>
         </div>
 

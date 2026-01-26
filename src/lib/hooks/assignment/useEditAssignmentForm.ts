@@ -1,5 +1,3 @@
-"use client"
-
 import getAssignmentDetail from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
 import { QUESTION_TYPE } from "@/lib/constants"
 import type { BaseQuizQuestion, FormData, RubricItem } from "@/lib/types/assignment.types"

@@ -1,5 +1,3 @@
-"use client"
-
 import { STORAGE_PATHS, UPLOAD_MESSAGES } from "@/lib/constants"
 import { useCallback, useState } from "react"
 

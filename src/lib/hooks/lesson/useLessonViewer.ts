@@ -1,9 +1,7 @@
-"use client"
-
 import { ARRAY_LENGTH } from "@/lib/constants"
 import { useLessonCompletion } from "@/lib/hooks/lesson/useLessonCompletion"
 import { CourseDetailData, LessonDetail } from "@/lib/types/course.types"
-import { useCallback, useMemo, useRef, useState } from "react"
+import { useCallback, useMemo, useState } from "react"
 
 interface UseLessonViewerProps {
   course: CourseDetailData | null
@@ -12,6 +10,8 @@ interface UseLessonViewerProps {
   onNavigateToLesson: (lessonId: string) => void
   onMarkComplete?: (lessonId: string) => void
 }
+
+import { useLessonObserver } from "@/lib/hooks/lesson/useLessonObserver"
 
 export function useLessonViewer({
   course,
@@ -22,28 +22,7 @@ export function useLessonViewer({
 }: UseLessonViewerProps) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true)
   const [isFooterVisible, setIsFooterVisible] = useState(true)
-  const [isAtBottom, setIsAtBottom] = useState(false)
-  const observerRef = useRef<IntersectionObserver | null>(null)
-  const bottomRef = useCallback((node: HTMLDivElement | null) => {
-    if (observerRef.current) {
-      observerRef.current.disconnect()
-    }
-
-    if (node) {
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          setIsAtBottom(entry.isIntersecting)
-        },
-        {
-          threshold: 0,
-          rootMargin: "0px 0px 100px 0px",
-        }
-      )
-
-      observer.observe(node)
-      observerRef.current = observer
-    }
-  }, [])
+  const { bottomRef, isAtBottom } = useLessonObserver()
 
   // Flatten all lessons
   const allLessons = useMemo(() => {
@@ -107,12 +86,13 @@ export function useLessonViewer({
   // Complete lesson
   const { handleComplete, isCompleting, isCompleted } = useLessonCompletion({
     lesson: currentLesson,
-    onMarkComplete: (completedLessonId) => {
+    onMarkComplete: async (completedLessonId) => {
       // Update optimistic state
       onMarkComplete?.(completedLessonId)
       // Navigate to next if available
-      if (hasNext) {
-        handleNext()
+      if (nextLesson) {
+        setSelectedLesson(nextLesson)
+        onNavigateToLesson(nextLesson.id)
       }
     },
   })

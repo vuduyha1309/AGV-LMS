@@ -1,5 +1,3 @@
-"use client"
-
 import { DISCUSSION_LABELS } from "@/lib/constants"
 import { formatTimeAgo } from "@/lib/helpers/time-format"
 import { DiscussionSummary } from "@/lib/types/discussion.types"

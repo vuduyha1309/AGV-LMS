@@ -1,5 +1,3 @@
-"use client"
-
 import getCourseGradebook from "@/app/(dashboard)/data/queries/course/get-course-gradebook.query"
 import { ARRAY_LENGTH, DEFAULT_STATS, TEACHER_ROUTES } from "@/lib/constants"
 import { useQuery } from "@blitzjs/rpc"

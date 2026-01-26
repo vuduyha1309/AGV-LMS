@@ -28,7 +28,7 @@ export default function TeacherSchedulePage() {
   const [filterType, setFilterType] = useState<ReportFilterType>("DAY")
 
   return (
-    <div className="w-full p-6 md:p-8 space-y-8 font-sans">
+    <div className="px-4 lg:px-6 space-y-6">
       <div className="flex flex-col gap-1">
         <h1 className="text-[30px] font-bold tracking-tight text-foreground">
           {TEACHER_SCHEDULE_UI.PAGE.TITLE}

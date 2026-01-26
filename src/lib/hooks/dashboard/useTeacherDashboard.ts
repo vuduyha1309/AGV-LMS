@@ -1,9 +1,7 @@
-"use client"
-
-import { useQuery } from "@blitzjs/rpc"
-import { useMemo } from "react"
 import getTeacherDashboard from "@/app/(dashboard)/data/queries/dashboard/get-teacher-dashboard.query"
+import { useQuery } from "@blitzjs/rpc"
 import { SubmissionStatus } from "@prisma/client"
+import { useMemo } from "react"
 
 export const useTeacherDashboard = () => {
   // 1. Fetch Raw Data from Backend

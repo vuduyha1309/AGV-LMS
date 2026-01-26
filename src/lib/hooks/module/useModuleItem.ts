@@ -1,5 +1,3 @@
-"use client"
-
 import { useCurriculumContext } from "@/app/(dashboard)/components/course-form/curriculum/context/curriculum.context"
 import { LessonInput, ModuleInput } from "@/app/(dashboard)/data/schema/create-course.schema"
 import { LessonType } from "@prisma/client"

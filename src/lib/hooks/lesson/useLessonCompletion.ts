@@ -1,5 +1,3 @@
-"use client"
-
 import completeLesson from "@/app/(dashboard)/data/mutations/lesson/complete-lesson.mutation"
 import { LessonDetail } from "@/lib/types/course.types"
 import { useMutation } from "@blitzjs/rpc"
