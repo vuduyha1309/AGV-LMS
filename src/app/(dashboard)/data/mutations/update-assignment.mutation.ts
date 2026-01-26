@@ -1,6 +1,8 @@
 "use server"
 
 import { UpdateAssignmentSchema } from "@/app/(dashboard)/data/schema/update-assignment.schema"
+import { ASSIGNMENT_MESSAGES } from "@/lib/constants/assignment.constants"
+import { validatePublishedAssignment } from "@/lib/helpers/validate-published-assignment"
 import { resolver } from "@blitzjs/rpc"
 import { AssignmentStatus, EntityType, LogAction } from "@prisma/client"
 import db from "db"
@@ -17,10 +19,17 @@ export default resolver.pipe(
         id: input.id,
         createdBy: userId,
       },
+      include: {
+        AssignmentQuestion: true,
+      },
     })
 
     if (!assignment) {
-      throw new Error("Bạn không có quyền chỉnh sửa bài tập này")
+      throw new Error(ASSIGNMENT_MESSAGES.INVALID_PERMISSIONS)
+    }
+
+    if (input.assignmentStatus === AssignmentStatus.PUBLISHED) {
+      validatePublishedAssignment(input, assignment.AssignmentQuestion)
     }
 
     const updateData: Partial<{

@@ -24,10 +24,16 @@ export const ASSIGNMENT_MESSAGES = {
   NO_QUESTIONS: "Bài tập phải có ít nhất một câu hỏi",
   INVALID_DURATION: "Thời lượng phải lớn hơn 0",
   INVALID_TITLE: "Tiêu đề bài tập là bắt buộc",
+  INVALID_INSTRUCTIONS: "Hướng dẫn là bắt buộc",
+  INVALID_PERMISSIONS: "Bạn không có quyền chỉnh sửa bài tập này",
   SUCCESS_CREATED: "Tạo bài tập thành công",
   SUCCESS_UPDATED: "Cập nhật bài tập thành công",
   SUCCESS_PUBLISHED: "Công bố bài tập thành công",
   SUCCESS_UPDATED_EDIT: "Bài tập đã được cập nhật thành công!",
+  EMPTY_QUESTION: "Câu hỏi không được để trống",
+  EMPTY_ANSWER: "Phải có câu trả lời cho câu hỏi",
+  EMPTY_OPTIONS: "Các lựa chọn không được để trống",
+  INSUFFICIENT_OPTIONS: "Câu hỏi trắc nghiệm phải có ít nhất 2 lựa chọn",
 } as const
 
 export const RUBRIC_ERROR_MESSAGES = {
@@ -62,7 +68,19 @@ export const ASSIGNMENT_PATTERNS = {
 
 export const FIRST_ASSIGNMENT_INDEX = 0
 
-export const ASSIGNMENT_ERROR_MESSAGES = {
+export const QUESTION_ERROR_MESSAGES = {
+  NOT_FOUND: "Câu hỏi không tồn tại. Nó có thể đã bị xóa.",
+  EMPTY_QUESTION_PUBLISHED: "Không thể để trống câu hỏi cho bài tập đã công khai",
+  EMPTY_ANSWER_PUBLISHED: "Không thể để trống đáp án cho bài tập đã công khai",
+} as const
+
+export const QUESTION_CONFIRM_MESSAGES = {
+  DELETE_QUESTION: "Bạn chắc chắn muốn xóa câu hỏi này?",
+  DELETE_OPTION: "Bạn chắc chắn muốn xóa lựa chọn này?",
+} as const
+
+export const QUESTION_ALERT_MESSAGES = {
+  MIN_OPTIONS_REQUIRED: "Phải có ít nhất 2 lựa chọn",
   NOT_AUTHENTICATED: "Not authenticated",
   ASSIGNMENT_NOT_LINKED_TO_LESSON: "Assignment must be linked to a lesson",
   ERROR_FETCHING_ASSIGNMENT_DETAIL: "Error fetching student assignment detail",

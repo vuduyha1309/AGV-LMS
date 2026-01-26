@@ -1,5 +1,7 @@
+import { QUESTION_ERROR_MESSAGES } from "@/lib/constants/assignment.constants"
 import { QUESTION_TYPE } from "@/lib/constants/options.constants"
 import { resolver } from "@blitzjs/rpc"
+import { AssignmentStatus } from "@prisma/client"
 import db from "db"
 import { z } from "zod"
 
@@ -24,10 +26,22 @@ export default resolver.pipe(
   async (input) => {
     const existingQuestion = await db.assignmentQuestion.findUnique({
       where: { id: input.id },
+      include: {
+        assignment: true,
+      },
     })
 
     if (!existingQuestion) {
-      throw new Error("Question does not exist. It may have been deleted.")
+      throw new Error(QUESTION_ERROR_MESSAGES.NOT_FOUND)
+    }
+
+    if (existingQuestion.assignment?.assignmentStatus === AssignmentStatus.PUBLISHED) {
+      if (input.question && !input.question.trim()) {
+        throw new Error(QUESTION_ERROR_MESSAGES.EMPTY_QUESTION_PUBLISHED)
+      }
+      if (input.answer && Object.keys(input.answer).length === 0) {
+        throw new Error(QUESTION_ERROR_MESSAGES.EMPTY_ANSWER_PUBLISHED)
+      }
     }
 
     const question = await db.assignmentQuestion.update({

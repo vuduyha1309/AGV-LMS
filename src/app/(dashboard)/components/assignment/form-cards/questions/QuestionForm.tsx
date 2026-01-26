@@ -7,9 +7,10 @@ import {
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
-import { useQuestionTypeForm } from "@/lib/hooks/assignment/useQuestionTypeForm"
+import { QUESTION_CONFIRM_MESSAGES } from "@/lib/constants/assignment.constants"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants/icons.constants"
 import { QUESTION_TYPE } from "@/lib/constants/options.constants"
+import { useQuestionTypeForm } from "@/lib/hooks/assignment/useQuestionTypeForm"
 import { BaseQuizQuestion } from "@/lib/types/assignment.types"
 import { QuestionType } from "@/lib/types/question.types"
 import { useEffect, useMemo, useState } from "react"
@@ -23,6 +24,13 @@ interface QuestionFormProps {
 export function QuestionForm({ question, onUpdate, onDelete }: QuestionFormProps) {
   const currentType = question.content?.type || QUESTION_TYPE.SINGLE_CHOICE
   const [activeType, setActiveType] = useState<QuestionType>(currentType)
+
+  const handleDeleteQuestion = () => {
+    if (!confirm(QUESTION_CONFIRM_MESSAGES.DELETE_QUESTION)) {
+      return
+    }
+    onDelete()
+  }
 
   useEffect(() => {
     setActiveType(currentType)
@@ -58,11 +66,11 @@ export function QuestionForm({ question, onUpdate, onDelete }: QuestionFormProps
   }
 
   return (
-    <div className="p-4 border rounded-lg bg-white space-y-4">
+    <div className="p-4 border rounded-[22px] bg-white space-y-4">
       <div className="flex justify-between items-center">
         <div className="text-sm font-semibold text-gray-900">Câu {question.order || 1}</div>
         <Button
-          onClick={onDelete}
+          onClick={handleDeleteQuestion}
           variant="ghost"
           size="sm"
           className="text-red-500 h-8 w-8 p-0 hover:bg-red-50"
@@ -71,10 +79,10 @@ export function QuestionForm({ question, onUpdate, onDelete }: QuestionFormProps
         </Button>
       </div>
 
-      <div className="inline-flex items-center gap-1 bg-gray-50 border border-gray-200 rounded-lg p-1 w-fit">
+      <div className="inline-flex items-center gap-1 bg-white border border-gray-200 rounded-[24px] w-fit overflow-hidden">
         <button
           onClick={() => handleTypeChange(QUESTION_TYPE.SINGLE_CHOICE)}
-          className={`px-3 py-1.5 text-sm font-medium rounded transition-all ${
+          className={`px-3 py-1.5 text-sm font-medium transition-all rounded-l-[24px] ${
             activeType === QUESTION_TYPE.SINGLE_CHOICE
               ? "text-white bg-blue-600"
               : "text-gray-600 hover:text-gray-900"
@@ -84,7 +92,7 @@ export function QuestionForm({ question, onUpdate, onDelete }: QuestionFormProps
         </button>
         <button
           onClick={() => handleTypeChange(QUESTION_TYPE.FILL_BLANK)}
-          className={`px-3 py-1.5 text-sm font-medium rounded transition-all ${
+          className={`px-3 py-1.5 text-sm font-medium transition-all rounded-r-[24px] ${
             activeType === QUESTION_TYPE.FILL_BLANK
               ? "text-white bg-blue-600"
               : "text-gray-600 hover:text-gray-900"

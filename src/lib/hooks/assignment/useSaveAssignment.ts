@@ -2,11 +2,11 @@
 
 import updateAssignmentMutation from "@/app/(dashboard)/data/mutations/update-assignment.mutation"
 import { TEACHER_ROUTES } from "@/lib/constants"
+import { ASSIGNMENT_VALIDATION_ERRORS } from "@/lib/constants/assignment-validation"
 import {
   ASSIGNMENT_ERROR_MESSAGES_SAVE,
   ASSIGNMENT_MESSAGES,
 } from "@/lib/constants/assignment.constants"
-import { validateAssignmentForPublish } from "@/lib/helpers/validate-assignment"
 import type { FormData } from "@/lib/types/assignment.types"
 import { useMutation } from "@blitzjs/rpc"
 import { Route } from "next"
@@ -30,9 +30,27 @@ export function useSaveAssignment({ assignmentId }: UseSaveAssignmentProps) {
   const handleSave = async (formData: FormData | null) => {
     if (!formData) return
 
-    const validation = validateAssignmentForPublish(formData)
-    if (!validation.valid) {
-      setErrorMessage(validation.message || ASSIGNMENT_ERROR_MESSAGES_SAVE.VALIDATION_FAILED)
+    // Basic validation for required fields (questions validation is done server-side)
+    if (!formData.title || !formData.title.trim()) {
+      setErrorMessage(ASSIGNMENT_VALIDATION_ERRORS.titleRequired)
+      setShowErrorDialog(true)
+      return
+    }
+
+    if (!formData.duration || formData.duration <= 0) {
+      setErrorMessage(ASSIGNMENT_VALIDATION_ERRORS.durationRequired)
+      setShowErrorDialog(true)
+      return
+    }
+
+    if (!formData.maxScore || formData.maxScore <= 0) {
+      setErrorMessage(ASSIGNMENT_VALIDATION_ERRORS.maxScoreRequired)
+      setShowErrorDialog(true)
+      return
+    }
+
+    if (!formData.instructions || !formData.instructions.trim()) {
+      setErrorMessage(ASSIGNMENT_VALIDATION_ERRORS.instructionsRequired)
       setShowErrorDialog(true)
       return
     }
