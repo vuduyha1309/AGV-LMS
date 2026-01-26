@@ -51,7 +51,7 @@ const ScheduleContent = () => {
 
 export default function StudentSchedulePage() {
   return (
-    <div className="w-full p-6 md:p-8 space-y-8 font-sans">
+    <div className="space-y-6 px-4 lg:px-6">
       <div className="flex flex-col gap-1">
         <h1 className="text-[30px] font-bold tracking-tight text-foreground">
           {STUDENT_SCHEDULE_UI.PAGE.TITLE}

@@ -1,5 +1,3 @@
-"use client"
-
 import { AUTOSAVE_CONFIG, SAVE_STATUS_OPTIONS } from "@/lib/constants"
 import { SaveStatus } from "@/lib/types/autosave.types"
 import { useCallback, useEffect, useRef, useState } from "react"

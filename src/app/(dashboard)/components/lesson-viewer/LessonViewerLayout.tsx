@@ -1,15 +1,9 @@
-"use client"
-
-import { LessonContent } from "@/app/(dashboard)/components/lesson-viewer/LessonContent"
-import { LessonViewerFooter } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerFooter"
 import { LessonViewerHeader } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerHeader"
+import { LessonViewerMain } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerMain"
 import { LessonViewerSidebar } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerSidebar"
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
-import { Button } from "@/components/ui/button"
-import { LESSON_VIEWER_LABELS } from "@/lib/constants"
 import { useLessonViewer } from "@/lib/hooks"
 import { CourseDetailData, LessonDetail } from "@/lib/types/course.types"
-import { ChevronUp } from "lucide-react"
 
 interface LessonViewerLayoutProps {
   lessonId: string
@@ -59,19 +53,18 @@ export function LessonViewerLayout({
     onMarkComplete,
   })
 
-  const handleStartAssignment = () => {
-    if (currentLesson && onStartAssignment) {
-      onStartAssignment(currentLesson.assignmentId ?? "")
-    }
-  }
-
   if (!course || !currentLesson || isLoading) {
     return <DashboardLoading />
   }
 
+  const handleStartAssignment = () => {
+    if (onStartAssignment) {
+      onStartAssignment(currentLesson.assignmentId ?? "")
+    }
+  }
+
   return (
     <div className="fixed inset-0 bg-background z-[100] flex flex-col overflow-hidden font-sans">
-      {/* Header */}
       <LessonViewerHeader
         courseTitle={course.title}
         completionPercent={course.enrollment?.progress ?? 0}
@@ -80,53 +73,25 @@ export function LessonViewerLayout({
         onClose={onClose}
       />
 
-      {/* Main Content Area */}
       <div className="flex-1 flex overflow-hidden">
-        {/* Content */}
-        <main className="flex-1 flex flex-col bg-muted/30 relative overflow-hidden">
-          <div className="flex-1 overflow-y-auto">
-            <LessonContent
-              lesson={currentLesson}
-              lessonIndex={currentIndex + 1}
-              totalLessons={totalLessons}
-              onComplete={handleComplete}
-              isCompleting={isCompleting}
-              onViewDiscussion={onViewDiscussion}
-              onStartAssignment={handleStartAssignment}
-            />
-            {/* Scroll bottom anchor */}
-            <div ref={bottomRef} className="h-10 w-full" />
-          </div>
+        <LessonViewerMain
+          currentLesson={currentLesson}
+          currentIndex={currentIndex}
+          totalLessons={totalLessons}
+          isCompleting={isCompleting}
+          isFooterVisible={isFooterVisible}
+          isAtBottom={isAtBottom}
+          hasPrevious={hasPrevious}
+          hasNext={hasNext}
+          bottomRef={bottomRef}
+          onComplete={handleComplete}
+          onViewDiscussion={onViewDiscussion}
+          onStartAssignment={handleStartAssignment}
+          onPrevious={handlePrevious}
+          onNext={handleNext}
+          onToggleFooter={toggleFooter}
+        />
 
-          {/* Footer */}
-          {isFooterVisible ? (
-            <LessonViewerFooter
-              onPrevious={handlePrevious}
-              onNext={handleNext}
-              hasPrevious={hasPrevious}
-              hasNext={hasNext}
-              onToggleCollapse={toggleFooter}
-            />
-          ) : (
-            <div
-              className={`absolute bottom-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 ${
-                isAtBottom
-                  ? "opacity-100 translate-y-0 shadow-2xl"
-                  : "opacity-0 translate-y-10 pointer-events-none"
-              }`}
-            >
-              <Button
-                className="flex items-center gap-2 rounded-full text-[10px] "
-                onClick={toggleFooter}
-              >
-                <ChevronUp className="h-4 w-4" />
-                {LESSON_VIEWER_LABELS.FOOTER.EXPAND}
-              </Button>
-            </div>
-          )}
-        </main>
-
-        {/* Sidebar */}
         {isSidebarOpen && (
           <LessonViewerSidebar
             modules={course.modules}

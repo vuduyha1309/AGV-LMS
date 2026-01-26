@@ -9,7 +9,7 @@ import { Bell, Lock, User } from "lucide-react"
 
 export default function TeacherSettingsPage() {
   return (
-    <div className="space-y-8 px-4 lg:px-6">
+    <div className="px-4 lg:px-6 space-y-6">
       {/* Page Header */}
       <div>
         <h2 className="text-3xl font-bold tracking-tight">{SETTINGS_LABELS.PAGE_TITLE}</h2>

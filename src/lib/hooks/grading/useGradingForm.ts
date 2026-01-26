@@ -1,5 +1,3 @@
-"use client"
-
 import saveSubmissionGrade from "@/app/(dashboard)/data/mutations/submission/save-submission-grade.mutation"
 import { GRADING_ERROR_MESSAGES } from "@/lib/constants/grading.constants"
 import { useMutation } from "@blitzjs/rpc"

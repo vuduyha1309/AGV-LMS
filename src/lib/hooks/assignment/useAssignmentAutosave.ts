@@ -1,5 +1,3 @@
-"use client"
-
 import { useDebounce } from "@/lib/hooks/assignment/useDebounce"
 import type { FormData } from "@/lib/types/assignment.types"
 import { useEffect, useRef } from "react"

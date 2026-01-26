@@ -4,8 +4,8 @@ import { AddStudentModal } from "@/app/(dashboard)/components/students/AddStuden
 import { StudentTable } from "@/app/(dashboard)/components/students/StudentTable"
 import { StudentToolbar } from "@/app/(dashboard)/components/students/StudentToolbar"
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
-import { useStudentList } from "@/lib/hooks/student/useStudentList"
 import { STUDENT_PAGE, STUDENT_TABS } from "@/lib/constants/student.constants"
+import { useStudentList } from "@/lib/hooks/student/useStudentList"
 import { Suspense, useCallback } from "react"
 
 const StudentListView = () => {
@@ -29,12 +29,10 @@ const StudentListView = () => {
   }, [refetch])
 
   return (
-    <div className="space-y-8 font-sans p-6 max-w-[1400px] w-full">
+    <div className="px-4 lg:px-6 space-y-6">
       <div className="flex flex-col gap-1">
-        <h2 className="text-[30px] font-bold tracking-tight text-foreground leading-9">
-          {STUDENT_PAGE.TITLE}
-        </h2>
-        <p className="text-base text-muted-foreground">{STUDENT_PAGE.DESCRIPTION}</p>
+        <h2 className="text-3xl font-bold tracking-tight">{STUDENT_PAGE.TITLE}</h2>
+        <p className="text-muted-foreground">{STUDENT_PAGE.DESCRIPTION}</p>
       </div>
 
       <StudentToolbar

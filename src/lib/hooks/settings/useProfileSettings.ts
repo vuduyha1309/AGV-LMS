@@ -1,13 +1,11 @@
-"use client"
-
 import updateProfile from "@/app/(dashboard)/data/mutations/setting/update-profile.mutation"
 import {
   UpdateProfileInput,
   UpdateProfileSchema,
 } from "@/app/(dashboard)/data/schema/settings.schema"
-import { useUploadImage } from "@/lib/hooks/upload"
 import getCurrentUser from "@/app/users/queries/getCurrentUser"
 import { SETTINGS_LABELS, UPLOAD_CONFIG } from "@/lib/constants"
+import { useUploadImage } from "@/lib/hooks/upload"
 import { useMutation, useQuery } from "@blitzjs/rpc"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useCallback, useEffect, useRef, useState } from "react"

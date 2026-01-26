@@ -91,7 +91,7 @@ export const ProgressService = {
     // If no previous lesson in the same module, find previous module with lessons
     let currentModulePosition = currentLesson.module.position
 
-    while (currentModulePosition > 0) {
+    while (currentModulePosition > ARRAY_LENGTH.EMPTY) {
       const prevModule = await db.module.findFirst({
         where: {
           courseId: currentLesson.module.courseId,

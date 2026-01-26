@@ -1,5 +1,5 @@
-import nodemailer from "nodemailer"
 import { getMailConfig } from "integrations/mail"
+import nodemailer from "nodemailer"
 import path from "path"
 import pug from "pug"
 
@@ -13,7 +13,7 @@ export async function sendStudentNewPassword({ to, name, newPass }: SendPassword
   const config = getMailConfig()
 
   if (!config.enabled) {
-    console.log(`⚠️ [MAIL DISABLED] To: ${to} | Pass: ${newPass}`)
+    // console.log(`⚠️ [MAIL DISABLED] To: ${to} | Pass: ${newPass}`)
     return
   }
 
@@ -35,5 +35,5 @@ export async function sendStudentNewPassword({ to, name, newPass }: SendPassword
     html: htmlContent,
   })
 
-  console.log(`✅ [MAIL SENT] To: ${to}`)
+  // console.log(`✅ [MAIL SENT] To: ${to}`)
 }

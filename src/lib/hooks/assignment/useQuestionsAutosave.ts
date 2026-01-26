@@ -1,5 +1,3 @@
-"use client"
-
 import { useDebounce } from "@/lib/hooks/assignment/useDebounce"
 import { useQuestionMutations } from "@/lib/hooks/assignment/useQuestionMutations"
 import { BaseQuizQuestion } from "@/lib/types/assignment.types"

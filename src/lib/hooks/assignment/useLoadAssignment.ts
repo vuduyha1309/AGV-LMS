@@ -1,5 +1,3 @@
-"use client"
-
 import getAssignmentByIdQuery from "@/app/(dashboard)/data/queries/get-assignment-by-id.query"
 import { QUESTION_TYPE } from "@/lib/constants"
 import { ASSIGNMENT_DEFAULTS } from "@/lib/constants/assignment.constants"

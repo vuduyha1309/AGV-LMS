@@ -1,9 +1,7 @@
-"use client"
-
 import { useAtomicCurriculumContext } from "@/app/(dashboard)/components/course-form/curriculum/context/atomic-curriculum.context"
 import { LESSON_TYPE_OPTIONS } from "@/lib/constants"
 import { Lesson, LessonType } from "@prisma/client"
-import { useCallback, useState } from "react"
+import { useCallback, useMemo, useState } from "react"
 
 interface UseAtomicLessonItemOptions {
   lesson: Lesson
@@ -45,8 +43,8 @@ export function useAtomicLessonItem({
 
   // Get current module's lessons
   const currentModule = modules.find((m) => m.id === moduleId)
-  const lessons = currentModule?.lessons || []
-  const currentIndex = lessons.findIndex((l) => l.id === lesson.id)
+  const lessons = useMemo(() => currentModule?.lessons || [], [currentModule?.lessons])
+  const currentIndex = lessons.findIndex((l: Lesson) => l.id === lesson.id)
 
   const handleDelete = useCallback(async () => {
     setIsDeleting(true)

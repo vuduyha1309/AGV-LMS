@@ -92,28 +92,14 @@ export default async function getStudentAssignments(
         lessonsWithAssignments.forEach((lesson, index) => {
           if (lesson.assignment && lesson.assignmentId) {
             const assignmentId = lesson.assignment.id
-
-            // Skip if assignment already processed
-            if (assignmentsMap.has(assignmentId)) {
-              return
-            }
+            if (assignmentsMap.has(assignmentId)) return
 
             const submission = lesson.assignment.submissions[0]
-            const previousLessonsCompleted = lessonsWithAssignments
-              .slice(0, index)
-              .every((prevLesson) => prevLesson.userProgress.some((p) => p.isCompleted))
-            const allPreviousCompleted = index === 0 || previousLessonsCompleted
-
-            let submissionStatus: SubmissionStatus
-            if (submission) {
-              submissionStatus = submission.status
-            } else if (allPreviousCompleted) {
-              // If all previous lessons are completed, assignment is available and can be submitted
-              submissionStatus = SubmissionStatus.NOT_SUBMITTED
-            } else {
-              // If previous lessons are not completed, assignment is locked
-              submissionStatus = SubmissionStatus.NOT_ASSIGNED
-            }
+            const isCompleted =
+              index === 0 ||
+              lessonsWithAssignments
+                .slice(0, index)
+                .every((prev) => prev.userProgress.some((p) => p.isCompleted))
 
             assignmentsMap.set(assignmentId, {
               id: lesson.assignment.id,
@@ -122,7 +108,7 @@ export default async function getStudentAssignments(
               assignmentStatus: lesson.assignment.assignmentStatus,
               courseName,
               moduleName: module.title,
-              submissionStatus,
+              submissionStatus: calculateSubmissionStatus(submission, isCompleted),
               submittedAt: submission?.submittedAt || null,
               score: submission?.score || null,
             })
@@ -138,4 +124,12 @@ export default async function getStudentAssignments(
     console.error(error)
     throw error
   }
+}
+
+function calculateSubmissionStatus(
+  submission: { status: SubmissionStatus } | undefined,
+  isCompleted: boolean
+): SubmissionStatus {
+  if (submission) return submission.status
+  return isCompleted ? SubmissionStatus.NOT_SUBMITTED : SubmissionStatus.NOT_ASSIGNED
 }

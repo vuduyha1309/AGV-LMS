@@ -53,7 +53,7 @@ export function createTransporter() {
   const config = getMailConfig()
 
   if (!config.enabled) {
-    console.log("Email is disabled")
+    // console.log("Email is disabled")
     return null
   }
 
@@ -82,7 +82,7 @@ export async function sendEmail(options: {
   const transporter = createTransporter()
 
   if (!transporter) {
-    console.log("Email transporter not available, skipping email send")
+    // console.log("Email transporter not available, skipping email send")
     return
   }
 
@@ -96,9 +96,9 @@ export async function sendEmail(options: {
     })
 
     if (config.host === "localhost") {
-      console.log(`📨 [MAILPIT] Sent to ${options.to}. Check: http://localhost:8025`)
+      // console.log(`📨 [MAILPIT] Sent to ${options.to}. Check: http://localhost:8025`)
     } else {
-      console.log(`✅ [SMTP] Email sent to ${options.to}`)
+      // console.log(`✅ [SMTP] Email sent to ${options.to}`)
     }
     return result
   } catch (error) {
@@ -121,9 +121,9 @@ export function renderEmailTemplate(templateName: string, data: Record<string, u
   }
 }
 
-export default {
-  getMailConfig,
-  createTransporter,
-  sendEmail,
-  renderEmailTemplate,
-}
+// export default {
+//   getMailConfig,
+//   createTransporter,
+//   sendEmail,
+//   renderEmailTemplate,
+// }
