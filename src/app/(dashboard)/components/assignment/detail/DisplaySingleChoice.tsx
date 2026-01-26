@@ -1,5 +1,6 @@
 "use client"
 
+import { NOTIFICATION_ICONS } from "@/lib/constants"
 import { indexToLetter } from "@/lib/helpers/upload-assignment-files"
 
 export interface DisplaySingleChoiceProps {
@@ -112,7 +113,7 @@ export function DisplaySingleChoice({
                 )}
                 {isCorrect && (
                   <span className="text-xs font-semibold text-green-700 bg-green-100 px-2 py-0.5 rounded">
-                    ✓
+                    <NOTIFICATION_ICONS.CircleCheckBig />
                   </span>
                 )}
               </div>
