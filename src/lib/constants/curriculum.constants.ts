@@ -22,11 +22,6 @@ export const CURRICULUM_LABELS = {
 } as const
 
 export const LESSON_FORM_LABELS = {
-  PREVIEW: {
-    SHOW: "Xem preview",
-    HIDE: "Ẩn preview",
-    TITLE: "Preview",
-  },
   HEADER: {
     CREATE_TITLE: "Tạo Bài Học Mới",
     EDIT_TITLE: "Chỉnh Sửa Bài Học",
@@ -37,5 +32,10 @@ export const LESSON_FORM_LABELS = {
     CANCEL: "Hủy",
     CREATE: "Tạo bài học",
     SAVE: "Lưu thay đổi",
+  },
+  MARKDOWN: {
+    EDIT: "Soạn thảo",
+    PREVIEW: "Xem trước",
+    PLACEHOLDER: "Nhập nội dung bài học (có thể dùng Markdown)",
   },
 } as const

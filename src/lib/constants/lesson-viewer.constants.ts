@@ -12,6 +12,8 @@ export const LESSON_VIEWER_LABELS = {
   FOOTER: {
     PREVIOUS: "Bài trước",
     NEXT: "Bài tiếp theo",
+    COLLAPSE: "Thu gọn",
+    EXPAND: "Mở rộng",
   },
   ACTIONS: {
     DISCUSSION: "Thảo luận",

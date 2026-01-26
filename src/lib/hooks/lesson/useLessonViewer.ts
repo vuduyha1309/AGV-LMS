@@ -1,9 +1,9 @@
 "use client"
 
-import { useLessonCompletion } from "@/lib/hooks/lesson/useLessonCompletion"
 import { ARRAY_LENGTH } from "@/lib/constants"
+import { useLessonCompletion } from "@/lib/hooks/lesson/useLessonCompletion"
 import { CourseDetailData, LessonDetail } from "@/lib/types/course.types"
-import { useCallback, useMemo, useState } from "react"
+import { useCallback, useMemo, useRef, useState } from "react"
 
 interface UseLessonViewerProps {
   course: CourseDetailData | null
@@ -21,6 +21,29 @@ export function useLessonViewer({
   onMarkComplete,
 }: UseLessonViewerProps) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true)
+  const [isFooterVisible, setIsFooterVisible] = useState(true)
+  const [isAtBottom, setIsAtBottom] = useState(false)
+  const observerRef = useRef<IntersectionObserver | null>(null)
+  const bottomRef = useCallback((node: HTMLDivElement | null) => {
+    if (observerRef.current) {
+      observerRef.current.disconnect()
+    }
+
+    if (node) {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          setIsAtBottom(entry.isIntersecting)
+        },
+        {
+          threshold: 0,
+          rootMargin: "0px 0px 100px 0px",
+        }
+      )
+
+      observer.observe(node)
+      observerRef.current = observer
+    }
+  }, [])
 
   // Flatten all lessons
   const allLessons = useMemo(() => {
@@ -99,9 +122,15 @@ export function useLessonViewer({
     setIsSidebarOpen((prev) => !prev)
   }, [])
 
+  // Toggle footer
+  const toggleFooter = useCallback(() => {
+    setIsFooterVisible((prev) => !prev)
+  }, [])
+
   return {
     // State
     isSidebarOpen,
+    isFooterVisible,
     isCompleting,
     isCompleted,
     currentLesson,
@@ -116,5 +145,8 @@ export function useLessonViewer({
     handleSelectLesson,
     handleComplete,
     toggleSidebar,
+    toggleFooter,
+    bottomRef,
+    isAtBottom,
   }
 }

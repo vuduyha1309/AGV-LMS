@@ -136,3 +136,12 @@ export interface LessonFormData {
   videoUrl?: string
   assignmentId?: string | null
 }
+export interface PreviewLesson {
+  id: string
+  title: string
+  description?: string
+  type: LessonType
+  duration: number
+  content: string | null
+  videoUrl: string | null
+}

@@ -1,5 +1,6 @@
 "use client"
 
+import { MarkdownRenderer } from "@/components/shared/markdown/MarkdownRenderer"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { LESSON_TYPE_ICONS, LESSON_VIEWER_LABELS } from "@/lib/constants"
@@ -43,7 +44,7 @@ export function TextLessonContent({
             <div className="h-px bg-border my-10" />
             <div className="space-y-6 text-foreground/80 leading-relaxed">
               {lesson.content ? (
-                <div dangerouslySetInnerHTML={{ __html: lesson.content }} />
+                <MarkdownRenderer content={lesson.content} />
               ) : (
                 <p>Nội dung bài học sẽ được hiển thị tại đây.</p>
               )}

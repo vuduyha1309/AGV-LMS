@@ -5,8 +5,11 @@ import { LessonViewerFooter } from "@/app/(dashboard)/components/lesson-viewer/L
 import { LessonViewerHeader } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerHeader"
 import { LessonViewerSidebar } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerSidebar"
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
+import { Button } from "@/components/ui/button"
+import { LESSON_VIEWER_LABELS } from "@/lib/constants"
 import { useLessonViewer } from "@/lib/hooks"
 import { CourseDetailData, LessonDetail } from "@/lib/types/course.types"
+import { ChevronUp } from "lucide-react"
 
 interface LessonViewerLayoutProps {
   lessonId: string
@@ -44,6 +47,10 @@ export function LessonViewerLayout({
     handleSelectLesson,
     handleComplete,
     toggleSidebar,
+    toggleFooter,
+    isFooterVisible,
+    bottomRef,
+    isAtBottom,
   } = useLessonViewer({
     course,
     lessonId,
@@ -87,15 +94,36 @@ export function LessonViewerLayout({
               onViewDiscussion={onViewDiscussion}
               onStartAssignment={handleStartAssignment}
             />
+            {/* Scroll bottom anchor */}
+            <div ref={bottomRef} className="h-10 w-full" />
           </div>
 
           {/* Footer */}
-          <LessonViewerFooter
-            onPrevious={handlePrevious}
-            onNext={handleNext}
-            hasPrevious={hasPrevious}
-            hasNext={hasNext}
-          />
+          {isFooterVisible ? (
+            <LessonViewerFooter
+              onPrevious={handlePrevious}
+              onNext={handleNext}
+              hasPrevious={hasPrevious}
+              hasNext={hasNext}
+              onToggleCollapse={toggleFooter}
+            />
+          ) : (
+            <div
+              className={`absolute bottom-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 ${
+                isAtBottom
+                  ? "opacity-100 translate-y-0 shadow-2xl"
+                  : "opacity-0 translate-y-10 pointer-events-none"
+              }`}
+            >
+              <Button
+                className="flex items-center gap-2 rounded-full text-[10px] "
+                onClick={toggleFooter}
+              >
+                <ChevronUp className="h-4 w-4" />
+                {LESSON_VIEWER_LABELS.FOOTER.EXPAND}
+              </Button>
+            </div>
+          )}
         </main>
 
         {/* Sidebar */}
