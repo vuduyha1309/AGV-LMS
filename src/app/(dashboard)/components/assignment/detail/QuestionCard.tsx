@@ -4,6 +4,7 @@ import {
   DisplayFillBlank,
   DisplaySingleChoice,
 } from "@/app/(dashboard)/components/assignment/detail"
+import { ExpandableText } from "@/app/(dashboard)/components/shared/ExpandableText"
 import { QUESTION_TYPE } from "@/lib/constants/options.constants"
 
 interface Question {
@@ -63,7 +64,11 @@ export function QuestionCard({ question, questionNumber }: QuestionCardProps) {
           ) : (
             <div>
               {question.question && (
-                <p className="font-medium text-gray-900">{question.question}</p>
+                <ExpandableText
+                  text={question.question}
+                  maxLines={5}
+                  className="font-medium text-gray-900"
+                />
               )}
             </div>
           )}

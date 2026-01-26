@@ -1,5 +1,7 @@
 "use client"
 
+import { ExpandableText } from "@/app/(dashboard)/components/shared/ExpandableText"
+
 interface AnswerInputProps {
   value: string
   question: string | null
@@ -20,7 +22,9 @@ export function AnswerInput({
 
   return (
     <div className="space-y-3">
-      {question && <p className="font-medium text-gray-900 mb-3">{question}</p>}
+      {question && (
+        <ExpandableText text={question} maxLines={5} className="font-medium text-gray-900" />
+      )}
       <div className="space-y-2">
         <div className="flex items-end gap-3">
           <div className="flex-1">

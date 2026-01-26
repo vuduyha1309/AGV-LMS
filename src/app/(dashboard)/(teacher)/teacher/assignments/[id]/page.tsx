@@ -63,10 +63,7 @@ export default function AssignmentDetailPage({ params }: AssignmentDetailPagePro
       </div>
 
       <div className="mx-6 space-y-6">
-        <div className="bg-background rounded-[22px] p-6 border border-border">
-          <TeacherAssignmentQuestionsCard questions={assignmentData.questions} />
-        </div>
-
+        <TeacherAssignmentQuestionsCard questions={assignmentData.questions} />
         <StudentSubmissionsTable
           submissions={assignmentData.submissions}
           assignmentId={assignmentId}

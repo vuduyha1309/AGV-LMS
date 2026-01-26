@@ -1,14 +1,18 @@
 "use client"
 
-import { NOTIFICATION_ICONS } from "@/lib/constants"
+import { ExpandableText } from "@/app/(dashboard)/components/shared/ExpandableText"
+import { extractAnswerValue, extractOptions } from "@/lib/helpers/assignment.helpers"
 import { indexToLetter } from "@/lib/helpers/upload-assignment-files"
+import { Check } from "lucide-react"
+
+export interface DisplaySingleChoiceContent {
+  type?: string
+  options?: string[] | Record<string, string>
+  body?: string
+}
 
 export interface DisplaySingleChoiceProps {
-  content: {
-    type?: string
-    options?: string[]
-    body?: string
-  } | null
+  content: DisplaySingleChoiceContent | null
   question: string | null
   questionId?: string
   onAnswerChange?: (answer: unknown) => void
@@ -17,6 +21,9 @@ export interface DisplaySingleChoiceProps {
   submittedAnswer?: unknown
 }
 
+export interface AnswerValue {
+  value: string
+}
 export function DisplaySingleChoice({
   content,
   question,
@@ -26,28 +33,10 @@ export function DisplaySingleChoice({
   correctAnswer,
   submittedAnswer,
 }: DisplaySingleChoiceProps) {
-  let options: string[] = []
-
-  if (content && typeof content === "object" && "options" in content) {
-    const opts = content.options
-
-    if (Array.isArray(opts)) {
-      options = opts.filter((opt): opt is string => typeof opt === "string")
-    } else if (typeof opts === "object" && opts !== null) {
-      // Convert object to array: { A: "...", B: "..." } => ["...", "...", ...]
-      options = Object.values(opts).filter((opt): opt is string => typeof opt === "string")
-    }
-  }
-
+  const options = extractOptions(content)
   const radioName = questionId ? `answer-${questionId}` : "answer"
-  const correctAnswerValue =
-    typeof correctAnswer === "object" && correctAnswer !== null && "value" in correctAnswer
-      ? (correctAnswer as { value: string }).value
-      : correctAnswer
-  const submittedAnswerValue =
-    typeof submittedAnswer === "object" && submittedAnswer !== null && "value" in submittedAnswer
-      ? (submittedAnswer as { value: string }).value
-      : submittedAnswer
+  const correctAnswerValue = extractAnswerValue(correctAnswer)
+  const submittedAnswerValue = extractAnswerValue(submittedAnswer)
 
   if (options.length === 0) {
     return (
@@ -65,7 +54,9 @@ export function DisplaySingleChoice({
 
   return (
     <div className="space-y-3">
-      {question && <p className="font-medium text-gray-900 mb-3">{question}</p>}
+      {question && (
+        <ExpandableText text={question} maxLines={5} className="font-medium text-gray-900" />
+      )}
       <div className="grid grid-cols-2 gap-2">
         {options.map((option, idx) => {
           const isSelected = correctAnswerValue === option
@@ -104,18 +95,18 @@ export function DisplaySingleChoice({
                   {indexToLetter(idx)}.
                 </span>
                 <span className="text-gray-900 text-sm flex-1">{option}</span>
-              </div>
-              <div className="flex items-center gap-1 pl-6">
-                {isSubmitted && (
-                  <span className="text-xs font-semibold text-blue-700 bg-blue-100 px-2 py-0.5 rounded whitespace-nowrap">
-                    Chọn
-                  </span>
-                )}
-                {isCorrect && (
-                  <span className="text-xs font-semibold text-green-700 bg-green-100 px-2 py-0.5 rounded">
-                    <NOTIFICATION_ICONS.CircleCheckBig />
-                  </span>
-                )}
+                <div className="flex items-center gap-1 pl-6">
+                  {isSubmitted && (
+                    <span className="text-xs font-semibold text-blue-700 bg-blue-100 px-2 py-0.5 rounded whitespace-nowrap">
+                      Chọn
+                    </span>
+                  )}
+                  {isCorrect && (
+                    <span className="text-xs font-semibold text-green-700 bg-green-100 px-2 py-0.5 rounded">
+                      <Check className="w-3.5 h-3.5 inline-block mr-1" />
+                    </span>
+                  )}
+                </div>
               </div>
             </label>
           )

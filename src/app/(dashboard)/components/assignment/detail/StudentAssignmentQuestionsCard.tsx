@@ -3,8 +3,9 @@
 import { PaginationControls } from "@/app/(dashboard)/components/assignment/detail/PaginationControls"
 import { StudentQuestionItem } from "@/app/(dashboard)/components/assignment/detail/StudentQuestionItem"
 import { ASSIGNMENT_PAGINATION } from "@/lib/constants/assignment.constants"
+import { useHandleAnswerQuestions } from "@/lib/hooks/assignment/useHandleAnswerQuestions"
 import { usePagination } from "@/lib/hooks/assignment/usePagination"
-import { forwardRef, useEffect, useRef } from "react"
+import { forwardRef } from "react"
 
 interface Question {
   id: string
@@ -33,9 +34,11 @@ export const StudentAssignmentQuestionsCard = forwardRef<
   }: StudentAssignmentQuestionsCardProps,
   ref
 ) {
-  const answersRef = useRef<Map<string, unknown>>(new Map())
-  const filesRef = useRef<Map<string, File[]>>(new Map())
-  const lastInitialAnswersRef = useRef<string>("")
+  const { handleAnswerChange, handleFileChange } = useHandleAnswerQuestions({
+    initialAnswers,
+    onAnswersChange,
+    onFilesChange,
+  })
 
   const {
     currentPage,
@@ -51,69 +54,8 @@ export const StudentAssignmentQuestionsCard = forwardRef<
     itemsPerPage: ASSIGNMENT_PAGINATION.QUESTIONS_PER_PAGE,
   })
 
-  useEffect(() => {
-    if (initialAnswers && initialAnswers.length > 0) {
-      const currentDataString = JSON.stringify(initialAnswers)
-
-      // Only update if data changed
-      if (currentDataString !== lastInitialAnswersRef.current) {
-        lastInitialAnswersRef.current = currentDataString
-        answersRef.current.clear()
-        for (const { questionId, answer } of initialAnswers) {
-          answersRef.current.set(questionId, answer)
-        }
-      }
-    }
-  }, [initialAnswers])
-
   if (!questions || questions.length === 0) {
     return null
-  }
-
-  const handleAnswerChange = (questionId: string, answer: unknown) => {
-    answersRef.current.set(questionId, answer)
-    if (onAnswersChange) {
-      const answers = Array.from(answersRef.current.entries()).map(([questionId, answer]) => ({
-        questionId,
-        answer,
-      }))
-      onAnswersChange(answers)
-    }
-  }
-
-  const getAnswers = () => {
-    return Array.from(answersRef.current.entries()).map(([questionId, answer]) => ({
-      questionId,
-      answer,
-    }))
-  }
-
-  const handleFileChange = (questionId: string, files: File[]) => {
-    filesRef.current.set(questionId, files)
-    if (onFilesChange) {
-      const allFiles = Array.from(filesRef.current.entries()).map(([questionId, files]) => ({
-        questionId,
-        files,
-      }))
-      onFilesChange(allFiles)
-    }
-  }
-
-  const getFiles = () => {
-    return Array.from(filesRef.current.entries()).map(([questionId, files]) => ({
-      questionId,
-      files,
-    }))
-  }
-
-  // Expose functions via window (will be called from parent)
-  if (typeof window !== "undefined") {
-    const windowObj = window as {
-      getAnswers?: typeof getAnswers
-      getFiles?: typeof getFiles
-    }
-    windowObj.getAnswers = getAnswers
-    windowObj.getFiles = getFiles
   }
 
   return (
