@@ -1,13 +1,15 @@
 "use client"
 
+import { OptionItem } from "@/app/(dashboard)/components/assignment/form-cards/questions/OptionsItem"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import type { Question } from "@/lib/hooks/assignment/useQuestionsManagement"
-import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
+import {
+  QUESTION_ALERT_MESSAGES,
+  QUESTION_CONFIRM_MESSAGES,
+} from "@/lib/constants/assignment.constants"
 import { QUESTION_TYPE } from "@/lib/constants/options.constants"
-import { indexToLetter } from "@/lib/helpers/upload-assignment-files"
+import type { Question } from "@/lib/hooks/assignment/useQuestionsManagement"
 import { BaseQuizQuestion } from "@/lib/types/assignment.types"
-import { isSingleChoiceAnswer, type SingleChoiceAnswer } from "@/lib/types/question.types"
+import { isSingleChoiceAnswer } from "@/lib/types/question.types"
 import { useCallback } from "react"
 
 interface SingleChoiceFormProps {
@@ -21,100 +23,64 @@ export function SingleChoiceForm({ question, onUpdate }: SingleChoiceFormProps) 
 
   const handleDeleteOption = (idxToDelete: number) => {
     if (opts.length <= 2) {
-      alert("Phải có ít nhất 2 lựa chọn")
+      alert(QUESTION_ALERT_MESSAGES.MIN_OPTIONS_REQUIRED)
       return
     }
+    if (!confirm(QUESTION_CONFIRM_MESSAGES.DELETE_OPTION)) return
     const newOpts = opts.filter((_, idx) => idx !== idxToDelete)
     const isAnswerDeleted =
       isSingleChoiceAnswer(question.answer) && question.answer.index === idxToDelete
     onUpdate({
-      content: {
-        type: QUESTION_TYPE.SINGLE_CHOICE,
-        options: newOpts,
-        body: question.content?.body,
-      },
+      content: { type: QUESTION_TYPE.SINGLE_CHOICE, options: newOpts },
       ...(isAnswerDeleted && { answer: undefined }),
     })
   }
 
   const handleSelectAnswer = useCallback(
     (value: string, index: number) => {
-      const update: Record<string, SingleChoiceAnswer> = {
-        answer: { value, index },
-      }
-      onUpdate(update as Partial<Question> | Partial<BaseQuizQuestion>)
+      onUpdate({ answer: { value, index } as Partial<Question> })
     },
     [onUpdate]
   )
 
-  const currentAnswer = isSingleChoiceAnswer(question.answer)
-    ? question.answer.value
-    : typeof question.answer === "string"
-    ? question.answer
-    : question.answer && typeof question.answer === "object" && "value" in question.answer
-    ? (question.answer as { value: string }).value
-    : null
+  const handleUpdateOption = (index: number, value: string) => {
+    const newOpts = [...opts]
+    newOpts[index] = value
+    onUpdate({ content: { type: QUESTION_TYPE.SINGLE_CHOICE, options: newOpts } })
+  }
+
+  const currentAnswer = isSingleChoiceAnswer(question.answer) ? question.answer.value : null
 
   return (
     <div className="space-y-3">
       <label className="block text-sm font-semibold text-gray-700">Lựa chọn</label>
-      <div className="space-y-2">
+      <div className="grid grid-cols-2 gap-2">
         {opts.map((opt, idx) => (
-          <div key={idx} className="flex items-center gap-2">
-            <label className="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
-              <input
-                type="radio"
-                name={`answer-${question.id}`}
-                checked={currentAnswer === opt}
-                onChange={() => handleSelectAnswer(opt, idx)}
-                className="flex-shrink-0"
-              />
-              <span className="text-sm font-medium text-gray-600 flex-shrink-0">
-                {indexToLetter(idx)}.
-              </span>
-              <Input
-                value={opt}
-                onChange={(e) => {
-                  const newOpts = [...opts]
-                  newOpts[idx] = e.target.value
-                  onUpdate({
-                    content: {
-                      type: QUESTION_TYPE.SINGLE_CHOICE,
-                      options: newOpts,
-                      body: question.content?.body,
-                    },
-                  })
-                }}
-                placeholder="Nhập lựa chọn"
-                className="text-sm flex-1"
-              />
-            </label>
-            <Button
-              onClick={() => handleDeleteOption(idx)}
-              variant="ghost"
-              size="sm"
-              className="flex-shrink-0 text-red-500 hover:bg-red-50 h-8 w-8 p-0"
-            >
-              <ASSIGNMENT_PAGE_ICONS.TRASH className="h-3.5 w-3.5" />
-            </Button>
-          </div>
+          <OptionItem
+            key={idx}
+            opt={opt}
+            idx={idx}
+            isSelected={currentAnswer === opt}
+            questionId={question.id}
+            onSelectAnswer={handleSelectAnswer}
+            onUpdateOption={handleUpdateOption}
+            onDeleteOption={handleDeleteOption}
+          />
         ))}
+        {opts.length < 10 && (
+          <Button
+            onClick={() =>
+              onUpdate({
+                content: { type: QUESTION_TYPE.SINGLE_CHOICE, options: [...opts, ""] },
+              })
+            }
+            variant="outline"
+            className="text-sm border-dashed border-gray-400 rounded-3xl"
+          >
+            + Thêm lựa chọn
+          </Button>
+        )}
       </div>
-      <Button
-        onClick={() => {
-          onUpdate({
-            content: {
-              type: QUESTION_TYPE.SINGLE_CHOICE,
-              options: [...opts, ""],
-              body: question.content?.body,
-            },
-          })
-        }}
-        variant="outline"
-        className="w-1/4 text-sm border-dashed border-gray-400"
-      >
-        + Thêm lựa chọn
-      </Button>
     </div>
   )
 }

@@ -79,18 +79,18 @@ export function TagsInput({
             </div>
           ))}
 
-          <input
-            ref={inputRef}
-            type="text"
-            value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder={placeholder}
-            disabled={value.length >= 4}
-            className={`flex-1 min-w-[120px] text-base bg-transparent focus:outline-none placeholder:text-gray-600 placeholder:font-medium ${
-              value.length >= 4 ? "cursor-not-allowed opacity-50" : ""
-            }`}
-          />
+          {value.length < 4 && (
+            <input
+              ref={inputRef}
+              type="text"
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder={value.length === 0 ? placeholder : ""}
+              maxLength={15}
+              className="flex-1 min-w-[120px] text-base bg-transparent focus:outline-none placeholder:text-gray-600 placeholder:font-medium"
+            />
+          )}
         </div>
       </div>
 
