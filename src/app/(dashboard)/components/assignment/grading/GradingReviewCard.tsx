@@ -4,8 +4,10 @@ import {
   DisplayFillBlank,
   DisplaySingleChoice,
 } from "@/app/(dashboard)/components/assignment/detail"
+import { PaginationControls } from "@/app/(dashboard)/components/assignment/detail/PaginationControls"
 import { FileList } from "@/app/(dashboard)/components/assignment/grading/FileList"
-import { QUESTION_TYPE } from "@/lib/constants"
+import { ASSIGNMENT_PAGINATION, QUESTION_TYPE } from "@/lib/constants"
+import { usePagination } from "@/lib/hooks/assignment/usePagination"
 
 interface GradingReviewCardProps {
   questions: {
@@ -36,65 +38,91 @@ const getQuestionType = (content: unknown): string | null => {
 }
 
 export function GradingReviewCard({ questions, submittedAnswers }: GradingReviewCardProps) {
+  const {
+    currentPage,
+    totalPages,
+    paginatedItems: paginatedQuestions,
+    goToPage,
+    goToPreviousPage,
+    goToNextPage,
+    canGoToPreviousPage,
+    canGoToNextPage,
+  } = usePagination({
+    items: questions,
+    itemsPerPage: ASSIGNMENT_PAGINATION.QUESTIONS_PER_PAGE,
+  })
   if (!questions || questions.length === 0) {
     return null
   }
-
   return (
     <div className="bg-background rounded-[22px] p-6 border border-border space-y-6">
-      {questions.map((question, index) => {
-        const questionType = getQuestionType(question.content)
-        const contentObj = typeof question.content === "object" ? question.content : null
-        const submittedAnswer = submittedAnswers.find((ans) => ans.questionId === question.id)
+      <div className="grid grid-cols-2 gap-4">
+        {paginatedQuestions.map((question, index) => {
+          const questionNumber =
+            (currentPage - 1) * ASSIGNMENT_PAGINATION.QUESTIONS_PER_PAGE + index + 1
+          const questionType = getQuestionType(question.content)
+          const contentObj = typeof question.content === "object" ? question.content : null
+          const submittedAnswer = submittedAnswers.find((ans) => ans.questionId === question.id)
 
-        return (
-          <div
-            key={question.id}
-            className="p-5 border border-gray-200 rounded-lg bg-white space-y-4"
-          >
-            <div className="flex items-start gap-3">
-              <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-primary-blue text-white rounded-full text-sm font-bold">
-                {index + 1}
-              </span>
-              <div className="flex-1 w-full">
-                {questionType === QUESTION_TYPE.SINGLE_CHOICE ? (
-                  <DisplaySingleChoice
-                    content={
-                      contentObj as {
-                        type?: string
-                        options?: string[]
-                        body?: string
+          return (
+            <div
+              key={question.id}
+              className="p-5 border border-gray-200 rounded-lg bg-white space-y-4"
+            >
+              <div className="flex items-start gap-3">
+                <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-primary-blue text-white rounded-full text-sm font-bold">
+                  {questionNumber}
+                </span>
+                <div className="flex-1 w-full">
+                  {questionType === QUESTION_TYPE.SINGLE_CHOICE ? (
+                    <DisplaySingleChoice
+                      content={
+                        contentObj as {
+                          type?: string
+                          options?: string[]
+                          body?: string
+                        }
                       }
-                    }
-                    question={question.question}
-                    onAnswerChange={(_answer: unknown) => undefined}
-                    isTeacherView={true}
-                    correctAnswer={question.answer}
-                    submittedAnswer={submittedAnswer?.answer}
-                  />
-                ) : questionType === QUESTION_TYPE.FILL_BLANK ? (
-                  <div className="space-y-3">
-                    <DisplayFillBlank
                       question={question.question}
+                      onAnswerChange={(_answer: unknown) => undefined}
                       isTeacherView={true}
                       correctAnswer={question.answer}
                       submittedAnswer={submittedAnswer?.answer}
                     />
-                  </div>
-                ) : (
-                  <div>
-                    {question.question && (
-                      <p className="font-medium text-gray-900">{question.question}</p>
-                    )}
-                  </div>
-                )}
+                  ) : questionType === QUESTION_TYPE.FILL_BLANK ? (
+                    <div className="space-y-3">
+                      <DisplayFillBlank
+                        question={question.question}
+                        isTeacherView={true}
+                        correctAnswer={question.answer}
+                        submittedAnswer={submittedAnswer?.answer}
+                      />
+                    </div>
+                  ) : (
+                    <div>
+                      {question.question && (
+                        <p className="font-medium text-gray-900">{question.question}</p>
+                      )}
+                    </div>
+                  )}
 
-                <FileList files={submittedAnswer?.files || []} />
+                  <FileList files={submittedAnswer?.files || []} />
+                </div>
               </div>
             </div>
-          </div>
-        )
-      })}
+          )
+        })}
+      </div>
+
+      <PaginationControls
+        currentPage={currentPage}
+        totalPages={totalPages}
+        canGoToPreviousPage={canGoToPreviousPage}
+        canGoToNextPage={canGoToNextPage}
+        onGoToPage={goToPage}
+        onPreviousPage={goToPreviousPage}
+        onNextPage={goToNextPage}
+      />
     </div>
   )
 }

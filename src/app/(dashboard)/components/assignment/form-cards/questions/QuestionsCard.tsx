@@ -59,7 +59,7 @@ export function QuestionsCard({ assignmentId, initialQuestions = [] }: Questions
         message={errorMessage || ""}
       />
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="space-y-2">
         {questions.length > 0 &&
           questions
             .filter((q) => q.id)
@@ -77,7 +77,7 @@ export function QuestionsCard({ assignmentId, initialQuestions = [] }: Questions
         <Button
           onClick={handleAddQuestion}
           disabled={isAdding}
-          className="w-1/3 border border-gray-400 rounded-3xl"
+          className=" border border-gray-400 rounded-3xl"
         >
           {isAdding ? "Đang thêm..." : `+ Thêm câu hỏi ${questions.length > 0 ? "mới" : ""}`}
         </Button>

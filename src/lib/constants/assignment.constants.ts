@@ -10,6 +10,10 @@ export const ASSIGNMENT_DEFAULTS = {
   SHOULD_SHUFFLE_QUESTIONS: false,
 } as const
 
+export const ASSIGNMENT_PAGINATION = {
+  QUESTIONS_PER_PAGE: 10,
+} as const
+
 export const ASSIGNMENT_LABELS = {
   QUESTION_PREFIX: "Câu",
   NEW_QUESTION: "Câu hỏi mới",

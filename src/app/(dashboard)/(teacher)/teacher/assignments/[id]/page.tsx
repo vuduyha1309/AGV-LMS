@@ -5,7 +5,6 @@ import { AssignmentStatsCard } from "@/app/(dashboard)/components/assignment/det
 import { StudentSubmissionsTable } from "@/app/(dashboard)/components/assignment/detail/StudentSubmissionsTable"
 import { TeacherAssignmentQuestionsCard } from "@/app/(dashboard)/components/assignment/detail/TeacherAssignmentQuestionsCard"
 import getAssignmentDetail from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
-import { PromptCard } from "@/components/shared/component/PromptCard"
 import { FormHeaderBase } from "@/components/shared/header/FormHeaderBase"
 import { useAssignmentStats } from "@/lib/hooks"
 
@@ -39,7 +38,7 @@ export default function AssignmentDetailPage({ params }: AssignmentDetailPagePro
       />
 
       <div className="grid grid-cols-12 gap-6 mx-6">
-        <div className="col-span-8 space-y-6">
+        <div className="col-span-8">
           <div className="bg-background rounded-[22px] p-6 border border-border">
             <AssignmentInfoCard
               assignmentName={assignmentData.assignmentName}
@@ -50,18 +49,9 @@ export default function AssignmentDetailPage({ params }: AssignmentDetailPagePro
               }}
             />
           </div>
-
-          <div className="bg-background rounded-[22px] p-6 border border-border">
-            <TeacherAssignmentQuestionsCard questions={assignmentData.questions} />
-          </div>
-
-          <StudentSubmissionsTable
-            submissions={assignmentData.submissions}
-            assignmentId={assignmentId}
-          />
         </div>
 
-        <div className="col-span-4 space-y-6">
+        <div className="col-span-4">
           <div className="bg-background rounded-[22px] p-6 border border-border">
             <AssignmentStatsCard
               totalEnrolledStudents={assignmentData.totalEnrolledStudents}
@@ -69,13 +59,18 @@ export default function AssignmentDetailPage({ params }: AssignmentDetailPagePro
               averageGrade={averageGrade}
             />
           </div>
-
-          <PromptCard
-            title="Need Help?"
-            description="If you have questions about the requirements, check the course discussion board or contact the teacher directly."
-            buttonLabel="Open Q&A Discussion"
-          />
         </div>
+      </div>
+
+      <div className="mx-6 space-y-6">
+        <div className="bg-background rounded-[22px] p-6 border border-border">
+          <TeacherAssignmentQuestionsCard questions={assignmentData.questions} />
+        </div>
+
+        <StudentSubmissionsTable
+          submissions={assignmentData.submissions}
+          assignmentId={assignmentId}
+        />
       </div>
     </div>
   )

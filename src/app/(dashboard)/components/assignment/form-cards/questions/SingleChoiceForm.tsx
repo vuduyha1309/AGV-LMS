@@ -38,7 +38,7 @@ export function SingleChoiceForm({ question, onUpdate }: SingleChoiceFormProps) 
 
   const handleSelectAnswer = useCallback(
     (value: string, index: number) => {
-      onUpdate({ answer: { value, index } as Partial<Question> })
+      onUpdate({ answer: { value, index } })
     },
     [onUpdate]
   )
@@ -49,7 +49,7 @@ export function SingleChoiceForm({ question, onUpdate }: SingleChoiceFormProps) 
     onUpdate({ content: { type: QUESTION_TYPE.SINGLE_CHOICE, options: newOpts } })
   }
 
-  const currentAnswer = isSingleChoiceAnswer(question.answer) ? question.answer.value : null
+  const currentAnswerIndex = isSingleChoiceAnswer(question.answer) ? question.answer.index : null
 
   return (
     <div className="space-y-3">
@@ -60,7 +60,7 @@ export function SingleChoiceForm({ question, onUpdate }: SingleChoiceFormProps) 
             key={idx}
             opt={opt}
             idx={idx}
-            isSelected={currentAnswer === opt}
+            isSelected={currentAnswerIndex === idx}
             questionId={question.id}
             onSelectAnswer={handleSelectAnswer}
             onUpdateOption={handleUpdateOption}
@@ -75,7 +75,7 @@ export function SingleChoiceForm({ question, onUpdate }: SingleChoiceFormProps) 
               })
             }
             variant="outline"
-            className="text-sm border-dashed border-gray-400 rounded-3xl"
+            className="text-sm text-blue-800 border-dashed border-blue-600 rounded-3xl w-1/3"
           >
             + Thêm lựa chọn
           </Button>

@@ -68,7 +68,7 @@ export function QuestionItem({
           {questionType === "single-choice" && (
             <div className="mb-4">
               <p className="text-sm font-medium text-gray-700 mb-2">Các lựa chọn:</p>
-              <div className="space-y-2">
+              <div>
                 {options ? (
                   <OptionRenderer options={options} submittedAnswer={submittedAnswer} />
                 ) : (

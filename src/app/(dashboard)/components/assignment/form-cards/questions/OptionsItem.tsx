@@ -23,14 +23,14 @@ export function OptionItem({
   onDeleteOption,
 }: OptionItemProps) {
   return (
-    <div className="flex items-center gap-2">
+    <div className={`flex items-center gap-2 p-2 rounded-lg transition-all `}>
       <label className="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
         <input
           type="radio"
           name={`answer-${questionId}`}
           checked={isSelected}
           onChange={() => onSelectAnswer(opt, idx)}
-          className="flex-shrink-0"
+          className="flex-shrink-0 accent-blue-500"
         />
         <span className="text-sm font-medium text-gray-600 flex-shrink-0">
           {indexToLetter(idx)}.

@@ -36,7 +36,10 @@ export function useQuestionTypeForm({ onUpdate }: UseQuestionTypeFormProps) {
           if ("text" in ans) {
             baseUpdates.answer = (ans as { text: string }).text || null
           } else if ("value" in ans && "index" in ans) {
-            baseUpdates.answer = (ans as { value: string; index: number }).value || null
+            baseUpdates.answer = {
+              value: (ans as { value: string; index: number }).value || "",
+              index: (ans as { value: string; index: number }).index,
+            }
           }
         }
       }
