@@ -24,15 +24,17 @@ export function TabsBar({ tabs, defaultTab, onTabChange, children }: TabsBarProp
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="inline-flex items-center justify-center bg-white border border-tab-border rounded-tab mb-4 w-fit">
-        {tabs.map((tab) => (
+      <div className="inline-flex items-center justify-center bg-white border border-tab-border rounded-[24px] mb-4 w-fit overflow-hidden">
+        {tabs.map((tab, index) => (
           <button
             key={tab.id}
             onClick={() => handleTabChange(tab.id)}
             className={`px-2 py-1 text-sm font-medium transition-all leading-6 ${
               activeTab === tab.id
-                ? "text-white bg-blue-600 rounded-md font-bold"
+                ? "text-white bg-blue-600 font-bold"
                 : "text-tab-text hover:bg-gray-100"
+            } ${index === 0 ? "rounded-l-[24px]" : ""} ${
+              index === tabs.length - 1 ? "rounded-r-[24px]" : ""
             }`}
           >
             {tab.label}

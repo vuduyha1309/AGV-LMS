@@ -1,5 +1,6 @@
 "use server"
 
+import { QUESTION_TYPE } from "@/lib/constants"
 import { ASSIGNMENT_DEFAULTS, ASSIGNMENT_MESSAGES } from "@/lib/constants/assignment.constants"
 import { resolver } from "@blitzjs/rpc"
 import { AssignmentStatus } from "@prisma/client"
@@ -31,7 +32,8 @@ export default resolver.pipe(
       throw new Error(ASSIGNMENT_MESSAGES.ASSIGNMENT_NOT_FOUND)
     }
 
-    if (assignment.assignmentStatus !== AssignmentStatus.DRAFT) {
+    // Validate only when publishing from DRAFT status
+    if (assignment.assignmentStatus === AssignmentStatus.DRAFT) {
       const isDefaultTitle =
         assignment.title === ASSIGNMENT_DEFAULTS.TITLE ||
         assignment.title?.startsWith(`${ASSIGNMENT_DEFAULTS.TITLE} `)
@@ -47,12 +49,38 @@ export default resolver.pipe(
       if (assignment.AssignmentQuestion.length === 0) {
         throw new Error(ASSIGNMENT_MESSAGES.NO_QUESTIONS)
       }
+
+      for (const question of assignment.AssignmentQuestion) {
+        if (!question.question || !question.question.trim()) {
+          throw new Error(`${ASSIGNMENT_MESSAGES.EMPTY_QUESTION} (Câu ${question.order || 1})`)
+        }
+
+        if (!question.answer) {
+          throw new Error(`${ASSIGNMENT_MESSAGES.EMPTY_ANSWER} (Câu ${question.order || 1})`)
+        }
+
+        if (question.content && typeof question.content === "object") {
+          const content = question.content as Record<string, unknown>
+          if (content.type === QUESTION_TYPE.SINGLE_CHOICE) {
+            const options = Array.isArray(content.options) ? content.options : []
+            if (options.length < 2) {
+              throw new Error(
+                `${ASSIGNMENT_MESSAGES.INSUFFICIENT_OPTIONS} (Câu ${question.order || 1})`
+              )
+            }
+
+            const emptyOptions = options.filter(
+              (opt: unknown) => typeof opt !== "string" || !opt.trim()
+            )
+            if (emptyOptions.length > 0) {
+              throw new Error(`${ASSIGNMENT_MESSAGES.EMPTY_OPTIONS} (Câu ${question.order || 1})`)
+            }
+          }
+        }
+      }
     }
 
-    const newStatus =
-      assignment.assignmentStatus === AssignmentStatus.DRAFT
-        ? AssignmentStatus.DRAFT
-        : AssignmentStatus.PUBLISHED
+    const newStatus = AssignmentStatus.PUBLISHED
 
     const updated = await db.assignment.update({
       where: { id: input.id },

@@ -11,14 +11,12 @@ export interface BaseQuizQuestion {
   content: {
     type: typeof QUESTION_TYPE.SINGLE_CHOICE | typeof QUESTION_TYPE.FILL_BLANK
     options: string[]
-    body: string
   }
 }
 
 export interface QuestionContent {
   type: QuestionType
   options?: string[]
-  body?: string
 }
 
 export interface Question {

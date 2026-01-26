@@ -45,7 +45,7 @@ export function QuestionsCard({ assignmentId, initialQuestions = [] }: Questions
     try {
       await addQuestion()
     } catch (error) {
-      console.error("Failed to add question:", error)
+      console.error(error)
     } finally {
       setIsAdding(false)
     }
@@ -59,25 +59,26 @@ export function QuestionsCard({ assignmentId, initialQuestions = [] }: Questions
         message={errorMessage || ""}
       />
 
-      <div className="space-y-4">
-        {questions.length > 0 && (
-          <div className="space-y-3">
-            {questions
-              .filter((q) => q.id)
-              .map((q) => (
-                <QuestionForm
-                  key={q.id}
-                  question={q}
-                  onUpdate={(updates) =>
-                    updateQuestionField(q.id as string, updates as BaseQuizQuestion)
-                  }
-                  onDelete={() => removeQuestion(q.id as string)}
-                />
-              ))}
-          </div>
-        )}
+      <div className="grid grid-cols-2 gap-3">
+        {questions.length > 0 &&
+          questions
+            .filter((q) => q.id)
+            .map((q) => (
+              <QuestionForm
+                key={q.id}
+                question={q}
+                onUpdate={(updates) =>
+                  updateQuestionField(q.id as string, updates as BaseQuizQuestion)
+                }
+                onDelete={() => removeQuestion(q.id as string)}
+              />
+            ))}
 
-        <Button onClick={handleAddQuestion} disabled={isAdding} className="w-full">
+        <Button
+          onClick={handleAddQuestion}
+          disabled={isAdding}
+          className="w-1/3 border border-gray-400 rounded-3xl"
+        >
           {isAdding ? "Đang thêm..." : `+ Thêm câu hỏi ${questions.length > 0 ? "mới" : ""}`}
         </Button>
       </div>

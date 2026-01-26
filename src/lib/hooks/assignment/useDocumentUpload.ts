@@ -1,4 +1,4 @@
-import { ALLOWED_DOCUMENT_TYPES } from "@/lib/constants/document-upload"
+import { ALLOWED_DOCUMENT_TYPES, MAX_FILE_SIZE } from "@/lib/constants/document-upload"
 import { useRef, useState } from "react"
 
 export function useDocumentUpload(
@@ -19,6 +19,9 @@ export function useDocumentUpload(
         (file) => !ALLOWED_DOCUMENT_TYPES.includes(file.type)
       )
 
+      // Check file size
+      const oversizeFiles = validFiles.filter((file) => file.size > MAX_FILE_SIZE)
+
       // Check for duplicate file names
       const duplicateFiles = validFiles.filter((file) =>
         selectedFiles.some((existingFile) => existingFile.name === file.name)
@@ -29,6 +32,13 @@ export function useDocumentUpload(
           `Tệp không hợp lệ: ${invalidFiles
             .map((f) => f.name)
             .join(", ")}. Chỉ cho phép PDF, DOC, DOCX, PPT, PPTX.`
+        )
+        return
+      }
+
+      if (oversizeFiles.length > 0) {
+        setError(
+          `Tệp quá lớn: ${oversizeFiles.map((f) => f.name).join(", ")}. Tối đa 10MB cho mỗi tệp.`
         )
         return
       }

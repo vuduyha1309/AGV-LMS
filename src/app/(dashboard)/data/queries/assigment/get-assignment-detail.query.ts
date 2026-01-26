@@ -118,6 +118,7 @@ const getAssignmentDetail = resolver.pipe(async (assignmentId: string, ctx: Ctx)
     instructions: fullAssignment.instructions,
     duration: fullAssignment.duration,
     maxScore: fullAssignment.maxScore,
+    assignmentStatus: fullAssignment.assignmentStatus,
     rubric: fullAssignment.rubric,
     tags: fullAssignment.tags,
     canSubmitLate: fullAssignment.canSubmitLate,

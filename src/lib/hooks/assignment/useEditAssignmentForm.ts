@@ -87,7 +87,7 @@ export function useEditAssignmentForm({
         instructions: data.instructions || "",
         duration: data.duration || 60,
         maxScore: data.maxScore || 100,
-        assignmentStatus: AssignmentStatus.DRAFT,
+        assignmentStatus: (data.assignmentStatus as AssignmentStatus) || AssignmentStatus.DRAFT,
         tags: (data.tags as string[]) || [],
 
         questions: data.questions ? mapDbQuestionsToQuizQuestions(data.questions) : [],
