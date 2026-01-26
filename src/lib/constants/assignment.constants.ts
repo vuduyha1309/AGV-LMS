@@ -54,6 +54,8 @@ export const ASSIGNMENT_ERROR_MESSAGES = {
   NOT_AUTHENTICATED: "Not authenticated",
   ASSIGNMENT_NOT_LINKED_TO_LESSON: "Assignment must be linked to a lesson",
   ERROR_FETCHING_ASSIGNMENT_DETAIL: "Error fetching student assignment detail",
+  DUPLICATE_ASSIGNMENT_IN_COURSE:
+    "Bài tập này đã tồn tại trong khóa học. Mỗi bài tập chỉ có thể được thêm một lần vào một khóa học.",
 } as const
 
 export const RUBRIC_MUTATION_ERRORS = {
