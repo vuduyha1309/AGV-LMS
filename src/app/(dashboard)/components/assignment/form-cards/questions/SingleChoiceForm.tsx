@@ -7,6 +7,7 @@ import {
   QUESTION_CONFIRM_MESSAGES,
 } from "@/lib/constants/assignment.constants"
 import { QUESTION_TYPE } from "@/lib/constants/options.constants"
+import { indexToLetter } from "@/lib/helpers/upload-assignment-files"
 import type { Question } from "@/lib/hooks/assignment/useQuestionsManagement"
 import { BaseQuizQuestion } from "@/lib/types/assignment.types"
 import { isSingleChoiceAnswer } from "@/lib/types/question.types"
@@ -29,7 +30,7 @@ export function SingleChoiceForm({ question, onUpdate }: SingleChoiceFormProps) 
     if (!confirm(QUESTION_CONFIRM_MESSAGES.DELETE_OPTION)) return
     const newOpts = opts.filter((_, idx) => idx !== idxToDelete)
     const isAnswerDeleted =
-      isSingleChoiceAnswer(question.answer) && question.answer.index === idxToDelete
+      isSingleChoiceAnswer(question.answer) && question.answer.letter === indexToLetter(idxToDelete)
     onUpdate({
       content: { type: QUESTION_TYPE.SINGLE_CHOICE, options: newOpts },
       ...(isAnswerDeleted && { answer: undefined }),
@@ -38,7 +39,7 @@ export function SingleChoiceForm({ question, onUpdate }: SingleChoiceFormProps) 
 
   const handleSelectAnswer = useCallback(
     (value: string, index: number) => {
-      onUpdate({ answer: { value, index } as Partial<Question> })
+      onUpdate({ answer: { letter: indexToLetter(index) } as Partial<Question> })
     },
     [onUpdate]
   )
@@ -49,7 +50,7 @@ export function SingleChoiceForm({ question, onUpdate }: SingleChoiceFormProps) 
     onUpdate({ content: { type: QUESTION_TYPE.SINGLE_CHOICE, options: newOpts } })
   }
 
-  const currentAnswer = isSingleChoiceAnswer(question.answer) ? question.answer.value : null
+  const currentAnswer = isSingleChoiceAnswer(question.answer) ? question.answer.letter : null
 
   return (
     <div className="space-y-3">
@@ -60,7 +61,7 @@ export function SingleChoiceForm({ question, onUpdate }: SingleChoiceFormProps) 
             key={idx}
             opt={opt}
             idx={idx}
-            isSelected={currentAnswer === opt}
+            isSelected={currentAnswer === indexToLetter(idx)}
             questionId={question.id}
             onSelectAnswer={handleSelectAnswer}
             onUpdateOption={handleUpdateOption}

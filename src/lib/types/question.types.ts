@@ -2,8 +2,7 @@ import { QUESTION_TYPE } from "@/lib/constants"
 import { Prisma } from "db"
 
 export interface SingleChoiceAnswer {
-  value: string
-  index: number
+  letter: string // A, B, C, D, E, F, etc.
 }
 
 export interface FillBlankAnswer {
@@ -28,10 +27,8 @@ export function isSingleChoiceAnswer(answer: unknown): answer is SingleChoiceAns
   return (
     typeof answer === "object" &&
     answer !== null &&
-    "value" in answer &&
-    "index" in answer &&
-    typeof (answer as SingleChoiceAnswer).value === "string" &&
-    typeof (answer as SingleChoiceAnswer).index === "number"
+    "letter" in answer &&
+    typeof (answer as SingleChoiceAnswer).letter === "string"
   )
 }
 

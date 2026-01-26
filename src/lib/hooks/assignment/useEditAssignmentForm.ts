@@ -20,10 +20,9 @@ function mapDbQuestionsToQuizQuestions(dbQuestions: DbQuestion[]): BaseQuizQuest
         content: {
           type: QUESTION_TYPE.SINGLE_CHOICE,
           options: (content?.options as string[]) || [],
-          body: (content?.body as string) || "",
         },
-        answer: (q.answer as string) || "",
-      }
+        answer: (q.answer as Record<string, unknown>) || null,
+      } as BaseQuizQuestion
     }
 
     if (type === QUESTION_TYPE.FILL_BLANK) {
@@ -33,23 +32,20 @@ function mapDbQuestionsToQuizQuestions(dbQuestions: DbQuestion[]): BaseQuizQuest
         content: {
           type: QUESTION_TYPE.FILL_BLANK,
           options: (content?.options as string[]) || [],
-          body: (content?.body as string) || "",
         },
-        answer: (q.answer as string) || "",
-      }
+        answer: (q.answer as Record<string, unknown>) || null,
+      } as BaseQuizQuestion
     }
 
     return {
       id: q.id,
       question: q.question || "",
-      type: QUESTION_TYPE.SINGLE_CHOICE,
       content: {
         type: QUESTION_TYPE.SINGLE_CHOICE,
         options: [],
-        body: "",
       },
-      answer: "",
-    }
+      answer: null,
+    } as BaseQuizQuestion
   })
 }
 interface UseEditAssignmentFormProps {

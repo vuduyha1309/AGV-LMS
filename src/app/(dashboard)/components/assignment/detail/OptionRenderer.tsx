@@ -8,7 +8,7 @@ interface OptionRendererProps {
 }
 
 const isAnswerSelected = (submittedAnswer: unknown, letter: string, optionStr: string): boolean => {
-  return submittedAnswer === letter || submittedAnswer === optionStr
+  return submittedAnswer === letter
 }
 
 export function OptionRenderer({ options, submittedAnswer }: OptionRendererProps) {

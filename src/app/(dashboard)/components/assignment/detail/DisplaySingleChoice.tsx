@@ -39,13 +39,13 @@ export function DisplaySingleChoice({
   }
 
   const radioName = questionId ? `answer-${questionId}` : "answer"
-  const correctAnswerValue =
-    typeof correctAnswer === "object" && correctAnswer !== null && "value" in correctAnswer
-      ? (correctAnswer as { value: string }).value
+  const correctAnswerLetter =
+    typeof correctAnswer === "object" && correctAnswer !== null && "letter" in correctAnswer
+      ? (correctAnswer as { letter: string }).letter
       : correctAnswer
-  const submittedAnswerValue =
-    typeof submittedAnswer === "object" && submittedAnswer !== null && "value" in submittedAnswer
-      ? (submittedAnswer as { value: string }).value
+  const submittedAnswerLetter =
+    typeof submittedAnswer === "object" && submittedAnswer !== null && "letter" in submittedAnswer
+      ? (submittedAnswer as { letter: string }).letter
       : submittedAnswer
 
   if (options.length === 0) {
@@ -67,8 +67,9 @@ export function DisplaySingleChoice({
       {question && <p className="font-medium text-gray-900 mb-3">{question}</p>}
       <div className="space-y-2">
         {options.map((option, idx) => {
-          const isSelected = correctAnswerValue === option
-          const isSubmitted = isTeacherView && submittedAnswerValue === option
+          const letter = indexToLetter(idx)
+          const isSelected = correctAnswerLetter === letter
+          const isSubmitted = isTeacherView && submittedAnswerLetter === letter
           const isCorrect = isTeacherView && isSelected
           const isWrong = isTeacherView && isSubmitted && !isCorrect
 
@@ -88,8 +89,8 @@ export function DisplaySingleChoice({
               <input
                 type="radio"
                 name={radioName}
-                value={option}
-                onChange={(e) => onAnswerChange?.(e.target.value)}
+                value={letter}
+                onChange={(e) => onAnswerChange?.({ letter: e.target.value })}
                 disabled={isTeacherView}
                 checked={isSelected}
                 className="w-4 h-4 flex-shrink-0 accent-primary-blue disabled:cursor-not-allowed"
@@ -99,7 +100,7 @@ export function DisplaySingleChoice({
                   isCorrect ? "text-green-700" : isWrong ? "text-red-700" : "text-blue-700"
                 }`}
               >
-                {indexToLetter(idx)}.
+                {letter}.
               </span>
               <span className="text-gray-900">{option}</span>
               <div className="ml-auto flex items-center gap-2">
