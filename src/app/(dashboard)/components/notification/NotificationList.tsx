@@ -26,7 +26,7 @@ export function NotificationList({ notifications, isLoading, linkPrefix }: Notif
   }
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {notifications.map((notification) => (
         <NotificationCard
           key={notification.id}

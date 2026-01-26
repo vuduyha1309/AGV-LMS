@@ -75,7 +75,7 @@ export default resolver.pipe(
     // Filter by status
     if (status === StudentCourseFilterStatus.IN_PROGRESS) {
       courses = courses.filter(
-        (c) => c.progress > ARRAY_LENGTH.HAS_ITEMS && c.progress < ARRAY_LENGTH.COMPLETED
+        (c) => c.progress >= ARRAY_LENGTH.HAS_ITEMS && c.progress < ARRAY_LENGTH.COMPLETED
       )
     } else if (status === StudentCourseFilterStatus.COMPLETED) {
       courses = courses.filter((c) => c.progress === ARRAY_LENGTH.COMPLETED)

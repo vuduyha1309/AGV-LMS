@@ -1,9 +1,9 @@
 "use server"
 
 import { GetCourseDetailSchema } from "@/app/(dashboard)/data/schema/course-detail.schema"
-import { ProgressService } from "@/lib/hooks/services/progress.service"
 import { ARRAY_LENGTH, AUTH_ERRORS } from "@/lib/constants"
 import { assertOwnership, assertResourceExists } from "@/lib/helpers/authorization.helper"
+import { ProgressService } from "@/lib/hooks/services/progress.service"
 import { resolver } from "@blitzjs/rpc"
 import db, { UserRole } from "db"
 
@@ -14,16 +14,6 @@ export default resolver.pipe(
   async (input, ctx) => {
     const { courseId } = input
     const userId = ctx.session.userId
-
-    // First verify student is enrolled
-    const enrollment = await db.enrollment.findFirst({
-      where: {
-        courseId,
-        studentId: userId,
-      },
-    })
-    assertResourceExists(enrollment, AUTH_ERRORS.NOT_ENROLLED)
-    assertOwnership(enrollment?.studentId, userId)
 
     const course = await db.course.findUnique({
       where: { id: courseId },
@@ -60,6 +50,16 @@ export default resolver.pipe(
     })
 
     assertResourceExists(course, AUTH_ERRORS.COURSE_NOT_FOUND)
+
+    // Verify student is enrolled
+    const enrollment = await db.enrollment.findFirst({
+      where: {
+        courseId,
+        studentId: userId,
+      },
+    })
+    assertResourceExists(enrollment, AUTH_ERRORS.NOT_ENROLLED)
+    assertOwnership(enrollment?.studentId, userId)
 
     const lockStatusMap = ProgressService.computeLockStatus(course.modules)
 
