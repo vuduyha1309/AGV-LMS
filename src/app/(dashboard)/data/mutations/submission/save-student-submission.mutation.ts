@@ -23,6 +23,7 @@ interface SaveStudentSubmissionInput {
     fileSize?: number
     fileType?: string
   }[]
+  lessonId?: string
   notes?: string
 }
 

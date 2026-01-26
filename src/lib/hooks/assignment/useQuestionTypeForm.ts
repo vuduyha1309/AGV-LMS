@@ -28,7 +28,6 @@ export function useQuestionTypeForm({ onUpdate }: UseQuestionTypeFormProps) {
         baseUpdates.content = {
           type: cont.type as typeof QUESTION_TYPE.SINGLE_CHOICE | typeof QUESTION_TYPE.FILL_BLANK,
           options: cont.options || [],
-          body: cont.body || "",
         }
       }
       if ("answer" in updates) {
