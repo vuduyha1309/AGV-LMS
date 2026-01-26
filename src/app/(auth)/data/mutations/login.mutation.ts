@@ -48,7 +48,6 @@ export default resolver.pipe(resolver.zod(Login), async ({ email, password, role
 
   if (user.role !== UserRole.ADMIN && user.role !== role) {
     const requiredRoleLabel = ROLE_LABELS[user.role] || user.role
-
     throw new AuthenticationError(AUTH_MESSAGES.WRONG_ROLE(user.role, requiredRoleLabel))
   }
 
@@ -70,5 +69,9 @@ export default resolver.pipe(resolver.zod(Login), async ({ email, password, role
     },
   })
 
-  return user
+  const userSafe = { ...user }
+
+  delete (userSafe as Partial<typeof userSafe>).hashedPassword
+
+  return userSafe
 })

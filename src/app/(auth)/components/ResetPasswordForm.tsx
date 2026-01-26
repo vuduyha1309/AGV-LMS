@@ -1,12 +1,13 @@
 "use client"
 
-import { CheckCircle2, Eye, EyeOff } from "lucide-react"
-import Link from "next/link"
-
 import { Button } from "@/components/layout/auth/Button"
 import { InputField } from "@/components/layout/auth/InputField"
-import { useResetPasswordLogic } from "@/lib/hooks/auth/useResetPassword"
 import { RESET_PASSWORD_UI, VERIFY_EMAIL_UI } from "@/lib/constants/auth.constants"
+import { useResetPasswordLogic } from "@/lib/hooks/auth/useResetPassword"
+import { ResetPasswordClientSchema } from "@/lib/utils/validations"
+import { CheckCircle2, Eye, EyeOff } from "lucide-react"
+import Link from "next/link"
+import React, { useState } from "react"
 
 const SuccessView = () => (
   <div className="text-center animate-in fade-in zoom-in duration-300">
@@ -47,24 +48,46 @@ export const ResetPasswordForm = () => {
     clearError,
   } = useResetPasswordLogic()
 
-  // 1. Render Success State
-  if (isSuccess) return <SuccessView />
+  const [localError, setLocalError] = useState<string | null>(null)
 
-  // 2. Render Invalid Token State
+  const onFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setLocalError(null)
+
+    const formData = new FormData(e.currentTarget)
+    const rawData = {
+      password: formData.get("password"),
+      passwordConfirmation: formData.get("passwordConfirmation"),
+    }
+
+    const validate = ResetPasswordClientSchema.safeParse(rawData)
+
+    if (!validate.success) {
+      setLocalError(validate.error.errors[0].message)
+      return
+    }
+
+    handleSubmit(e)
+  }
+
+  const displayError = localError || errorMsg
+
+  if (isSuccess) return <SuccessView />
   if (!token) return <InvalidTokenView />
 
-  // 3. Render Form State
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form onSubmit={onFormSubmit} className="space-y-5" noValidate>
       <div className="relative">
         <InputField
           name="password"
           label={RESET_PASSWORD_UI.FORM.LABEL_PASS}
           type={showPassword ? "text" : "password"}
           placeholder={RESET_PASSWORD_UI.FORM.PLACEHOLDER}
-          required
-          error={errorMsg || undefined}
-          onChange={clearError}
+          error={displayError && !displayError.includes("khớp") ? displayError : undefined}
+          onChange={() => {
+            setLocalError(null)
+            clearError ? clearError() : null
+          }}
         />
         <button
           type="button"
@@ -80,9 +103,11 @@ export const ResetPasswordForm = () => {
         label={RESET_PASSWORD_UI.FORM.LABEL_CONFIRM}
         type={showPassword ? "text" : "password"}
         placeholder={RESET_PASSWORD_UI.FORM.PLACEHOLDER}
-        required
-        error={errorMsg || undefined}
-        onChange={clearError}
+        error={displayError && displayError.includes("khớp") ? displayError : undefined}
+        onChange={() => {
+          setLocalError(null)
+          clearError ? clearError() : null
+        }}
       />
 
       <div className="pt-2">

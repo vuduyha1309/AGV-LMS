@@ -30,7 +30,6 @@ export const SchedulerService = {
       checkDate = addMinutes(checkDate, CONFIG.TIME_STEP - remainder)
     }
 
-    // eslint-disable-next-line no-constant-condition
     while (true) {
       const day = getDay(checkDate)
 
@@ -68,7 +67,6 @@ export const SchedulerService = {
     startFromDate: Date,
     existingBusySlots: BusySlot[]
   ): Omit<ScheduleResult, "examDate"> => {
-    // Trả về sessions thôi
     const sessions: ScheduledSession[] = []
     const busySlots = [...existingBusySlots]
 

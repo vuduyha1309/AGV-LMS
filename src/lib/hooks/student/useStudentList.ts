@@ -1,4 +1,4 @@
-import getStudents from "@/students/queries/get-students.query"
+import getStudents from "@/app/(dashboard)/data/queries/students/get-students.query"
 import { useQuery } from "@blitzjs/rpc"
 import { useState } from "react"
 
