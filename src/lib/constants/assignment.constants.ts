@@ -46,6 +46,16 @@ export const ASSIGNMENT_ERROR_MESSAGES_SAVE = {
   SAVE_FAILED: "Có lỗi xảy ra khi lưu bài tập",
 } as const
 
+export const ASSIGNMENT_ERROR_MESSAGES = {
+  VALIDATION_FAILED: "Validation failed",
+  SAVE_FAILED: "Có lỗi xảy ra khi lưu bài tập",
+  ASSIGNMENT_NOT_FOUND: "Không tìm thấy bài tập",
+  NOT_FOUND: "Assignment not found",
+  NOT_AUTHENTICATED: "Not authenticated",
+  ASSIGNMENT_NOT_LINKED_TO_LESSON: "Assignment must be linked to a lesson",
+  ERROR_FETCHING_ASSIGNMENT_DETAIL: "Error fetching student assignment detail",
+} as const
+
 export const RUBRIC_MUTATION_ERRORS = {
   NOT_FOUND: "Bài tập không tồn tại",
   RUBRIC_ITEM_NOT_FOUND: "Rubric item does not exist",
