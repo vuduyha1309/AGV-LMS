@@ -91,3 +91,6 @@ export type {
   ReorderLessonsInput,
   UpdateLessonInput,
 } from "./lesson.schema"
+
+// Assignment
+export * from "./assignment.schema"

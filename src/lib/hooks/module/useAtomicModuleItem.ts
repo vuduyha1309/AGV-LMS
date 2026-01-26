@@ -2,8 +2,8 @@
 
 import { useAtomicCurriculumContext } from "@/app/(dashboard)/components/course-form/curriculum/context/atomic-curriculum.context"
 import { LessonInput } from "@/app/(dashboard)/data/schema/create-course.schema"
-import { ModuleWithLessons } from "@/lib/hooks"
 import { FORM_MODE, FormMode } from "@/lib/constants"
+import { ModuleWithLessons } from "@/lib/hooks"
 import { LessonFormData } from "@/lib/types/course.types"
 import { Lesson, LessonType } from "@prisma/client"
 import { useCallback, useMemo, useState } from "react"
@@ -115,6 +115,7 @@ export function useAtomicModuleItem({
         type: lessonData.type,
         duration: lessonData.duration,
         videoUrl: lessonData.videoUrl,
+        content: lessonData.content,
         assignmentId: lessonData.assignmentId,
       })
       setIsAddingLesson(false)

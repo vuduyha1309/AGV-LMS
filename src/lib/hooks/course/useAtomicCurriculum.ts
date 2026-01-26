@@ -170,6 +170,7 @@ export function useAtomicCurriculum({
           type: data?.type ?? LessonType.VIDEO,
           duration: data?.duration,
           videoUrl: data?.videoUrl,
+          content: data?.content,
           assignmentId: data?.assignmentId,
         })
 

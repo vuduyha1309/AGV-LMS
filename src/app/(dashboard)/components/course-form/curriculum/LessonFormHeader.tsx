@@ -22,10 +22,10 @@ export function LessonFormHeader({ mode = FORM_MODE.CREATE, onCancel }: LessonFo
     <div className="flex items-center gap-3">
       <Button
         type="button"
-        variant="ghost"
+        variant="secondary"
         size="icon"
         onClick={onCancel}
-        className="rounded-full size-9 hover:bg-muted text-muted-foreground"
+        className="rounded-full size-9 bg-transparent"
       >
         <ChevronLeft className="h-5 w-5" />
       </Button>
