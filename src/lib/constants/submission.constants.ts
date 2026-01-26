@@ -16,3 +16,8 @@ export const SUBMISSION_VALIDATION_MESSAGES = {
   ASSIGNMENT_ID_REQUIRED: "Assignment ID is required",
   REQUIRED_FILE_MISSING: "Some questions require file upload",
 } as const
+
+export const SUBMISSION_MESSAGES = {
+  SUCCESS: "Nộp bài thành công!",
+  FAILURE: "Nộp bài thất bại. Vui lòng thử lại.",
+} as const

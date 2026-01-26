@@ -5,8 +5,8 @@ import { AddLessonButton } from "@/app/(dashboard)/components/course-form/curric
 import { LessonForm } from "@/app/(dashboard)/components/course-form/curriculum/LessonForm"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { ModuleWithLessons, useAtomicModuleItem } from "@/lib/hooks"
 import { ARRAY_LENGTH, CURRICULUM_LABELS } from "@/lib/constants"
+import { ModuleWithLessons, useAtomicModuleItem } from "@/lib/hooks"
 import { ArrowDown, ArrowUp, Loader2, Trash2 } from "lucide-react"
 
 interface AtomicModuleItemProps {
@@ -100,6 +100,7 @@ export function AtomicModuleItem({ module, isFirst, isLast }: AtomicModuleItemPr
         {isFormOpen ? (
           <div className="p-4 md:p-6 bg-muted/5">
             <LessonForm
+              courseId={module.courseId}
               mode={formMode}
               defaultType={currentLessonType}
               defaultValues={lessonFormDefaultValues}

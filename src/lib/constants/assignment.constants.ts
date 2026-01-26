@@ -81,4 +81,10 @@ export const QUESTION_CONFIRM_MESSAGES = {
 
 export const QUESTION_ALERT_MESSAGES = {
   MIN_OPTIONS_REQUIRED: "Phải có ít nhất 2 lựa chọn",
+  NOT_AUTHENTICATED: "Not authenticated",
+  ASSIGNMENT_NOT_LINKED_TO_LESSON: "Assignment must be linked to a lesson",
+  ERROR_FETCHING_ASSIGNMENT_DETAIL: "Error fetching student assignment detail",
+  NOT_FOUND: "Assignment not found",
+  DUPLICATE_ASSIGNMENT_IN_COURSE:
+    "Bài tập này đã tồn tại trong khóa học. Mỗi bài tập chỉ có thể được thêm một lần vào một khóa học.",
 } as const

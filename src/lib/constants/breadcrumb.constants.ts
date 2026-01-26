@@ -22,9 +22,9 @@ export const BREADCRUMB_SKIP_PATHS = ["teacher", "student", "dashboard"]
 
 // Base paths by role
 export const BREADCRUMB_BASE_PATH: Record<UserRole, string> = {
-  TEACHER: "/teacher/dashboard",
-  STUDENT: "/student/dashboard",
-  ADMIN: "/admin/dashboard",
+  TEACHER: "/teacher",
+  STUDENT: "/student",
+  ADMIN: "/admin",
 } as const
 
 export type BreadcrumbRole = keyof typeof BREADCRUMB_BASE_PATH

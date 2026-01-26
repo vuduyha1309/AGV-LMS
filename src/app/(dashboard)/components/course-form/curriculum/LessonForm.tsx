@@ -35,6 +35,7 @@ import {
 import { useLessonForm } from "@/lib/hooks"
 
 interface LessonFormProps {
+  courseId: string
   mode?: FormMode
   defaultType?: LessonType
   defaultValues?: Partial<LessonInput>
@@ -44,6 +45,7 @@ interface LessonFormProps {
 
 // eslint-disable-next-line max-lines-per-function
 export function LessonForm({
+  courseId,
   mode = FORM_MODE.CREATE,
   defaultType = LessonType.VIDEO,
   defaultValues,
@@ -60,7 +62,7 @@ export function LessonForm({
     isLoadingAssignments,
     videoInputMode,
     setVideoInputMode,
-  } = useLessonForm({ defaultType, defaultValues, onSave })
+  } = useLessonForm({ courseId, defaultType, defaultValues, onSave })
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-300">

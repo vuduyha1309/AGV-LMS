@@ -1,5 +1,6 @@
 import saveStudentSubmission from "@/app/(dashboard)/data/mutations/submission/save-student-submission.mutation"
 import uploadSubmissionFile from "@/app/(dashboard)/data/mutations/submission/upload-submission-file.mutation"
+import { SUBMISSION_MESSAGES } from "@/lib/constants/submission.constants"
 import { useMutation } from "@blitzjs/rpc"
 
 const getFilesFromWindow = () => {
@@ -17,7 +18,8 @@ export const useSubmitAssignment = () => {
   const handleSubmit = async (
     assignmentId: string,
     answers: { questionId: string; answer: unknown }[],
-    notes: string
+    notes: string,
+    lessonId?: string
   ) => {
     try {
       const filesData = getFilesFromWindow()
@@ -58,13 +60,14 @@ export const useSubmitAssignment = () => {
         answers,
         files: submissionFiles,
         notes,
+        lessonId,
       })
 
-      alert("Nộp bài thành công!")
+      alert(SUBMISSION_MESSAGES.SUCCESS)
       window.location.reload()
     } catch (error) {
       console.error("Error submitting assignment:", error)
-      alert("Nộp bài thất bại. Vui lòng thử lại.")
+      alert(SUBMISSION_MESSAGES.FAILURE)
     }
   }
 
