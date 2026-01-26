@@ -22,7 +22,7 @@ function mapDbQuestionsToQuizQuestions(dbQuestions: DbQuestion[]): BaseQuizQuest
           options: (content?.options as string[]) || [],
           body: (content?.body as string) || "",
         },
-        answer: (q.answer as string) || "",
+        answer: (q.answer as string | null) || null,
       }
     }
 

@@ -1,7 +1,10 @@
 "use client"
 
+import { PaginationControls } from "@/app/(dashboard)/components/assignment/detail/PaginationControls"
 import { QuestionItem } from "@/app/(dashboard)/components/assignment/detail/QuestionItem"
 import { StudentSubmissionAnswer } from "@/app/(dashboard)/data/queries/assigment/get-student-assignment-detail.query"
+import { ASSIGNMENT_PAGINATION } from "@/lib/constants/assignment.constants"
+import { usePagination } from "@/lib/hooks/assignment/usePagination"
 
 interface Question {
   id: string
@@ -19,10 +22,22 @@ export function StudentAssignmentReviewCard({
   questions,
   submittedAnswers,
 }: StudentAssignmentReviewCardProps) {
+  const {
+    currentPage,
+    totalPages,
+    paginatedItems: paginatedQuestions,
+    goToPage,
+    goToPreviousPage,
+    goToNextPage,
+    canGoToPreviousPage,
+    canGoToNextPage,
+  } = usePagination({
+    items: questions,
+    itemsPerPage: ASSIGNMENT_PAGINATION.QUESTIONS_PER_PAGE,
+  })
   if (!questions || questions.length === 0) {
     return null
   }
-
   return (
     <div className="bg-background rounded-[22px] p-6 border border-border space-y-4">
       <div className="flex items-center justify-between">
@@ -31,14 +46,16 @@ export function StudentAssignmentReviewCard({
           {questions.length} câu hỏi
         </span>
       </div>
-      <div className="space-y-4">
-        {questions.map((question, index) => {
+      <div className="grid grid-cols-2 gap-4">
+        {paginatedQuestions.map((question, index) => {
           const answer = submittedAnswers.find((ans) => ans.questionId === question.id)
+          const questionNumber =
+            (currentPage - 1) * ASSIGNMENT_PAGINATION.QUESTIONS_PER_PAGE + index
 
           return (
             <QuestionItem
               key={question.id}
-              index={index}
+              index={questionNumber}
               question={question}
               submittedAnswer={answer?.answer}
               submittedFiles={answer?.files}
@@ -46,6 +63,15 @@ export function StudentAssignmentReviewCard({
           )
         })}
       </div>
+      <PaginationControls
+        currentPage={currentPage}
+        totalPages={totalPages}
+        canGoToPreviousPage={canGoToPreviousPage}
+        canGoToNextPage={canGoToNextPage}
+        onGoToPage={goToPage}
+        onPreviousPage={goToPreviousPage}
+        onNextPage={goToNextPage}
+      />
     </div>
   )
 }

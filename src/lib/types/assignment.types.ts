@@ -5,7 +5,7 @@ import { AssignmentStatus } from "@prisma/client"
 export interface BaseQuizQuestion {
   id?: string
   question: string
-  answer: string | string[] | null
+  answer: string | string[] | QuestionAnswer | null
   order?: number
   shouldRequireFileUpload?: boolean
   content: {

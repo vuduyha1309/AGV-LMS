@@ -58,14 +58,14 @@ export function TagsInput({
 
       <div className="relative">
         <div
-          className={`flex flex-wrap items-center gap-2 px-3 py-2 bg-input-bg border border-input-border/30 rounded-lg focus-within:ring-2 focus-within:ring-blue-500 hover:border-input-border transition-colors ${
+          className={`flex items-center gap-2 px-3 py-2 bg-input-bg border border-input-border/30 rounded-lg focus-within:ring-2 focus-within:ring-blue-500 hover:border-input-border transition-colors overflow-x-auto ${
             error ? "border-red-500" : ""
           }`}
         >
           {value.map((tag) => (
             <div
               key={tag}
-              className="inline-flex items-center gap-1 px-2 py-1 bg-gray-200 text-gray-700 rounded text-sm font-medium whitespace-nowrap"
+              className="inline-flex items-center gap-1 px-2 py-1 bg-gray-200 text-gray-700 rounded text-sm font-medium whitespace-nowrap flex-shrink-0"
             >
               <span>{tag}</span>
               <button

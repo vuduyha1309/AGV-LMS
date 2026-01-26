@@ -16,15 +16,15 @@ interface ErrorDialogProps {
 export function ErrorDialog({ open, onOpenChange, message }: ErrorDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="bg-red-50 border-red-200">
+      <DialogContent className="bg-white border-red-200">
         <DialogHeader>
-          <DialogTitle className="text-red-600">Lỗi</DialogTitle>
-          <DialogDescription className="text-red-700">{message}</DialogDescription>
+          <DialogTitle className="text-xl font-semibold text-black">Lỗi</DialogTitle>
+          <DialogDescription className="text-base text-black">{message}</DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <button
             onClick={() => onOpenChange(false)}
-            className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+            className="px-4 py-2 bg-red-500 text-white rounded-3xl hover:bg-red-700 transition-colors"
           >
             Đóng
           </button>

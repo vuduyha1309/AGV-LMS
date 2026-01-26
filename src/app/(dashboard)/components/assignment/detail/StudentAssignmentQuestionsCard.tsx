@@ -1,6 +1,9 @@
 "use client"
 
+import { PaginationControls } from "@/app/(dashboard)/components/assignment/detail/PaginationControls"
 import { StudentQuestionItem } from "@/app/(dashboard)/components/assignment/detail/StudentQuestionItem"
+import { ASSIGNMENT_PAGINATION } from "@/lib/constants/assignment.constants"
+import { usePagination } from "@/lib/hooks/assignment/usePagination"
 import { forwardRef, useEffect, useRef } from "react"
 
 interface Question {
@@ -33,6 +36,20 @@ export const StudentAssignmentQuestionsCard = forwardRef<
   const answersRef = useRef<Map<string, unknown>>(new Map())
   const filesRef = useRef<Map<string, File[]>>(new Map())
   const lastInitialAnswersRef = useRef<string>("")
+
+  const {
+    currentPage,
+    totalPages,
+    paginatedItems: paginatedQuestions,
+    goToPage,
+    goToPreviousPage,
+    goToNextPage,
+    canGoToPreviousPage,
+    canGoToNextPage,
+  } = usePagination({
+    items: questions,
+    itemsPerPage: ASSIGNMENT_PAGINATION.QUESTIONS_PER_PAGE,
+  })
 
   useEffect(() => {
     if (initialAnswers && initialAnswers.length > 0) {
@@ -107,16 +124,18 @@ export const StudentAssignmentQuestionsCard = forwardRef<
           {questions.length} câu hỏi
         </span>
       </div>
-      <div className="space-y-4">
-        {questions.map((question, index) => {
+      <div className="grid grid-cols-2 gap-4">
+        {paginatedQuestions.map((question, index) => {
           const submittedAnswer = initialAnswers?.find(
             (ans) => ans.questionId === question.id
           )?.answer
+          const questionNumber =
+            (currentPage - 1) * ASSIGNMENT_PAGINATION.QUESTIONS_PER_PAGE + index + 1
           return (
             <StudentQuestionItem
               key={question.id}
               question={question}
-              index={index + 1}
+              index={questionNumber}
               onAnswerChange={handleAnswerChange}
               onFileChange={handleFileChange}
               submittedAnswer={submittedAnswer}
@@ -124,6 +143,15 @@ export const StudentAssignmentQuestionsCard = forwardRef<
           )
         })}
       </div>
+      <PaginationControls
+        currentPage={currentPage}
+        totalPages={totalPages}
+        canGoToPreviousPage={canGoToPreviousPage}
+        canGoToNextPage={canGoToNextPage}
+        onGoToPage={goToPage}
+        onPreviousPage={goToPreviousPage}
+        onNextPage={goToNextPage}
+      />
     </div>
   )
 })
