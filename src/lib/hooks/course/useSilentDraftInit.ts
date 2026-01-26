@@ -1,5 +1,3 @@
-"use client"
-
 import initCourseDraft from "@/app/(dashboard)/data/mutations/course/init-course-draft.mutation"
 import { useMutation } from "@blitzjs/rpc"
 import { useCallback, useEffect, useRef, useState } from "react"

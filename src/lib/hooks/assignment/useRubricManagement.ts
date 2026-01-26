@@ -26,7 +26,7 @@ export function useRubricManagement({
 
   useEffect(() => {
     setRubrics(initialRubrics)
-  }, [initialRubrics.length])
+  }, [initialRubrics])
 
   const addRubric = async () => {
     if (!assignmentId) return

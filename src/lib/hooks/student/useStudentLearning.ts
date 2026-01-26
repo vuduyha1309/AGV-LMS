@@ -1,5 +1,3 @@
-"use client"
-
 import getStudentLearningDetails from "@/students/queries/get-studentlearningdetails.query"
 import { useQuery } from "@blitzjs/rpc"
 import { useParams } from "next/navigation"

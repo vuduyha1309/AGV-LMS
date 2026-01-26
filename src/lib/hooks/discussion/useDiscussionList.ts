@@ -1,5 +1,3 @@
-"use client"
-
 import { ARRAY_LENGTH, DISCUSSION_LABELS } from "@/lib/constants"
 import { DiscussionTopicWithAuthor } from "@/lib/types/discussion.types"
 import { useMemo } from "react"

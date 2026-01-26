@@ -1,5 +1,3 @@
-"use client"
-
 import { QUESTION_TYPE } from "@/lib/constants/options.constants"
 import { BaseQuizQuestion, type QuestionContent } from "@/lib/types/assignment.types"
 import { useCallback } from "react"

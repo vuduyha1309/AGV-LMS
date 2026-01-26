@@ -28,7 +28,7 @@ export default function StudentDashboardPage() {
   const quickAccessCourses = (activeCourses || []).slice(0, 2)
 
   return (
-    <div className="flex-1 space-y-6 px-4 lg:px-6 py-6 font-sans text-foreground">
+    <div className="space-y-6 px-4 lg:px-6">
       {/* 1. Header */}
       <PageHeader
         title="Bảng điều khiển"

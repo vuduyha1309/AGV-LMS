@@ -33,11 +33,9 @@ export default function TeacherSchedulePage() {
   const [date, setDate] = useState<Date | undefined>(new Date())
 
   return (
-    <div className="w-full p-6 md:p-8 space-y-8 font-sans">
+    <div className="px-4 lg:px-6 space-y-6">
       <div className="flex flex-col gap-1">
-        <h1 className="text-[30px] font-bold tracking-tight text-foreground">
-          Quản lý Lịch trình & Báo cáo
-        </h1>
+        <h1 className="text-3xl font-bold tracking-tight">Quản lý Lịch trình & Báo cáo</h1>
 
         <p className="text-muted-foreground">Theo dõi báo cáo hàng ngày của sinh viên</p>
       </div>

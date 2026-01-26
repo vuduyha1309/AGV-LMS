@@ -145,3 +145,30 @@ const commentWithReplies = Prisma.validator<Prisma.CommentDefaultArgs>()({
   },
 })
 export type CommentWithReplies = Prisma.CommentGetPayload<typeof commentWithReplies>
+
+export type AttendanceWithSession = Prisma.AttendanceGetPayload<{
+  include: { classSession: true }
+}>
+
+export type EnrollmentWithDetails = Prisma.EnrollmentGetPayload<{
+  include: {
+    course: {
+      include: {
+        modules: {
+          include: {
+            lessons: {
+              include: {
+                userProgress: true
+                assignment: {
+                  include: {
+                    submissions: true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}>

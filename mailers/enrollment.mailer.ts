@@ -40,7 +40,7 @@ export function enrollmentMailer({
   return {
     async send() {
       try {
-        console.log(`🚀 Sending enrollment email to ${to}...`)
+        // console.log(`🚀 Sending enrollment email to ${to}...`)
 
         await sendEmail({
           to,
@@ -48,7 +48,7 @@ export function enrollmentMailer({
           html,
         })
 
-        console.log(`✅ Enrollment email sent successfully to ${to}`)
+        // console.log(`✅ Enrollment email sent successfully to ${to}`)
       } catch (error) {
         console.error("❌ Failed to send enrollment email:", error)
       }

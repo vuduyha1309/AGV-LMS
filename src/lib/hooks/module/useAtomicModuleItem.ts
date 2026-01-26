@@ -1,5 +1,3 @@
-"use client"
-
 import { useAtomicCurriculumContext } from "@/app/(dashboard)/components/course-form/curriculum/context/atomic-curriculum.context"
 import { LessonInput } from "@/app/(dashboard)/data/schema/create-course.schema"
 import { FORM_MODE, FormMode } from "@/lib/constants"
@@ -46,7 +44,6 @@ export function useAtomicModuleItem({
 }: UseAtomicModuleItemOptions): UseAtomicModuleItemReturn {
   const { updateModule, deleteModule, reorderModules, addLesson, updateLesson, modules } =
     useAtomicCurriculumContext()
-
   const [isAddingLesson, setIsAddingLesson] = useState(false)
   const [selectedLessonType, setSelectedLessonType] = useState<LessonType>(LessonType.VIDEO)
   const [isDeleting, setIsDeleting] = useState(false)
@@ -55,7 +52,7 @@ export function useAtomicModuleItem({
 
   const moduleIndex = modules.findIndex((m) => m.id === module.id) + 1
 
-  // Handle title blur
+  // --- Module Handlers ---
   const handleTitleBlur = useCallback(
     async (e: React.FocusEvent<HTMLInputElement>) => {
       const newTitle = e.target.value.trim()
@@ -68,97 +65,51 @@ export function useAtomicModuleItem({
     [module.id, module.title, updateModule]
   )
 
-  // Handle delete module
   const handleDeleteModule = useCallback(async () => {
     setIsDeleting(true)
     await deleteModule(module.id)
     setIsDeleting(false)
   }, [deleteModule, module.id])
 
-  // Handle move module up
-  const handleMoveUp = useCallback(async () => {
-    const currentIndex = modules.findIndex((m) => m.id === module.id)
-    if (currentIndex <= 0) return
+  const handleModuleMove = useCallback(
+    async (direction: "up" | "down") => {
+      const currentIndex = modules.findIndex((m) => m.id === module.id)
+      if (direction === "up" && currentIndex <= 0) return
+      if (direction === "down" && (currentIndex < 0 || currentIndex >= modules.length - 1)) return
 
-    const newOrder = [...modules.map((m) => m.id)]
-    ;[newOrder[currentIndex - 1], newOrder[currentIndex]] = [
-      newOrder[currentIndex],
-      newOrder[currentIndex - 1],
-    ]
-    await reorderModules(newOrder)
-  }, [modules, module.id, reorderModules])
+      const newOrder = [...modules.map((m) => m.id)]
+      const targetIndex = direction === "up" ? currentIndex - 1 : currentIndex + 1
+      ;[newOrder[currentIndex], newOrder[targetIndex]] = [
+        newOrder[targetIndex],
+        newOrder[currentIndex],
+      ]
+      await reorderModules(newOrder)
+    },
+    [modules, module.id, reorderModules]
+  )
 
-  // Handle move module down
-  const handleMoveDown = useCallback(async () => {
-    const currentIndex = modules.findIndex((m) => m.id === module.id)
-    if (currentIndex < 0 || currentIndex >= modules.length - 1) return
-
-    const newOrder = [...modules.map((m) => m.id)]
-    ;[newOrder[currentIndex], newOrder[currentIndex + 1]] = [
-      newOrder[currentIndex + 1],
-      newOrder[currentIndex],
-    ]
-    await reorderModules(newOrder)
-  }, [modules, module.id, reorderModules])
-
-  // Handle select lesson type
+  // --- Lesson Handlers ---
   const handleSelectLessonType = useCallback((type: LessonType) => {
     setSelectedLessonType(type)
     setIsAddingLesson(true)
   }, [])
 
-  // Handle save lesson (create new)
   const handleSaveLesson = useCallback(
-    async (lessonData: LessonFormData) => {
-      await addLesson(module.id, {
-        title: lessonData.title,
-        type: lessonData.type,
-        duration: lessonData.duration,
-        videoUrl: lessonData.videoUrl,
-        content: lessonData.content,
-        assignmentId: lessonData.assignmentId,
-      })
+    async (data: LessonFormData) => {
+      await addLesson(module.id, { ...data })
       setIsAddingLesson(false)
     },
     [addLesson, module.id]
   )
 
-  // Handle cancel lesson
-  const handleCancelLesson = useCallback(() => {
-    setIsAddingLesson(false)
-  }, [])
-
-  // Handle edit lesson
-  const handleEditLesson = useCallback((lesson: Lesson) => {
-    setEditingLesson(lesson)
-    setIsAddingLesson(false)
-  }, [])
-
-  // Handle update lesson
   const handleUpdateLesson = useCallback(
-    async (lessonData: LessonFormData) => {
+    async (data: LessonFormData) => {
       if (!editingLesson) return
-
-      await updateLesson(editingLesson.id, module.id, {
-        title: lessonData.title,
-        type: lessonData.type,
-        duration: lessonData.duration,
-        content: lessonData.content,
-        videoUrl: lessonData.videoUrl,
-        assignmentId: lessonData.assignmentId,
-      })
+      await updateLesson(editingLesson.id, module.id, { ...data })
       setEditingLesson(null)
     },
     [editingLesson, module.id, updateLesson]
   )
-
-  // Handle cancel edit
-  const handleCancelEdit = useCallback(() => {
-    setEditingLesson(null)
-  }, [])
-
-  // Computed properties for LessonForm
-  const formMode: FormMode = editingLesson ? FORM_MODE.EDIT : FORM_MODE.CREATE
 
   const lessonFormDefaultValues = useMemo(() => {
     if (!editingLesson) return undefined
@@ -172,34 +123,30 @@ export function useAtomicModuleItem({
     }
   }, [editingLesson])
 
-  const currentLessonType = editingLesson?.type ?? selectedLessonType
-  const handleFormCancel = editingLesson ? handleCancelEdit : handleCancelLesson
-  const handleFormSave = editingLesson ? handleUpdateLesson : handleSaveLesson
-
   return {
-    // State
     isAddingLesson,
     selectedLessonType,
     isDeleting,
     isUpdating,
     moduleIndex,
     editingLesson,
-    // Handlers
     handleTitleBlur,
     handleDeleteModule,
-    handleMoveUp,
-    handleMoveDown,
+    handleMoveUp: () => handleModuleMove("up"),
+    handleMoveDown: () => handleModuleMove("down"),
     handleSelectLessonType,
     handleSaveLesson,
-    handleCancelLesson,
-    handleEditLesson,
     handleUpdateLesson,
-    handleCancelEdit,
-    // Computed for LessonForm
-    formMode,
+    handleCancelLesson: () => setIsAddingLesson(false),
+    handleEditLesson: (lesson: Lesson) => {
+      setEditingLesson(lesson)
+      setIsAddingLesson(false)
+    },
+    handleCancelEdit: () => setEditingLesson(null),
+    formMode: editingLesson ? FORM_MODE.EDIT : FORM_MODE.CREATE,
     lessonFormDefaultValues,
-    currentLessonType,
-    handleFormCancel,
-    handleFormSave,
+    currentLessonType: editingLesson?.type ?? selectedLessonType,
+    handleFormCancel: editingLesson ? () => setEditingLesson(null) : () => setIsAddingLesson(false),
+    handleFormSave: editingLesson ? handleUpdateLesson : handleSaveLesson,
   }
 }

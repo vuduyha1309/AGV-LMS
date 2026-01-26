@@ -99,10 +99,10 @@
 }
 
 .sidebar-gradient {
-  background: radial-gradient(circle at top, #fff9, #0000 40vw), linear-gradient(#fbfbfb, #1f75cb),
-    radial-gradient(farthest-side at 50% 0, #1f75cb, #0000 50vw),
+  background: radial-gradient(circle at top, #fff9, #0000 40vw), linear-gradient(#162a68, #0a3d8d),
+    radial-gradient(farthest-side at 50% 0, #0b236c, #0000 50vw),
     radial-gradient(farthest-side at 50% 0, #fff, #0000 70vw),
-    linear-gradient(-10deg, #ebebeb, #0000 70%), #fff;
+    linear-gradient(-10deg, #ebebeb, #0000 70%), #1447e6;
 }
 
 @layer utilities {

@@ -29,20 +29,20 @@ export function forgotPasswordMailer({ to, token }: ResetPasswordMailer) {
   return {
     async send() {
       try {
-        console.log(`🚀 Attempting to send password reset email to ${to}...`)
-        console.log(`📧 Email config:`, {
-          from: msg.from,
-          to: msg.to,
-          subject: msg.subject,
-          htmlLength: msg.html?.length,
-        })
+        // console.log(`🚀 Attempting to send password reset email to ${to}...`)
+        // console.log(`📧 Email config:`, {
+        //   from: msg.from,
+        //   to: msg.to,
+        //   subject: msg.subject,
+        //   htmlLength: msg.html?.length,
+        // })
 
         await sendEmail({
           to: msg.to,
           subject: msg.subject,
           html: msg.html,
         })
-        console.log(`✅ Password reset email sent successfully to ${to}`)
+        // console.log(`✅ Password reset email sent successfully to ${to}`)
       } catch (error) {
         console.error("❌ Failed to send password reset email:", error)
         throw error

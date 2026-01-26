@@ -1,5 +1,3 @@
-"use client"
-
 import publishAssignmentMutation from "@/app/(dashboard)/data/mutations/publish-assignment.mutation"
 import { TEACHER_ROUTES } from "@/lib/constants"
 import { validateAssignmentForPublish } from "@/lib/helpers/validate-assignment"

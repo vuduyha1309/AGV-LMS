@@ -1,8 +1,6 @@
-"use client"
-
+import getStudentDashboard from "@/app/(dashboard)/data/queries/dashboard/get-student-dashboard.query"
 import { useQuery } from "@blitzjs/rpc"
 import { useMemo } from "react"
-import getStudentDashboard from "@/app/(dashboard)/data/queries/dashboard/get-student-dashboard.query"
 
 export const useStudentDashboard = () => {
   const [data, { isLoading }] = useQuery(getStudentDashboard, null, {

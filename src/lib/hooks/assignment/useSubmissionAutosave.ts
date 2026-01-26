@@ -1,5 +1,3 @@
-"use client"
-
 import autosaveSubmissionAnswers from "@/app/(dashboard)/data/mutations/submission/autosave-submission-answers.mutation"
 import { useDebounce } from "@/lib/hooks/assignment/useDebounce"
 import { useMutation } from "@blitzjs/rpc"
