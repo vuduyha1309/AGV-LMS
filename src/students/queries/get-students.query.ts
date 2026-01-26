@@ -38,6 +38,11 @@ export default resolver.pipe(
           enrollments: {
             include: { course: true },
           },
+          SystemActivityLog: {
+            take: 1,
+            orderBy: { createdAt: "desc" },
+            select: { createdAt: true },
+          },
         },
         orderBy: { createdAt: "desc" },
       }),
@@ -47,13 +52,24 @@ export default resolver.pipe(
       const isMyStudent = student.enrollments.some((e) => e.course.teacherId === teacherId)
       const myEnrollments = student.enrollments.filter((e) => e.course.teacherId === teacherId)
       const displayEnrollments = myEnrollments.length > 0 ? myEnrollments : student.enrollments
+
       const totalProgress = displayEnrollments.reduce((acc, curr) => acc + (curr.progress || 0), 0)
       const avgProgress =
         displayEnrollments.length > 0 ? Math.round(totalProgress / displayEnrollments.length) : 0
 
-      const lastActive = displayEnrollments.sort(
+      const lastStudyTime = displayEnrollments.sort(
         (a, b) => new Date(b.lastActiveAt).getTime() - new Date(a.lastActiveAt).getTime()
       )[0]?.lastActiveAt
+
+      const lastSystemActionTime = student.SystemActivityLog[0]?.createdAt
+
+      const timestamps = [
+        lastSystemActionTime ? new Date(lastSystemActionTime).getTime() : 0,
+        lastStudyTime ? new Date(lastStudyTime).getTime() : 0,
+        new Date(student.createdAt).getTime(),
+      ]
+
+      const realLastActiveTime = new Date(Math.max(...timestamps))
 
       return {
         id: student.id,
@@ -61,7 +77,7 @@ export default resolver.pipe(
         email: student.email,
         image: student.image,
         avgProgress,
-        lastActive: lastActive || student.createdAt,
+        lastActive: realLastActiveTime,
         joinDate: student.createdAt,
         isMyStudent,
         status: student.status,

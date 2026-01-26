@@ -80,6 +80,34 @@ export const TEACHER_SCHEDULE_UI = {
   TABS: {
     SCHEDULE: "Lịch giảng dạy",
     EXAM: "Lịch coi thi",
+    REPORT: "Báo cáo hoạt động",
+  },
+  FILTER: {
+    TYPE_PLACEHOLDER: "Chọn loại",
+    TYPES: {
+      DAY: "Theo Ngày",
+      WEEK: "Theo Tuần",
+      MONTH: "Theo Tháng",
+      YEAR: "Theo Năm",
+      ALL: "Tất cả",
+    },
+    DATE_LABEL: "Chọn mốc:",
+    VIEWING_LABEL: "Đang xem dữ liệu",
+  },
+  RANGE_PREFIX: {
+    DAY: "Ngày:",
+    WEEK: "Tuần:",
+    MONTH: "Tháng:",
+    YEAR: "Năm:",
+    ALL: "Tất cả lịch sử",
+  },
+  LOADING: "Đang tải dữ liệu báo cáo...",
+  DATE_FORMAT: {
+    DAY: "dd/MM/yyyy",
+    WEEK_START: "dd/MM",
+    WEEK_END: "dd/MM/yyyy",
+    MONTH: "MM/yyyy",
+    YEAR: "yyyy",
   },
 } as const
 
@@ -94,4 +122,22 @@ export const STUDENT_SCHEDULE_UI = {
     SCHEDULE: "Lịch học",
     EXAM: "Lịch thi",
   },
+  FILTER: {
+    LABEL: "Chọn ngày để xem tuần:",
+    RESET_BTN: "Về tuần này",
+    WEEK_PREFIX: "Tuần:",
+  },
+  EMPTY: {
+    TITLE: "Không có lịch học nào trong tuần này.",
+    DESC: "Vui lòng chọn tuần khác ở bộ lọc phía trên.",
+  },
+  LOADING: "Đang tải lịch trình...",
+  DATE_FORMAT: {
+    WEEK_START: "dd/MM",
+    WEEK_END: "dd/MM/yyyy",
+  },
 } as const
+
+export const REPORT_FILTER_VALUES = ["DAY", "WEEK", "MONTH", "YEAR", "ALL"] as const
+
+export const DEFAULT_FILTER_TYPE = "DAY"

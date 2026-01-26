@@ -3,9 +3,9 @@
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { Play } from "lucide-react"
+import { Route } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { Route } from "next"
 
 interface Course {
   id: string
@@ -67,7 +67,7 @@ export const ContinueLearningList = ({ courses }: { courses: Course[] }) => {
                   className="w-full h-9 text-xs font-medium rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm"
                 >
                   <Link
-                    href={`/courses/${course.id}/learn` as Route}
+                    href={`/student/courses/${course.id}` as Route}
                     className="flex items-center gap-2 justify-center"
                   >
                     <Play className="w-3.5 h-3.5 fill-current" />

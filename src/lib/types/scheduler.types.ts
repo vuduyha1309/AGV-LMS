@@ -21,3 +21,4 @@ export interface ScheduleResult {
   sessions: ScheduledSession[]
   examDate: Date
 }
+export type ReportFilterType = "DAY" | "WEEK" | "MONTH" | "YEAR" | "ALL"

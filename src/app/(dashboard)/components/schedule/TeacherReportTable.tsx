@@ -9,7 +9,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { TEACHER_REPORT_CONFIG } from "@/lib/constants/report.constants"
 import { TeacherReportItem } from "@/lib/types/report.types"
 
 interface Props {
@@ -22,11 +21,10 @@ export const TeacherReportTable = ({ reports }: Props) => {
       <Table>
         <TableHeader>
           <TableRow className="bg-muted/30 hover:bg-muted/30">
-            <TableHead className="w-[220px]">Sinh viên</TableHead>
-            <TableHead className="w-[150px]">Điểm danh / Tiến độ</TableHead>
-            <TableHead className="w-[200px]">Kết quả học tập</TableHead>
-            <TableHead>Hoạt động đã thực hiện</TableHead>
-            <TableHead className="text-right w-[100px]">Thời gian</TableHead>
+            <TableHead className="w-[250px]">Sinh viên</TableHead>
+            <TableHead className="w-[200px]">Bài học hoàn thành</TableHead>
+            <TableHead>Hoạt động bài tập</TableHead>
+            <TableHead className="text-right w-[120px]">Thời gian</TableHead>
           </TableRow>
         </TableHeader>
 
@@ -44,9 +42,9 @@ export const TeacherReportTable = ({ reports }: Props) => {
 
 const EmptyState = () => (
   <TableRow>
-    <TableCell colSpan={5} className="h-32 text-center">
+    <TableCell colSpan={4} className="h-32 text-center">
       <div className="flex flex-col items-center gap-2 text-muted-foreground">
-        <span className="text-sm">{TEACHER_REPORT_CONFIG.MESSAGES.EMPTY_DATA}</span>
+        <span className="text-sm">Chưa có báo cáo nào trong ngày này.</span>
       </div>
     </TableCell>
   </TableRow>

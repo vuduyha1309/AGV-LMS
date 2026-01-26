@@ -41,6 +41,15 @@ export default resolver.pipe(
         image: CREATE_STUDENT_CONFIG.DEFAULT_AVATAR(emailLower),
         creatorId: teacherId,
       },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        status: true,
+        image: true,
+        createdAt: true,
+      },
     })
 
     const verifyToken = generateToken()
