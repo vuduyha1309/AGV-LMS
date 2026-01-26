@@ -1,0 +1,59 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Báo Cáo Học Tập
+    style.
+      body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f4f6f8; color: #333; }
+      .container { max-width: 600px; margin: 20px auto; background-color: #fff; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow: hidden; }
+      .header { background-color: #2563eb; color: #fff; padding: 24px; text-align: center; }
+      .header h1 { margin: 0; font-size: 20px; }
+      .content { padding: 32px 24px; }
+      .section { margin-bottom: 24px; border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; }
+      .section-header { background-color: #f9fafb; padding: 12px 16px; font-weight: 600; font-size: 14px; border-bottom: 1px solid #e5e7eb; }
+      .list-item { padding: 12px 16px; border-bottom: 1px solid #f3f4f6; font-size: 14px; display: flex; justify-content: space-between; }
+      .list-item:last-child { border-bottom: none; }
+      .badge { font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 600; background-color: #dcfce7; color: #166534; }
+      .btn { display: inline-block; background-color: #2563eb; color: #fff; padding: 12px 32px; border-radius: 6px; text-decoration: none; font-weight: 600; margin-top: 20px; }
+      .footer { padding: 24px; text-align: center; font-size: 12px; color: #9ca3af; background-color: #f9fafb; }
+      .empty-text { padding: 16px; text-align: center; font-style: italic; color: #999; }
+
+  body
+    div.container
+      div.header
+        h1 Báo Cáo Ngày #{date}
+      
+      div.content
+        p Xin chào <strong>#{teacherName}</strong>,
+        p Dưới đây là tiến độ của sinh viên <strong>#{studentName}</strong>:
+
+        div.section
+          div.section-header Bài học đã hoàn thành
+          if stats.completedLessons.length > 0
+            each item in stats.completedLessons
+              div.list-item
+                span= item.title
+                span.badge Đã học
+          else
+            div.empty-text Chưa hoàn thành bài nào.
+
+        div.section
+          div.section-header Hoạt động bài tập
+          if stats.submittedAssignments.length > 0 || stats.gradedAssignments.length > 0
+            each item in stats.submittedAssignments
+              div.list-item
+                span= item.title
+                span.badge(style="background:#dbeafe;color:#1e40af") Đã nộp
+            each item in stats.gradedAssignments
+              div.list-item
+                span= item.title
+                span.badge(style="background:#fef9c3;color:#854d0e") #{item.score}/#{item.maxScore}
+          else
+            div.empty-text Không có hoạt động bài tập.
+
+        div(style="text-align: center")
+          a.btn(href=reportLink) Xem Chi Tiết
+
+      div.footer
+        p Email tự động từ hệ thống LMS.

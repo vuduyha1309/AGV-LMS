@@ -1,8 +1,8 @@
 "use client"
 
 import { StudentRow } from "@/app/(dashboard)/components/students/StudentRow"
+import type { StudentListResult } from "@/app/(dashboard)/data/schema/students.schemas"
 import { Button } from "@/components/ui/button"
-import type { StudentListResult } from "@/students/students.schemas"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
 interface StudentTableProps {
@@ -31,8 +31,8 @@ export const StudentTable = ({
   return (
     <div className="flex flex-col gap-4">
       <div className="rounded-xl border border-border bg-card shadow-sm overflow-hidden">
-        <div className="w-full overflow-auto">
-          <table className="w-full text-left text-sm">
+        <div className="w-full overflow-x-auto">
+          <table className="w-full min-w-[1000px] text-left text-sm">
             <thead className="bg-card border-b border-border">
               <tr>
                 <th className="h-14 px-6 font-semibold text-muted-foreground w-[30%]">Sinh viên</th>

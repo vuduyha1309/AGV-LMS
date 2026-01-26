@@ -29,33 +29,39 @@ const StudentListView = () => {
   }, [refetch])
 
   return (
-    <div className="px-4 lg:px-6 space-y-6">
+    <div className="space-y-8 font-sans p-6 max-w-[1400px] w-full mx-auto min-w-0">
       <div className="flex flex-col gap-1">
         <h2 className="text-3xl font-bold tracking-tight">{STUDENT_PAGE.TITLE}</h2>
         <p className="text-muted-foreground">{STUDENT_PAGE.DESCRIPTION}</p>
       </div>
 
-      <StudentToolbar
-        searchTerm={searchTerm}
-        onSearchChange={setSearchTerm}
-        currentTab={currentTab}
-        onTabChange={setCurrentTab}
-        action={
-          currentTab === STUDENT_TABS.ALL ? <AddStudentModal onSuccess={handleRefreshData} /> : null
-        }
-      />
+      <div className="min-w-0">
+        <StudentToolbar
+          searchTerm={searchTerm}
+          onSearchChange={setSearchTerm}
+          currentTab={currentTab}
+          onTabChange={setCurrentTab}
+          action={
+            currentTab === STUDENT_TABS.ALL ? (
+              <AddStudentModal onSuccess={handleRefreshData} />
+            ) : null
+          }
+        />
+      </div>
 
-      <StudentTable
-        students={students}
-        isEmpty={isEmpty}
-        isNotFound={isNotFound}
-        searchTerm={searchTerm}
-        currentPage={currentPage}
-        totalPages={totalPages}
-        onPageChange={setCurrentPage}
-        totalCount={totalCount}
-        currentTab={currentTab}
-      />
+      <div className="min-w-0">
+        <StudentTable
+          students={students}
+          isEmpty={isEmpty}
+          isNotFound={isNotFound}
+          searchTerm={searchTerm}
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={setCurrentPage}
+          totalCount={totalCount}
+          currentTab={currentTab}
+        />
+      </div>
     </div>
   )
 }

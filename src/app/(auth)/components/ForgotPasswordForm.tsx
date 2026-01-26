@@ -8,6 +8,7 @@ import React, { useRef, useState } from "react"
 import forgotPassword from "@/app/(auth)/data/mutations/forgot-password.mutation"
 import { Button } from "@/components/layout/auth/Button"
 import { InputField } from "@/components/layout/auth/InputField"
+import { ForgotPasswordClientSchema } from "@/lib/utils/validations"
 
 export const ForgotPasswordForm = () => {
   const [forgotPasswordMutation] = useMutation(forgotPassword)
@@ -23,7 +24,19 @@ export const ForgotPasswordForm = () => {
     setErrorMsg(null)
 
     const formData = new FormData(event.currentTarget)
-    const email = formData.get("email") as string
+    const rawData = {
+      email: formData.get("email"),
+    }
+
+    const validate = ForgotPasswordClientSchema.safeParse(rawData)
+
+    if (!validate.success) {
+      setErrorMsg(validate.error.errors[0].message)
+      setIsLoading(false)
+      return
+    }
+
+    const { email } = validate.data
 
     try {
       const result = await forgotPasswordMutation({ email })
@@ -31,7 +44,6 @@ export const ForgotPasswordForm = () => {
       if (result.success === false) {
         setErrorMsg(result.error || "Có lỗi xảy ra.")
         setIsLoading(false)
-
         formRef.current?.reset()
         return
       }
@@ -63,13 +75,13 @@ export const ForgotPasswordForm = () => {
 
   return (
     <>
-      <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
+      {/* ✅ Thêm noValidate để tắt popup lỗi mặc định của trình duyệt */}
+      <form ref={formRef} onSubmit={handleSubmit} className="space-y-5" noValidate>
         <InputField
           name="email"
           label="Địa chỉ Email"
           type="email"
           placeholder="name@example.com"
-          required
           autoFocus
           error={errorMsg || undefined}
           onChange={() => setErrorMsg(null)}

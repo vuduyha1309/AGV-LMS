@@ -1,4 +1,6 @@
-import getStudentLearningDetails from "@/students/queries/get-studentlearningdetails.query"
+"use client"
+
+import getStudentLearningDetails from "@/app/(dashboard)/data/queries/students/get-studentlearningdetails.query"
 import { useQuery } from "@blitzjs/rpc"
 import { useParams } from "next/navigation"
 

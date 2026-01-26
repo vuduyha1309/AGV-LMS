@@ -1,7 +1,7 @@
 import resendVerificationMutation from "@/app/(dashboard)/data/mutations/resend-verification.mutation"
 import resetPasswordMutation from "@/app/(dashboard)/data/mutations/reset-studentpassword.mutation"
+import type { StudentListResult } from "@/app/(dashboard)/data/schema/students.schemas"
 import { STUDENT_MESSAGES } from "@/lib/constants/student.constants"
-import type { StudentListResult } from "@/students/students.schemas"
 import { useMutation } from "@blitzjs/rpc"
 import { UserStatus } from "@prisma/client"
 import { toast } from "sonner"

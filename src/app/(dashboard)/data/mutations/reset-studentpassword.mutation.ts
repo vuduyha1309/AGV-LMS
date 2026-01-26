@@ -1,10 +1,10 @@
+import { ResetPasswordSchema } from "@/app/(dashboard)/data/schema/students.schemas"
 import {
   CREATE_STUDENT_CONFIG,
   RESET_PASSWORD_MESSAGES,
   STUDENT_MESSAGES,
 } from "@/lib/constants/student.constants"
 import { logActivity } from "@/lib/helpers/activity-log"
-import { ResetPasswordSchema } from "@/students/students.schemas"
 import { SecurePassword } from "@blitzjs/auth/secure-password"
 import { resolver } from "@blitzjs/rpc"
 import { EntityType, LogAction, UserRole } from "@prisma/client"

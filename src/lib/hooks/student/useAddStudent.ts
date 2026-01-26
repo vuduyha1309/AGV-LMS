@@ -1,3 +1,5 @@
+"use client"
+
 import { useMutation, useQuery } from "@blitzjs/rpc"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useState } from "react"
@@ -6,9 +8,9 @@ import { toast } from "sonner"
 import { z } from "zod"
 
 import createStudent from "@/app/(dashboard)/data/mutations/create-student.mutation"
+import searchUsersQuery from "@/app/(dashboard)/data/queries/students/search-users.query"
+import { CreateStudentSchema } from "@/app/(dashboard)/data/schema/students.schemas"
 import { useDebounce } from "@/lib/hooks/student/useDebounce"
-import searchUsersQuery from "@/students/queries/search-users.query"
-import { CreateStudentSchema } from "@/students/students.schemas"
 
 interface UseAddStudentProps {
   onSuccess?: () => void

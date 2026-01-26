@@ -1,17 +1,16 @@
 "use client"
 
 import { ProgressBar, TimeAgoBadge } from "@/app/(dashboard)/components/students/StudentStats"
-
+import type { StudentListResult } from "@/app/(dashboard)/data/schema/students.schemas"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
-import { useStudentActions } from "@/lib/hooks/student/useStudentActions"
 import {
   DATE_CONFIG,
   STUDENT_MESSAGES,
   STUDENT_STATUS_CONFIG,
 } from "@/lib/constants/student.constants"
-import type { StudentListResult } from "@/students/students.schemas"
+import { useStudentActions } from "@/lib/hooks/student/useStudentActions"
 import { UserStatus } from "@prisma/client"
 import { ChartSpline, CheckCircle2, Clock, Loader2, Mail, Send } from "lucide-react"
 import Link from "next/link"
@@ -47,22 +46,30 @@ export const StudentRow = ({ student, currentTab }: StudentRowProps) => {
     <tr className="group hover:bg-muted/50 transition-colors border-b border-border last:border-0">
       <td className="p-6">
         <div className="flex items-center gap-4">
-          <Avatar className="h-10 w-10 border border-border">
+          <Avatar className="h-10 w-10 border border-border shrink-0">
             <AvatarImage src={student.image || ""} />
             <AvatarFallback className="bg-muted text-muted-foreground font-bold">
               {student.name ? student.name.charAt(0).toUpperCase() : "S"}
             </AvatarFallback>
           </Avatar>
-          <div className="flex flex-col gap-0.5">
-            <span className="font-semibold text-foreground text-sm">
+          <div className="flex flex-col gap-0.5 overflow-hidden">
+            <span
+              className="font-semibold text-foreground text-sm truncate max-w-[200px]"
+              title={student.name || ""}
+            >
               {student.name || STUDENT_MESSAGES.UNKNOWN_NAME}
             </span>
-            <span className="text-xs text-muted-foreground">{student.email}</span>
+            <span
+              className="text-xs text-muted-foreground truncate max-w-[200px]"
+              title={student.email || ""}
+            >
+              {student.email}
+            </span>
           </div>
         </div>
       </td>
 
-      <td className="p-6 text-muted-foreground font-medium text-sm">
+      <td className="p-6 text-muted-foreground font-medium text-sm whitespace-nowrap">
         {isMounted && student.joinDate
           ? new Date(student.joinDate).toLocaleDateString(DATE_CONFIG.LOCALE, DATE_CONFIG.OPTIONS)
           : STUDENT_MESSAGES.UNKNOWN_DATE}

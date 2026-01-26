@@ -3,14 +3,40 @@
 import { Button } from "@/components/layout/auth/Button"
 import { InputField } from "@/components/layout/auth/InputField"
 import { RoleSwitcher } from "@/components/layout/auth/RoleSwitcher"
-import { useLoginLogic } from "@/lib/hooks/auth/useLogin"
 import { LOGIN_UI } from "@/lib/constants/auth.constants"
+import { useLoginLogic } from "@/lib/hooks/auth/useLogin"
+import { LoginClientSchema } from "@/lib/utils/validations"
 import { UserRole } from "@prisma/client"
 import Link from "next/link"
+import React, { useState } from "react"
 
 export const LoginForm = () => {
   const { role, isLoading, errorMsg, handleRoleChange, handleInputChange, handleSubmit } =
     useLoginLogic()
+
+  const [localError, setLocalError] = useState<string | null>(null)
+
+  const onFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setLocalError(null)
+
+    const formData = new FormData(e.currentTarget)
+    const rawData = {
+      email: formData.get("email"),
+      password: formData.get("password"),
+    }
+
+    const validate = LoginClientSchema.safeParse(rawData)
+
+    if (!validate.success) {
+      setLocalError(validate.error.errors[0].message)
+      return
+    }
+
+    handleSubmit(e)
+  }
+
+  const displayError = localError || errorMsg
 
   return (
     <>
@@ -19,15 +45,22 @@ export const LoginForm = () => {
         onChange={handleRoleChange}
       />
 
-      <form onSubmit={handleSubmit} className="space-y-5">
+      <form onSubmit={onFormSubmit} className="space-y-5" noValidate>
         <InputField
           name="email"
           label={LOGIN_UI.FORM.EMAIL_LABEL}
           type="email"
           placeholder={LOGIN_UI.FORM.EMAIL_PLACEHOLDER}
-          required
-          error={errorMsg ? " " : undefined}
-          onChange={handleInputChange}
+          error={
+            displayError &&
+            (displayError.toLowerCase().includes("email") || displayError.includes("tài khoản"))
+              ? displayError
+              : undefined
+          }
+          onChange={() => {
+            setLocalError(null)
+            handleInputChange()
+          }}
         />
 
         <InputField
@@ -44,9 +77,16 @@ export const LoginForm = () => {
               {LOGIN_UI.FORM.FORGOT_PASSWORD}
             </Link>
           }
-          required
-          error={errorMsg || undefined}
-          onChange={handleInputChange}
+          error={
+            displayError &&
+            !(displayError.toLowerCase().includes("email") || displayError.includes("tài khoản"))
+              ? displayError
+              : undefined
+          }
+          onChange={() => {
+            setLocalError(null)
+            handleInputChange()
+          }}
         />
 
         <div className="pt-2">
