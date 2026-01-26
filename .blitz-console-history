@@ -1,11 +1,0 @@
-const { SecurePassword } = await import("@blitzjs/auth/secure-password")
-    hashedPassword: await SecurePassword.hash("123456"),    role: "TEACHER",    name: "Đại Phan"  }il: "teacher@test.com",    ema  data: {({await db.user.create
-// 1. Tạo user Sinh viên
-const { SecurePassword } = await import("@blitzjs/auth/secure-password")
-})}name: "Nguyễn Đăng Được"role: "STUDENT",hashedPassword: await SecurePassword.hash("123456"),email: "student@test.com",data: {await db.user.create({
-const { SecurePassword } = await import("@blitzjs/auth/secure-password")
-  }
-})  }    name: "Nguyễn Đăng Được"    role: "STUDENT",    hashedPassword: await SecurePassword.hash("123456"),    email: "student@test.com",  data: {await db.user.create({
-    role: "TEACHER",    name: "Thầy Giáo Mẫu"  }    hashedPassword: await SecurePassword.hash("123456"),    email: "teacher@test.com",data: {  await db.user.create({
-// 1. Tạo user Sinh viên
-db.user.findMany({ select: { email: true } })
