@@ -1,5 +1,3 @@
-"use client"
-
 import { LessonInput, ModuleInput } from "@/app/(dashboard)/data/schema/create-course.schema"
 import { useCallback, useState } from "react"
 

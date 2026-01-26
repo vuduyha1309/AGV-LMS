@@ -1,5 +1,3 @@
-"use client"
-
 import updateNotificationSettings from "@/app/(dashboard)/data/mutations/setting/update-notification-settings.mutation"
 import getNotificationSettings from "@/app/(dashboard)/data/queries/notification/get-notification-settings.query"
 import { DEFAULT_PREFERENCES, SETTINGS_LABELS } from "@/lib/constants"

@@ -24,7 +24,7 @@ export default function TeacherDashboardPage() {
   }
 
   return (
-    <div className="flex-1 space-y-8 px-4 lg:px-6 py-6 font-sans text-foreground">
+    <div className="px-4 lg:px-6 space-y-6">
       {/* 1. Header */}
       <PageHeader
         title="Bảng điều khiển"

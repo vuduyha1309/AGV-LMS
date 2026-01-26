@@ -1,5 +1,3 @@
-"use client"
-
 import createLessonMutation from "@/app/(dashboard)/data/mutations/lesson/create-lesson.mutation"
 import deleteLessonMutation from "@/app/(dashboard)/data/mutations/lesson/delete-lesson.mutation"
 import reorderLessonsMutation from "@/app/(dashboard)/data/mutations/lesson/reorder-lessons.mutation"

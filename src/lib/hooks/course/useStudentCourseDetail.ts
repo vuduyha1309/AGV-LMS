@@ -1,8 +1,6 @@
-"use client"
-
 import getStudentCourseDetail from "@/app/(dashboard)/data/queries/course/get-student-course-detail.query"
-import { CourseDetailTab } from "@/lib/hooks/course/useCourseDetail"
 import { ARRAY_LENGTH, COURSE_DETAIL_TABS } from "@/lib/constants"
+import { CourseDetailTab } from "@/lib/hooks/course/useCourseDetail"
 import { CourseDetailData, LessonDetail } from "@/lib/types/course.types"
 import { useQuery } from "@blitzjs/rpc"
 import { useSearchParams } from "next/navigation"

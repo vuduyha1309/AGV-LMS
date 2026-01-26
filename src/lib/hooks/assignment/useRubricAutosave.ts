@@ -1,8 +1,6 @@
-"use client"
-
+import { RUBRIC_ERROR_MESSAGES } from "@/lib/constants/assignment.constants"
 import { useDebounce } from "@/lib/hooks/assignment/useDebounce"
 import { useRubricMutations } from "@/lib/hooks/assignment/useRubricMutations"
-import { RUBRIC_ERROR_MESSAGES } from "@/lib/constants/assignment.constants"
 import { RubricItem } from "@/lib/types/assignment.types"
 import { useCallback, useRef } from "react"
 

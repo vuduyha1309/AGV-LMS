@@ -33,7 +33,7 @@ interface FormHeaderBaseProps {
 
 export function FormHeaderBase({
   containerClassName,
-  titleClassName = "text-3xl font-black tracking-tight",
+  titleClassName = "text-3xl font-bold tracking-tight",
   descriptionClassName = "text-base text-muted-foreground font-medium",
   title,
   description,
@@ -51,7 +51,7 @@ export function FormHeaderBase({
   const handleBack = onBack || (() => router.back())
 
   const finalTitleClassName = showBackButtonText
-    ? "text-2xl font-black tracking-tight"
+    ? "text-2xl font-bold tracking-tight"
     : titleClassName
   const finalDescriptionClassName = showBackButtonText
     ? "text-sm text-muted-foreground font-medium"
