@@ -13,7 +13,7 @@ export const COURSE_LIST_LABELS = {
   TABLE_HEAD_ENROLLED: "Số người đăng ký",
   TABLE_HEAD_LESSONS: "Bài học",
   TABLE_HEAD_ACTIONS: "Thao tác",
-  NO_COURSES_MESSAGE: "Chưa có khóa học nào. Hãy tạo khóa học đầu tiên!",
+  NO_COURSES_MESSAGE: "Chưa có khóa học nào.",
 } as const
 
 export const COURSE_STATUS_CONFIG: Record<CourseStatus, StatusConfig> = {
