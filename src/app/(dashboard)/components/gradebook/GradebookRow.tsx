@@ -42,6 +42,13 @@ export function GradebookRow({ assignment, onViewDetail }: GradebookRowProps) {
         </div>
       </td>
 
+      {/* Pending Reviews */}
+      <td className="p-3 align-middle whitespace-nowrap">
+        <div className="flex items-center gap-2">
+          <span className="text-sm font-bold">{assignment.pendingCount}</span>
+        </div>
+      </td>
+
       {/* Average Score */}
       <td className="p-3 align-middle whitespace-nowrap">
         <Badge variant="outline" className={cn("text-xs font-medium", avgScoreColor)}>
@@ -62,7 +69,7 @@ export function GradebookRow({ assignment, onViewDetail }: GradebookRowProps) {
           variant="ghost"
           size="sm"
           className="h-8 text-xs font-bold"
-          onClick={() => onViewDetail?.(assignment.lessonId)}
+          onClick={() => onViewDetail?.(assignment.assignmentId)}
         >
           {GRADEBOOK_LABELS.VIEW_DETAIL_BTN}
         </Button>

@@ -1,35 +1,43 @@
 "use client"
 
-import { StudentCourseGrid } from "@/app/(dashboard)/components/student-course-list/StudentCourseGrid"
-import { StudentSearchFilterBar } from "@/app/(dashboard)/components/student-course-list/StudentSearchFilterBar"
-import { STUDENT_COURSES_LABELS } from "@/lib/constants"
+import { CourseList } from "@/app/(dashboard)/components/course-list/CourseList"
+import { StudentCourseCard } from "@/app/(dashboard)/components/student-course-list/StudentCourseCard"
+import { PageHeader } from "@/components/shared/component/PageHeader"
+import { STUDENT_COURSE_FILTER_OPTIONS, STUDENT_COURSES_LABELS } from "@/lib/constants"
+import { COURSE_LIST_HEADERS } from "@/lib/constants/course-list.constants"
 import { useStudentCourses } from "@/lib/hooks/course"
+import { EnrolledCourse } from "@/lib/types/course.types"
 
 export default function StudentCoursesPage() {
   const { courses, isLoading, error, search, status, setSearch, setStatus } = useStudentCourses()
+
   if (error) {
     throw error
   }
+
   return (
-    <div className="space-y-6 px-4 lg:px-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h2 className="text-3xl font-bold tracking-tight">{STUDENT_COURSES_LABELS.PAGE_TITLE}</h2>
-          <p className="text-muted-foreground mt-1">{STUDENT_COURSES_LABELS.PAGE_DESCRIPTION}</p>
-        </div>
+    <CourseList.Provider
+      state={{ courses, isLoading, search, status }}
+      actions={{ setSearch, setStatus }}
+    >
+      <div className="space-y-6 px-4 lg:px-6">
+        {/* Header */}
+        <PageHeader
+          title={COURSE_LIST_HEADERS.TITLE}
+          description={COURSE_LIST_HEADERS.DESCRIPTION}
+        />
+
+        {/* Search & Filter */}
+        <CourseList.Toolbar>
+          <CourseList.Search placeholder={STUDENT_COURSES_LABELS.SEARCH_PLACEHOLDER} />
+          <CourseList.Filter options={STUDENT_COURSE_FILTER_OPTIONS} />
+        </CourseList.Toolbar>
+
+        {/* Course Grid */}
+        <CourseList.Grid<EnrolledCourse>
+          renderItem={(course) => <StudentCourseCard course={course} />}
+        />
       </div>
-
-      {/* Search and Filter */}
-      <StudentSearchFilterBar
-        search={search}
-        status={status}
-        onSearchChange={setSearch}
-        onStatusChange={setStatus}
-      />
-
-      {/* Course Grid */}
-      <StudentCourseGrid isLoading={isLoading} courses={courses} />
-    </div>
+    </CourseList.Provider>
   )
 }
