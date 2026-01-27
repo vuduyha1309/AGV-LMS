@@ -1,18 +1,6 @@
 "use client"
 
-import { CourseContent } from "@/app/(dashboard)/components/course-detail/content/CourseContent"
-import {
-  CourseDetailProvider,
-  useCourseDetailContext,
-} from "@/app/(dashboard)/components/course-detail/context/course-detail.context"
-import { CourseDetailHeader } from "@/app/(dashboard)/components/course-detail/CourseDetailHeader"
-import { CourseDetailTabs } from "@/app/(dashboard)/components/course-detail/CourseDetailTabs"
-import { CourseNeedHelp } from "@/app/(dashboard)/components/course-detail/CourseNeedHelp"
-import { CourseCurriculum } from "@/app/(dashboard)/components/course-detail/curriculum/CourseCurriculum"
-import { CourseDiscussion } from "@/app/(dashboard)/components/course-detail/discussion/CourseDiscussion"
-import { CourseOverview } from "@/app/(dashboard)/components/course-detail/overview/CourseOverview"
-import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
-import { useTeacherCourseDetailActions } from "@/lib/hooks/course"
+import { TeacherCourseDetail } from "@/app/(dashboard)/components/course-detail/TeacherCourseDetail"
 import { useParams } from "next/navigation"
 
 export default function CourseDetailPage() {
@@ -20,97 +8,11 @@ export default function CourseDetailPage() {
   const courseId = params.courseId as string
 
   return (
-    <CourseDetailProvider courseId={courseId}>
-      <CourseDetailPageContent />
-    </CourseDetailProvider>
-  )
-}
-
-function CourseDetailPageContent() {
-  const {
-    course,
-    isLoading,
-    error,
-    courseId,
-    selectedLesson,
-    setSelectedLesson,
-    viewDiscussion,
-    discussions,
-    createTopic,
-    isCreating,
-    like,
-    joinDiscussion,
-  } = useCourseDetailContext()
-
-  const {
-    handleLessonClick,
-    handleEditClick,
-    handleStudentsClick,
-    handleGradebookClick,
-    handleAssignmentClick,
-  } = useTeacherCourseDetailActions({
-    courseId,
-    course,
-    selectedLessonId: selectedLesson?.id,
-    selectedAssignmentId: selectedLesson?.assignmentId ?? undefined,
-  })
-
-  if (error) {
-    throw error
-  }
-
-  if (isLoading || !course) {
-    return <DashboardLoading />
-  }
-
-  return (
-    <div className="space-y-6 px-4 lg:px-6">
-      {/* Header */}
-      <CourseDetailHeader
-        title={course.title}
-        status={course.status}
-        onEditClick={handleEditClick}
-        onStudentsClick={handleStudentsClick}
-        onGradebookClick={handleGradebookClick}
-      />
-
-      {/* Tabs */}
-      <CourseDetailTabs
-        contentSlot={
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Main Content - 2/3 */}
-            <div className="lg:col-span-2 space-y-6">
-              <CourseContent
-                selectedLesson={selectedLesson}
-                description={course.description ?? undefined}
-                onLessonClick={handleLessonClick}
-                onStartAssignment={handleAssignmentClick}
-                hidePreview={true}
-              />
-            </div>
-
-            {/* Sidebar - 1/3 */}
-            <div className="space-y-6 px-6">
-              <CourseCurriculum
-                modules={course.modules}
-                selectedLesson={selectedLesson}
-                onLessonSelect={setSelectedLesson}
-              />
-              <CourseNeedHelp onViewDiscussion={viewDiscussion} />
-            </div>
-          </div>
-        }
-        discussionSlot={
-          <CourseDiscussion
-            discussions={discussions}
-            onCreateTopic={createTopic}
-            isCreating={isCreating}
-            onLike={like}
-            onJoin={joinDiscussion}
-          />
-        }
-        infoSlot={<CourseOverview course={{ ...course, enrollment: null }} />}
-      />
-    </div>
+    <TeacherCourseDetail.Provider courseId={courseId}>
+      <TeacherCourseDetail.Main>
+        <TeacherCourseDetail.Header />
+        <TeacherCourseDetail.Tabs />
+      </TeacherCourseDetail.Main>
+    </TeacherCourseDetail.Provider>
   )
 }

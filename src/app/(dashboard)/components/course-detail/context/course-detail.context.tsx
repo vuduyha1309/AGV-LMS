@@ -1,11 +1,11 @@
 "use client"
 
-import { useCourseDetail, useDiscussion } from "@/lib/hooks"
 import { COURSE_DETAIL_TABS, TEACHER_ROUTES } from "@/lib/constants"
+import { useCourseDetail, useDiscussion } from "@/lib/hooks"
 import { UserRole } from "@prisma/client"
 import { Route } from "next"
 import { useRouter } from "next/navigation"
-import { createContext, ReactNode, useContext } from "react"
+import { createContext, ReactNode, useCallback, useContext, useMemo } from "react"
 
 type CourseDetailContextType = ReturnType<typeof useCourseDetail> &
   ReturnType<typeof useDiscussion> & {
@@ -27,25 +27,31 @@ export function CourseDetailProvider({ children, courseId }: CourseDetailProvide
   const courseDetail = useCourseDetail(courseId)
   const discussion = useDiscussion({ courseId, role: UserRole.TEACHER })
 
-  const viewDiscussion = () => {
+  const viewDiscussion = useCallback(() => {
     courseDetail.setActiveTab(COURSE_DETAIL_TABS.DISCUSSION.value)
-  }
-  const viewDiscussionOut = () => {
+  }, [courseDetail])
+
+  const viewDiscussionOut = useCallback(() => {
     router.push(
       `${TEACHER_ROUTES.COURSES.VIEW(courseId)}?tab=${COURSE_DETAIL_TABS.DISCUSSION.value}` as Route
     )
-  }
-  const viewCourseDetail = () => {
+  }, [courseId, router])
+
+  const viewCourseDetail = useCallback(() => {
     router.push(TEACHER_ROUTES.COURSES.VIEW(courseId) as Route)
-  }
-  const value: CourseDetailContextType = {
-    ...courseDetail,
-    ...discussion,
-    courseId,
-    viewDiscussion,
-    viewDiscussionOut,
-    viewCourseDetail,
-  }
+  }, [courseId, router])
+
+  const value: CourseDetailContextType = useMemo(
+    () => ({
+      ...courseDetail,
+      ...discussion,
+      courseId,
+      viewDiscussion,
+      viewDiscussionOut,
+      viewCourseDetail,
+    }),
+    [courseDetail, discussion, courseId, viewDiscussion, viewDiscussionOut, viewCourseDetail]
+  )
 
   return <CourseDetailContext.Provider value={value}>{children}</CourseDetailContext.Provider>
 }
