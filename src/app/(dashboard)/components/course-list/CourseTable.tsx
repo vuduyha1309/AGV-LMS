@@ -3,16 +3,19 @@ import { CourseTableRow } from "@/app/(dashboard)/components/course-list/CourseT
 import { CourseWithCounts } from "@/app/(dashboard)/data/schema"
 import { DashboardCard } from "@/components/shared/component/DashboardCard"
 import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { ARRAY_LENGTH } from "@/lib/constants"
 import { COURSE_LIST_LABELS } from "@/lib/constants/course-list.constants"
 
+import { useCourseListContext } from "@/app/(dashboard)/components/course-list/CourseList"
+
 interface CourseTableProps {
-  courses: CourseWithCounts[]
   onEdit?: (id: string) => void
   onView?: (id: string) => void
 }
 
-export function CourseTable({ courses, onEdit, onView }: CourseTableProps) {
+export function CourseTable({ onEdit, onView }: CourseTableProps) {
+  const {
+    state: { courses },
+  } = useCourseListContext<unknown, CourseWithCounts>()
   return (
     <DashboardCard className="w-full !overflow-x-auto">
       <Table className="w-full caption-bottom text-sm">
@@ -36,17 +39,9 @@ export function CourseTable({ courses, onEdit, onView }: CourseTableProps) {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {courses.length === ARRAY_LENGTH.EMPTY ? (
-            <TableRow>
-              <td colSpan={5} className="p-8 text-center text-muted-foreground">
-                {COURSE_LIST_LABELS.NO_COURSES_MESSAGE}
-              </td>
-            </TableRow>
-          ) : (
-            courses.map((course) => (
-              <CourseTableRow key={course.id} course={course} onEdit={onEdit} onView={onView} />
-            ))
-          )}
+          {courses.map((course) => (
+            <CourseTableRow key={course.id} course={course} onEdit={onEdit} onView={onView} />
+          ))}
         </TableBody>
       </Table>
     </DashboardCard>

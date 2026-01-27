@@ -36,6 +36,8 @@ export const NOTIFICATION_PAGE_LABELS = {
     VIEW_SUBMISSION: "Xem bài nộp",
     VIEW_LINK: "Xem chi tiết",
   },
+  PAGINATION_INFO: (page: number, totalPages: number, totalCount: number) =>
+    `Trang ${page} / ${totalPages} (Tổng ${totalCount} thông báo)`,
 } as const
 
 export const NOTIFICATION_TIME_LABELS = {
