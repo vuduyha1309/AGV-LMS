@@ -60,6 +60,7 @@ export function GradebookTable({
               <TableHead>{GRADEBOOK_TABLE_HEADERS.ASSIGNMENT}</TableHead>
               <TableHead>{GRADEBOOK_TABLE_HEADERS.DURATION}</TableHead>
               <TableHead>{GRADEBOOK_TABLE_HEADERS.SUBMISSIONS}</TableHead>
+              <TableHead>{GRADEBOOK_TABLE_HEADERS.UN_GRADED}</TableHead>
               <TableHead>{GRADEBOOK_TABLE_HEADERS.AVG_SCORE}</TableHead>
               <TableHead>{GRADEBOOK_TABLE_HEADERS.STATUS}</TableHead>
               <TableHead className="text-right">{GRADEBOOK_TABLE_HEADERS.ACTIONS}</TableHead>

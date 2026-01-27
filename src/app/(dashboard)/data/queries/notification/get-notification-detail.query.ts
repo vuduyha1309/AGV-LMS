@@ -49,14 +49,6 @@ export default resolver.pipe(
       },
     })
 
-    // Mark as read when viewing detail
-    if (notification && !notification.isRead) {
-      await db.notification.update({
-        where: { id },
-        data: { isRead: true },
-      })
-    }
-
     return notification
   }
 )

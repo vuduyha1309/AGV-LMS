@@ -1,0 +1,8 @@
+export const PAGINATION_CONSTANTS = {
+  PREVIOUS_LABEL: "Trước",
+  NEXT_LABEL: "Sau",
+  PAGE_LABEL_PREFIX: "Trang",
+  DEFAULT_PAGE_SIZE: 10,
+  DEFAULT_SIBLING_COUNT: 1,
+  DOTS: "...",
+} as const
