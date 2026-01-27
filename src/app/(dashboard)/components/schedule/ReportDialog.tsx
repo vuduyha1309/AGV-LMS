@@ -1,8 +1,8 @@
 "use client"
 
 import { ReportAssignments } from "@/app/(dashboard)/components/schedule/report/ReportAssignments"
-import createDailyReport from "@/app/(dashboard)/data/mutations/create-daily-report.mutation"
-import getDailyStats from "@/app/(dashboard)/data/queries/get-daily-stats.query"
+import createDailyReport from "@/app/(dashboard)/data/mutations/report/create-daily-report.mutation"
+import getDailyStats from "@/app/(dashboard)/data/queries/schedule/get-daily-stats.query"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,

@@ -1,4 +1,4 @@
-import getDailyStats from "@/app/(dashboard)/data/queries/get-daily-stats.query"
+import getDailyStats from "@/app/(dashboard)/data/queries/schedule/get-daily-stats.query"
 import { AssignmentStat, LessonProgressStat } from "@/lib/types/report.types"
 import { resolver } from "@blitzjs/rpc"
 

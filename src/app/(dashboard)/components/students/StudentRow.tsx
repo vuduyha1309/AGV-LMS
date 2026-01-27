@@ -12,7 +12,7 @@ import {
 } from "@/lib/constants/student.constants"
 import { useStudentActions } from "@/lib/hooks/student/useStudentActions"
 import { UserStatus } from "@prisma/client"
-import { ChartSpline, CheckCircle2, Clock, Loader2, Mail, Send } from "lucide-react"
+import { ChartSpline, Loader2, Mail, Send } from "lucide-react"
 import Link from "next/link"
 import { useEffect, useState } from "react"
 
@@ -23,15 +23,8 @@ interface StudentRowProps {
 
 const StatusBadge = ({ status }: { status?: string }) => {
   const config = STUDENT_STATUS_CONFIG[status || ""] || STUDENT_STATUS_CONFIG.UNKNOWN
-  const Icon =
-    status === UserStatus.ACTIVE ? CheckCircle2 : status === UserStatus.PENDING ? Clock : null
 
-  return (
-    <Badge className={`gap-1 pl-2 pr-3 py-1 ${config.className}`}>
-      {Icon && <Icon size={14} />}
-      {config.label}
-    </Badge>
-  )
+  return <Badge className={`px-3 py-1 font-medium ${config.className}`}>{config.label}</Badge>
 }
 
 export const StudentRow = ({ student, currentTab }: StudentRowProps) => {

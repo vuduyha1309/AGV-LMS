@@ -7,6 +7,7 @@ export interface AssignmentStat {
   teacherId: string
   submittedAt?: string
   gradedAt?: string
+  status: string
 }
 
 export interface LessonProgressStat {

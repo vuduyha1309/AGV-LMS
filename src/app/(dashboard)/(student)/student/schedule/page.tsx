@@ -2,7 +2,7 @@
 
 import { DayScheduleCard } from "@/app/(dashboard)/components/schedule/DayScheduleCard"
 import { ReportDialog } from "@/app/(dashboard)/components/schedule/ReportDialog"
-import getMySchedule from "@/app/(dashboard)/data/queries/get-my-schedule.query"
+import getMySchedule from "@/app/(dashboard)/data/queries/schedule/get-my-schedule.query"
 import { PageHeader } from "@/components/shared/component/PageHeader"
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { DatePicker } from "@/components/ui/date-picker"

@@ -1,7 +1,7 @@
 "use client"
 
 import { TeacherReportTable } from "@/app/(dashboard)/components/schedule/TeacherReportTable"
-import getTeacherReports from "@/app/(dashboard)/data/queries/get-teacher-reports.query"
+import getTeacherReports from "@/app/(dashboard)/data/queries/schedule/get-teacher-reports.query"
 import { PageHeader } from "@/components/shared/component/PageHeader"
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { DatePicker } from "@/components/ui/date-picker"
