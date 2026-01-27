@@ -5,6 +5,7 @@ import {
   formatSubmittedAssignment,
 } from "@/lib/helpers/daily-stats.helper"
 import { LessonProgressStat } from "@/lib/types/daily-stats.types"
+import { AssignmentStat, ChecklistState } from "@/lib/types/report.types"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
 import { z } from "zod"
@@ -12,6 +13,13 @@ import { z } from "zod"
 const GetDailyStatsSchema = z.object({
   date: z.date(),
 })
+
+const DEFAULT_CHECKLIST: ChecklistState = {
+  attendance: false,
+  assignment: false,
+  study: false,
+  participation: false,
+}
 
 export default resolver.pipe(
   resolver.authorize(),
@@ -51,7 +59,6 @@ export default resolver.pipe(
       },
     })
 
-    // Xử lý logic Completed Lessons
     const completedLessonsData: LessonProgressStat[] = await Promise.all(
       completedProgress.map(async (p) => {
         const completedDate = p.completedAt || new Date()
@@ -104,13 +111,18 @@ export default resolver.pipe(
       },
     })
 
-    const submittedData = submittedAssignments.map(formatSubmittedAssignment)
-    const gradedData = gradedAssignments.map(formatGradedAssignment)
+    const submittedData = submittedAssignments.map(formatSubmittedAssignment) as AssignmentStat[]
+    const gradedData = gradedAssignments.map(formatGradedAssignment) as AssignmentStat[]
 
     // 5. Check Existing Report
     const existingReport = await db.dailyReport.findFirst({
       where: { studentId: userId, date: { gte: startOfDay, lte: endOfDay } },
     })
+
+    let safeChecklist: ChecklistState = DEFAULT_CHECKLIST
+    if (existingReport?.checklist && typeof existingReport.checklist === "object") {
+      safeChecklist = existingReport.checklist as unknown as ChecklistState
+    }
 
     // 6. Return Result
     return {
@@ -120,6 +132,9 @@ export default resolver.pipe(
         submittedAssignments: submittedData,
         gradedAssignments: gradedData,
       },
+      checklist: safeChecklist,
+      summary: existingReport?.note || "",
+      mood: "NEUTRAL",
       existingReport,
     }
   }

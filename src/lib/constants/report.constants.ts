@@ -70,3 +70,8 @@ export const TEACHER_REPORT_CONFIG = {
     NO_CHECKLIST: "Không ghi nhận",
   },
 }
+export const REPORT_UI_CONFIG = {
+  NOTE_TRUNCATE_LENGTH: 80,
+  TRUNCATE_SUFFIX: "...",
+  EMPTY_NOTE: "--",
+}

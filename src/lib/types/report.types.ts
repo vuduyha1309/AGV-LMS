@@ -42,6 +42,7 @@ export interface TeacherReportItem {
   gradedAssignments: AssignmentStat[]
   scheduledCount: number
   createdAt: Date
+  note: string | null
 }
 
 export interface ChecklistState {
@@ -50,4 +51,38 @@ export interface ChecklistState {
   study?: boolean
   participation?: boolean
   [key: string]: boolean | undefined
+}
+export interface ReportStudentProfile {
+  id: string
+  name: string | null
+  email: string
+  image: string | null
+}
+
+export interface TeacherReportItem {
+  id: string
+  student: ReportStudentProfile
+  completedLessons: LessonProgressStat[]
+  submittedAssignments: AssignmentStat[]
+  gradedAssignments: AssignmentStat[]
+  scheduledCount: number
+  createdAt: Date
+  note: string | null
+}
+
+export interface NoteCellProps {
+  note: string | null
+}
+
+export interface StudentInfoCellProps {
+  student: ReportStudentProfile
+}
+
+export interface LessonProgressCellProps {
+  lessons: LessonProgressStat[]
+}
+
+export interface AssignmentActivityCellProps {
+  submitted: AssignmentStat[]
+  graded: AssignmentStat[]
 }

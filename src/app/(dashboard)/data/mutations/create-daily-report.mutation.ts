@@ -1,18 +1,21 @@
 import getDailyStats from "@/app/(dashboard)/data/queries/get-daily-stats.query"
 import { AssignmentStat, LessonProgressStat } from "@/lib/types/report.types"
 import { resolver } from "@blitzjs/rpc"
+
+import { Prisma } from "@prisma/client"
 import db from "db"
 import { reportMailer } from "mailers/report.mailer"
 import { z } from "zod"
 
 const CreateDailyReportSchema = z.object({
   date: z.date(),
+  note: z.string().optional(),
 })
 
 export default resolver.pipe(
   resolver.authorize(),
   resolver.zod(CreateDailyReportSchema),
-  async ({ date }, ctx) => {
+  async ({ date, note }, ctx) => {
     const userId = ctx.session.userId
 
     const { stats } = await getDailyStats({ date }, ctx)
@@ -25,25 +28,27 @@ export default resolver.pipe(
       scheduled: stats.scheduledCount,
     })
 
-    const assignmentDataJson = JSON.stringify({
+    const assignmentDataObject = {
       submitted: stats.submittedAssignments,
       graded: stats.gradedAssignments,
-    })
+    }
 
     const report = await db.dailyReport.upsert({
       where: { studentId_date: { studentId: userId, date: startOfDay } },
       update: {
         progressSummary: progressSummaryJson,
-        assignmentData: assignmentDataJson,
+        assignmentData: assignmentDataObject as unknown as Prisma.InputJsonValue,
         attendanceRate: `${stats.completedLessons.length}/${stats.scheduledCount}`,
+        note: note || "",
         checklist: {},
       },
       create: {
         studentId: userId,
         date: startOfDay,
         progressSummary: progressSummaryJson,
-        assignmentData: assignmentDataJson,
+        assignmentData: assignmentDataObject as unknown as Prisma.InputJsonValue,
         attendanceRate: `${stats.completedLessons.length}/${stats.scheduledCount}`,
+        note: note || "",
         checklist: {},
       },
     })
@@ -90,14 +95,19 @@ export default resolver.pipe(
           date.toISOString().split("T")[0]
         }&studentId=${userId}`
 
-        await reportMailer({
-          to: teacher.email,
-          teacherName: teacher.name || "Giáo viên",
-          studentName: student?.name || "Học viên",
-          date: date.toLocaleDateString("vi-VN"),
-          reportLink: reportLink,
-          stats: teacherSpecificStats,
-        }).send()
+        try {
+          await reportMailer({
+            to: teacher.email,
+            teacherName: teacher.name || "Giáo viên",
+            studentName: student?.name || "Học viên",
+            date: date.toLocaleDateString("vi-VN"),
+            reportLink: reportLink,
+            stats: teacherSpecificStats,
+            note: note || "",
+          }).send()
+        } catch (error) {
+          console.error(`Failed to send email to ${teacher.email}`, error)
+        }
       }
     }
 

@@ -2,6 +2,8 @@
 
 import { TeacherReportTable } from "@/app/(dashboard)/components/schedule/TeacherReportTable"
 import getTeacherReports from "@/app/(dashboard)/data/queries/get-teacher-reports.query"
+import { PageHeader } from "@/components/shared/component/PageHeader"
+import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { DatePicker } from "@/components/ui/date-picker"
 import {
   Select,
@@ -29,13 +31,12 @@ export default function TeacherSchedulePage() {
 
   return (
     <div className="px-4 lg:px-6 space-y-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-[30px] font-bold tracking-tight text-foreground">
-          {TEACHER_SCHEDULE_UI.PAGE.TITLE}
-        </h1>
-        <p className="text-muted-foreground">{TEACHER_SCHEDULE_UI.PAGE.DESC}</p>
-      </div>
+      <PageHeader
+        title={TEACHER_SCHEDULE_UI.PAGE.TITLE}
+        description={TEACHER_SCHEDULE_UI.PAGE.DESC}
+      />
 
+      {/* 2. Main Content (Tabs & Filters) */}
       <Tabs defaultValue="report" className="w-full">
         <div className="flex flex-col xl:flex-row justify-between gap-4 mb-6 xl:items-center">
           <TabsList className="bg-muted/60 p-1 rounded-[var(--radius)] w-fit">
@@ -44,6 +45,7 @@ export default function TeacherSchedulePage() {
             </TabsTrigger>
           </TabsList>
 
+          {/* Filter Controls */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 bg-card border border-border/50 p-2 rounded-xl shadow-sm">
             <Select
               value={filterType}
@@ -72,18 +74,22 @@ export default function TeacherSchedulePage() {
           </div>
         </div>
 
+        {/* Info Banner */}
         <div className="mb-4 px-1">
           <span className="text-sm font-medium text-primary bg-primary/5 px-3 py-1 rounded-md border border-primary/10">
             {TEACHER_SCHEDULE_UI.FILTER.VIEWING_LABEL} {getReportRangeLabel(date, filterType)}
           </span>
         </div>
 
+        {/* Tab Content */}
         <TabsContent value="report" className="mt-2">
           <Suspense
             fallback={
-              <div className="w-full h-40 flex items-center justify-center text-muted-foreground bg-muted/10 rounded-[22px] border border-dashed border-border">
-                {TEACHER_SCHEDULE_UI.LOADING}
-              </div>
+              <DashboardLoading
+                message={TEACHER_SCHEDULE_UI.LOADING}
+                className="min-h-[300px] border border-dashed border-border/50 rounded-[22px]"
+                showLogo={false}
+              />
             }
           >
             <ReportContent date={date || new Date()} type={filterType} />
