@@ -2,13 +2,12 @@
 
 import { ExpandableText } from "@/app/(dashboard)/components/assignment/form-input/ExpandableText"
 import { extractAnswerValue, extractOptions } from "@/lib/helpers/assignment.helpers"
-import { indexToLetter } from "@/lib/helpers/upload-assignment-files"
+import { indexToLetter, letterToIndex } from "@/lib/helpers/upload-assignment-files"
 import { Check } from "lucide-react"
 
 export interface DisplaySingleChoiceContent {
   type?: string
   options?: string[] | Record<string, string>
-  body?: string
 }
 
 export interface DisplaySingleChoiceProps {
@@ -38,6 +37,20 @@ export function DisplaySingleChoice({
   const correctAnswerValue = extractAnswerValue(correctAnswer)
   const submittedAnswerValue = extractAnswerValue(submittedAnswer)
 
+  // Convert letter-based answers (A, B, C, D) to option index for comparison
+  const getOptionIndex = (answer: string | null): number | null => {
+    if (!answer) return null
+    // If answer is just a letter (A, B, C, D), convert to index
+    if (/^[A-D]$/i.test(answer)) {
+      return letterToIndex(answer)
+    }
+    // Otherwise find index in options array (for backwards compatibility)
+    return options.indexOf(answer)
+  }
+
+  const correctAnswerIndex = getOptionIndex(correctAnswerValue)
+  const submittedAnswerIndex = getOptionIndex(submittedAnswerValue)
+
   if (options.length === 0) {
     return (
       <div className="space-y-3">
@@ -59,8 +72,8 @@ export function DisplaySingleChoice({
       )}
       <div className="grid grid-cols-2 gap-2">
         {options.map((option, idx) => {
-          const isSelected = correctAnswerValue === option
-          const isSubmitted = isTeacherView && submittedAnswerValue === option
+          const isSelected = correctAnswerIndex === idx
+          const isSubmitted = isTeacherView && submittedAnswerIndex === idx
           const isCorrect = isTeacherView && isSelected
           const isWrong = isTeacherView && isSubmitted && !isCorrect
 

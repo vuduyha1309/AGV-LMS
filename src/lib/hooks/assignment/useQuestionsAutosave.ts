@@ -40,23 +40,59 @@ export function useQuestionsAutosave({
     [handleSave, onError, onRemoveQuestion]
   )
 
+  const getChangedQuestions = useCallback(
+    (current: BaseQuizQuestion[], previous: BaseQuizQuestion[] | null): BaseQuizQuestion[] => {
+      if (!previous) return []
+
+      const previousMap = new Map(previous.map((q) => [q.id, q]))
+      const changedQuestions: BaseQuizQuestion[] = []
+
+      for (const currentQuestion of current) {
+        if (!currentQuestion.id) continue
+
+        const previousQuestion = previousMap.get(currentQuestion.id)
+        if (!previousQuestion) continue
+
+        if (
+          currentQuestion.question !== previousQuestion.question ||
+          JSON.stringify(currentQuestion.answer) !== JSON.stringify(previousQuestion.answer) ||
+          currentQuestion.order !== previousQuestion.order ||
+          currentQuestion.shouldRequireFileUpload !== previousQuestion.shouldRequireFileUpload ||
+          JSON.stringify(currentQuestion.content) !== JSON.stringify(previousQuestion.content)
+        ) {
+          changedQuestions.push(currentQuestion)
+        }
+      }
+
+      return changedQuestions
+    },
+    []
+  )
+
   useDebounce(
     questions,
-    1000,
+    3000,
     useCallback(
       (debouncedQuestions) => {
         if (!debouncedQuestions || debouncedQuestions.length === 0) return
 
-        const currentDataString = JSON.stringify(debouncedQuestions)
-        const previousDataString = JSON.stringify(previousQuestionsRef.current)
+        // Initialize previousQuestionsRef on first run
+        if (previousQuestionsRef.current === null) {
+          previousQuestionsRef.current = debouncedQuestions
+          return
+        }
 
-        if (previousDataString !== currentDataString && previousQuestionsRef.current !== null) {
-          saveChanges(debouncedQuestions)
+        const changedQuestions = getChangedQuestions(
+          debouncedQuestions,
+          previousQuestionsRef.current
+        )
+        if (changedQuestions.length > 0) {
+          saveChanges(changedQuestions)
         }
 
         previousQuestionsRef.current = debouncedQuestions
       },
-      [saveChanges]
+      [saveChanges, getChangedQuestions]
     )
   )
 }

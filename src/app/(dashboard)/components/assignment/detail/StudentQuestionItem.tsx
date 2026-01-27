@@ -11,7 +11,6 @@ interface DisplayQuestionProps {
   content: {
     type?: string
     options?: string[]
-    body?: string
   } | null
   question: string | null
 }

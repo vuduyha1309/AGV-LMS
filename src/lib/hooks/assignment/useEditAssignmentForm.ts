@@ -1,5 +1,6 @@
 import getAssignmentDetail from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
 import { QUESTION_TYPE } from "@/lib/constants"
+import { letterToIndex } from "@/lib/helpers/upload-assignment-files"
 import type { BaseQuizQuestion, FormData, RubricItem } from "@/lib/types/assignment.types"
 import { DbQuestion } from "@/lib/types/question.types"
 import { useQuery } from "@blitzjs/rpc"
@@ -10,6 +11,28 @@ function mapDbQuestionsToQuizQuestions(dbQuestions: DbQuestion[]): BaseQuizQuest
   return dbQuestions.map((q) => {
     const content = q.content as Record<string, unknown> | null
     const type = content?.type
+    const options = (content?.options as string[]) || []
+
+    const answerObj = q.answer as Record<string, unknown> | null
+    let extractedAnswer: string | string[] | null = null
+
+    if (answerObj?.value !== undefined) {
+      if (type === QUESTION_TYPE.SINGLE_CHOICE) {
+        const answerValue = answerObj.value as string
+        const letterMatch = answerValue.match(/^[A-D]/i)
+        const answerIndex = letterMatch
+          ? letterToIndex(letterMatch[0])
+          : options.indexOf(answerValue)
+        extractedAnswer = {
+          value: answerValue,
+          index: answerIndex >= 0 ? answerIndex : 0,
+        } as unknown as string
+      } else {
+        extractedAnswer = answerObj.value as string
+      }
+    } else if (answerObj?.values !== undefined) {
+      extractedAnswer = answerObj.values as string[]
+    }
 
     if (type === QUESTION_TYPE.SINGLE_CHOICE) {
       return {
@@ -17,10 +40,9 @@ function mapDbQuestionsToQuizQuestions(dbQuestions: DbQuestion[]): BaseQuizQuest
         question: q.question || "",
         content: {
           type: QUESTION_TYPE.SINGLE_CHOICE,
-          options: (content?.options as string[]) || [],
-          body: (content?.body as string) || "",
+          options,
         },
-        answer: (q.answer as string | null) || null,
+        answer: extractedAnswer,
       }
     }
 
@@ -30,10 +52,9 @@ function mapDbQuestionsToQuizQuestions(dbQuestions: DbQuestion[]): BaseQuizQuest
         question: q.question || "",
         content: {
           type: QUESTION_TYPE.FILL_BLANK,
-          options: (content?.options as string[]) || [],
-          body: (content?.body as string) || "",
+          options,
         },
-        answer: (q.answer as string) || "",
+        answer: extractedAnswer || "",
       }
     }
 
@@ -44,9 +65,8 @@ function mapDbQuestionsToQuizQuestions(dbQuestions: DbQuestion[]): BaseQuizQuest
       content: {
         type: QUESTION_TYPE.SINGLE_CHOICE,
         options: [],
-        body: "",
       },
-      answer: "",
+      answer: null,
     }
   })
 }
