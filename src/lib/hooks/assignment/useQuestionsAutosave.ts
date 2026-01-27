@@ -71,7 +71,7 @@ export function useQuestionsAutosave({
 
   useDebounce(
     questions,
-    3000,
+    500,
     useCallback(
       (debouncedQuestions) => {
         if (!debouncedQuestions || debouncedQuestions.length === 0) return

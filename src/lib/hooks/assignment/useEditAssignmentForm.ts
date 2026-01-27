@@ -1,5 +1,6 @@
 import getAssignmentDetail from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
 import { QUESTION_TYPE } from "@/lib/constants"
+import { ASSIGNMENT_PATTERNS } from "@/lib/constants/assignment.constants"
 import { letterToIndex } from "@/lib/helpers/upload-assignment-files"
 import type { BaseQuizQuestion, FormData, RubricItem } from "@/lib/types/assignment.types"
 import { DbQuestion } from "@/lib/types/question.types"
@@ -19,7 +20,7 @@ function mapDbQuestionsToQuizQuestions(dbQuestions: DbQuestion[]): BaseQuizQuest
     if (answerObj?.value !== undefined) {
       if (type === QUESTION_TYPE.SINGLE_CHOICE) {
         const answerValue = answerObj.value as string
-        const letterMatch = answerValue.match(/^[A-D]/i)
+        const letterMatch = answerValue.match(ASSIGNMENT_PATTERNS.SINGLE_CHOICE_LETTER)
         const answerIndex = letterMatch
           ? letterToIndex(letterMatch[0])
           : options.indexOf(answerValue)
@@ -98,7 +99,7 @@ export function useEditAssignmentForm({
       return
     }
 
-    if (data && !loadedRef.current) {
+    if (data) {
       setFormData({
         title: data.assignmentName || "",
         description: data.description || "",
@@ -112,8 +113,10 @@ export function useEditAssignmentForm({
         shouldShuffleQuestions: data.shouldShuffleQuestions || false,
         rubric: Array.isArray(data.rubric) ? (data.rubric as unknown as RubricItem[]) : [],
       })
-      loadedRef.current = true
-      setIsLoading(false)
+      if (!loadedRef.current) {
+        loadedRef.current = true
+        setIsLoading(false)
+      }
     }
   }, [data, queryError])
 

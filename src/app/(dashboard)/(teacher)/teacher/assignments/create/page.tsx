@@ -42,7 +42,8 @@ export default function CreateAssignmentPage() {
     errorMessage: publishErrorMessage,
     showSuccessDialog,
     setShowSuccessDialog,
-  } = usePublishAssignment({ assignmentId })
+    successMessage,
+  } = usePublishAssignment({ assignmentId, assignmentStatus: formData.assignmentStatus })
 
   useLoadAssignment({
     assignmentId,
@@ -86,7 +87,11 @@ export default function CreateAssignmentPage() {
             icon: ASSIGNMENT_PAGE_ICONS.SAVE,
             label: "Tạo bài tập",
             onClick: async () => {
-              await handlePublish(formData)
+              try {
+                await handlePublish()
+              } catch (e) {
+                console.error("Publish error:", e)
+              }
             },
             isLoading: isSubmitting,
             loadingText: "Đang lưu...",
@@ -112,7 +117,11 @@ export default function CreateAssignmentPage() {
         message={createErrorMessage || publishErrorMessage}
       />
 
-      <SuccessDialog open={showSuccessDialog} onOpenChange={setShowSuccessDialog} />
+      <SuccessDialog
+        open={showSuccessDialog}
+        onOpenChange={setShowSuccessDialog}
+        message={successMessage}
+      />
     </div>
   )
 }

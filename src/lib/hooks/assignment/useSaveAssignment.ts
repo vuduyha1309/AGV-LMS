@@ -56,7 +56,7 @@ export function useSaveAssignment({ assignmentId }: UseSaveAssignmentProps) {
     if (formData.assignmentStatus === ASSIGNMENT_STATUS.PUBLISHED) {
       const validation = validateAssignmentForPublish(formData)
       if (!validation.valid) {
-        setErrorMessage(validation.message || "Validation error")
+        setErrorMessage(validation.message || ASSIGNMENT_MESSAGES.VALIDATION_ERROR)
         setShowErrorDialog(true)
         return
       }
