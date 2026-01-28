@@ -13,11 +13,10 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
-import { Textarea } from "@/components/ui/textarea"
 import { AssignmentStat, LessonProgressStat } from "@/lib/types/report.types"
 import { useMutation, useQuery } from "@blitzjs/rpc"
-import { BookOpen, Flag } from "lucide-react"
-import { useEffect, useState } from "react"
+import { BookOpen, FileText } from "lucide-react"
+import { useState } from "react"
 
 const ReportLessonList = ({ lessons, total }: { lessons: LessonProgressStat[]; total: number }) => (
   <div className="bg-card rounded-[22px] border border-border/60 shadow-sm p-6 flex flex-col gap-4">
@@ -41,6 +40,7 @@ const ReportLessonList = ({ lessons, total }: { lessons: LessonProgressStat[]; t
                 </span>
               )}
             </div>
+
             <span className="text-[10px] bg-[var(--completed)]/10 text-[var(--completed)] px-2 py-0.5 rounded-full font-bold uppercase tracking-wide">
               Đã học
             </span>
@@ -69,22 +69,15 @@ interface ReportDialogProps {
 
 export const ReportDialog = ({ date }: ReportDialogProps) => {
   const [isOpen, setIsOpen] = useState(false)
-  const [note, setNote] = useState("")
   const [data, { refetch }] = useQuery(getDailyStats, { date }, { enabled: isOpen })
   const [createReport, { isPending: isLoading }] = useMutation(createDailyReport)
 
   const stats = data?.stats
 
-  useEffect(() => {
-    if (data?.existingReport?.note) {
-      setNote(data.existingReport.note)
-    }
-  }, [data?.existingReport])
-
   const handleSave = async () => {
     try {
-      await createReport({ date, note })
-      window.alert("Đã lưu và gửi báo cáo thành công!")
+      await createReport({ date })
+      window.alert("Đã gửi báo cáo thành công!")
       setIsOpen(false)
       refetch()
     } catch (error) {
@@ -96,20 +89,32 @@ export const ReportDialog = ({ date }: ReportDialogProps) => {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button className="gap-2 h-10 rounded-3xl px-6 bg-primary shadow-xl shadow-primary/20 font-bold text-primary-foreground hover:bg-primary/90 border-none transition-all hover:scale-105 active:scale-95">
-          <Flag size={18} />
-          Báo cáo ngày
+        <Button
+          className="
+            bg-[var(--chart-4)] hover:bg-[var(--chart-4)]/90 text-white 
+            rounded-full h-[42px] px-6 gap-2 
+            font-semibold text-sm shadow-md transition-all 
+            hover:shadow-lg hover:scale-105 active:scale-95
+            border-none
+          "
+        >
+          <FileText size={18} />
+          Báo cáo tiến độ
         </Button>
       </DialogTrigger>
 
       <DialogContent className="max-w-md rounded-[22px] bg-background border-border max-h-[85vh] overflow-y-auto p-0 gap-0 block">
         {/* Header */}
-        <DialogHeader className="p-6 pb-2">
-          <DialogTitle className="text-xl text-[var(--header-title)]">Báo cáo học tập</DialogTitle>
-          <DialogDescription>
-            Tổng kết hoạt động ngày {date.toLocaleDateString("vi-VN")}
-          </DialogDescription>
-        </DialogHeader>
+        <div className="p-6 pb-2">
+          <DialogHeader>
+            <DialogTitle className="text-[var(--header-title)] text-lg">
+              Báo cáo ngày {date.toLocaleDateString("vi-VN")}
+            </DialogTitle>
+            <DialogDescription className="text-muted-foreground mt-1.5">
+              Tổng kết các hoạt động học tập và bài tập trong ngày.
+            </DialogDescription>
+          </DialogHeader>
+        </div>
 
         {/* Body */}
         <div className="space-y-6 px-6 py-4">
@@ -129,25 +134,15 @@ export const ReportDialog = ({ date }: ReportDialogProps) => {
             <h5 className="text-sm font-medium text-muted-foreground px-1">Kết quả chấm điểm</h5>
             <ReportAssignments assignments={(stats?.gradedAssignments as AssignmentStat[]) || []} />
           </div>
-
-          <div className="space-y-2">
-            <h5 className="text-sm font-medium text-muted-foreground px-1">Ghi chú thêm</h5>
-            <Textarea
-              placeholder="Nhập ghi chú, khó khăn gặp phải hoặc câu hỏi cho giáo viên..."
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-              className="min-h-[100px] rounded-xl resize-none bg-muted/20 focus-visible:ring-primary"
-            />
-          </div>
         </div>
 
         {/* Footer */}
-        <div className="p-6 pt-2 border-t border-border/40 bg-muted/10">
+        <div className="p-6 pt-2">
           <DialogFooter className="flex flex-row justify-end gap-3 sm:justify-end sm:gap-3">
             <Button
               variant="outline"
               onClick={() => setIsOpen(false)}
-              className="rounded-full px-4 border-border/60 hover:bg-muted"
+              className="rounded-[30px] h-[36px] px-[12px] border-[0.8px] border-[var(--input-border-custom)] bg-[var(--input-bg-custom)] text-foreground hover:bg-[var(--input-bg-custom)]/80 font-medium text-sm"
             >
               Đóng
             </Button>
@@ -155,9 +150,9 @@ export const ReportDialog = ({ date }: ReportDialogProps) => {
             <Button
               onClick={handleSave}
               disabled={isLoading}
-              className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-md font-semibold px-6"
+              className="rounded-[30px] h-[36px] px-[12px] bg-[var(--btn-bg-custom)] text-white hover:bg-[var(--btn-bg-custom)]/90 font-medium text-sm shadow-none border-none"
             >
-              {isLoading ? "Đang gửi..." : "Gửi báo cáo"}
+              {isLoading ? "Đang gửi..." : "Gửi Báo Cáo"}
             </Button>
           </DialogFooter>
         </div>
