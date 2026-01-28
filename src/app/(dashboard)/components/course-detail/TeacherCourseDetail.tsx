@@ -12,6 +12,7 @@ import { CourseCurriculum } from "@/app/(dashboard)/components/course-detail/cur
 import { CourseDiscussion } from "@/app/(dashboard)/components/course-detail/discussion/CourseDiscussion"
 import { CourseOverview } from "@/app/(dashboard)/components/course-detail/overview/CourseOverview"
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
+import { useStudentAssignmentActions } from "@/lib/hooks/assignment/useStudentAssignmentActions"
 import { useTeacherCourseDetailActions } from "@/lib/hooks/course"
 import { ReactNode } from "react"
 
@@ -20,8 +21,9 @@ import { ReactNode } from "react"
 function ContentTab() {
   const { course, selectedLesson, setSelectedLesson, viewDiscussion, courseId } =
     useCourseDetailContext()
+  const { handleViewAssignment } = useStudentAssignmentActions()
 
-  const { handleLessonClick, handleAssignmentClick } = useTeacherCourseDetailActions({
+  const { handleLessonClick } = useTeacherCourseDetailActions({
     courseId,
     course,
     selectedLessonId: selectedLesson?.id,
@@ -36,7 +38,11 @@ function ContentTab() {
           selectedLesson={selectedLesson}
           description={course?.description ?? undefined}
           onLessonClick={handleLessonClick}
-          onStartAssignment={handleAssignmentClick}
+          onStartAssignment={() => {
+            if (selectedLesson?.assignmentId) {
+              handleViewAssignment(selectedLesson.assignmentId, null, selectedLesson.id)
+            }
+          }}
           hidePreview={true}
         />
       </div>
