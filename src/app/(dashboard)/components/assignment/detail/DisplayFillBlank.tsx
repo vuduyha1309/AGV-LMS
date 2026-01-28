@@ -3,6 +3,7 @@
 import { AnswerInput } from "@/app/(dashboard)/components/assignment/detail/AnswerInput"
 import { FileListDisplay } from "@/app/(dashboard)/components/assignment/detail/FileListDisplay"
 import { FileUploadArea } from "@/app/(dashboard)/components/assignment/detail/FileUploadArea"
+import { MAX_FILE_SIZE } from "@/lib/constants/document-upload"
 import { useEffect, useState } from "react"
 
 export interface DisplayFillBlankProps {
@@ -26,6 +27,7 @@ export function DisplayFillBlank({
 }: DisplayFillBlankProps) {
   const [files, setFiles] = useState<File[]>([])
   const [answerValue, setAnswerValue] = useState("")
+  const [fileError, setFileError] = useState<string>("")
   const correctAnswerValue =
     typeof correctAnswer === "object" && correctAnswer !== null && "value" in correctAnswer
       ? (correctAnswer as { value: string }).value
@@ -46,6 +48,16 @@ export function DisplayFillBlank({
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
       const newFiles = Array.from(e.target.files)
+
+      const oversizeFiles = newFiles.filter((file) => file.size > MAX_FILE_SIZE)
+      if (oversizeFiles.length > 0) {
+        setFileError(
+          `Tệp quá lớn: ${oversizeFiles.map((f) => f.name).join(", ")}. Tối đa 10MB cho mỗi tệp.`
+        )
+        return
+      }
+
+      setFileError("")
       setFiles(newFiles)
       onFileChange?.(newFiles)
     }
@@ -63,7 +75,7 @@ export function DisplayFillBlank({
   }
 
   return (
-    <div className="space-y-3">
+    <div>
       <AnswerInput
         value={answerValue}
         question={question}
@@ -71,17 +83,22 @@ export function DisplayFillBlank({
         correctAnswer={typeof correctAnswerValue === "string" ? correctAnswerValue : undefined}
         onChange={handleAnswerChange}
       />
-      <FileUploadArea
-        shouldRequireFileUpload={shouldRequireFileUpload}
-        isTeacherView={isTeacherView}
-        onFileChange={handleFileChange}
-      />
-      <FileListDisplay
-        files={files}
-        isTeacherView={isTeacherView}
-        shouldRequireFileUpload={shouldRequireFileUpload}
-        onRemoveFile={removeFile}
-      />
+      <div className="mt-3">
+        <FileUploadArea
+          shouldRequireFileUpload={shouldRequireFileUpload}
+          isTeacherView={isTeacherView}
+          onFileChange={handleFileChange}
+          error={fileError}
+        />
+      </div>
+      <div className="mt-3">
+        <FileListDisplay
+          files={files}
+          isTeacherView={isTeacherView}
+          shouldRequireFileUpload={shouldRequireFileUpload}
+          onRemoveFile={removeFile}
+        />
+      </div>
     </div>
   )
 }

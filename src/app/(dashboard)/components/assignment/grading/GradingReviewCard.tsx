@@ -80,7 +80,6 @@ export function GradingReviewCard({ questions, submittedAnswers }: GradingReview
                         contentObj as {
                           type?: string
                           options?: string[]
-                          body?: string
                         }
                       }
                       question={question.question}

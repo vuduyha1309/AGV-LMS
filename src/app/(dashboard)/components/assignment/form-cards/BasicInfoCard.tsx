@@ -7,6 +7,7 @@ import {
 } from "@/app/(dashboard)/components/assignment/form-input"
 
 import { ASSIGNMENT_PAGE_ICONS, ASSIGNMENT_STATUS } from "@/lib/constants"
+import { ASSIGNMENT_VALIDATION } from "@/lib/constants/assignment.constants"
 import type { FormData } from "@/lib/types/assignment.types"
 import type { AssignmentStatus } from "@prisma/client"
 
@@ -26,6 +27,7 @@ export function BasicInfoCard({ formData, onFormChange }: BasicInfoCardProps) {
             placeholder="Nhập tiêu đề bài tập"
             value={formData.title ?? ""}
             onChange={(e) => onFormChange("title", e.target.value)}
+            maxLength={ASSIGNMENT_VALIDATION.TITLE_MAX_LENGTH}
           />
         </div>
         <div className="md:col-span-2">
@@ -59,6 +61,7 @@ export function BasicInfoCard({ formData, onFormChange }: BasicInfoCardProps) {
           rows={2}
           value={formData.description ?? ""}
           onChange={(e) => onFormChange("description", e.target.value)}
+          maxLength={ASSIGNMENT_VALIDATION.DESCRIPTION_MAX_LENGTH}
         />
       </div>
 

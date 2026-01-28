@@ -56,3 +56,9 @@ export async function uploadAssignmentFiles(
 export const indexToLetter = (index: number): string => {
   return String.fromCharCode(65 + index)
 }
+
+//convert letter to index (A -> 0, B -> 1, C -> 2, etc.)
+export const letterToIndex = (letter: string): number => {
+  const upperLetter = letter.toUpperCase()
+  return upperLetter.charCodeAt(0) - 65
+}

@@ -39,6 +39,42 @@ export function useEditAssignmentAutosave({
     [assignmentId, updateAssignment]
   )
 
+  const getChangedFields = useCallback(
+    (current: Partial<FormData>, previous: Partial<FormData> | null): Partial<FormData> => {
+      if (!previous) return {}
+
+      const changedFields: Partial<FormData> = {}
+
+      if (current.title !== previous.title) {
+        changedFields.title = current.title
+      }
+      if (current.description !== previous.description) {
+        changedFields.description = current.description
+      }
+      if (current.duration !== previous.duration) {
+        changedFields.duration = current.duration
+      }
+      if (current.instructions !== previous.instructions) {
+        changedFields.instructions = current.instructions
+      }
+      if (current.maxScore !== previous.maxScore) {
+        changedFields.maxScore = current.maxScore
+      }
+      if (JSON.stringify(current.rubric) !== JSON.stringify(previous.rubric)) {
+        changedFields.rubric = current.rubric
+      }
+      if (JSON.stringify(current.tags) !== JSON.stringify(previous.tags)) {
+        changedFields.tags = current.tags
+      }
+      if (current.shouldShuffleQuestions !== previous.shouldShuffleQuestions) {
+        changedFields.shouldShuffleQuestions = current.shouldShuffleQuestions
+      }
+
+      return changedFields
+    },
+    []
+  )
+
   useDebounce(
     formData,
     500,
@@ -46,16 +82,16 @@ export function useEditAssignmentAutosave({
       (debouncedFormData) => {
         if (!debouncedFormData) return
 
-        const currentDataString = JSON.stringify(debouncedFormData)
-        const previousDataString = JSON.stringify(previousDataRef.current)
-
-        if (previousDataString !== currentDataString && previousDataRef.current !== null) {
-          saveChanges(debouncedFormData)
+        if (previousDataRef.current !== null) {
+          const changedFields = getChangedFields(debouncedFormData, previousDataRef.current)
+          if (Object.keys(changedFields).length > 0) {
+            saveChanges(changedFields)
+          }
         }
 
         previousDataRef.current = debouncedFormData
       },
-      [saveChanges]
+      [saveChanges, getChangedFields]
     )
   )
 }
