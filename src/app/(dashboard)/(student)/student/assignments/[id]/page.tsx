@@ -9,6 +9,7 @@ import {
 } from "@/app/(dashboard)/components/assignment/detail"
 import { PromptCard } from "@/components/shared/component/PromptCard"
 import { FormHeaderBase } from "@/components/shared/header/FormHeaderBase"
+import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { useStudentAssignment } from "@/lib/hooks/student/useStudentAssignment"
 import { use } from "react"
 
@@ -39,19 +40,25 @@ export default function StudentAssignmentDetailPage({
   } = useStudentAssignment(assignmentId, lessonId)
 
   if (isLoading || !assignmentData) {
-    return <div>Loading...</div>
+    return <DashboardLoading />
   }
 
   return (
-    <div className="space-y-6">
+    <div
+      className={canDoAssignment ? "fixed inset-0 overflow-auto bg-background z-50" : "space-y-6"}
+    >
       <FormHeaderBase
         showBackButton={false}
         showBackButtonText={true}
         backButtonText="Quay lại danh sách"
       />
 
-      <div className="grid grid-cols-12 gap-6 mx-6">
-        <div className="col-span-8">
+      <div
+        className={`grid gap-6 ${canDoAssignment ? "p-6 mx-auto max-w-7xl" : "mx-6"} ${
+          canDoAssignment ? "grid-cols-12" : "grid-cols-12"
+        }`}
+      >
+        <div className={canDoAssignment ? "col-span-12" : "col-span-8"}>
           <div className="bg-background rounded-[22px] p-6 border border-border">
             <StudentAssignmentInfoCard
               title={assignmentData.title}
@@ -65,17 +72,19 @@ export default function StudentAssignmentDetailPage({
           </div>
         </div>
 
-        <div className="col-span-4">
-          <div className="bg-background rounded-[22px] p-6 border border-border">
-            <StudentAssignmentStatusCard
-              submission={assignmentData.submission}
-              maxScore={assignmentData.maxScore}
-            />
+        {!canDoAssignment && (
+          <div className="col-span-4">
+            <div className="bg-background rounded-[22px] p-6 border border-border">
+              <StudentAssignmentStatusCard
+                submission={assignmentData.submission}
+                maxScore={assignmentData.maxScore}
+              />
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
-      <div className="mx-6 space-y-6">
+      <div className={`${canDoAssignment ? "p-6 mx-auto max-w-7xl" : "mx-6"} space-y-6`}>
         {canDoAssignment && (
           <>
             <StudentAssignmentQuestionsCard
