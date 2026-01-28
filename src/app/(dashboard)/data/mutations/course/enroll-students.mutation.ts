@@ -1,3 +1,5 @@
+"use server"
+
 import { EnrollStudentsSchema } from "@/app/(dashboard)/data/schema"
 import { ENROLLMENT_CONSTANTS } from "@/lib/constants/enrollment.constants"
 import { logActivity } from "@/lib/helpers/activity-log"
@@ -7,20 +9,20 @@ import db, { EntityType, LogAction, UserRole } from "db"
 import { enrollmentMailer } from "mailers/enrollment.mailer"
 
 export default resolver.pipe(
-  resolver.authorize(UserRole.TEACHER),
   resolver.zod(EnrollStudentsSchema),
+  resolver.authorize(UserRole.TEACHER),
 
   async ({ courseId, studentIds }, ctx) => {
     const teacherId = ctx.session.userId as string
 
-    // 1. Primary logical operation via Service (Scheduling + DB Records)
+    // 1. Primary logical operation via Service
     const { count, courseTitle } = await EnrollmentService.enrollStudents(
       courseId,
       studentIds,
       teacherId
     )
 
-    // 2. Fetch data for Side Effects (Emails)
+    // 2. Fetch data for Side Effects
     const [students, courseData, teacher] = await Promise.all([
       db.user.findMany({
         where: { id: { in: studentIds } },
@@ -36,9 +38,9 @@ export default resolver.pipe(
       }),
     ])
 
-    // 3. Non-blocking Side Effects (Emails & Logs)
-    Promise.all(
-      students.map((student) =>
+    // 3. Non-blocking Side Effects
+    void Promise.allSettled([
+      ...students.map((student) =>
         enrollmentMailer({
           to: student.email,
           studentName: student.name || ENROLLMENT_CONSTANTS.DEFAULTS.STUDENT_NAME,
@@ -47,16 +49,18 @@ export default resolver.pipe(
           courseDescription: courseData?.description || "",
           courseId,
         }).send()
-      )
-    ).catch((err) => console.error("Failed to send enrollment emails:", err))
-
-    logActivity({
-      actorId: teacherId,
-      action: LogAction.UPDATE,
-      entityType: EntityType.COURSE,
-      entityId: courseId,
-      metadata: { studentCount: count, studentIds, autoScheduled: true },
-    }).catch((err) => console.error("Failed to write activity log", err))
+      ),
+      // Log activity
+      logActivity({
+        actorId: teacherId,
+        action: LogAction.UPDATE,
+        entityType: EntityType.COURSE,
+        entityId: courseId,
+        metadata: { studentCount: count, studentIds, autoScheduled: true },
+      }),
+    ]).catch((err) => {
+      console.error("Failed to execute side effects:", err)
+    })
 
     return { count, success: true }
   }

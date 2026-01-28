@@ -62,6 +62,10 @@ export const SETTINGS_LABELS = {
     SUCCESS: "Đã cập nhật cài đặt thông báo",
     ERROR: "Lỗi cập nhật cài đặt thông báo",
   },
+  CARD: {
+    TITLE: "Logistics Khóa Học",
+    DESCRIPTION: "Cấu hình đăng ký, giá cả và cài đặt hoàn thành.",
+  },
 } as const
 
 // Notification items config for rendering - derived from constants

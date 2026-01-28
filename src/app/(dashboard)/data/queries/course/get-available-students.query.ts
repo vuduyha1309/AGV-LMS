@@ -1,3 +1,5 @@
+"use server"
+
 import { GetAvailableStudentsSchema } from "@/app/(dashboard)/data/schema"
 import { AvailableStudentResult } from "@/lib/types/course.types"
 import { resolver } from "@blitzjs/rpc"
