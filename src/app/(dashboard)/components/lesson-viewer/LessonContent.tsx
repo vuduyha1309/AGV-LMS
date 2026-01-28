@@ -1,33 +1,31 @@
+"use client"
+
 import { AssignmentLessonContent } from "@/app/(dashboard)/components/lesson-viewer/AssignmentLessonContent"
+import { useLessonViewerContext } from "@/app/(dashboard)/components/lesson-viewer/context/lesson-viewer.context"
 import { TextLessonContent } from "@/app/(dashboard)/components/lesson-viewer/TextLessonContent"
 import { VideoLessonContent } from "@/app/(dashboard)/components/lesson-viewer/VideoLessonContent"
 import { isAssignmentLesson } from "@/lib/helpers/lesson-type.helpers"
-import { LessonDetail } from "@/lib/types/course.types"
 import { LessonType } from "@prisma/client"
 
-export function LessonContent({
-  lesson,
-  lessonIndex,
-  totalLessons,
-  onComplete,
-  isCompleting,
-  onViewDiscussion,
-  onStartAssignment,
-}: {
-  lesson: LessonDetail
-  lessonIndex: number
-  totalLessons: number
-  onComplete: () => void
-  isCompleting: boolean
-  onViewDiscussion: () => void
-  onStartAssignment: () => void
-}) {
+export function LessonContent() {
+  const {
+    currentLesson,
+    currentIndex,
+    totalLessons,
+    isCompleting,
+    handleComplete,
+    onViewDiscussion,
+    onStartAssignment,
+  } = useLessonViewerContext()
+
+  if (!currentLesson) return null
+
   // Assignment lessons
-  if (isAssignmentLesson(lesson.type)) {
+  if (isAssignmentLesson(currentLesson.type)) {
     return (
       <AssignmentLessonContent
-        lesson={lesson}
-        lessonIndex={lessonIndex}
+        lesson={currentLesson}
+        lessonIndex={currentIndex + 1}
         totalLessons={totalLessons}
         onStartAssignment={onStartAssignment}
         onViewDiscussion={onViewDiscussion}
@@ -36,14 +34,14 @@ export function LessonContent({
   }
 
   // VIDEO and TEXT lessons
-  switch (lesson.type) {
+  switch (currentLesson.type) {
     case LessonType.VIDEO:
       return (
         <VideoLessonContent
-          lesson={lesson}
-          lessonIndex={lessonIndex}
+          lesson={currentLesson}
+          lessonIndex={currentIndex + 1}
           totalLessons={totalLessons}
-          onComplete={onComplete}
+          onComplete={handleComplete}
           isCompleting={isCompleting}
           onViewDiscussion={onViewDiscussion}
         />
@@ -51,10 +49,10 @@ export function LessonContent({
     case LessonType.TEXT:
       return (
         <TextLessonContent
-          lesson={lesson}
-          lessonIndex={lessonIndex}
+          lesson={currentLesson}
+          lessonIndex={currentIndex + 1}
           totalLessons={totalLessons}
-          onComplete={onComplete}
+          onComplete={handleComplete}
           isCompleting={isCompleting}
           onViewDiscussion={onViewDiscussion}
         />
@@ -62,10 +60,10 @@ export function LessonContent({
     default:
       return (
         <VideoLessonContent
-          lesson={lesson}
-          lessonIndex={lessonIndex}
+          lesson={currentLesson}
+          lessonIndex={currentIndex + 1}
           totalLessons={totalLessons}
-          onComplete={onComplete}
+          onComplete={handleComplete}
           isCompleting={isCompleting}
           onViewDiscussion={onViewDiscussion}
         />
