@@ -1,25 +1,19 @@
 "use client"
 
+import { useLessonViewerContext } from "@/app/(dashboard)/components/lesson-viewer/context/lesson-viewer.context"
 import { Button } from "@/components/ui/button"
 import { LESSON_TYPE_ICONS, LESSON_VIEWER_LABELS } from "@/lib/constants"
-import { ModuleDetail } from "@/lib/types/course.types"
 import { Lock } from "lucide-react"
 
-interface LessonViewerSidebarProps {
-  modules: ModuleDetail[]
-  currentLessonId: string
-  onSelectLesson: (lessonId: string) => void
-}
-
 // eslint-disable-next-line max-lines-per-function
-export function LessonViewerSidebar({
-  modules,
-  currentLessonId,
-  onSelectLesson,
-}: LessonViewerSidebarProps) {
-  const handleLessonClick = (lessonId: string, isLocked?: boolean) => {
+export function LessonViewerSidebar() {
+  const { course, lessonId: currentLessonId, handleSelectLesson } = useLessonViewerContext()
+
+  const modules = course?.modules ?? []
+
+  const handleLessonItemClick = (lessonId: string, isLocked?: boolean) => {
     if (isLocked) return
-    onSelectLesson(lessonId)
+    handleSelectLesson(lessonId)
   }
 
   return (
@@ -73,7 +67,7 @@ export function LessonViewerSidebar({
                         ? "bg-primary/5 cursor-pointer"
                         : "hover:bg-muted/50 cursor-pointer"
                     }`}
-                    onClick={() => handleLessonClick(lesson.id, isLocked)}
+                    onClick={() => handleLessonItemClick(lesson.id, isLocked)}
                   >
                     {/* Active Indicator */}
                     {isActive && !isLocked && (

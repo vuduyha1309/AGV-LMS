@@ -4,6 +4,7 @@ import { CreateLessonSchema } from "@/app/(dashboard)/data/schema"
 import { AUTH_ERRORS } from "@/lib/constants"
 import { assertResourceExists } from "@/lib/helpers/authorization.helper"
 import { AssignmentService } from "@/lib/hooks/services/assignment.service"
+import { EnrollmentService } from "@/lib/hooks/services/enrollment.service"
 import { resolver } from "@blitzjs/rpc"
 import { AuthorizationError } from "blitz"
 import db, { UserRole } from "db"
@@ -72,6 +73,9 @@ export default resolver.pipe(
 
       return lesson
     })
+
+    // Update course progress for all students
+    await EnrollmentService.updateAllEnrollmentsProgress(existingModule.courseId)
 
     return result
   }
