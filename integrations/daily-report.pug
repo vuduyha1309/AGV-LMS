@@ -5,37 +5,59 @@ html(lang="vi")
     meta(name="viewport", content="width=device-width, initial-scale=1.0")
     title Báo Cáo Học Tập
     style.
+
       body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f4f6f8; color: #333; }
       .container { max-width: 600px; margin: 20px auto; background-color: #fff; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow: hidden; }
       .header { background-color: #2563eb; color: #fff; padding: 24px; text-align: center; }
       .header h1 { margin: 0; font-size: 20px; }
       .content { padding: 32px 24px; }
-      .section { margin-bottom: 24px; border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; }
+      .section { margin-bottom: 24px; border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; width: 100%; }
       .section-header { background-color: #f9fafb; padding: 12px 16px; font-weight: 600; font-size: 14px; border-bottom: 1px solid #e5e7eb; }
-      .list-item { padding: 12px 16px; border-bottom: 1px solid #e5e7eb; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
-      .list-item:last-child { border-bottom: none; }
-      .badge { font-size: 12px; padding: 4px 8px; border-radius: 12px; font-weight: 600; display: inline-block; }
-      .footer { background-color: #f9fafb; padding: 16px; text-align: center; font-size: 12px; color: #6b7280; border-top: 1px solid #e5e7eb; }
-      .btn { display: inline-block; padding: 10px 20px; background-color: #2563eb; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; margin-top: 16px; }
-      .late { color: #dc2626; background-color: #fee2e2; }
-      .note-content { padding: 16px; font-size: 14px; color: #4b5563; white-space: pre-wrap; background-color: #ffffff; line-height: 1.5; }
-      .empty-text { padding: 16px; text-align: center; font-style: italic; color: #999; }
+
+      .list-item { 
+        padding: 12px 16px; 
+        border-bottom: 1px solid #f3f4f6; 
+        display: flex; 
+        justify-content: space-between; 
+        align-items: center;
+        flex-wrap: wrap; 
+        gap: 8px;
+      }
+
+      .note-content { 
+        padding: 16px; 
+        font-size: 14px; 
+        line-height: 1.6; 
+        color: #4b5563;
+        white-space: pre-wrap;      
+        word-wrap: break-word;       
+        overflow-wrap: break-word;  
+        word-break: break-word;      
+        background-color: #fff;
+      }
+
+      .badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+      .badge.late { background-color: #fee2e2; color: #b91c1c; }
+      .footer { background-color: #f9fafb; padding: 24px; text-align: center; font-size: 12px; color: #6b7280; border-top: 1px solid #e5e7eb; }
+      .btn { display: inline-block; padding: 10px 20px; background-color: #2563eb; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 600; margin-top: 10px; }
+      .empty-text { padding: 16px; color: #9ca3af; font-style: italic; font-size: 13px; text-align: center; }
 
   body
     div.container
       div.header
-        h1 Báo Cáo Ngày #{date}
-      
+        h1 BÁO CÁO HỌC TẬP HẰNG NGÀY
+        div(style="margin-top: 8px; opacity: 0.9; font-size: 14px") Ngày: #{date}
+
       div.content
-        p Xin chào <strong>#{teacherName}</strong>,
-        p Dưới đây là tiến độ của sinh viên <strong>#{studentName}</strong>:
+        p(style="margin-bottom: 24px;") Xin chào <strong>#{teacherName}</strong>,
+        p(style="margin-bottom: 24px;") Dưới đây là tổng hợp tiến độ học tập của học viên <strong>#{studentName}</strong>:
 
         div.section
           div.section-header Bài học đã hoàn thành
           if stats.completedLessons.length > 0
             each item in stats.completedLessons
               div.list-item
-                span= item.title
+                span(style="word-break: break-word; max-width: 70%")= item.title
                 if item.lateDays > 0
                   span.badge.late Trễ #{item.lateDays} ngày
                 else
@@ -48,11 +70,11 @@ html(lang="vi")
           if stats.submittedAssignments.length > 0 || stats.gradedAssignments.length > 0
             each item in stats.submittedAssignments
               div.list-item
-                span= item.title
+                span(style="word-break: break-word; max-width: 75%")= item.title
                 span.badge(style="background:#dbeafe;color:#1e40af") Đã nộp
             each item in stats.gradedAssignments
               div.list-item
-                span= item.title
+                span(style="word-break: break-word; max-width: 75%")= item.title
                 span.badge(style="background:#fef9c3;color:#854d0e") #{item.score}/#{item.maxScore}
           else
             div.empty-text Không có hoạt động bài tập.
@@ -62,8 +84,9 @@ html(lang="vi")
             div.section-header Ghi chú từ sinh viên
             div.note-content #{note}
         
-        div(style="text-align: center")
-          a.btn(href=reportLink) Xem Chi Tiết
+        div(style="text-align: center; margin-top: 32px;")
+          a.btn(href=reportLink) Xem Chi Tiết Trên Hệ Thống
 
       div.footer
         p Email này được gửi tự động từ hệ thống AGV LMS.
+        p © 2025 AGV Academy. All rights reserved.

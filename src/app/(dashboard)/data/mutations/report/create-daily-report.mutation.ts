@@ -22,6 +22,18 @@ export default resolver.pipe(
 
     const startOfDay = new Date(date)
     startOfDay.setHours(0, 0, 0, 0)
+    const endOfDay = new Date(date)
+    endOfDay.setHours(23, 59, 59, 999)
+
+    const scheduledSessions = await db.attendance.findMany({
+      where: {
+        userId,
+        classSession: { startTime: { gte: startOfDay, lte: endOfDay } },
+      },
+      include: {
+        classSession: { include: { course: true } },
+      },
+    })
 
     const progressSummaryJson = JSON.stringify({
       items: stats.completedLessons,
@@ -54,6 +66,7 @@ export default resolver.pipe(
     })
 
     const teacherIdSet = new Set([
+      ...scheduledSessions.map((s) => s.classSession?.course.teacherId),
       ...stats.completedLessons.map((i) => i.teacherId),
       ...stats.submittedAssignments.map((i) => i.teacherId),
       ...stats.gradedAssignments.map((i) => i.teacherId),
@@ -105,9 +118,7 @@ export default resolver.pipe(
             stats: teacherSpecificStats,
             note: note || "",
           }).send()
-        } catch (error) {
-          console.error(`Failed to send email to ${teacher.email}`, error)
-        }
+        } catch (error) {}
       }
     }
 

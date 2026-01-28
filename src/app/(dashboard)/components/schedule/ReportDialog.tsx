@@ -1,8 +1,8 @@
 "use client"
 
 import { ReportAssignments } from "@/app/(dashboard)/components/schedule/report/ReportAssignments"
-import createDailyReport from "@/app/(dashboard)/data/mutations/report/create-daily-report.mutation"
-import getDailyStats from "@/app/(dashboard)/data/queries/schedule/get-daily-stats.query"
+import { ReportAttendance } from "@/app/(dashboard)/components/schedule/report/ReportAttendance"
+import { ReportLearningProgress } from "@/app/(dashboard)/components/schedule/report/ReportLearningProgress"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -13,149 +13,112 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
-import { AssignmentStat, LessonProgressStat } from "@/lib/types/report.types"
-import { useMutation, useQuery } from "@blitzjs/rpc"
-import { BookOpen, FileText } from "lucide-react"
-import { useState } from "react"
-
-const ReportLessonList = ({ lessons, total }: { lessons: LessonProgressStat[]; total: number }) => (
-  <div className="bg-card rounded-[22px] border border-border/60 shadow-sm p-6 flex flex-col gap-4">
-    <div className="flex items-center gap-2 text-foreground">
-      <BookOpen size={20} strokeWidth={1.5} />
-      <h4 className="font-semibold text-base">Bài học đã hoàn thành</h4>
-    </div>
-
-    {lessons.length > 0 ? (
-      <ul className="flex flex-col gap-2">
-        {lessons.map((l) => (
-          <li
-            key={l.id}
-            className="text-sm flex justify-between items-center p-3 rounded-[14px] border-[0.8px] border-border/60 bg-transparent"
-          >
-            <div className="flex flex-col gap-1">
-              <span className="font-medium text-foreground">{l.title}</span>
-              {l.lateDays && l.lateDays > 0 && (
-                <span className="text-[10px] text-[var(--destructive)] font-medium italic">
-                  Học muộn {l.lateDays} ngày so với lịch
-                </span>
-              )}
-            </div>
-
-            <span className="text-[10px] bg-[var(--completed)]/10 text-[var(--completed)] px-2 py-0.5 rounded-full font-bold uppercase tracking-wide">
-              Đã học
-            </span>
-          </li>
-        ))}
-      </ul>
-    ) : (
-      <div className="py-4 text-center">
-        <p className="text-xs text-muted-foreground italic">Chưa hoàn thành bài học nào hôm nay.</p>
-      </div>
-    )}
-
-    <div className="text-xs text-right text-muted-foreground border-t border-border/40 pt-3 mt-1">
-      Tiến độ:{" "}
-      <b>
-        {lessons.length}/{total}
-      </b>{" "}
-      bài theo lịch
-    </div>
-  </div>
-)
+import { Textarea } from "@/components/ui/textarea"
+import { REPORT_CONFIG } from "@/lib/constants/report.constants"
+import { useReportDialog } from "@/lib/hooks/schedule/useReportDialog"
+import { ClipboardList, Loader2, Send } from "lucide-react"
 
 interface ReportDialogProps {
   date: Date
 }
 
 export const ReportDialog = ({ date }: ReportDialogProps) => {
-  const [isOpen, setIsOpen] = useState(false)
-  const [data, { refetch }] = useQuery(getDailyStats, { date }, { enabled: isOpen })
-  const [createReport, { isPending: isLoading }] = useMutation(createDailyReport)
-
-  const stats = data?.stats
-
-  const handleSave = async () => {
-    try {
-      await createReport({ date })
-      window.alert("Đã gửi báo cáo thành công!")
-      setIsOpen(false)
-      refetch()
-    } catch (error) {
-      console.error(error)
-      window.alert("Lỗi khi gửi báo cáo. Vui lòng thử lại.")
-    }
-  }
+  const {
+    isOpen,
+    setIsOpen,
+    note,
+    setNote,
+    isLoading,
+    isSubmitting,
+    attendancePercent,
+    attendanceRateStr,
+    progressSummary,
+    allAssignments,
+    submitReport,
+  } = useReportDialog(date)
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button
-          className="
-            bg-[var(--chart-4)] hover:bg-[var(--chart-4)]/90 text-white 
-            rounded-full h-[42px] px-6 gap-2 
-            font-semibold text-sm shadow-md transition-all 
-            hover:shadow-lg hover:scale-105 active:scale-95
-            border-none
-          "
-        >
-          <FileText size={18} />
-          Báo cáo tiến độ
+        <Button className="gap-2 shadow-sm hover:shadow-md transition-all rounded-full px-6 bg-[var(--chart-4)] hover:bg-[var(--chart-4)]/90 text-white border-none">
+          <ClipboardList size={18} />
+          <span className="hidden sm:inline">Báo cáo ngày</span>
         </Button>
       </DialogTrigger>
 
-      <DialogContent className="max-w-md rounded-[22px] bg-background border-border max-h-[85vh] overflow-y-auto p-0 gap-0 block">
-        {/* Header */}
-        <div className="p-6 pb-2">
-          <DialogHeader>
-            <DialogTitle className="text-[var(--header-title)] text-lg">
-              Báo cáo ngày {date.toLocaleDateString("vi-VN")}
-            </DialogTitle>
-            <DialogDescription className="text-muted-foreground mt-1.5">
-              Tổng kết các hoạt động học tập và bài tập trong ngày.
-            </DialogDescription>
-          </DialogHeader>
+      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto rounded-[22px] p-0 gap-0 border-border/60">
+        {/* HEADER */}
+        <DialogHeader className="p-6 pb-4 border-b border-border/40 sticky top-0 bg-background/95 backdrop-blur z-10">
+          <DialogTitle className="flex items-center gap-2 text-xl">
+            <ClipboardList className="text-primary" />
+            {REPORT_CONFIG.TITLES.DIALOG}
+            <span className="text-muted-foreground font-normal text-base ml-2">
+              ({date.toLocaleDateString("vi-VN")})
+            </span>
+          </DialogTitle>
+          <DialogDescription>{REPORT_CONFIG.TITLES.DESC}</DialogDescription>
+        </DialogHeader>
+
+        {/* BODY */}
+        <div className="p-6 space-y-6">
+          {isLoading ? (
+            <div className="flex flex-col items-center justify-center py-12 gap-3 text-muted-foreground">
+              <Loader2 className="animate-spin" size={32} />
+              <p>Đang tải dữ liệu...</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="space-y-6">
+                <ReportLearningProgress summary={progressSummary} />
+
+                <ReportAttendance rate={attendanceRateStr} percent={attendancePercent} />
+
+                <ReportAssignments assignments={allAssignments} />
+              </div>
+
+              <div className="flex flex-col h-full">
+                <div className="bg-card rounded-[22px] border border-border/60 shadow-sm p-6 flex flex-col gap-4 flex-1 h-full">
+                  <h4 className="font-semibold text-base flex items-center gap-2 text-foreground">
+                    <span className="text-xl"></span> Ghi chú cá nhân
+                  </h4>
+                  <p className="text-sm text-muted-foreground">
+                    Ghi lại những vấn đề bạn gặp phải, câu hỏi cho giáo viên hoặc nội dung đã hoàn
+                    thành trong ngày.
+                  </p>
+
+                  <Textarea
+                    placeholder="Ghi chú của bạn..."
+                    className="flex-1 min-h-[200px] resize-none border-border/60 focus:border-primary/50 bg-muted/20 text-base p-4"
+                    value={note}
+                    onChange={(e) => setNote(e.target.value)}
+                  />
+                </div>
+              </div>
+            </div>
+          )}
         </div>
 
-        {/* Body */}
-        <div className="space-y-6 px-6 py-4">
-          <ReportLessonList
-            lessons={stats?.completedLessons || []}
-            total={stats?.scheduledCount || 0}
-          />
-
-          <div className="space-y-2">
-            <h5 className="text-sm font-medium text-muted-foreground px-1">Bài tập đã nộp</h5>
-            <ReportAssignments
-              assignments={(stats?.submittedAssignments as AssignmentStat[]) || []}
-            />
-          </div>
-
-          <div className="space-y-2">
-            <h5 className="text-sm font-medium text-muted-foreground px-1">Kết quả chấm điểm</h5>
-            <ReportAssignments assignments={(stats?.gradedAssignments as AssignmentStat[]) || []} />
-          </div>
-        </div>
-
-        {/* Footer */}
-        <div className="p-6 pt-2">
-          <DialogFooter className="flex flex-row justify-end gap-3 sm:justify-end sm:gap-3">
-            <Button
-              variant="outline"
-              onClick={() => setIsOpen(false)}
-              className="rounded-[30px] h-[36px] px-[12px] border-[0.8px] border-[var(--input-border-custom)] bg-[var(--input-bg-custom)] text-foreground hover:bg-[var(--input-bg-custom)]/80 font-medium text-sm"
-            >
-              Đóng
-            </Button>
-
-            <Button
-              onClick={handleSave}
-              disabled={isLoading}
-              className="rounded-[30px] h-[36px] px-[12px] bg-[var(--btn-bg-custom)] text-white hover:bg-[var(--btn-bg-custom)]/90 font-medium text-sm shadow-none border-none"
-            >
-              {isLoading ? "Đang gửi..." : "Gửi Báo Cáo"}
-            </Button>
-          </DialogFooter>
-        </div>
+        {/* FOOTER */}
+        <DialogFooter className="p-6 pt-4 border-t border-border/40 bg-muted/10 sticky bottom-0 z-10">
+          <Button variant="ghost" onClick={() => setIsOpen(false)} disabled={isSubmitting}>
+            Đóng
+          </Button>
+          <Button
+            onClick={submitReport}
+            disabled={isSubmitting || isLoading}
+            className="gap-2 rounded-[30px] px-6 bg-[var(--btn-bg-custom)] text-white hover:bg-[var(--btn-bg-custom)]/90"
+          >
+            {isSubmitting ? (
+              <>
+                <Loader2 className="animate-spin" size={16} /> Đang gửi...
+              </>
+            ) : (
+              <>
+                <Send size={16} /> Gửi báo cáo
+              </>
+            )}
+          </Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   )
