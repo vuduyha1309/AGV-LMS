@@ -11,6 +11,7 @@ interface MarkdownEditorProps {
   onChange: (value: string) => void
   placeholder?: string
   className?: string
+  maxLength?: number
 }
 
 export function MarkdownEditor({
@@ -18,6 +19,7 @@ export function MarkdownEditor({
   onChange,
   placeholder = LESSON_FORM_LABELS.MARKDOWN.PLACEHOLDER,
   className = "",
+  maxLength,
 }: MarkdownEditorProps) {
   const [activeTab, setActiveTab] = useState<"edit" | "preview">("edit")
 
@@ -51,6 +53,7 @@ export function MarkdownEditor({
             onChange={(e) => onChange(e.target.value)}
             placeholder={placeholder}
             className="min-h-[200px] bg-input/10 border-input rounded-2xl resize-none focus-visible:ring-primary/20 transition-all font-mono text-sm leading-relaxed p-4"
+            maxLength={maxLength}
           />
         </TabsContent>
 

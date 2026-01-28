@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { CURRICULUM_LABELS } from "@/lib/constants"
+import { CURRICULUM_LABELS, VALIDATION_LIMITS } from "@/lib/constants"
 import { ArrowDown, ArrowUp, Loader2, Trash2 } from "lucide-react"
 
 interface AtomicModuleHeaderProps {
@@ -65,6 +65,8 @@ export function AtomicModuleHeader({
             defaultValue={moduleTitle}
             onBlur={onTitleBlur}
             className="text-base md:text-lg font-bold border-none px-0 h-auto focus-visible:ring-0 shadow-none hover:bg-muted/30 rounded-lg transition-colors w-full"
+            minLength={VALIDATION_LIMITS.MODULE.TITLE_MIN}
+            maxLength={VALIDATION_LIMITS.MODULE.TITLE_MAX}
           />
         </div>
       </div>
