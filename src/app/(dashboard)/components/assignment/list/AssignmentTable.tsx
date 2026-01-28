@@ -27,6 +27,14 @@ const getStatusLabel = (status: string): string => {
   return statusMap[status] || status
 }
 
+const getStatusStyles = (status: string): string => {
+  const styleMap: Record<string, string> = {
+    [ASSIGNMENT_STATUS.DRAFT]: "bg-yellow-100 text-yellow-700",
+    [ASSIGNMENT_STATUS.PUBLISHED]: "bg-primary-blue text-white",
+  }
+  return styleMap[status] || "bg-gray-100 text-gray-700"
+}
+
 export function AssignmentTable({ assignments, loading }: AssignmentTableProps) {
   const router = useRouter()
   const [isLoading, setIsLoading] = useState(true)
@@ -58,8 +66,9 @@ export function AssignmentTable({ assignments, loading }: AssignmentTableProps) 
       {assignments.map((assignment, index) => (
         <div
           key={assignment.id}
-          className="grid grid-cols-12 px-3 py-3 border-b border-gray-100 transition-colors items-center group hover:bg-gray-50"
+          className="grid grid-cols-12 px-3 py-3 border-b border-gray-100 transition-colors items-center group hover:bg-gray-50 cursor-pointer"
           style={{ columnGap: "32px" }}
+          onClick={() => router.push(TEACHER_ROUTES.ASSIGNMENT.VIEW(assignment.id) as Route)}
         >
           <div className="col-span-4 flex items-center gap-3 pr-12">
             <div className="flex-shrink-0 p-2 flex items-center justify-center rounded-[14px] bg-blue-100 transition-all group-hover:bg-primary-blue">
@@ -79,18 +88,17 @@ export function AssignmentTable({ assignments, loading }: AssignmentTableProps) 
             {formatDurationToHours(assignment.duration)}
           </div>
           <div className="col-span-2 flex items-center pr-4">
-            <span className="inline-block px-3 py-1 bg-gray-100 text-gray-700 text-[11px] font-semibold rounded-full">
+            <span
+              className={`inline-block px-3 py-1 text-[11px] font-semibold rounded-full ${getStatusStyles(
+                assignment.assignmentStatus
+              )}`}
+            >
               {getStatusLabel(assignment.assignmentStatus)}
             </span>
           </div>
 
           <div className="col-span-2 flex justify-end">
-            <button
-              className="font-bold text-xs transition-colors hover:text-primary"
-              onClick={() => router.push(TEACHER_ROUTES.ASSIGNMENT.VIEW(assignment.id) as Route)}
-            >
-              XEM
-            </button>
+            <span className="font-bold text-xs text-primary-blue">XEM</span>
           </div>
         </div>
       ))}

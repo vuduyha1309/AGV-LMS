@@ -29,7 +29,7 @@ export default resolver.pipe(
         title: titleWithNumber,
         description: ASSIGNMENT_DEFAULTS.DESCRIPTION,
         instructions: ASSIGNMENT_DEFAULTS.INSTRUCTIONS,
-        duration: null,
+        duration: ASSIGNMENT_DEFAULTS.DURATION,
         maxScore: ASSIGNMENT_DEFAULTS.MAX_SCORE,
         assignmentStatus: AssignmentStatus.DRAFT,
         tags: [],

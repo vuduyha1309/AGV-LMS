@@ -1,10 +1,11 @@
 import updateAssignmentMutation from "@/app/(dashboard)/data/mutations/update-assignment.mutation"
-import { TEACHER_ROUTES } from "@/lib/constants"
+import { ASSIGNMENT_STATUS, TEACHER_ROUTES } from "@/lib/constants"
 import { ASSIGNMENT_VALIDATION_ERRORS } from "@/lib/constants/assignment-validation"
 import {
   ASSIGNMENT_ERROR_MESSAGES_SAVE,
   ASSIGNMENT_MESSAGES,
 } from "@/lib/constants/assignment.constants"
+import { validateAssignmentForPublish } from "@/lib/helpers/validate-assignment"
 import type { FormData } from "@/lib/types/assignment.types"
 import { useMutation } from "@blitzjs/rpc"
 import { Route } from "next"
@@ -28,7 +29,6 @@ export function useSaveAssignment({ assignmentId }: UseSaveAssignmentProps) {
   const handleSave = async (formData: FormData | null) => {
     if (!formData) return
 
-    // Basic validation for required fields (questions validation is done server-side)
     if (!formData.title || !formData.title.trim()) {
       setErrorMessage(ASSIGNMENT_VALIDATION_ERRORS.titleRequired)
       setShowErrorDialog(true)
@@ -51,6 +51,15 @@ export function useSaveAssignment({ assignmentId }: UseSaveAssignmentProps) {
       setErrorMessage(ASSIGNMENT_VALIDATION_ERRORS.instructionsRequired)
       setShowErrorDialog(true)
       return
+    }
+
+    if (formData.assignmentStatus === ASSIGNMENT_STATUS.PUBLISHED) {
+      const validation = validateAssignmentForPublish(formData)
+      if (!validation.valid) {
+        setErrorMessage(validation.message || ASSIGNMENT_MESSAGES.VALIDATION_ERROR)
+        setShowErrorDialog(true)
+        return
+      }
     }
 
     setIsSubmitting(true)

@@ -1,14 +1,11 @@
 "use client"
 
+import { useCourseStudentsContext } from "@/app/(dashboard)/components/course-students/context/course-students.context"
 import { Card, CardContent } from "@/components/ui/card"
 import { COURSE_STUDENTS_STATS } from "@/lib/constants"
-import { CourseStudentsStats as StatsType } from "@/lib/types/course.types"
 
-interface CourseStudentsStatsProps {
-  stats: StatsType
-}
-
-export function CourseStudentsStats({ stats }: CourseStudentsStatsProps) {
+export function CourseStudentsStats() {
+  const { stats } = useCourseStudentsContext()
   const activeCount = stats.activeOnly + stats.inProgress
   const completedCount = stats.completed
 

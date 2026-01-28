@@ -19,6 +19,9 @@ export const CURRICULUM_LABELS = {
 
   // Duration
   DURATION_UNIT: "phút",
+
+  // Add Lesson
+  ADD_LESSON: "Thêm bài học",
 } as const
 
 export const LESSON_FORM_LABELS = {
@@ -37,5 +40,16 @@ export const LESSON_FORM_LABELS = {
     EDIT: "Soạn thảo",
     PREVIEW: "Xem trước",
     PLACEHOLDER: "Nhập nội dung bài học (có thể dùng Markdown)",
+  },
+  FIELDS: {
+    TITLE_LABEL: "Tiêu đề bài học *",
+    TITLE_PLACEHOLDER: "Nhập tiêu đề bài học",
+    TYPE_LABEL: "Loại bài học",
+    VIDEO_LABEL: "Video *",
+    CONTENT_LABEL: "Nội dung bài học *",
+    ASSIGNMENT_LABEL: "Chọn bài tập *",
+    ASSIGNMENT_PLACEHOLDER: "Chọn từ thư viện",
+    ASSIGNMENT_EMPTY: "Không có bài tập nào",
+    DURATION_LABEL: "Thời lượng",
   },
 } as const

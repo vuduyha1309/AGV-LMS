@@ -1,7 +1,7 @@
 "use client"
 
 import {
-  AssignmentInfoCard,
+  StudentAssignmentInfoCard,
   StudentAssignmentQuestionsCard,
   StudentAssignmentReviewCard,
   StudentAssignmentStatusCard,
@@ -79,10 +79,12 @@ export default function StudentAssignmentDetailPage({ params }: StudentAssignmen
       <div className="grid grid-cols-12 gap-6 mx-6">
         <div className="col-span-8">
           <div className="bg-background rounded-[22px] p-6 border border-border">
-            <AssignmentInfoCard
-              assignmentName={assignmentData.title}
+            <StudentAssignmentInfoCard
+              title={assignmentData.title}
+              description={assignmentData.description}
               instructions={assignmentData.instructions}
               duration={assignmentData.duration}
+              maxScore={assignmentData.maxScore}
               courseName={assignmentData.courseName}
               submissionStatus={assignmentData.submission?.status}
             />
@@ -121,11 +123,15 @@ export default function StudentAssignmentDetailPage({ params }: StudentAssignmen
           />
         )}
 
-        <PromptCard
-          title="Cần giúp đỡ?"
-          description="Nếu bạn có câu hỏi về yêu cầu, hãy kiểm tra bảng thảo luận của khóa học hoặc liên hệ với giáo viên trực tiếp."
-          buttonLabel="Mở diễn đàn Q&A"
-        />
+        <div className="flex justify-center">
+          <div className="w-1/2">
+            <PromptCard
+              title="Cần giúp đỡ?"
+              description="Nếu bạn có câu hỏi về yêu cầu, hãy kiểm tra bảng thảo luận của khóa học hoặc liên hệ với giáo viên trực tiếp."
+              buttonLabel="Mở diễn đàn Q&A"
+            />
+          </div>
+        </div>
       </div>
     </div>
   )

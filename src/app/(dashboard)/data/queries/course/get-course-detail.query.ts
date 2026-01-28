@@ -1,9 +1,9 @@
 "use server"
 
 import { GetCourseDetailSchema } from "@/app/(dashboard)/data/schema/course-detail.schema"
-import { ProgressService } from "@/lib/hooks/services/progress.service"
 import { AUTH_ERRORS } from "@/lib/constants"
 import { assertOwnership, assertResourceExists } from "@/lib/helpers/authorization.helper"
+import { ProgressService } from "@/lib/hooks/services/progress.service"
 import { resolver } from "@blitzjs/rpc"
 import { AuthorizationError } from "blitz"
 import db from "db"
@@ -20,46 +20,48 @@ export default resolver.pipe(
       throw new AuthorizationError(AUTH_ERRORS.NOT_LOGGED_IN)
     }
 
-    const ownedCourse = await db.course.findFirst({
-      where: { id: courseId, teacherId: userId },
-      select: { id: true, teacherId: true },
-    })
-    assertResourceExists(ownedCourse, AUTH_ERRORS.COURSE_NOT_FOUND)
-    assertOwnership(ownedCourse?.teacherId, userId)
-
-    const course = await db.course.findUnique({
-      where: { id: courseId },
-      include: {
-        teacher: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-            image: true,
+    const [ownedCourse, course] = await Promise.all([
+      db.course.findFirst({
+        where: { id: courseId, teacherId: userId },
+        select: { id: true, teacherId: true },
+      }),
+      db.course.findUnique({
+        where: { id: courseId },
+        include: {
+          teacher: {
+            select: {
+              id: true,
+              name: true,
+              email: true,
+              image: true,
+            },
           },
-        },
-        modules: {
-          orderBy: { position: "asc" },
-          include: {
-            lessons: {
-              orderBy: { position: "asc" },
-              include: {
-                userProgress: {
-                  where: { studentId: userId },
-                  select: { isCompleted: true },
+          modules: {
+            orderBy: { position: "asc" },
+            include: {
+              lessons: {
+                orderBy: { position: "asc" },
+                include: {
+                  userProgress: {
+                    where: { studentId: userId },
+                    select: { isCompleted: true },
+                  },
                 },
               },
             },
           },
-        },
-        _count: {
-          select: {
-            enrollments: true,
-            modules: true,
+          _count: {
+            select: {
+              enrollments: true,
+              modules: true,
+            },
           },
         },
-      },
-    })
+      }),
+    ])
+
+    assertResourceExists(ownedCourse, AUTH_ERRORS.COURSE_NOT_FOUND)
+    assertOwnership(ownedCourse?.teacherId, userId)
 
     if (!course) return null
 

@@ -4,6 +4,7 @@ export { QuestionItem } from "./QuestionItem"
 export { StudentAssignmentReviewCard } from "./StudentAssignmentReviewCard"
 
 export { AssignmentInfoCard } from "./AssignmentInfoCard"
+export { StudentAssignmentInfoCard } from "./StudentAssignmentInfoCard"
 export { StudentAssignmentQuestionsCard } from "./StudentAssignmentQuestionsCard"
 export { StudentAssignmentStatusCard } from "./StudentAssignmentStatusCard"
 export { StudentAssignmentSubmissionCard } from "./StudentAssignmentSubmissionCard"

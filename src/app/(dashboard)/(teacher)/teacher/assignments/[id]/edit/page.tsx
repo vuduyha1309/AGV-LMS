@@ -4,10 +4,10 @@ import { ErrorDialog, SuccessDialog } from "@/app/(dashboard)/components/assignm
 import { AssignmentForm } from "@/app/(dashboard)/components/assignment/form-cards/AssignmentForm"
 import { AuthErrorBoundary } from "@/components/shared/error/AuthErrorBoundary"
 import { FormHeaderBase } from "@/components/shared/header/FormHeaderBase"
-import { useEditAssignmentAutosave, useEditAssignmentForm } from "@/lib/hooks/assignment"
-import { useSaveAssignment } from "@/lib/hooks/assignment/useSaveAssignment"
 import { ASSIGNMENT_PAGE_ICONS, FORM_HEADER_ICONS } from "@/lib/constants"
 import { TEACHER_ROUTES } from "@/lib/constants/routes.constants"
+import { useEditAssignmentAutosave, useEditAssignmentForm } from "@/lib/hooks/assignment"
+import { useSaveAssignment } from "@/lib/hooks/assignment/useSaveAssignment"
 import type { FormData } from "@/lib/types/assignment.types"
 import { Route } from "next"
 import { useRouter } from "next/navigation"
@@ -77,8 +77,8 @@ export default function EditAssignmentPage({ params }: EditAssignmentPageProps) 
           {
             icon: ASSIGNMENT_PAGE_ICONS.SAVE,
             label: "Lưu bài tập",
-            onClick: async () => {
-              await handleSave(formData)
+            onClick: () => {
+              handleSave(formData)
             },
             isLoading: isSubmitting,
             loadingText: "Đang lưu...",
