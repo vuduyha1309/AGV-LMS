@@ -29,6 +29,7 @@ interface FormHeaderBaseProps {
   }[]
 
   layout?: "horizontal" | "vertical"
+  searchComponent?: React.ReactNode
 }
 
 export function FormHeaderBase({
@@ -45,6 +46,7 @@ export function FormHeaderBase({
   onBack,
   actions = [],
   layout = "horizontal",
+  searchComponent,
 }: FormHeaderBaseProps) {
   const router = useRouter()
 
@@ -92,31 +94,35 @@ export function FormHeaderBase({
         </div>
       </div>
 
-      {actions.length > ARRAY_LENGTH.HAS_ITEMS && (
-        <div className="flex items-center gap-2">
-          {actions.map((action, index) => {
-            const Icon = action.icon
-            const isDisabled = action.disabled || action.isLoading
+      <div className="flex items-center gap-4 flex-wrap">
+        {searchComponent && <div>{searchComponent}</div>}
 
-            return (
-              <Button
-                key={index}
-                variant={action.variant || "outline"}
-                onClick={action.onClick}
-                disabled={isDisabled}
-                className={
-                  action.variant === "outline"
-                    ? "gap-1 px-4 h-10 rounded-3xl font-bold"
-                    : "gap-1 h-9 rounded-3xl px-4 bg-primary shadow-xl shadow-primary/20 text-primary-foreground hover:bg-primary/90"
-                }
-              >
-                {Icon && <Icon className="h-4 w-4 mr-2" />}
-                {action.isLoading ? action.loadingText || "Đang xử lý..." : action.label}
-              </Button>
-            )
-          })}
-        </div>
-      )}
+        {actions.length > ARRAY_LENGTH.HAS_ITEMS && (
+          <div className="flex items-center gap-2">
+            {actions.map((action, index) => {
+              const Icon = action.icon
+              const isDisabled = action.disabled || action.isLoading
+
+              return (
+                <Button
+                  key={index}
+                  variant={action.variant || "outline"}
+                  onClick={action.onClick}
+                  disabled={isDisabled}
+                  className={
+                    action.variant === "outline"
+                      ? "gap-1 px-4 py-2 h-auto rounded-3xl font-bold"
+                      : "gap-1 px-4 py-2 h-auto rounded-3xl bg-primary shadow-xl shadow-primary/20 text-primary-foreground hover:bg-primary/90"
+                  }
+                >
+                  {Icon && <Icon className="h-4 w-4 mr-2" />}
+                  {action.isLoading ? action.loadingText || "Đang xử lý..." : action.label}
+                </Button>
+              )
+            })}
+          </div>
+        )}
+      </div>
     </div>
   )
 }

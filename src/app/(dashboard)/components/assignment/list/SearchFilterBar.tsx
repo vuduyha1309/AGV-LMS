@@ -39,7 +39,7 @@ export function SearchFilterBar({
 
       <button
         onClick={onFilter}
-        className="flex items-center justify-center gap-1 rounded-full bg-search-bg border border-search-border text-search-text px-3 py-1 text-sm font-medium cursor-pointer transition-all hover:opacity-80 active:scale-95 whitespace-nowrap"
+        className="flex items-center justify-center gap-1 rounded-full bg-search-bg border-2 border-primary-blue text-search-text px-3 py-2 text-sm font-medium cursor-pointer transition-all hover:opacity-80 active:scale-95 whitespace-nowrap"
       >
         <SEARCH_FILTER_ICONS.FILTER className="h-4 w-4" />
         {filterLabel}

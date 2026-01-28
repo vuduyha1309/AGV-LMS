@@ -25,6 +25,7 @@ export function AnswerInput({
       {question && (
         <ExpandableText text={question} maxLines={5} className="font-medium text-gray-900" />
       )}
+      <label className="block text-sm font-medium mb-2">Đáp án</label>
       <div className="space-y-2">
         <div className="flex items-end gap-3">
           <div className="flex-1">

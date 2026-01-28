@@ -38,7 +38,7 @@ export function TeacherAssignmentQuestionsCard({ questions }: TeacherAssignmentQ
     (currentPage - 1) * ASSIGNMENT_PAGINATION.QUESTIONS_PER_PAGE + idx + 1
 
   return (
-    <div className="bg-background rounded-[22px] p-6 border border-border space-y-4">
+    <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-semibold text-gray-900">Câu hỏi</h2>
         <span className="inline-block px-3 py-1 text-sm font-medium text-blue-700 bg-blue-50 rounded-full">
@@ -46,7 +46,7 @@ export function TeacherAssignmentQuestionsCard({ questions }: TeacherAssignmentQ
         </span>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="space-y-2">
         {paginatedQuestions.map((question, index) => (
           <QuestionCard
             key={question.id}
