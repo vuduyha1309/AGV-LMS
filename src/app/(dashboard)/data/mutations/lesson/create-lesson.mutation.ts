@@ -2,6 +2,7 @@
 
 import { CreateLessonSchema } from "@/app/(dashboard)/data/schema"
 import { AUTH_ERRORS } from "@/lib/constants"
+import { appendScheduleForNewLesson } from "@/lib/helpers/append-schedule.helper"
 import { assertResourceExists } from "@/lib/helpers/authorization.helper"
 import { AssignmentService } from "@/lib/hooks/services/assignment.service"
 import { resolver } from "@blitzjs/rpc"
@@ -72,6 +73,11 @@ export default resolver.pipe(
 
       return lesson
     })
+    try {
+      await appendScheduleForNewLesson(result.id, moduleId, result.title, result.duration || 45)
+    } catch (error) {
+      console.error("⚠️ Lỗi tự động xếp lịch (Lesson created successfully though):", error)
+    }
 
     return result
   }
