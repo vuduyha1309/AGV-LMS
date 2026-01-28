@@ -1,8 +1,7 @@
 import { useAtomicCurriculumContext } from "@/app/(dashboard)/components/course-form/curriculum/context/atomic-curriculum.context"
 import { LessonInput } from "@/app/(dashboard)/data/schema/create-course.schema"
 import { FORM_MODE, FormMode } from "@/lib/constants"
-import { ModuleWithLessons } from "@/lib/hooks"
-import { LessonFormData } from "@/lib/types/course.types"
+import { LessonFormData, ModuleWithLessons } from "@/lib/types/course.types"
 import { Lesson, LessonType } from "@prisma/client"
 import { useCallback, useMemo, useState } from "react"
 

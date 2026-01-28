@@ -1,6 +1,7 @@
 import { AtomicModuleContent } from "@/app/(dashboard)/components/course-form/curriculum/AtomicModuleContent"
 import { AtomicModuleHeader } from "@/app/(dashboard)/components/course-form/curriculum/AtomicModuleHeader"
-import { ModuleWithLessons, useAtomicModuleItem } from "@/lib/hooks"
+import { useAtomicModuleItem } from "@/lib/hooks"
+import { ModuleWithLessons } from "@/lib/types/course.types"
 
 interface AtomicModuleItemProps {
   module: ModuleWithLessons

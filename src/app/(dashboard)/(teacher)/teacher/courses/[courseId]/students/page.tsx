@@ -1,91 +1,20 @@
 "use client"
 
-import { AddStudentModal } from "@/app/(dashboard)/components/course-students/AddStudentModal"
-import { CourseStudentsHeader } from "@/app/(dashboard)/components/course-students/CourseStudentsHeader"
-import { CourseStudentsStats } from "@/app/(dashboard)/components/course-students/CourseStudentsStats"
-import { CourseStudentsTable } from "@/app/(dashboard)/components/course-students/CourseStudentsTable"
-import { CourseStudentsToolbar } from "@/app/(dashboard)/components/course-students/CourseStudentsToolbar"
-import { useCourseDetail, useCourseStudents } from "@/lib/hooks/course"
-import { useEnrollStudents } from "@/lib/hooks/enrollment"
+import { CourseStudents } from "@/app/(dashboard)/components/course-students/CourseStudents"
 import { useParams } from "next/navigation"
 
 export default function CourseStudentsPage() {
   const params = useParams()
   const courseId = params.courseId as string
 
-  const { course, error } = useCourseDetail(courseId)
-  if (error) {
-    throw error
-  }
-
-  const {
-    students,
-    stats,
-    isEmpty,
-    isNotFound,
-    searchTerm,
-    setSearchTerm,
-    activeFilter,
-    setActiveFilter,
-    refetch,
-  } = useCourseStudents({ courseId })
-
-  const {
-    isOpen: isModalOpen,
-    openModal,
-    closeModal,
-    searchTerm: modalSearchTerm,
-    setSearchTerm: setModalSearchTerm,
-    students: availableStudents,
-    selectedIds,
-    toggleSelect,
-    isLoading: isLoadingAvailable,
-    isEnrolling,
-    handleEnroll,
-    selectedCount,
-  } = useEnrollStudents({ courseId, onSuccess: refetch })
-
   return (
-    <div className="space-y-6 px-4 lg:px-6">
-      {/* Header */}
-      <CourseStudentsHeader
-        courseName={course?.title ?? "Khóa học"}
-        studentCount={stats.total}
-        onAddStudent={openModal}
-      />
-
-      {/* Stats Cards */}
-      <CourseStudentsStats stats={stats} />
-
-      {/* Table with Toolbar */}
-      <CourseStudentsTable
-        students={students}
-        isEmpty={isEmpty}
-        isNotFound={isNotFound}
-        toolbar={
-          <CourseStudentsToolbar
-            searchTerm={searchTerm}
-            onSearchChange={setSearchTerm}
-            activeFilter={activeFilter}
-            onFilterChange={setActiveFilter}
-          />
-        }
-      />
-
-      {/* Add Student Modal */}
-      <AddStudentModal
-        isOpen={isModalOpen}
-        onClose={closeModal}
-        students={availableStudents}
-        selectedIds={selectedIds}
-        onToggleSelect={toggleSelect}
-        searchTerm={modalSearchTerm}
-        onSearchChange={setModalSearchTerm}
-        isLoading={isLoadingAvailable}
-        isEnrolling={isEnrolling}
-        onEnroll={handleEnroll}
-        selectedCount={selectedCount}
-      />
-    </div>
+    <CourseStudents.Root courseId={courseId}>
+      <div className="space-y-6 px-4 lg:px-6">
+        <CourseStudents.Header />
+        <CourseStudents.Stats />
+        <CourseStudents.List toolbar={<CourseStudents.Toolbar />} />
+        <CourseStudents.Modal />
+      </div>
+    </CourseStudents.Root>
   )
 }
