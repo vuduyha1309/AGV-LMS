@@ -4,6 +4,7 @@ import { ErrorDialog, SuccessDialog } from "@/app/(dashboard)/components/assignm
 import { AssignmentForm } from "@/app/(dashboard)/components/assignment/form-cards/AssignmentForm"
 import { AuthErrorBoundary } from "@/components/shared/error/AuthErrorBoundary"
 import { FormHeaderBase } from "@/components/shared/header/FormHeaderBase"
+import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { ASSIGNMENT_PAGE_ICONS, FORM_HEADER_ICONS } from "@/lib/constants"
 import { TEACHER_ROUTES } from "@/lib/constants/routes.constants"
 import { useEditAssignmentAutosave, useEditAssignmentForm } from "@/lib/hooks/assignment"
@@ -53,7 +54,7 @@ export default function EditAssignmentPage({ params }: EditAssignmentPageProps) 
   }
 
   if (isLoading) {
-    return <div className="flex items-center justify-center h-screen">Đang tải...</div>
+    return <DashboardLoading />
   }
 
   if (error) {

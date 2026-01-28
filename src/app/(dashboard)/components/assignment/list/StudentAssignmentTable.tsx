@@ -1,5 +1,6 @@
 "use client"
 
+import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { useStudentAssignmentActions } from "@/lib/hooks/assignment/useStudentAssignmentActions"
 import { SubmissionStatus } from "@prisma/client"
 import { useEffect, useState } from "react"
@@ -34,7 +35,7 @@ export function StudentAssignmentTable({ assignments, loading }: StudentAssignme
   }, [loading])
 
   if (isLoading) {
-    return <p className="p-4 text-center text-gray-500">Đang tải...</p>
+    return <DashboardLoading />
   }
 
   if (assignments.length === 0) {
