@@ -1,6 +1,7 @@
 "use client"
 
 import { AssignmentInput } from "@/app/(dashboard)/components/assignment/form-input"
+import { ASSIGNMENT_VALIDATION } from "@/lib/constants/assignment.constants"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants/icons.constants"
 import { RubricItem } from "@/lib/types/assignment.types"
 import { useEffect, useState } from "react"
@@ -43,11 +44,12 @@ export function RubricForm({ rubric, onUpdate, onDelete }: RubricFormProps) {
   return (
     <div className="flex gap-3 items-end border rounded-lg p-4 bg-white">
       <div className="flex-1">
-        <label className="block text-xs font-semibold text-gray-600 mb-1">Tiêu chí</label>
         <AssignmentInput
+          label="Tiêu chí"
           placeholder="Nhập tiêu chí"
           value={localData.title}
           onChange={(e) => handleTitleChange(e.target.value)}
+          maxLength={ASSIGNMENT_VALIDATION.RUBRIC_TITLE_MAX_LENGTH}
         />
       </div>
       <div className="flex-1">
@@ -60,11 +62,12 @@ export function RubricForm({ rubric, onUpdate, onDelete }: RubricFormProps) {
         />
       </div>
       <div className="flex-1">
-        <label className="block text-xs font-semibold text-gray-600 mb-1">Mô tả</label>
         <AssignmentInput
+          label="Mô tả"
           placeholder="Nhập mô tả"
           value={localData.description}
           onChange={(e) => handleDescriptionChange(e.target.value)}
+          maxLength={ASSIGNMENT_VALIDATION.RUBRIC_DESCRIPTION_MAX_LENGTH}
         />
       </div>
       <div>

@@ -10,7 +10,7 @@ import { QUESTION_TYPE } from "@/lib/constants/options.constants"
 import type { Question } from "@/lib/hooks/assignment/useQuestionsManagement"
 import { BaseQuizQuestion } from "@/lib/types/assignment.types"
 import { isSingleChoiceAnswer } from "@/lib/types/question.types"
-import { useCallback } from "react"
+import { useCallback, useMemo } from "react"
 
 interface SingleChoiceFormProps {
   question: Question | BaseQuizQuestion
@@ -19,7 +19,10 @@ interface SingleChoiceFormProps {
 
 export function SingleChoiceForm({ question, onUpdate }: SingleChoiceFormProps) {
   const contentOptions = question.content?.options
-  const opts: string[] = Array.isArray(contentOptions) ? contentOptions : []
+  const opts = useMemo(
+    () => (Array.isArray(contentOptions) ? contentOptions : []),
+    [contentOptions]
+  )
 
   const handleDeleteOption = (idxToDelete: number) => {
     if (opts.length <= 2) {
@@ -37,8 +40,9 @@ export function SingleChoiceForm({ question, onUpdate }: SingleChoiceFormProps) 
   }
 
   const handleSelectAnswer = useCallback(
-    (value: string, index: number) => {
-      onUpdate({ answer: { value, index } })
+    (letter: string, index: number) => {
+      // Store answer as just the letter (A, B, C, D)
+      onUpdate({ answer: { value: letter.toUpperCase(), index } })
     },
     [onUpdate]
   )

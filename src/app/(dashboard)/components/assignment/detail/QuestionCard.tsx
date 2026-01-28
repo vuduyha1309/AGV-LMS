@@ -44,7 +44,6 @@ export function QuestionCard({ question, questionNumber }: QuestionCardProps) {
                 contentObj as {
                   type?: string
                   options?: string[]
-                  body?: string
                 }
               }
               question={question.question}
