@@ -1,6 +1,6 @@
 "use client"
 
-import { TeacherReportRow } from "@/app/(dashboard)/components/schedule/report/TeacherReportRow"
+import { TeacherReportRow } from "@/app/(dashboard)/components/schedule/report/teacher-report/TeacherReportRow"
 import {
   Table,
   TableBody,
@@ -25,6 +25,7 @@ export const TeacherReportTable = ({ reports }: Props) => {
               <TableHead className="w-[250px] whitespace-nowrap">Sinh viên</TableHead>
               <TableHead className="w-[250px] whitespace-nowrap">Bài học hoàn thành</TableHead>
               <TableHead className="whitespace-nowrap">Hoạt động bài tập</TableHead>
+              <TableHead className="min-w-[200px] whitespace-nowrap">Ghi chú</TableHead>
               <TableHead className="text-right w-[120px] whitespace-nowrap">Thời gian</TableHead>
             </TableRow>
           </TableHeader>
@@ -44,10 +45,8 @@ export const TeacherReportTable = ({ reports }: Props) => {
 
 const EmptyState = () => (
   <TableRow>
-    <TableCell colSpan={4} className="h-32 text-center">
-      <div className="flex flex-col items-center gap-2 text-muted-foreground">
-        <span className="text-sm">Chưa có báo cáo nào trong ngày này.</span>
-      </div>
+    <TableCell colSpan={5} className="h-32 text-center text-muted-foreground">
+      Chưa có báo cáo nào trong khoảng thời gian này.
     </TableCell>
   </TableRow>
 )

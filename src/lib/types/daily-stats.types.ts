@@ -17,6 +17,7 @@ export interface AssignmentStat {
   teacherId: string
   submittedAt?: string
   gradedAt?: string
+  status: string
 }
 
 export interface AttendanceInput {
@@ -48,6 +49,7 @@ export interface SubmissionInput {
       }
     }[]
   }
+  status: string
 }
 
 export interface CompletedProgressInput {

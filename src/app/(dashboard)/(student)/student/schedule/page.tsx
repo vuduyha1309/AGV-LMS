@@ -1,17 +1,19 @@
 "use client"
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { useQuery } from "@blitzjs/rpc"
-import React, { Suspense, useMemo, useState } from "react"
-
 import { DayScheduleCard } from "@/app/(dashboard)/components/schedule/DayScheduleCard"
 import { ReportDialog } from "@/app/(dashboard)/components/schedule/ReportDialog"
-import getMySchedule from "@/app/(dashboard)/data/queries/get-my-schedule.query"
+import getMySchedule from "@/app/(dashboard)/data/queries/schedule/get-my-schedule.query"
+import { PageHeader } from "@/components/shared/component/PageHeader"
+import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { DatePicker } from "@/components/ui/date-picker"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { STUDENT_SCHEDULE_UI } from "@/lib/constants/schedule.constants"
-import { groupSchedulesByDate, type ScheduleItem } from "@/lib/helpers/schedule.helper"
-import { endOfWeek, format, isWithinInterval, startOfWeek } from "date-fns"
+import { filterSchedulesByWeek, groupSchedulesByDate } from "@/lib/helpers/schedule.helper"
+import { type ScheduleItem } from "@/lib/types/scheduler.types"
+import { useQuery } from "@blitzjs/rpc"
+import { endOfWeek, format, startOfWeek } from "date-fns"
 import { vi } from "date-fns/locale"
+import React, { Suspense, useMemo, useState } from "react"
 
 interface ScheduleContentProps {
   viewDate: Date
@@ -26,23 +28,7 @@ const ScheduleContent = ({ viewDate }: ScheduleContentProps) => {
   }, [data?.schedules])
 
   const weeklySchedules = useMemo(() => {
-    const start = startOfWeek(viewDate, { weekStartsOn: 1 })
-    const end = endOfWeek(viewDate, { weekStartsOn: 1 })
-
-    return groupedSchedules.filter((group) => {
-      try {
-        const parts = group.date.includes("/") ? group.date.split("/") : group.date.split("-")
-        const d = parseInt(parts[0])
-        const m = parseInt(parts[1]) - 1
-        const y = parts.length > 2 ? parseInt(parts[2]) : new Date().getFullYear()
-
-        const itemDate = new Date(y, m, d)
-
-        return isWithinInterval(itemDate, { start, end })
-      } catch (e) {
-        return false
-      }
-    })
+    return filterSchedulesByWeek(groupedSchedules, viewDate)
   }, [groupedSchedules, viewDate])
 
   const weekRangeText = `${format(
@@ -99,20 +85,12 @@ export default function StudentSchedulePage() {
   const today = new Date()
 
   return (
-    <div className="w-full p-6 md:p-8 space-y-8 font-sans">
-      {/* HEADER */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-[30px] font-bold tracking-tight text-foreground">
-            {STUDENT_SCHEDULE_UI.PAGE.TITLE}
-          </h1>
-          <p className="text-muted-foreground">{STUDENT_SCHEDULE_UI.PAGE.DESC}</p>
-        </div>
-
-        <div className="flex-shrink-0">
-          <ReportDialog date={today} />
-        </div>
-      </div>
+    <div className="space-y-6 px-4 lg:px-6">
+      <PageHeader
+        title={STUDENT_SCHEDULE_UI.PAGE.TITLE}
+        description={STUDENT_SCHEDULE_UI.PAGE.DESC}
+        rightContent={<ReportDialog date={today} />}
+      />
 
       {/* FILTER BAR */}
       <div className="flex items-center justify-between gap-4 bg-muted/20 p-2 rounded-xl border border-border/40">
@@ -131,8 +109,16 @@ export default function StudentSchedulePage() {
         </button>
       </div>
 
-      {/* CONTENT */}
-      <Suspense fallback={<div>{STUDENT_SCHEDULE_UI.LOADING}</div>}>
+      {/* CONTENT & LOADING */}
+      <Suspense
+        fallback={
+          <DashboardLoading
+            message={STUDENT_SCHEDULE_UI.LOADING}
+            className="min-h-[400px] border border-dashed border-border/50 rounded-[22px]"
+            showLogo={false}
+          />
+        }
+      >
         <ScheduleContent viewDate={viewDate || new Date()} />
       </Suspense>
     </div>

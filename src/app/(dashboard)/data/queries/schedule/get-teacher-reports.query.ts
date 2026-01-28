@@ -47,6 +47,7 @@ export default resolver.pipe(
       let progressObj: ProgressSummaryJson = { items: [], scheduled: 0 }
       let assignmentObj: AssignmentDataJson = { submitted: [], graded: [] }
 
+      // 1. Parse Progress JSON
       try {
         const rawProgress = report.progressSummary
         if (typeof rawProgress === "string") {
@@ -61,9 +62,10 @@ export default resolver.pipe(
           }
         }
       } catch (e) {
-        console.warn(` Skipped corrupted Progress JSON in Report ID: ${report.id}`)
+        console.warn(`Skipped corrupted Progress JSON in Report ID: ${report.id}`)
       }
 
+      // 2. Parse Assignment JSON
       try {
         const rawAssign = report.assignmentData
         if (typeof rawAssign === "string") {
@@ -82,9 +84,10 @@ export default resolver.pipe(
           }
         }
       } catch (e) {
-        console.warn(` Skipped corrupted Assignment JSON in Report ID: ${report.id}`)
+        console.warn(`Skipped corrupted Assignment JSON in Report ID: ${report.id}`)
       }
 
+      // 3. Filter data relevant to this teacher
       const myCompletedLessons = (progressObj.items || []).filter(
         (item) => item.teacherId === teacherId
       )
@@ -101,6 +104,7 @@ export default resolver.pipe(
         submittedAssignments: mySubmitted,
         gradedAssignments: myGraded,
         scheduledCount: progressObj.scheduled || 0,
+        note: report.note,
       }
     })
   }

@@ -30,6 +30,7 @@ interface ReportMailerProps {
   date: string
   reportLink: string
   stats: ReportStats
+  note?: string
 }
 
 export function reportMailer({
@@ -39,6 +40,7 @@ export function reportMailer({
   date,
   reportLink,
   stats,
+  note,
 }: ReportMailerProps) {
   return {
     async send() {
@@ -51,17 +53,19 @@ export function reportMailer({
           date,
           reportLink,
           stats,
+          note,
         })
 
         const info = await transporter.sendMail({
           from: `"AGV LMS" <${process.env.EMAIL_FROM || "noreply@agvlms.com"}>`,
-          to: to,
-          subject: `[AGV LMS] Báo cáo ngày ${date} - SV: ${studentName}`,
+          to,
+          subject: `[Báo Cáo] ${studentName} - Ngày ${date}`,
           html: htmlContent,
         })
+
         return info
       } catch (error) {
-        console.error("Error sending email:", error)
+        console.error("Error sending report email:", error)
         throw error
       }
     },

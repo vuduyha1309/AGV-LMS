@@ -58,7 +58,11 @@ export default function StudentDashboardPage() {
           <ContinueLearningList courses={activeCourses || []} />
         </div>
 
-        <RightPanel activities={recentActivities || []} quickCourses={quickAccessCourses} />
+        <RightPanel
+          activities={recentActivities || []}
+          quickCourses={quickAccessCourses}
+          role="student"
+        />
       </div>
     </div>
   )

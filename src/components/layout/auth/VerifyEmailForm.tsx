@@ -1,6 +1,6 @@
 "use client"
 
-import verifyEmailMutation from "@/app/(dashboard)/data/mutations/verify-email.mutation"
+import verifyEmailMutation from "@/app/(dashboard)/data/mutations/students/verify-email.mutation"
 import { VerifyErrorView } from "@/components/layout/verify/VerifyErrorView"
 import { VerifyExpiredView } from "@/components/layout/verify/VerifyExpiredView"
 import { VerifyLoadingView } from "@/components/layout/verify/VerifyLoadingView"

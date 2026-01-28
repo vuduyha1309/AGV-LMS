@@ -1,54 +1,72 @@
-import getDailyStats from "@/app/(dashboard)/data/queries/get-daily-stats.query"
+import getDailyStats from "@/app/(dashboard)/data/queries/schedule/get-daily-stats.query"
 import { AssignmentStat, LessonProgressStat } from "@/lib/types/report.types"
 import { resolver } from "@blitzjs/rpc"
+
+import { Prisma } from "@prisma/client"
 import db from "db"
 import { reportMailer } from "mailers/report.mailer"
 import { z } from "zod"
 
 const CreateDailyReportSchema = z.object({
   date: z.date(),
+  note: z.string().optional(),
 })
 
 export default resolver.pipe(
   resolver.authorize(),
   resolver.zod(CreateDailyReportSchema),
-  async ({ date }, ctx) => {
+  async ({ date, note }, ctx) => {
     const userId = ctx.session.userId
 
     const { stats } = await getDailyStats({ date }, ctx)
 
     const startOfDay = new Date(date)
     startOfDay.setHours(0, 0, 0, 0)
+    const endOfDay = new Date(date)
+    endOfDay.setHours(23, 59, 59, 999)
+
+    const scheduledSessions = await db.attendance.findMany({
+      where: {
+        userId,
+        classSession: { startTime: { gte: startOfDay, lte: endOfDay } },
+      },
+      include: {
+        classSession: { include: { course: true } },
+      },
+    })
 
     const progressSummaryJson = JSON.stringify({
       items: stats.completedLessons,
       scheduled: stats.scheduledCount,
     })
 
-    const assignmentDataJson = JSON.stringify({
+    const assignmentDataObject = {
       submitted: stats.submittedAssignments,
       graded: stats.gradedAssignments,
-    })
+    }
 
     const report = await db.dailyReport.upsert({
       where: { studentId_date: { studentId: userId, date: startOfDay } },
       update: {
         progressSummary: progressSummaryJson,
-        assignmentData: assignmentDataJson,
+        assignmentData: assignmentDataObject as unknown as Prisma.InputJsonValue,
         attendanceRate: `${stats.completedLessons.length}/${stats.scheduledCount}`,
+        note: note || "",
         checklist: {},
       },
       create: {
         studentId: userId,
         date: startOfDay,
         progressSummary: progressSummaryJson,
-        assignmentData: assignmentDataJson,
+        assignmentData: assignmentDataObject as unknown as Prisma.InputJsonValue,
         attendanceRate: `${stats.completedLessons.length}/${stats.scheduledCount}`,
+        note: note || "",
         checklist: {},
       },
     })
 
     const teacherIdSet = new Set([
+      ...scheduledSessions.map((s) => s.classSession?.course.teacherId),
       ...stats.completedLessons.map((i) => i.teacherId),
       ...stats.submittedAssignments.map((i) => i.teacherId),
       ...stats.gradedAssignments.map((i) => i.teacherId),
@@ -90,14 +108,17 @@ export default resolver.pipe(
           date.toISOString().split("T")[0]
         }&studentId=${userId}`
 
-        await reportMailer({
-          to: teacher.email,
-          teacherName: teacher.name || "Giáo viên",
-          studentName: student?.name || "Học viên",
-          date: date.toLocaleDateString("vi-VN"),
-          reportLink: reportLink,
-          stats: teacherSpecificStats,
-        }).send()
+        try {
+          await reportMailer({
+            to: teacher.email,
+            teacherName: teacher.name || "Giáo viên",
+            studentName: student?.name || "Học viên",
+            date: date.toLocaleDateString("vi-VN"),
+            reportLink: reportLink,
+            stats: teacherSpecificStats,
+            note: note || "",
+          }).send()
+        } catch (error) {}
       }
     }
 

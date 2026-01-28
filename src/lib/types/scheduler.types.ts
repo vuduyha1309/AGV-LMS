@@ -1,3 +1,4 @@
+import { ExamType, ScheduleType } from "@/lib/constants/schedule.constants"
 export interface LessonInput {
   id: string
   title: string
@@ -22,3 +23,53 @@ export interface ScheduleResult {
   examDate: Date
 }
 export type ReportFilterType = "DAY" | "WEEK" | "MONTH" | "YEAR" | "ALL"
+
+export interface ScheduleItem {
+  id: string
+  title: string
+  subTitle: string
+  startTime: Date
+  endTime: Date
+  location: string
+  instructor: string
+  type: string
+}
+
+export interface ExamItem {
+  id: string
+  title: string
+  subTitle?: string
+  startTime: Date
+  endTime: Date
+  location: string
+  duration: string
+  type: string
+}
+
+export interface FormattedSession {
+  id: string
+  title: string
+  subTitle: string
+  startTime: string
+  endTime: string
+  location: string
+  instructor: string
+  type: ScheduleType
+}
+
+export interface GroupedSchedule {
+  dayName: string
+  date: string
+  sessions: FormattedSession[]
+}
+
+export interface FormattedExam {
+  id: string
+  title: string
+  subTitle: string | undefined
+  date: string
+  time: string
+  location: string
+  duration: string
+  type: ExamType
+}
