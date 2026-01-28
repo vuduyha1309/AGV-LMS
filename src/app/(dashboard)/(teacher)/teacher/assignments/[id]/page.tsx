@@ -8,6 +8,7 @@ import getAssignmentDetail from "@/app/(dashboard)/data/queries/assigment/get-as
 import { FormHeaderBase } from "@/components/shared/header/FormHeaderBase"
 import { useAssignmentStats } from "@/lib/hooks"
 
+import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { TEACHER_ROUTES } from "@/lib/constants"
 import { useQuery } from "@blitzjs/rpc"
 import { Route } from "next"
@@ -26,7 +27,7 @@ export default function AssignmentDetailPage({ params }: AssignmentDetailPagePro
   const { submittedCount, averageGrade } = useAssignmentStats(assignmentData?.submissions || [])
   const router = useRouter()
   if (isLoading || !assignmentData) {
-    return <div>Loading...</div>
+    return <DashboardLoading />
   }
 
   return (

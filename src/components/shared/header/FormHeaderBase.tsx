@@ -65,11 +65,15 @@ export function FormHeaderBase({
       className={
         containerClassName ||
         (layout === "horizontal"
-          ? "flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mx-6"
-          : "flex flex-col gap-4 mx-6")
+          ? "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mx-3 sm:mx-6"
+          : "flex flex-col gap-4 mx-3 sm:mx-6")
       }
     >
-      <div className={`flex ${showBackButtonText ? "items-start" : "items-center"} gap-3`}>
+      <div
+        className={`flex ${
+          showBackButtonText ? "items-start" : "items-center"
+        } gap-2 sm:gap-3 min-w-0`}
+      >
         {showBackButton && BackIcon && (
           <Button
             variant="secondary"
@@ -81,20 +85,26 @@ export function FormHeaderBase({
           </Button>
         )}
         {showBackButtonText && BackIcon && (
-          <Button variant="secondary" onClick={handleBack} className="px-3 py-1 text-sm">
-            <BackIcon className="h-4 w-4 mr-2" />
+          <Button
+            variant="secondary"
+            onClick={handleBack}
+            className="px-2 sm:px-3 py-1 text-xs sm:text-sm whitespace-nowrap"
+          >
+            <BackIcon className="h-4 w-4 mr-1 sm:mr-2" />
             {backButtonText}
           </Button>
         )}
-        <div>
-          <h1 className={finalTitleClassName}>{title}</h1>
+        <div className="min-w-0">
+          <h1 className={`${finalTitleClassName} truncate`}>{title}</h1>
           {description && (
-            <p className={`${finalDescriptionClassName} ${descriptionMargin}`}>{description}</p>
+            <p className={`${finalDescriptionClassName} ${descriptionMargin} line-clamp-1`}>
+              {description}
+            </p>
           )}
         </div>
       </div>
 
-      <div className="flex items-center gap-4 flex-wrap">
+      <div className="flex items-center gap-2 sm:gap-4 flex-wrap">
         {searchComponent && <div>{searchComponent}</div>}
 
         {actions.length > ARRAY_LENGTH.HAS_ITEMS && (
@@ -109,13 +119,13 @@ export function FormHeaderBase({
                   variant={action.variant || "outline"}
                   onClick={action.onClick}
                   disabled={isDisabled}
-                  className={
+                  className={`gap-1 px-2 sm:px-4 py-1 sm:py-2 h-auto text-xs sm:text-sm rounded-2xl sm:rounded-3xl whitespace-nowrap ${
                     action.variant === "outline"
-                      ? "gap-1 px-4 py-2 h-auto rounded-3xl font-bold"
-                      : "gap-1 px-4 py-2 h-auto rounded-3xl bg-primary shadow-xl shadow-primary/20 text-primary-foreground hover:bg-primary/90"
-                  }
+                      ? "font-bold"
+                      : "bg-primary shadow-xl shadow-primary/20 text-primary-foreground hover:bg-primary/90 font-bold"
+                  }`}
                 >
-                  {Icon && <Icon className="h-4 w-4 mr-2" />}
+                  {Icon && <Icon className="h-3 w-3 sm:h-4 sm:w-4" />}
                   {action.isLoading ? action.loadingText || "Đang xử lý..." : action.label}
                 </Button>
               )

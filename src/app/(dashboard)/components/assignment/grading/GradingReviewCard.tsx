@@ -55,8 +55,8 @@ export function GradingReviewCard({ questions, submittedAnswers }: GradingReview
     return null
   }
   return (
-    <div className="bg-background rounded-[22px] p-6 border border-border space-y-6">
-      <div className="grid grid-cols-2 gap-4">
+    <div className="bg-background rounded-[22px] p-4 sm:p-6 border border-border space-y-4 sm:space-y-6">
+      <div className="grid grid-cols-1 gap-4">
         {paginatedQuestions.map((question, index) => {
           const questionNumber =
             (currentPage - 1) * ASSIGNMENT_PAGINATION.QUESTIONS_PER_PAGE + index + 1
@@ -67,10 +67,10 @@ export function GradingReviewCard({ questions, submittedAnswers }: GradingReview
           return (
             <div
               key={question.id}
-              className="p-5 border border-gray-200 rounded-lg bg-white space-y-4"
+              className="p-4 border border-gray-200 rounded-[22px] bg-white space-y-4"
             >
               <div className="flex items-start gap-3">
-                <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-primary-blue text-white rounded-full text-sm font-bold">
+                <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center border-2 border-gray-400 rounded-full text-sm font-semibold text-gray-700">
                   {questionNumber}
                 </span>
                 <div className="flex-1 w-full">
