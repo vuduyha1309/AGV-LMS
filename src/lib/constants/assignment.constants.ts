@@ -35,7 +35,7 @@ export const ASSIGNMENT_MESSAGES = {
   INVALID_PERMISSIONS: "Bạn không có quyền chỉnh sửa bài tập này",
   SUCCESS_CREATED: "Tạo bài tập thành công",
   SUCCESS_UPDATED: "Cập nhật bài tập thành công",
-  SUCCESS_PUBLISHED: "Công bố bài tập thành công",
+  SUCCESS_PUBLISHED: "Tạo bài tập thành công",
   SUCCESS_UPDATED_EDIT: "Bài tập đã được cập nhật thành công!",
   ERROR_PUBLISHED: "Có lỗi xảy ra khi xuất bản bài tập",
   ERROR_GENERIC: "Có lỗi xảy ra",

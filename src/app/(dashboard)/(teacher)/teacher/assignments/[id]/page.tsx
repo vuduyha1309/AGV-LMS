@@ -41,9 +41,15 @@ export default function AssignmentDetailPage({ params }: AssignmentDetailPagePro
         <div className="col-span-8">
           <div className="bg-background rounded-[22px] p-6 border border-border">
             <AssignmentInfoCard
-              assignmentName={assignmentData.assignmentName}
+              assignmentName={assignmentData.assignmentName || "Không có tiêu đề"}
+              description={assignmentData.description}
               instructions={assignmentData.instructions}
               duration={assignmentData.duration}
+              maxScore={assignmentData.maxScore}
+              assignmentStatus={assignmentData.assignmentStatus}
+              canSubmitLate={assignmentData.canSubmitLate}
+              shouldShuffleQuestions={assignmentData.shouldShuffleQuestions}
+              rubric={assignmentData.rubric}
               onEdit={() => {
                 router.push(TEACHER_ROUTES.ASSIGNMENT.EDIT(assignmentId) as Route)
               }}

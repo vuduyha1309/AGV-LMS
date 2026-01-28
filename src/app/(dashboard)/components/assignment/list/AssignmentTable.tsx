@@ -27,6 +27,14 @@ const getStatusLabel = (status: string): string => {
   return statusMap[status] || status
 }
 
+const getStatusStyles = (status: string): string => {
+  const styleMap: Record<string, string> = {
+    [ASSIGNMENT_STATUS.DRAFT]: "bg-yellow-100 text-yellow-700",
+    [ASSIGNMENT_STATUS.PUBLISHED]: "bg-primary-blue text-white",
+  }
+  return styleMap[status] || "bg-gray-100 text-gray-700"
+}
+
 export function AssignmentTable({ assignments, loading }: AssignmentTableProps) {
   const router = useRouter()
   const [isLoading, setIsLoading] = useState(true)
@@ -80,7 +88,11 @@ export function AssignmentTable({ assignments, loading }: AssignmentTableProps) 
             {formatDurationToHours(assignment.duration)}
           </div>
           <div className="col-span-2 flex items-center pr-4">
-            <span className="inline-block px-3 py-1 bg-gray-100 text-gray-700 text-[11px] font-semibold rounded-full">
+            <span
+              className={`inline-block px-3 py-1 text-[11px] font-semibold rounded-full ${getStatusStyles(
+                assignment.assignmentStatus
+              )}`}
+            >
               {getStatusLabel(assignment.assignmentStatus)}
             </span>
           </div>
