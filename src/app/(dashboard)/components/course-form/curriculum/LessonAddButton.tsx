@@ -5,7 +5,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { LESSON_TYPE_OPTIONS } from "@/lib/constants"
+import { CURRICULUM_LABELS, LESSON_TYPE_OPTIONS } from "@/lib/constants"
 import { LessonType } from "@prisma/client"
 import { Plus } from "lucide-react"
 
@@ -17,7 +17,8 @@ export function AddLessonButton({ onSelectType }: AddLessonButtonProps) {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button type="button" className="h-9 rounded-full px-5">
-          <Plus className="w-3.5 h-3.5" /> Thêm bài học
+          <Plus className="w-3.5 h-3.5" />
+          {CURRICULUM_LABELS.ADD_LESSON}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
