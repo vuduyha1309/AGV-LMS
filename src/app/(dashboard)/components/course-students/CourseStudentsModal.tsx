@@ -1,6 +1,6 @@
 "use client"
 
-import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
+import { useCourseStudentsContext } from "@/app/(dashboard)/components/course-students/context/course-students.context"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -12,44 +12,28 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
-import { ADD_STUDENT_MODAL, COURSE_STUDENTS_ICONS } from "@/lib/constants"
-import { AvailableStudentResult } from "@/lib/types/course.types"
+import { ADD_STUDENT_MODAL, ARRAY_LENGTH, COURSE_STUDENTS_ICONS } from "@/lib/constants"
 import { cn } from "@/lib/utils"
 import { Search } from "lucide-react"
 
-interface AddStudentModalProps {
-  isOpen: boolean
-  onClose: () => void
-  students: AvailableStudentResult[]
-  selectedIds: Set<string>
-  onToggleSelect: (id: string) => void
-  searchTerm: string
-  onSearchChange: (value: string) => void
-  isLoading: boolean
-  isEnrolling: boolean
-  onEnroll: () => void
-  selectedCount: number
-}
-
 // eslint-disable-next-line max-lines-per-function
-export function AddStudentModal({
-  isOpen,
-  onClose,
-  students,
-  selectedIds,
-  onToggleSelect,
-  searchTerm,
-  onSearchChange,
-  isLoading,
-  isEnrolling,
-  onEnroll,
-  selectedCount,
-}: AddStudentModalProps) {
-  if (isLoading) {
-    return <DashboardLoading />
-  }
+export function CourseStudentsModal() {
+  const {
+    isModalOpen,
+    closeModal,
+    availableStudents,
+    selectedIds,
+    toggleSelect,
+    modalSearchTerm,
+    setModalSearchTerm,
+    isLoadingAvailable,
+    isEnrolling,
+    handleEnroll,
+    selectedCount,
+  } = useCourseStudentsContext()
+
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+    <Dialog open={isModalOpen} onOpenChange={(open) => !open && closeModal()}>
       <DialogContent className="sm:max-w-2xl max-h-[80vh] overflow-hidden rounded-3xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
@@ -65,26 +49,26 @@ export function AddStudentModal({
             <Input
               placeholder={ADD_STUDENT_MODAL.SEARCH_PLACEHOLDER}
               className="pl-10 h-9 bg-input/30 rounded-3xl"
-              value={searchTerm}
-              onChange={(e) => onSearchChange(e.target.value)}
+              value={modalSearchTerm}
+              onChange={(e) => setModalSearchTerm(e.target.value)}
             />
           </div>
 
           {/* Student List */}
           <div className="border rounded-lg max-h-[400px] overflow-y-auto">
-            {isLoading ? (
+            {isLoadingAvailable ? (
               <div className="p-8 text-center text-muted-foreground">
                 <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary mx-auto" />
               </div>
-            ) : students.length === 0 ? (
+            ) : availableStudents.length === ARRAY_LENGTH.EMPTY ? (
               <div className="p-8 text-center text-muted-foreground">
-                {searchTerm
+                {modalSearchTerm
                   ? ADD_STUDENT_MODAL.EMPTY_MESSAGE
                   : ADD_STUDENT_MODAL.ALL_ENROLLED_MESSAGE}
               </div>
             ) : (
               <div className="divide-y">
-                {students.map((student) => {
+                {availableStudents.map((student) => {
                   const isSelected = selectedIds.has(student.id)
                   const initial = student.name?.charAt(0).toUpperCase() ?? "S"
 
@@ -95,7 +79,7 @@ export function AddStudentModal({
                         "p-4 hover:bg-muted/50 cursor-pointer transition-colors",
                         isSelected && "bg-primary/5"
                       )}
-                      onClick={() => onToggleSelect(student.id)}
+                      onClick={() => toggleSelect(student.id)}
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
@@ -129,13 +113,13 @@ export function AddStudentModal({
           <Button
             variant="outline"
             className="rounded-full"
-            onClick={onClose}
+            onClick={closeModal}
             disabled={isEnrolling}
           >
             {ADD_STUDENT_MODAL.CANCEL_BTN}
           </Button>
           <Button
-            onClick={onEnroll}
+            onClick={handleEnroll}
             disabled={selectedCount === 0 || isEnrolling}
             className="rounded-full min-w-[100px]"
           >

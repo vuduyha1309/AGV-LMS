@@ -1,22 +1,17 @@
 "use client"
 
+import { useCourseStudentsContext } from "@/app/(dashboard)/components/course-students/context/course-students.context"
 import { Button } from "@/components/ui/button"
 import { COURSE_STUDENTS_ICONS, COURSE_STUDENTS_LABELS } from "@/lib/constants"
 import { ChevronLeft } from "lucide-react"
 import { useRouter } from "next/navigation"
 
-interface CourseStudentsHeaderProps {
-  courseName: string
-  studentCount: number
-  onAddStudent?: () => void
-}
-
-export function CourseStudentsHeader({
-  courseName,
-  studentCount,
-  onAddStudent,
-}: CourseStudentsHeaderProps) {
+export function CourseStudentsHeader() {
   const router = useRouter()
+  const { course, stats, openModal } = useCourseStudentsContext()
+
+  const courseName = course?.title ?? "Khóa học"
+  const studentCount = stats.total
 
   return (
     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
@@ -37,7 +32,7 @@ export function CourseStudentsHeader({
           </p>
         </div>
       </div>
-      <Button size="sm" className="h-8 rounded-3xl" onClick={onAddStudent}>
+      <Button size="sm" className="h-8 rounded-3xl" onClick={openModal}>
         <COURSE_STUDENTS_ICONS.ADD_STUDENT className="h-4 w-4 mr-2" />
         {COURSE_STUDENTS_LABELS.ADD_STUDENT_BTN}
       </Button>

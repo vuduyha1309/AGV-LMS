@@ -1,5 +1,6 @@
 "use client"
 
+import { useCourseStudentsContext } from "@/app/(dashboard)/components/course-students/context/course-students.context"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { COURSE_STUDENTS_LABELS, ENROLLMENT_STATUS } from "@/lib/constants"
@@ -7,19 +8,9 @@ import { DerivedEnrollmentStatus } from "@/lib/types/course.types"
 import { cn } from "@/lib/utils"
 import { Search } from "lucide-react"
 
-interface CourseStudentsToolbarProps {
-  searchTerm: string
-  onSearchChange: (value: string) => void
-  activeFilter: DerivedEnrollmentStatus
-  onFilterChange: (filter: DerivedEnrollmentStatus) => void
-}
+export function CourseStudentsToolbar() {
+  const { searchTerm, setSearchTerm, activeFilter, setActiveFilter } = useCourseStudentsContext()
 
-export function CourseStudentsToolbar({
-  searchTerm,
-  onSearchChange,
-  activeFilter,
-  onFilterChange,
-}: CourseStudentsToolbarProps) {
   return (
     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
       {/* Search */}
@@ -29,7 +20,7 @@ export function CourseStudentsToolbar({
           placeholder={COURSE_STUDENTS_LABELS.SEARCH_PLACEHOLDER}
           className="pl-10 h-9 bg-input/30 rounded-3xl"
           value={searchTerm}
-          onChange={(e) => onSearchChange(e.target.value)}
+          onChange={(e) => setSearchTerm(e.target.value)}
         />
       </div>
 
@@ -43,7 +34,7 @@ export function CourseStudentsToolbar({
               "bg-input/30 cursor-pointer hover:bg-input",
               activeFilter === filter.value && "bg-secondary"
             )}
-            onClick={() => onFilterChange(filter.value as DerivedEnrollmentStatus)}
+            onClick={() => setActiveFilter(filter.value as DerivedEnrollmentStatus)}
           >
             {filter.label}
           </Badge>
