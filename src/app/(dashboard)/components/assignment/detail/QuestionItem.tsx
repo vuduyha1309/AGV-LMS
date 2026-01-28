@@ -55,9 +55,9 @@ export function QuestionItem({
   const options = extractOptions(question.content)
 
   return (
-    <div className="p-5 border border-gray-200 rounded-lg bg-white space-y-4">
+    <div className="p-4 border rounded-[22px] bg-white space-y-4">
       <div className="flex items-start gap-3">
-        <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-primary-blue text-white rounded-full text-sm font-bold">
+        <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center border-2 border-gray-400 rounded-full text-sm font-semibold text-gray-700">
           {index + 1}
         </span>
         <div className="flex-1 w-full">
@@ -67,7 +67,7 @@ export function QuestionItem({
 
           {questionType === "single-choice" && (
             <div className="mb-4">
-              <p className="text-sm font-medium text-gray-700 mb-2">Các lựa chọn:</p>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">Lựa chọn</label>
               <div>
                 {options ? (
                   <OptionRenderer options={options} submittedAnswer={submittedAnswer} />
@@ -86,7 +86,9 @@ export function QuestionItem({
 
               {submittedFiles && submittedFiles.length > 0 && (
                 <div className="mt-4 space-y-2">
-                  <p className="text-sm font-medium text-gray-700">Các file đã tải lên:</p>
+                  <label className="block text-sm font-medium text-gray-700">
+                    Các file đã tải lên:
+                  </label>
                   <div className="space-y-1">
                     {submittedFiles.map((file, idx) => {
                       const fileId = file.id || `file-${idx}`

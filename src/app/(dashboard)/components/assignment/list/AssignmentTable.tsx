@@ -58,8 +58,9 @@ export function AssignmentTable({ assignments, loading }: AssignmentTableProps) 
       {assignments.map((assignment, index) => (
         <div
           key={assignment.id}
-          className="grid grid-cols-12 px-3 py-3 border-b border-gray-100 transition-colors items-center group hover:bg-gray-50"
+          className="grid grid-cols-12 px-3 py-3 border-b border-gray-100 transition-colors items-center group hover:bg-gray-50 cursor-pointer"
           style={{ columnGap: "32px" }}
+          onClick={() => router.push(TEACHER_ROUTES.ASSIGNMENT.VIEW(assignment.id) as Route)}
         >
           <div className="col-span-4 flex items-center gap-3 pr-12">
             <div className="flex-shrink-0 p-2 flex items-center justify-center rounded-[14px] bg-blue-100 transition-all group-hover:bg-primary-blue">
@@ -85,12 +86,7 @@ export function AssignmentTable({ assignments, loading }: AssignmentTableProps) 
           </div>
 
           <div className="col-span-2 flex justify-end">
-            <button
-              className="font-bold text-xs transition-colors hover:text-primary"
-              onClick={() => router.push(TEACHER_ROUTES.ASSIGNMENT.VIEW(assignment.id) as Route)}
-            >
-              XEM
-            </button>
+            <span className="font-bold text-xs text-primary-blue">XEM</span>
           </div>
         </div>
       ))}

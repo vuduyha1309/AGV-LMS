@@ -8,12 +8,14 @@ interface FileUploadAreaProps {
   shouldRequireFileUpload?: boolean
   isTeacherView?: boolean
   onFileChange: (e: React.ChangeEvent<HTMLInputElement>) => void
+  error?: string
 }
 
 export function FileUploadArea({
   shouldRequireFileUpload,
   isTeacherView,
   onFileChange,
+  error,
 }: FileUploadAreaProps) {
   if (isTeacherView || !shouldRequireFileUpload) {
     return null
@@ -33,10 +35,15 @@ export function FileUploadArea({
           <span className="text-sm font-medium text-gray-600 group-hover:text-primary-blue transition-colors">
             Chọn file hoặc kéo thả file vào đây
           </span>
-          <span className="text-xs text-gray-500">PDF, DOC, DOCX, TXT, ZIP...</span>
+          <span className="text-xs text-gray-500">PDF, DOC, DOCX, TXT, ZIP (Tối đa 10MB)</span>
           <input type="file" multiple onChange={onFileChange} className="hidden" />
         </label>
       </div>
+      {error && (
+        <div className="mt-2 p-3 bg-red-50 border border-red-200 rounded-lg">
+          <p className="text-sm text-red-800">{error}</p>
+        </div>
+      )}
     </div>
   )
 }
