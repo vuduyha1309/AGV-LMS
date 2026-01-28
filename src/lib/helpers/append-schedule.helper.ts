@@ -1,4 +1,4 @@
-import { ClassType } from "@prisma/client"
+import { AttendanceStatus, ClassType } from "@prisma/client"
 import { addDays, addMinutes, getDay, isAfter, setHours, setMinutes } from "date-fns"
 import db from "db"
 
@@ -81,9 +81,7 @@ export const appendScheduleForNewLesson = async (
       select: { courseId: true, course: { select: { teacherId: true } } },
     })
 
-    if (!moduleInfo || !moduleInfo.course) {
-      return
-    }
+    if (!moduleInfo || !moduleInfo.course) return
 
     const { courseId } = moduleInfo
     const { teacherId } = moduleInfo.course
@@ -143,14 +141,11 @@ export const appendScheduleForNewLesson = async (
         data: enrollments.map((e) => ({
           userId: e.studentId,
           classSessionId: newSession.id,
-          isPresent: false,
+          status: AttendanceStatus.ABSENT,
         })),
       })
     }
   } catch (error) {
-    if (error instanceof Error) {
-      console.error(error.message)
-      console.error(error.stack)
-    }
+    console.error("[Auto-Schedule Error]:", error)
   }
 }
