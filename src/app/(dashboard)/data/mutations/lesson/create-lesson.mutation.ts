@@ -5,6 +5,7 @@ import { AUTH_ERRORS } from "@/lib/constants"
 import { appendScheduleForNewLesson } from "@/lib/helpers/append-schedule.helper"
 import { assertResourceExists } from "@/lib/helpers/authorization.helper"
 import { AssignmentService } from "@/lib/hooks/services/assignment.service"
+import { EnrollmentService } from "@/lib/hooks/services/enrollment.service"
 import { resolver } from "@blitzjs/rpc"
 import { AuthorizationError } from "blitz"
 import db, { UserRole } from "db"
@@ -78,6 +79,9 @@ export default resolver.pipe(
     } catch (error) {
       console.error("⚠️ Lỗi tự động xếp lịch (Lesson created successfully though):", error)
     }
+
+    // Update course progress for all students
+    await EnrollmentService.updateAllEnrollmentsProgress(existingModule.courseId)
 
     return result
   }

@@ -55,6 +55,7 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
         assignmentId: input.assignmentId,
         studentId: studentId,
         status: SubmissionStatus.NOT_SUBMITTED,
+        ...(input.lessonId ? { lessonId: input.lessonId } : {}),
       },
     })
     if (!submission) throw new Error(SUBMISSION_ERROR_MESSAGES.ASSIGNMENT_NOT_FOUND)
@@ -63,7 +64,7 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
     const result = await SubmissionService.saveSubmission(submission.id, studentId, {
       answers: input.answers,
       files: input.files,
-      lessons: assignment.lessons.map((l) => ({ id: l.id })),
+      lessons: input.lessonId ? [{ id: input.lessonId }] : [],
     })
 
     // Handle Notifications

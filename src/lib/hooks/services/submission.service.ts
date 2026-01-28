@@ -1,3 +1,4 @@
+import { updateEnrollmentsAfterLessons } from "@/lib/hooks/services/enrollment.service"
 import { SubmissionStatus } from "@prisma/client"
 import db from "db"
 
@@ -78,6 +79,9 @@ export class SubmissionService {
             },
           })
         }
+
+        const lessonIds = input.lessons.map((l) => l.id)
+        await updateEnrollmentsAfterLessons(tx, studentId, lessonIds)
       }
 
       return updatedSubmission

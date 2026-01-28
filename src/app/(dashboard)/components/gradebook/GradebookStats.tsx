@@ -1,14 +1,11 @@
 "use client"
 
+import { useGradebookContext } from "@/app/(dashboard)/components/gradebook/context/gradebook.context"
 import { Card, CardContent } from "@/components/ui/card"
 import { GRADEBOOK_ICONS, GRADEBOOK_STATS } from "@/lib/constants"
-import { GradebookStats as StatsType } from "@/lib/types/course.types"
 
-interface GradebookStatsProps {
-  stats: StatsType
-}
-
-export function GradebookStats({ stats }: GradebookStatsProps) {
+export function GradebookStats() {
+  const { stats } = useGradebookContext()
   const avgScoreFormatted = stats.avgScore !== null ? `${stats.avgScore.toFixed(1)}%` : "0%"
 
   return (

@@ -1,38 +1,25 @@
 "use client"
 
 import { GradebookRow } from "@/app/(dashboard)/components/gradebook/GradebookRow"
-
-import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
+import { useGradebookContext } from "@/app/(dashboard)/components/gradebook/context/gradebook.context"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { GRADEBOOK_LABELS, GRADEBOOK_TABLE_HEADERS } from "@/lib/constants"
-import { GradebookAssignmentResult } from "@/lib/types/course.types"
 import { cn } from "@/lib/utils"
 import { Search } from "lucide-react"
 
-interface GradebookTableProps {
-  assignments: GradebookAssignmentResult[]
-  isEmpty: boolean
-  isNotFound: boolean
-  searchTerm: string
-  onSearchChange: (value: string) => void
-  onViewDetail?: (assignmentId: string) => void
-  isLoading?: boolean
-}
+export function GradebookList() {
+  const {
+    assignments,
+    isEmpty,
+    isNotFound,
+    searchTerm,
+    setSearchTerm,
+    isGradebookLoading: isLoading,
+    handleViewAssignmentDetail,
+  } = useGradebookContext()
 
-export function GradebookTable({
-  assignments,
-  isEmpty,
-  isNotFound,
-  searchTerm,
-  onSearchChange,
-  onViewDetail,
-  isLoading,
-}: GradebookTableProps) {
-  if (isLoading) {
-    return <DashboardLoading />
-  }
   return (
     <Card className="flex flex-col ring-foreground/10 bg-card text-card-foreground gap-6 overflow-hidden rounded-2xl py-6 text-sm">
       {/* Search Header */}
@@ -44,7 +31,7 @@ export function GradebookTable({
               placeholder={GRADEBOOK_LABELS.SEARCH_PLACEHOLDER}
               className="pl-10 h-9 bg-input/30 rounded-3xl"
               value={searchTerm}
-              onChange={(e) => onSearchChange(e.target.value)}
+              onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
           {isLoading && (
@@ -87,7 +74,7 @@ export function GradebookTable({
               <GradebookRow
                 key={assignment.lessonId}
                 assignment={assignment}
-                onViewDetail={onViewDetail}
+                onViewDetail={handleViewAssignmentDetail}
               />
             ))}
           </TableBody>

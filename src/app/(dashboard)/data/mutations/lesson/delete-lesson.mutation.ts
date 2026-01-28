@@ -3,6 +3,7 @@
 import { DeleteLessonSchema } from "@/app/(dashboard)/data/schema"
 import { AUTH_ERRORS } from "@/lib/constants"
 import { assertResourceExists } from "@/lib/helpers/authorization.helper"
+import { EnrollmentService } from "@/lib/hooks/services/enrollment.service"
 import { resolver } from "@blitzjs/rpc"
 import { AuthorizationError } from "blitz"
 import db, { UserRole } from "db"
@@ -28,7 +29,12 @@ export default resolver.pipe(
           course: { teacherId },
         },
       },
-      select: { id: true, moduleId: true, position: true },
+      select: {
+        id: true,
+        moduleId: true,
+        position: true,
+        module: { select: { courseId: true } },
+      },
     })
 
     assertResourceExists(existingLesson, AUTH_ERRORS.LESSON_NOT_FOUND)
@@ -48,6 +54,9 @@ export default resolver.pipe(
         position: { decrement: 1 },
       },
     })
+
+    // Update course progress for all students
+    await EnrollmentService.updateAllEnrollmentsProgress(existingLesson.module.courseId)
 
     return { success: true, deletedId: lessonId }
   }
