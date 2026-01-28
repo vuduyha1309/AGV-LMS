@@ -7,11 +7,13 @@ import db from "db"
 
 interface StudentAssignmentResult {
   id: string
+  uniqueKey: string
   title: string | null
   duration: number | null
   assignmentStatus: AssignmentStatus
   courseName: string
   moduleName: string
+  lessonId: string
   submissionStatus: SubmissionStatus | null
   submittedAt: Date | null
   score: number | null
@@ -80,7 +82,7 @@ export default async function getStudentAssignments(
       },
     })
 
-    const assignmentsMap = new Map<string, StudentAssignmentResult>()
+    const assignmentsList: StudentAssignmentResult[] = []
 
     enrollments.forEach((enrollment) => {
       const courseName = enrollment.course.title
@@ -91,23 +93,22 @@ export default async function getStudentAssignments(
 
         lessonsWithAssignments.forEach((lesson, index) => {
           if (lesson.assignment && lesson.assignmentId) {
-            const assignmentId = lesson.assignment.id
-            if (assignmentsMap.has(assignmentId)) return
-
-            const submission = lesson.assignment.submissions[0]
+            const submission = lesson.assignment.submissions.find((s) => s.lessonId === lesson.id)
             const isCompleted =
               index === 0 ||
               lessonsWithAssignments
                 .slice(0, index)
                 .every((prev) => prev.userProgress.some((p) => p.isCompleted))
 
-            assignmentsMap.set(assignmentId, {
+            assignmentsList.push({
               id: lesson.assignment.id,
+              uniqueKey: `${lesson.assignment.id}-${enrollment.courseId}-${module.id}`,
               title: lesson.assignment.title,
               duration: lesson.assignment.duration,
               assignmentStatus: lesson.assignment.assignmentStatus,
               courseName,
               moduleName: module.title,
+              lessonId: lesson.id,
               submissionStatus: calculateSubmissionStatus(submission, isCompleted),
               submittedAt: submission?.submittedAt || null,
               score: submission?.score || null,
@@ -118,7 +119,7 @@ export default async function getStudentAssignments(
     })
 
     return {
-      assignments: Array.from(assignmentsMap.values()),
+      assignments: assignmentsList,
     }
   } catch (error) {
     console.error(error)
