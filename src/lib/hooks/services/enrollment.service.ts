@@ -5,6 +5,74 @@ import { AttendanceWithSession } from "@/lib/types/prisma.types"
 import { LessonInput } from "@/lib/types/scheduler.types"
 import db, { AttendanceStatus, ClassType, NotificationType, Prisma } from "db"
 
+export async function updateEnrollmentsAfterLessons(
+  tx: Prisma.TransactionClient,
+  studentId: string,
+  lessonIds: string[]
+) {
+  if (!lessonIds || lessonIds.length === 0) return
+
+  const lessons = await tx.lesson.findMany({
+    where: { id: { in: lessonIds } },
+    select: { id: true, module: { select: { courseId: true } } },
+  })
+
+  type LessonWithModule = { id: string; module: { courseId: string } }
+  const courseIds = Array.from(new Set(lessons.map((l: LessonWithModule) => l.module.courseId)))
+  if (courseIds.length === 0) return
+
+  const lessonsForCourses = await tx.lesson.findMany({
+    where: { module: { courseId: { in: courseIds } } },
+    select: { id: true, module: { select: { courseId: true } } },
+  })
+
+  type LessonForCourse = { id: string; module: { courseId: string } }
+  const totalByCourse = lessonsForCourses.reduce<Record<string, number>>(
+    (acc, l: LessonForCourse) => {
+      const cid = l.module.courseId
+      acc[cid] = (acc[cid] || 0) + 1
+      return acc
+    },
+    {}
+  )
+
+  const completedProgress = await tx.userProgress.findMany({
+    where: {
+      studentId,
+      isCompleted: true,
+      lesson: { module: { courseId: { in: courseIds } } },
+    },
+    select: { lesson: { select: { module: { select: { courseId: true } } } } },
+  })
+
+  type CompletedProgressItem = { lesson: { module: { courseId: string } } }
+  const completedByCourse = completedProgress.reduce<Record<string, number>>(
+    (acc, p: CompletedProgressItem) => {
+      const cid = p.lesson.module.courseId
+      acc[cid] = (acc[cid] || 0) + 1
+      return acc
+    },
+    {}
+  )
+
+  for (const courseId of courseIds) {
+    const totalLessons = totalByCourse[courseId] ?? 0
+    if (totalLessons === ARRAY_LENGTH.EMPTY) continue
+
+    const completedLessons = completedByCourse[courseId] ?? 0
+    const progress = Math.round((completedLessons / totalLessons) * 100)
+
+    await tx.enrollment.updateMany({
+      where: { studentId, courseId },
+      data: {
+        progress,
+        lastActiveAt: new Date(),
+        ...(progress === ARRAY_LENGTH.COMPLETED ? { completedAt: new Date() } : {}),
+      },
+    })
+  }
+}
+
 export class EnrollmentService {
   static async enrollStudents(courseId: string, studentIds: string[], teacherId: string) {
     const course = await db.course.findUnique({

@@ -7,65 +7,39 @@ import {
   StudentAssignmentStatusCard,
   StudentAssignmentSubmissionCard,
 } from "@/app/(dashboard)/components/assignment/detail"
-import getStudentAssignmentDetail from "@/app/(dashboard)/data/queries/assigment/get-student-assignment-detail.query"
 import { PromptCard } from "@/components/shared/component/PromptCard"
 import { FormHeaderBase } from "@/components/shared/header/FormHeaderBase"
-import { useSubmissionAutosave } from "@/lib/hooks/assignment/useSubmissionAutosave"
-import { useSubmitAssignment } from "@/lib/hooks/assignment/useSubmitAssignment"
-import { useQuery } from "@blitzjs/rpc"
-import { SubmissionStatus } from "@prisma/client"
-import { use, useEffect, useRef, useState } from "react"
+import { useStudentAssignment } from "@/lib/hooks/student/useStudentAssignment"
+import { use } from "react"
 
 interface StudentAssignmentDetailPageProps {
   params: Promise<{
     id: string
   }>
+  searchParams?: Promise<{
+    lessonId?: string
+  }>
 }
 
-export default function StudentAssignmentDetailPage({ params }: StudentAssignmentDetailPageProps) {
+export default function StudentAssignmentDetailPage({
+  params,
+  searchParams,
+}: StudentAssignmentDetailPageProps) {
   const { id: assignmentId } = use(params)
-  const [assignmentData, { isLoading }] = useQuery(getStudentAssignmentDetail, assignmentId)
-  const { handleSubmit } = useSubmitAssignment()
-  const questionsCardRef = useRef<HTMLDivElement>(null)
-  const [answers, setAnswers] = useState<{ questionId: string; answer: unknown }[]>([])
+  const { lessonId } = use(searchParams || Promise.resolve({ lessonId: undefined }))
 
-  useSubmissionAutosave({
-    submissionId: assignmentData?.submission?.id || "",
-    assignmentId,
+  const {
+    assignmentData,
+    isLoading,
+    questionsCardRef,
     answers,
-    onError: (error) => {
-      console.error(error)
-    },
-  })
-
-  useEffect(() => {
-    if (assignmentData?.submission?.answers && assignmentData.submission.answers.length > 0) {
-      const loadedAnswers = assignmentData.submission.answers.map((ans) => ({
-        questionId: ans.questionId,
-        answer: ans.answer,
-      }))
-      setAnswers(loadedAnswers)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [assignmentData?.submission?.id])
+    setAnswers,
+    canDoAssignment,
+    onSubmit,
+  } = useStudentAssignment(assignmentId, lessonId)
 
   if (isLoading || !assignmentData) {
     return <div>Loading...</div>
-  }
-
-  // Allow doing assignment if canAccess is true AND submission status is NOT_SUBMITTED
-  const canDoAssignment =
-    assignmentData.canAccess && assignmentData.submission?.status === SubmissionStatus.NOT_SUBMITTED
-
-  const onSubmit = async (notes: string) => {
-    // Get answers and files from the questions card
-    const windowObj = window as {
-      getAnswers?: () => { questionId: string; answer: unknown }[]
-      getFiles?: () => { questionId: string; files: File[] }[]
-    }
-    const answers = windowObj.getAnswers?.() || []
-
-    await handleSubmit(assignmentId, answers, notes)
   }
 
   return (

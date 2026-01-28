@@ -77,7 +77,11 @@ function shuffleArray<T>(array: T[]): T[] {
   return shuffled
 }
 
-async function fetchAssignmentWithSubmission(assignmentId: string, userId: string) {
+async function fetchAssignmentWithSubmission(
+  assignmentId: string,
+  userId: string,
+  lessonId?: string
+) {
   return db.assignment.findUniqueOrThrow({
     where: { id: assignmentId },
     include: {
@@ -106,9 +110,14 @@ async function fetchAssignmentWithSubmission(assignmentId: string, userId: strin
         },
       },
       submissions: {
-        where: {
-          studentId: userId,
-        },
+        where: lessonId
+          ? {
+              studentId: userId,
+              lessonId,
+            }
+          : {
+              studentId: userId,
+            },
         select: {
           id: true,
           status: true,
@@ -181,16 +190,22 @@ function buildSubmissionData(submission: SubmissionWithAttachments): StudentSubm
 }
 
 export default async function getStudentAssignmentDetail(
-  assignmentId: string,
-  ctx: Ctx
+  input: { assignmentId: string; lessonId?: string },
+  ctx?: Ctx
 ): Promise<StudentAssignmentDetailReturn> {
-  if (!ctx.session?.userId) {
+  const resolvedCtx = ctx
+
+  if (!resolvedCtx?.session?.userId) {
     throw new Error(ASSIGNMENT_ERROR_MESSAGES.NOT_AUTHENTICATED)
   }
 
   try {
-    const userId = ctx.session.userId
-    const assignment = await fetchAssignmentWithSubmission(assignmentId, userId)
+    const userId = resolvedCtx.session.userId
+    const assignment = await fetchAssignmentWithSubmission(
+      input.assignmentId,
+      userId,
+      input.lessonId
+    )
 
     const lesson = assignment.lessons[0]
     if (!lesson || !lesson.module) {
@@ -224,7 +239,7 @@ export default async function getStudentAssignmentDetail(
       .sort((a, b) => a.position - b.position)
 
     const assignmentIndex = lessonsWithAssignments.findIndex(
-      (l) => l.assignment?.id === assignmentId
+      (l) => l.assignment?.id === input.assignmentId
     )
 
     let canAccess = true
