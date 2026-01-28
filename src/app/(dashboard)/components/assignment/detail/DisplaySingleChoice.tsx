@@ -1,6 +1,7 @@
 "use client"
 
 import { ExpandableText } from "@/app/(dashboard)/components/assignment/form-input/ExpandableText"
+import { ASSIGNMENT_PATTERNS } from "@/lib/constants"
 import { extractAnswerValue, extractOptions } from "@/lib/helpers/assignment.helpers"
 import { indexToLetter, letterToIndex } from "@/lib/helpers/upload-assignment-files"
 import { Check } from "lucide-react"
@@ -41,7 +42,7 @@ export function DisplaySingleChoice({
   const getOptionIndex = (answer: string | null): number | null => {
     if (!answer) return null
     // If answer is just a letter (A, B, C, D), convert to index
-    if (/^[A-D]$/i.test(answer)) {
+    if (ASSIGNMENT_PATTERNS.SINGLE_CHOICE_LETTER.test(answer)) {
       return letterToIndex(answer)
     }
     // Otherwise find index in options array (for backwards compatibility)
