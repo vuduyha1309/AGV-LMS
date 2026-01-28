@@ -1,3 +1,5 @@
+"use server"
+
 import { GetCourseGradebookSchema } from "@/app/(dashboard)/data/schema"
 import { GradingService } from "@/lib/hooks/services/grading.service"
 import { resolver } from "@blitzjs/rpc"

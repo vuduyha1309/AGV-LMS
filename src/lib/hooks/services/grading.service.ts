@@ -83,7 +83,7 @@ export const GradingService = {
         assignmentStatus: lesson.assignment?.assignmentStatus || AssignmentStatus.PUBLISHED,
         duration: lesson.duration,
         maxScore: lesson.assignment?.maxScore || ARRAY_LENGTH.EMPTY,
-        submittedCount: submittedCount,
+        submittedCount: submittedCount + pendingCount,
         totalStudents: totalStudents,
         avgScore: avgScore,
         pendingCount: pendingCount,

@@ -3,7 +3,8 @@
 
 # rules
 /.agent
-
+/.agents
+/.github
 # dependencies
 /node_modules
 /.pnp

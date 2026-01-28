@@ -16,7 +16,8 @@ export const GRADEBOOK_LABELS = {
 export const GRADEBOOK_TABLE_HEADERS = {
   ASSIGNMENT: "Bài tập",
   DURATION: "Thời gian làm",
-  SUBMISSIONS: "Bài nộp",
+  SUBMISSIONS: "Đã nộp",
+  UN_GRADED: "Chưa chấm",
   AVG_SCORE: "Điểm TB lớp",
   STATUS: "Trạng thái",
   ACTIONS: "Thao tác",
@@ -33,7 +34,7 @@ export const GRADEBOOK_STATS = {
     key: "totalSubmissions",
   },
   PENDING_REVIEW: {
-    label: "Chờ xét duyệt",
+    label: "Chưa chấm",
     key: "pendingReview",
   },
   AVG_SCORE: {

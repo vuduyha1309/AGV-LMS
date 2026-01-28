@@ -1,3 +1,5 @@
+"use server"
+
 import { CourseStudentsInputSchema, deriveEnrollmentStatus } from "@/app/(dashboard)/data/schema"
 import {
   CourseStudentResult,

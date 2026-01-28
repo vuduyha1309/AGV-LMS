@@ -9,7 +9,8 @@ import { useNotifications } from "@/lib/hooks/notification"
 import { Check } from "lucide-react"
 
 export default function StudentNotificationsPage() {
-  const { notifications, isLoading, markAllAsRead } = useNotifications()
+  const { notifications, isLoading, markAllAsRead, totalCount, totalPages, page, setPage } =
+    useNotifications()
 
   if (isLoading) {
     return <DashboardLoading />
@@ -35,7 +36,11 @@ export default function StudentNotificationsPage() {
       <NotificationList
         notifications={notifications}
         isLoading={isLoading}
+        totalCount={totalCount}
+        totalPages={totalPages}
+        page={page}
         linkPrefix={ROLE_ROUTES.STUDENT_NOTIFICATIONS}
+        onPageChange={setPage}
       />
     </div>
   )
