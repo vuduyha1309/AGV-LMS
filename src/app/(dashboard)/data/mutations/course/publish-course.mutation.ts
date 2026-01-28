@@ -1,10 +1,10 @@
 "use server"
 
 import { CourseDraftMetadataType, PublishCourseSchema } from "@/app/(dashboard)/data/schema"
-import { NotificationService } from "@/lib/hooks/services/notification.service"
 import { AUTH_ERRORS } from "@/lib/constants"
 import { logActivity } from "@/lib/helpers/activity-log"
 import { assertResourceExists } from "@/lib/helpers/authorization.helper"
+import { NotificationService } from "@/lib/hooks/services/notification.service"
 import { resolver } from "@blitzjs/rpc"
 import { CourseStatus, EntityType, LogAction, Prisma, UserRole } from "@prisma/client"
 import db from "db"
@@ -68,8 +68,8 @@ export default resolver.pipe(
       },
     })
 
-    // Log activity and send notifications
-    Promise.allSettled([
+    // Non-blocking side effects
+    void Promise.allSettled([
       logActivity({
         actorId: teacherId,
         action: LogAction.PUBLISH,
@@ -78,7 +78,9 @@ export default resolver.pipe(
         metadata: { title: course.title },
       }),
       NotificationService.notifyCourseUpdate(courseId, course.title, teacherId),
-    ])
+    ]).catch((err) => {
+      console.error("Failed to execute side effects:", err)
+    })
 
     return course
   }

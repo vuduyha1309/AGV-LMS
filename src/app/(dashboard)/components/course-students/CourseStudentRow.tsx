@@ -75,21 +75,6 @@ export function CourseStudentRow({ student }: CourseStudentRowProps) {
 
       {/* Status */}
       <td className="p-3 align-middle whitespace-nowrap">{getStatusBadge(student.status)}</td>
-
-      {/* Actions */}
-      {/* <td className="p-3 align-middle whitespace-nowrap text-right">
-        <div className="flex items-center justify-end gap-1">
-          <Button variant="ghost" size="icon" className="h-8 w-8">
-            <Search className="h-4 w-4 text-muted-foreground" />
-          </Button>
-          <Button variant="ghost" size="icon" className="h-8 w-8">
-            <Mail className="h-4 w-4 text-muted-foreground" />
-          </Button>
-          <Button variant="ghost" size="icon" className="h-8 w-8">
-            <Ellipsis className="h-4 w-4 text-muted-foreground" />
-          </Button>
-        </div>
-      </td> */}
     </tr>
   )
 }

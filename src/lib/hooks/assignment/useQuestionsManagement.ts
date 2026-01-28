@@ -9,7 +9,6 @@ export interface Question {
   content?: {
     type: QuestionType
     options?: string[]
-    body?: string
     [key: string]: unknown
   }
   answer?: Record<string, unknown>
@@ -40,11 +39,8 @@ export function useQuestionsManagement({
   )
   const [selectedQuestionId, setSelectedQuestionId] = useState<string | null>(null)
 
-  const {
-    addQuestion: mutateAddQuestion,
-    removeQuestion: mutateRemoveQuestion,
-    handleSave,
-  } = useQuestionMutations()
+  const { addQuestion: mutateAddQuestion, removeQuestion: mutateRemoveQuestion } =
+    useQuestionMutations()
 
   useEffect(() => {
     if (initialQuestions && initialQuestions.length > 0) {
@@ -71,24 +67,17 @@ export function useQuestionsManagement({
 
   const updateQuestionField = useCallback(
     (questionId: string, updates: Partial<BaseQuizQuestion>) => {
-      let updatedQuestion: BaseQuizQuestion | undefined
-
       setQuestions((prev) =>
         prev.map((q) => {
           if (q.id === questionId) {
             const updated = { ...q, ...updates }
-            updatedQuestion = updated
             return updated
           }
           return q
         })
       )
-
-      if (updatedQuestion && updatedQuestion.id) {
-        handleSave(updatedQuestion)
-      }
     },
-    [handleSave]
+    []
   )
 
   const removeQuestion = async (questionId: string) => {

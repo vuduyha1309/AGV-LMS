@@ -15,49 +15,49 @@ export default resolver.pipe(
     const { courseId } = input
     const userId = ctx.session.userId
 
-    const course = await db.course.findUnique({
-      where: { id: courseId },
-      include: {
-        teacher: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-            image: true,
+    const [course, enrollment] = await Promise.all([
+      db.course.findUnique({
+        where: { id: courseId },
+        include: {
+          teacher: {
+            select: {
+              id: true,
+              name: true,
+              email: true,
+              image: true,
+            },
           },
-        },
-        modules: {
-          orderBy: { position: "asc" },
-          include: {
-            lessons: {
-              orderBy: { position: "asc" },
-              include: {
-                userProgress: {
-                  where: { studentId: userId },
-                  select: { isCompleted: true },
+          modules: {
+            orderBy: { position: "asc" },
+            include: {
+              lessons: {
+                orderBy: { position: "asc" },
+                include: {
+                  userProgress: {
+                    where: { studentId: userId },
+                    select: { isCompleted: true },
+                  },
                 },
               },
             },
           },
-        },
-        _count: {
-          select: {
-            enrollments: true,
-            modules: true,
+          _count: {
+            select: {
+              enrollments: true,
+              modules: true,
+            },
           },
         },
-      },
-    })
+      }),
+      db.enrollment.findFirst({
+        where: {
+          courseId,
+          studentId: userId,
+        },
+      }),
+    ])
 
     assertResourceExists(course, AUTH_ERRORS.COURSE_NOT_FOUND)
-
-    // Verify student is enrolled
-    const enrollment = await db.enrollment.findFirst({
-      where: {
-        courseId,
-        studentId: userId,
-      },
-    })
     assertResourceExists(enrollment, AUTH_ERRORS.NOT_ENROLLED)
     assertOwnership(enrollment?.studentId, userId)
 

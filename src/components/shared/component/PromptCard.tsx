@@ -18,7 +18,7 @@ export function PromptCard({
   className = "",
 }: PromptCardProps) {
   return (
-    <div className={`bg-slate-900 text-white rounded-[22px] p-4 space-y-3 ${className}`}>
+    <div className={`bg-slate-900 text-white rounded-[22px] p-6 space-y-3 ${className}`}>
       <p className="font-semibold">{title}</p>
       <p className="text-xs text-slate-300 leading-relaxed">{description}</p>
       <Button

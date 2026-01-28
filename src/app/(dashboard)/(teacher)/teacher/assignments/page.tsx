@@ -7,8 +7,8 @@ import { SearchFilterBar } from "@/app/(dashboard)/components/assignment/list/Se
 import { TabsBar } from "@/app/(dashboard)/components/assignment/list/TabsBar"
 import { AuthErrorBoundary } from "@/components/shared/error/AuthErrorBoundary"
 import { FormHeaderBase } from "@/components/shared/header/FormHeaderBase"
-import { useAssignment } from "@/lib/hooks"
 import { ASSIGNMENT_PAGE_ICONS, STUDENT_ROUTES, TEACHER_ROUTES } from "@/lib/constants"
+import { useAssignment } from "@/lib/hooks"
 import { AssignmentStatusType } from "@/types"
 import { Route } from "next"
 
@@ -32,6 +32,12 @@ export default function TeacherAssignmentPage() {
         title="Bài tập"
         description="Tạo, đánh giá và quản lý bài đánh giá của sinh viên"
         showBackButton={false}
+        searchComponent={
+          <SearchFilterBar
+            onSearch={(query) => setSearchQuery(query)}
+            placeholder="Tìm kiếm theo tên bài tập hoặc khóa học..."
+          />
+        }
         actions={[
           {
             icon: ASSIGNMENT_PAGE_ICONS.PLUS,
@@ -41,10 +47,6 @@ export default function TeacherAssignmentPage() {
         ]}
       />
       <div className="mx-6 space-y-6">
-        <SearchFilterBar
-          onSearch={(query) => setSearchQuery(query)}
-          placeholder="Tìm kiếm theo tên bài tập hoặc khóa học..."
-        />
         <TabsBar
           tabs={tabs}
           defaultTab="all"

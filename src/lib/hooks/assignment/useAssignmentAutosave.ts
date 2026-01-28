@@ -1,6 +1,6 @@
 import { useDebounce } from "@/lib/hooks/assignment/useDebounce"
 import type { FormData } from "@/lib/types/assignment.types"
-import { useEffect, useRef } from "react"
+import { useCallback, useEffect, useRef } from "react"
 
 interface UseAssignmentAutosaveProps {
   formData: FormData
@@ -16,6 +16,39 @@ export function useAssignmentAutoSave({
   const callbackRef = useRef<(() => void) | undefined>(undefined)
   const previousDataRef = useRef<Partial<FormData> | null>(null)
 
+  const getChangedFields = useCallback(
+    (current: Partial<FormData>, previous: Partial<FormData> | null): Partial<FormData> => {
+      if (!previous) return {}
+
+      const changedFields: Partial<FormData> = {}
+
+      if (current.title !== previous.title) {
+        changedFields.title = current.title
+      }
+      if (current.description !== previous.description) {
+        changedFields.description = current.description
+      }
+      if (current.instructions !== previous.instructions) {
+        changedFields.instructions = current.instructions
+      }
+      if (current.duration !== previous.duration) {
+        changedFields.duration = current.duration
+      }
+      if (current.maxScore !== previous.maxScore) {
+        changedFields.maxScore = current.maxScore
+      }
+      if (JSON.stringify(current.tags) !== JSON.stringify(previous.tags)) {
+        changedFields.tags = current.tags
+      }
+      if (current.shouldShuffleQuestions !== previous.shouldShuffleQuestions) {
+        changedFields.shouldShuffleQuestions = current.shouldShuffleQuestions
+      }
+
+      return changedFields
+    },
+    []
+  )
+
   useEffect(() => {
     callbackRef.current = () => {
       if (!assignmentId) return
@@ -30,16 +63,19 @@ export function useAssignmentAutoSave({
         shouldShuffleQuestions: formData.shouldShuffleQuestions,
       }
 
-      const dataChanged =
-        !previousDataRef.current ||
-        JSON.stringify(autosaveData) !== JSON.stringify(previousDataRef.current)
-
-      if (dataChanged) {
+      // Initialize on first run
+      if (previousDataRef.current === null) {
         previousDataRef.current = autosaveData
-        autosaveAssignment.current(autosaveData as Record<string, unknown>)
+        return
+      }
+
+      const changedFields = getChangedFields(autosaveData, previousDataRef.current)
+      if (Object.keys(changedFields).length > 0) {
+        previousDataRef.current = autosaveData
+        autosaveAssignment.current(changedFields as Record<string, unknown>)
       }
     }
-  }, [assignmentId, formData, autosaveAssignment])
+  }, [assignmentId, formData, autosaveAssignment, getChangedFields])
 
   useDebounce(formData, 500, () => {
     callbackRef.current?.()

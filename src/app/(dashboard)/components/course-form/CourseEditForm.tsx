@@ -4,7 +4,7 @@ import { Save } from "lucide-react"
 
 import { AutoSaveIndicator } from "@/app/(dashboard)/components/course-form/AutoSaveIndicator"
 import { BasicInfoTab } from "@/app/(dashboard)/components/course-form/BasicInfoTab"
-import CourseFormTabsList from "@/app/(dashboard)/components/course-form/CourseFormTabsList"
+import CourseFormTabsList from "@/app/(dashboard)/components/course-form/CourseTabsList"
 import { AtomicCurriculumProvider } from "@/app/(dashboard)/components/course-form/curriculum/context/atomic-curriculum.context"
 import { CurriculumTab } from "@/app/(dashboard)/components/course-form/curriculum/CurriculumTab"
 import { SettingsTab } from "@/app/(dashboard)/components/course-form/settings/SettingsTab"
@@ -12,8 +12,8 @@ import { PageHeader } from "@/components/shared/component/PageHeader"
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { Form } from "@/components/ui/form"
 import { Tabs, TabsContent } from "@/components/ui/tabs"
-import { useEditCourseForm } from "@/lib/hooks/course"
 import { COURSE_EDIT_LABELS, FORM_MODE } from "@/lib/constants"
+import { useEditCourseForm } from "@/lib/hooks/course"
 
 interface CourseEditFormContentProps {
   courseId: string

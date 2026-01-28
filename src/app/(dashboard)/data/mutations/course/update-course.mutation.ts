@@ -1,9 +1,11 @@
+"use server"
+
 import { UpdateCourseSchema } from "@/app/(dashboard)/data/schema"
-import { syncCourseModulesAndLessons } from "@/lib/hooks/services/course.service"
-import { NotificationService } from "@/lib/hooks/services/notification.service"
 import { AUTH_ERRORS } from "@/lib/constants"
 import { logActivity } from "@/lib/helpers/activity-log"
 import { assertResourceExists } from "@/lib/helpers/authorization.helper"
+import { syncCourseModulesAndLessons } from "@/lib/hooks/services/course.service"
+import { NotificationService } from "@/lib/hooks/services/notification.service"
 import { resolver } from "@blitzjs/rpc"
 import { EntityType, LogAction, UserRole } from "@prisma/client"
 import db from "db"
@@ -42,8 +44,8 @@ export default resolver.pipe(
       return updatedCourse
     })
 
-    // Log activity
-    Promise.allSettled([
+    // Non-blocking side effects
+    void Promise.allSettled([
       logActivity({
         actorId: userId,
         action: LogAction.UPDATE,
@@ -52,7 +54,9 @@ export default resolver.pipe(
         metadata: { title: result.title },
       }),
       NotificationService.notifyCourseUpdate(id, result.title, userId),
-    ])
+    ]).catch((err) => {
+      console.error("Failed to execute side effects:", err)
+    })
 
     return result
   }

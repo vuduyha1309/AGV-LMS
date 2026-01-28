@@ -3,6 +3,7 @@ import {
   AssignmentTextarea,
 } from "@/app/(dashboard)/components/assignment/form-input"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
+import { ASSIGNMENT_VALIDATION } from "@/lib/constants/assignment.constants"
 import type { FormData } from "@/lib/types/assignment.types"
 
 interface InstructionsCardProps {
@@ -19,6 +20,7 @@ export function InstructionsCard({ formData, onFormChange }: InstructionsCardPro
         rows={6}
         value={formData.instructions}
         onChange={(e) => onFormChange("instructions", e.target.value)}
+        maxLength={ASSIGNMENT_VALIDATION.INSTRUCTIONS_MAX_LENGTH}
       />
     </AssignmentFormCard>
   )
