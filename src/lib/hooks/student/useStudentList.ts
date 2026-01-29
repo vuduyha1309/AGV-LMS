@@ -19,8 +19,8 @@ export const useStudentList = () => {
     },
     {
       suspense: false,
-      refetchOnWindowFocus: true,
-      refetchInterval: 3000,
+      // refetchOnWindowFocus: true,
+      // refetchInterval: 3000,
     }
   )
 

@@ -43,7 +43,7 @@ export function CourseTableRow({ course, onEdit, onView }: CourseTableRowProps) 
       </TableCell>
 
       {/* Students - enrollment count */}
-      <TableCell>
+      <TableCell className="whitespace-nowrap">
         <div className="flex items-center gap-1.5 text-xs">
           <Users className="h-3 w-3 text-muted-foreground" />
           <span className="font-bold ">{course._count.enrollments}</span> sinh viên

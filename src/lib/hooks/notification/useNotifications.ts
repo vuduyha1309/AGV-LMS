@@ -30,8 +30,8 @@ export function useNotifications(initialTake = 10): UseNotificationsReturn {
   const [markAllReadMutation] = useMutation(markNotificationsRead)
 
   const notifications: NotificationData[] = (data?.notifications ?? []) as NotificationData[]
-  const totalCount = data?.totalCount ?? 0
   const hasUnread = notifications.some((n) => !n.isRead)
+  const totalCount = data?.totalCount ?? 0
 
   const markAllAsRead = useCallback(async () => {
     await markAllReadMutation({})
