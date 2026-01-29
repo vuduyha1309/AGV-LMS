@@ -21,9 +21,10 @@ interface QuestionFormProps {
   question: BaseQuizQuestion
   onUpdate: (updates: Partial<BaseQuizQuestion>) => void
   onDelete: () => void
+  hideDelete?: boolean
 }
 
-export function QuestionForm({ question, onUpdate, onDelete }: QuestionFormProps) {
+export function QuestionForm({ question, onUpdate, onDelete, hideDelete }: QuestionFormProps) {
   const currentType = question.content?.type || QUESTION_TYPE.SINGLE_CHOICE
   const [activeType, setActiveType] = useState<QuestionType>(currentType)
 
@@ -72,6 +73,7 @@ export function QuestionForm({ question, onUpdate, onDelete }: QuestionFormProps
         activeType={activeType}
         onTypeChange={handleTypeChange}
         onDelete={handleDeleteQuestion}
+        hideDelete={hideDelete}
       />
 
       <div>

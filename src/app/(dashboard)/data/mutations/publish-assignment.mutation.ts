@@ -59,6 +59,10 @@ export default resolver.pipe(
         return { error: ASSIGNMENT_MESSAGES.INVALID_DURATION, success: false }
       }
 
+      if (!assignment.maxScore || assignment.maxScore !== 100) {
+        return { error: ASSIGNMENT_MESSAGES.INVALID_MAX_SCORE, success: false }
+      }
+
       if (assignment.AssignmentQuestion.length === 0) {
         return { error: ASSIGNMENT_MESSAGES.NO_QUESTIONS, success: false }
       }
@@ -103,7 +107,7 @@ export default resolver.pipe(
       }
     }
 
-    const newStatus = AssignmentStatus.PUBLISHED
+    const newStatus = input.isPublishing ? AssignmentStatus.PUBLISHED : AssignmentStatus.DRAFT
 
     const updated = await db.assignment.update({
       where: { id: input.id },

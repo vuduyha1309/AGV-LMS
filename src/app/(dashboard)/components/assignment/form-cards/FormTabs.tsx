@@ -53,7 +53,11 @@ export function FormTabs({ formData, onFormChange, assignmentId }: FormTabsProps
             <InstructionsCard formData={formData} onFormChange={onFormChange} />
           )}
           {activeTab === CREATE_ASSIGNMENT_TABS.RUBRIC && (
-            <RubricCard formData={formData} assignmentId={assignmentId} />
+            <RubricCard
+              formData={formData}
+              assignmentId={assignmentId}
+              onFormChange={onFormChange}
+            />
           )}
           {activeTab === CREATE_ASSIGNMENT_TABS.ATTACHMENTS && (
             <AttachmentsCard

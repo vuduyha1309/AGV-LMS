@@ -7,6 +7,7 @@ import {
 } from "@/app/(dashboard)/components/assignment/form-input"
 
 import { ASSIGNMENT_PAGE_ICONS, ASSIGNMENT_STATUS } from "@/lib/constants"
+import { ASSIGNMENT_VALIDATION_ERRORS } from "@/lib/constants/assignment-validation"
 import { ASSIGNMENT_VALIDATION } from "@/lib/constants/assignment.constants"
 import type { FormData } from "@/lib/types/assignment.types"
 import type { AssignmentStatus } from "@prisma/client"
@@ -18,6 +19,13 @@ interface BasicInfoCardProps {
 }
 
 export function BasicInfoCard({ formData, onFormChange }: BasicInfoCardProps) {
+  // Validation logic for maxScore
+  const isPublished = formData.assignmentStatus === ASSIGNMENT_STATUS.PUBLISHED
+  const maxScoreError =
+    isPublished && formData.maxScore && formData.maxScore !== 100
+      ? ASSIGNMENT_VALIDATION_ERRORS.maxScoreInvalid
+      : undefined
+
   return (
     <AssignmentFormCard icon={ASSIGNMENT_PAGE_ICONS.FILE_TEXT} title="Thông tin cơ bản">
       <div className="grid grid-cols-1 md:grid-cols-6 gap-4 mb-4">
@@ -81,6 +89,7 @@ export function BasicInfoCard({ formData, onFormChange }: BasicInfoCardProps) {
           onChange={(e) =>
             onFormChange("maxScore", e.target.value ? parseInt(e.target.value, 10) : 0)
           }
+          error={maxScoreError}
         />
       </div>
     </AssignmentFormCard>

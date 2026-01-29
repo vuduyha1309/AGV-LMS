@@ -43,6 +43,9 @@ export function useAssignmentAutoSave({
       if (current.shouldShuffleQuestions !== previous.shouldShuffleQuestions) {
         changedFields.shouldShuffleQuestions = current.shouldShuffleQuestions
       }
+      if (JSON.stringify(current.rubric) !== JSON.stringify(previous.rubric)) {
+        changedFields.rubric = current.rubric
+      }
 
       return changedFields
     },
@@ -61,6 +64,7 @@ export function useAssignmentAutoSave({
         maxScore: formData.maxScore,
         tags: formData.tags,
         shouldShuffleQuestions: formData.shouldShuffleQuestions,
+        rubric: formData.rubric,
       }
 
       // Initialize on first run
