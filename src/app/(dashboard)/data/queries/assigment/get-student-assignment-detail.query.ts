@@ -109,6 +109,7 @@ async function fetchAssignmentWithSubmission(
           question: true,
           content: true,
           answer: true,
+          order: true,
           shouldRequireFileUpload: true,
         },
       },
