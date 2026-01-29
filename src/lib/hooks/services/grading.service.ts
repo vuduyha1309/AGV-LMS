@@ -7,13 +7,83 @@ interface GradebookOptions {
 }
 
 export const GradingService = {
-  async getCourseGradebook(options: GradebookOptions) {
+  // Get overall stats for a course gradebook
+  async getGradebookStats(courseId: string) {
+    const [courseTitle, totalStudents, lessons] = await Promise.all([
+      db.course.findUnique({
+        where: { id: courseId },
+        select: { title: true },
+      }),
+      db.enrollment.count({ where: { courseId } }),
+      db.lesson.findMany({
+        where: {
+          module: { courseId },
+          assignmentId: { not: null },
+          type: LessonType.ASSIGNMENT,
+        },
+        select: {
+          id: true,
+          assignment: {
+            select: { maxScore: true },
+          },
+        },
+      }),
+    ])
+
+    const lessonIds = lessons.map((l) => l.id)
+    const rawStats = await db.submission.groupBy({
+      by: ["lessonId", "status"],
+      where: {
+        lessonId: { in: lessonIds },
+      },
+      _avg: { score: true },
+      _count: { _all: true },
+    })
+
+    let totalGlobalSubmissions = 0
+    let totalGlobalPending = 0
+    let globalPercentageSum = 0
+    let globalPercentageCount = 0
+
+    lessons.forEach((lesson) => {
+      const lessonStats = rawStats.filter((s) => s.lessonId === lesson.id)
+      const completedStat = lessonStats.find((s) => s.status === SubmissionStatus.GRADED)
+      const pendingStat = lessonStats.find((s) => s.status === SubmissionStatus.SUBMITTED)
+
+      const submittedCount = completedStat?._count._all ?? ARRAY_LENGTH.EMPTY
+      const pendingCount = pendingStat?._count._all ?? ARRAY_LENGTH.EMPTY
+      const avgScore = completedStat?._avg.score ?? ARRAY_LENGTH.EMPTY
+      const maxScoreOfAssignment = lesson.assignment?.maxScore || ARRAY_LENGTH.COMPLETED
+
+      totalGlobalSubmissions += submittedCount + pendingCount
+      totalGlobalPending += pendingCount
+
+      if (completedStat) {
+        const percentage = (avgScore / maxScoreOfAssignment) * 100
+        globalPercentageSum += percentage
+        globalPercentageCount++
+      }
+    })
+
+    return {
+      courseTitle: courseTitle?.title,
+      totalAssignments: lessons.length,
+      totalSubmissions: totalGlobalSubmissions,
+      pendingReview: totalGlobalPending,
+      avgScore:
+        globalPercentageCount > ARRAY_LENGTH.HAS_ITEMS
+          ? globalPercentageSum / globalPercentageCount
+          : ARRAY_LENGTH.EMPTY,
+      totalStudents,
+    }
+  },
+
+  // Get list of assignments with stats
+  async getGradebookAssignments(options: GradebookOptions) {
     const { courseId, search } = options
 
-    // Get total students and lessons with assignments
     const [totalStudents, lessons] = await Promise.all([
       db.enrollment.count({ where: { courseId } }),
-
       db.lesson.findMany({
         where: {
           module: { courseId },
@@ -38,22 +108,15 @@ export const GradingService = {
       }),
     ])
 
-    // GroupBy lessonId and status
+    const lessonIds = lessons.map((l) => l.id)
     const rawStats = await db.submission.groupBy({
       by: ["lessonId", "status"],
       where: {
-        lessonId: { in: lessons.map((l) => l.id) },
+        lessonId: { in: lessonIds },
       },
       _avg: { score: true },
       _count: { _all: true },
-      _min: { score: true },
-      _max: { score: true },
     })
-
-    let totalGlobalSubmissions = 0
-    let totalGlobalPending = 0
-    let globalPercentageSum = 0
-    let globalPercentageCount = 0
 
     const assignments = lessons.map((lesson) => {
       const lessonStats = rawStats.filter((s) => s.lessonId === lesson.id)
@@ -63,17 +126,6 @@ export const GradingService = {
       const submittedCount = completedStat?._count._all ?? ARRAY_LENGTH.EMPTY
       const pendingCount = pendingStat?._count._all ?? ARRAY_LENGTH.EMPTY
       const avgScore = completedStat?._avg.score ?? ARRAY_LENGTH.EMPTY
-      const maxScoreOfAssignment = lesson.assignment?.maxScore || ARRAY_LENGTH.COMPLETED
-
-      // Update Global Accumulators
-      totalGlobalSubmissions += submittedCount + pendingCount
-      totalGlobalPending += pendingCount
-
-      if (completedStat) {
-        const percentage = (avgScore / maxScoreOfAssignment) * 100
-        globalPercentageSum += percentage
-        globalPercentageCount++
-      }
 
       return {
         lessonId: lesson.id,
@@ -90,20 +142,19 @@ export const GradingService = {
       }
     })
 
-    const globalStats = {
-      totalAssignments: assignments.length,
-      totalSubmissions: totalGlobalSubmissions,
-      pendingReview: totalGlobalPending,
-      avgScore:
-        globalPercentageCount > ARRAY_LENGTH.HAS_ITEMS
-          ? globalPercentageSum / globalPercentageCount
-          : ARRAY_LENGTH.EMPTY,
-    }
+    return assignments
+  },
+
+  async getCourseGradebook(options: GradebookOptions) {
+    const [stats, assignments] = await Promise.all([
+      this.getGradebookStats(options.courseId),
+      this.getGradebookAssignments(options),
+    ])
 
     return {
       assignments,
-      stats: globalStats,
-      totalStudents,
+      stats,
+      totalStudents: stats.totalStudents,
     }
   },
 }
