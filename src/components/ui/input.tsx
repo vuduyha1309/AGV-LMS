@@ -7,6 +7,8 @@ const Input = React.forwardRef<HTMLInputElement, React.ComponentProps<"input">>(
     return (
       <input
         type={type}
+        {...props}
+        ref={ref}
         className={cn(
           "flex w-full min-w-0 bg-input/30 border border-input px-3 text-base shadow-sm transition-colors",
           "h-9 rounded-full md:text-sm",
@@ -18,8 +20,46 @@ const Input = React.forwardRef<HTMLInputElement, React.ComponentProps<"input">>(
           "dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
           className
         )}
-        ref={ref}
-        {...props}
+        onKeyDown={(e) => {
+          if (type === "number") {
+            if (["e", "E", "+"].includes(e.key)) {
+              e.preventDefault()
+            }
+            if (e.key === "-" && props.min !== undefined && Number(props.min) >= 0) {
+              e.preventDefault()
+            }
+          }
+          props.onKeyDown?.(e)
+        }}
+        onWheel={(e) => {
+          if (type === "number") (e.target as HTMLInputElement).blur()
+          props.onWheel?.(e)
+        }}
+        onBlur={(e) => {
+          if (type === "number") {
+            const val = e.target.value
+            if (val !== "" && props.min !== undefined) {
+              const num = Number(val)
+              if (num < Number(props.min)) {
+                e.target.value = String(props.min)
+                props.onChange?.(e as React.ChangeEvent<HTMLInputElement>)
+              }
+            }
+          }
+          props.onBlur?.(e)
+        }}
+        onChange={(e) => {
+          if (type === "number") {
+            const val = e.target.value
+            if (val !== "") {
+              const num = Number(val)
+              if (props.max !== undefined && num > Number(props.max)) {
+                return
+              }
+            }
+          }
+          props.onChange?.(e)
+        }}
       />
     )
   }

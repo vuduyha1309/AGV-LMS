@@ -13,7 +13,13 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
-import { CATEGORY_OPTIONS, FORM_MODE, LEVEL_OPTIONS, STATUS_OPTIONS } from "@/lib/constants"
+import {
+  CATEGORY_OPTIONS,
+  FORM_MODE,
+  LEVEL_OPTIONS,
+  STATUS_OPTIONS,
+  VALIDATION_LIMITS,
+} from "@/lib/constants"
 import { BASIC_INFO_LABELS } from "@/lib/constants/basic-info.constants"
 
 // eslint-disable-next-line max-lines-per-function
@@ -41,6 +47,8 @@ export function BasicInfoFields() {
                   placeholder={BASIC_INFO_LABELS.FIELDS.TITLE.PLACEHOLDER}
                   className="h-12 rounded-xl font-bold border-input focus:ring-primary focus:border-background"
                   {...field}
+                  minLength={VALIDATION_LIMITS.COURSE.TITLE_MIN}
+                  maxLength={VALIDATION_LIMITS.COURSE.TITLE_MAX}
                 />
               </FormControl>
               <FormMessage />
@@ -165,6 +173,7 @@ export function BasicInfoFields() {
                 className="min-h-[180px] rounded-2xl border-input bg-input/20 p-4 text-sm font-medium  focus-visible:ring-primary resize-none leading-relaxed placeholder:font-normal"
                 {...field}
                 value={field.value ?? ""}
+                maxLength={VALIDATION_LIMITS.COURSE.DESCRIPTION_MAX}
               />
             </FormControl>
             <FormMessage />

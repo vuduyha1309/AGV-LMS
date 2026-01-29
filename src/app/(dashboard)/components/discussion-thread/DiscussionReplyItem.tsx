@@ -12,10 +12,9 @@ import {
   NESTED_COMMENT_LABELS,
 } from "@/lib/constants"
 import { getInitials } from "@/lib/helpers/name-init"
-import { formatTimeAgo } from "@/lib/helpers/time-format"
+import { useDiscussionReply } from "@/lib/hooks/discussion/useDiscussionReply"
 import { ReplyData } from "@/lib/types/discussion.types"
 import { ChevronDown, ChevronUp, CornerDownRight, MessageSquare } from "lucide-react"
-import { useState } from "react"
 
 interface DiscussionReplyItemProps {
   reply: ReplyData
@@ -25,32 +24,18 @@ interface DiscussionReplyItemProps {
 
 // eslint-disable-next-line max-lines-per-function
 export function DiscussionReplyItem({ reply, onLike, onReply }: DiscussionReplyItemProps) {
-  const [showReplyForm, setShowReplyForm] = useState(false)
-  const [replyContent, setReplyContent] = useState("")
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isCollapsed, setIsCollapsed] = useState(
-    reply.depth >= NESTED_COMMENT_CONFIG.MAX_VISIBLE_DEPTH
-  )
-
-  const handleSubmitReply = async () => {
-    if (!replyContent.trim()) return
-
-    setIsSubmitting(true)
-    try {
-      await onReply(reply.id, replyContent)
-      setReplyContent("")
-      setShowReplyForm(false)
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
-
-  const indentStyle = {
-    marginLeft: `${
-      Math.min(reply.depth, NESTED_COMMENT_CONFIG.MAX_VISIBLE_DEPTH) *
-      NESTED_COMMENT_CONFIG.INDENT_PX
-    }px`,
-  }
+  const {
+    showReplyForm,
+    setShowReplyForm,
+    replyContent,
+    setReplyContent,
+    isSubmitting,
+    isCollapsed,
+    setIsCollapsed,
+    timeAgo,
+    handleSubmitReply,
+    indentStyle,
+  } = useDiscussionReply({ reply, onReply })
 
   return (
     <div className="animate-in slide-in-from-left-2 duration-300" style={indentStyle}>
@@ -74,7 +59,7 @@ export function DiscussionReplyItem({ reply, onLike, onReply }: DiscussionReplyI
                     {reply.author.name ?? "Unknown"}
                   </span>
                   <span className="text-[9px] text-muted-foreground font-black uppercase tracking-widest block">
-                    {formatTimeAgo(reply.createdAt)}
+                    {timeAgo}
                   </span>
                 </div>
               </div>

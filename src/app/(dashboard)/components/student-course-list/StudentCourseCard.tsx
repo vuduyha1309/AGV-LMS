@@ -3,7 +3,6 @@
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { STUDENT_COURSE_CARD_LABELS } from "@/lib/constants"
-import { formatTimeAgo } from "@/lib/helpers/time-format"
 import { useStudentCourseCard } from "@/lib/hooks/course"
 import { EnrolledCourse } from "@/lib/types/course.types"
 import { Clock, PlayCircle } from "lucide-react"
@@ -14,7 +13,7 @@ interface StudentCourseCardProps {
 }
 
 export function StudentCourseCard({ course }: StudentCourseCardProps) {
-  const { imageUrl, handleClick } = useStudentCourseCard(course)
+  const { imageUrl, handleClick, timeAgo } = useStudentCourseCard(course)
 
   return (
     <Card
@@ -23,14 +22,7 @@ export function StudentCourseCard({ course }: StudentCourseCardProps) {
     >
       {/* Image Section */}
       <div className="aspect-video w-full relative">
-        <Image
-          src={imageUrl}
-          alt={course.title}
-          fill
-          className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
+        <Image src={imageUrl} alt={course.title} fill className="object-cover w-full h-full" />
         <div className="absolute bottom-4 left-4 right-4 flex justify-between items-center">
           <Badge className="h-5 bg-primary/90 backdrop-blur-sm border-none text-primary-foreground">
             {course.lessonCount} {STUDENT_COURSE_CARD_LABELS.LESSONS}
@@ -69,7 +61,7 @@ export function StudentCourseCard({ course }: StudentCourseCardProps) {
         <div className="mt-4 flex items-center text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
           <div className="flex items-center gap-1">
             <Clock className="h-3 w-3" />
-            {STUDENT_COURSE_CARD_LABELS.LAST_UPDATED} {formatTimeAgo(course.lastActiveAt)}
+            {STUDENT_COURSE_CARD_LABELS.LAST_UPDATED} {timeAgo}
           </div>
         </div>
       </CardContent>

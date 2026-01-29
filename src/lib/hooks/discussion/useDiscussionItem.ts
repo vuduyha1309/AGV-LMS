@@ -1,5 +1,5 @@
 import { DISCUSSION_LABELS } from "@/lib/constants"
-import { formatTimeAgo } from "@/lib/helpers/time-format"
+import { useTimeAgo } from "@/lib/hooks/common"
 import { DiscussionSummary } from "@/lib/types/discussion.types"
 import { useCallback, useMemo } from "react"
 
@@ -19,7 +19,7 @@ export function useDiscussionItem({ discussion, onLike, onJoin }: UseDiscussionI
       .slice(0, 2)
   }, [discussion.author.name])
 
-  const timeAgo = useMemo(() => formatTimeAgo(discussion.createdAt), [discussion.createdAt])
+  const timeAgo = useTimeAgo(discussion.createdAt)
 
   const handleLike = useCallback(
     (e: React.MouseEvent) => {

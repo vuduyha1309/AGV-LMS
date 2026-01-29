@@ -1,15 +1,9 @@
 "use client"
 
 import { Card } from "@/components/ui/card"
-import { NOTIFICATION_ICONS } from "@/lib/constants"
-import {
-  NOTIFICATION_COLOR_MAP,
-  NOTIFICATION_PAGE_LABELS,
-  NOTIFICATION_TYPE_CONFIG,
-} from "@/lib/constants/notification.constants"
-import { formatTimeAgo } from "@/lib/helpers/time-format"
+import { NOTIFICATION_PAGE_LABELS } from "@/lib/constants/notification.constants"
+import { useNotification } from "@/lib/hooks/notification/useNotification"
 import { NotificationData } from "@/lib/types/notification.types"
-import { NotificationType } from "@prisma/client"
 import { ArrowRight } from "lucide-react"
 import { Route } from "next"
 import Link from "next/link"
@@ -20,10 +14,10 @@ interface NotificationCardProps {
 }
 
 export function NotificationCard({ notification, linkPrefix }: NotificationCardProps) {
-  const config = NOTIFICATION_TYPE_CONFIG[notification.type as NotificationType]
-  const IconComponent = NOTIFICATION_ICONS[config.icon as keyof typeof NOTIFICATION_ICONS]
-  const colorClass = NOTIFICATION_COLOR_MAP[config.color as keyof typeof NOTIFICATION_COLOR_MAP]
+  const { timeAgo, config } = useNotification({ notification })
+  if (!config) return null
 
+  const { IconComponent, colorClass } = config
   const isUnread = !notification.isRead
 
   return (
@@ -66,7 +60,7 @@ export function NotificationCard({ notification, linkPrefix }: NotificationCardP
             {/* Meta: Time & Action */}
             <div className="flex flex-col items-end shrink-0 gap-2">
               <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest leading-none">
-                {formatTimeAgo(notification.createdAt)}
+                {timeAgo}
               </span>
               <div className="flex items-center gap-1 text-[10px] font-black uppercase tracking-widest text-primary opacity-0 group-hover:opacity-100 transition-opacity leading-none">
                 {NOTIFICATION_PAGE_LABELS.VIEW_DETAILS}

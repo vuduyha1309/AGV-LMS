@@ -31,6 +31,7 @@ import {
   FORM_MODE,
   FormMode,
   LESSON_FORM_LABELS,
+  VALIDATION_LIMITS,
 } from "@/lib/constants"
 import { useLessonForm } from "@/lib/hooks"
 
@@ -84,6 +85,8 @@ export function LessonForm({
                     {...field}
                     placeholder={LESSON_FORM_LABELS.FIELDS.TITLE_PLACEHOLDER}
                     className="bg-input/30"
+                    minLength={VALIDATION_LIMITS.LESSON.TITLE_MIN}
+                    maxLength={VALIDATION_LIMITS.LESSON.TITLE_MAX}
                   />
                 </FormControl>
                 <FormMessage />
@@ -225,8 +228,11 @@ export function LessonForm({
                       disabled={isAssignmentType}
                       readOnly={isAssignmentType}
                       placeholder={CURRICULUM_LABELS.DURATION_UNIT}
+                      min={VALIDATION_LIMITS.LESSON.DURATION_MIN}
+                      max={VALIDATION_LIMITS.LESSON.DURATION_MAX}
                     />
                   </FormControl>
+
                   <FormMessage />
                 </FormItem>
               )
