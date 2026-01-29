@@ -1,6 +1,7 @@
 "use server"
 
 import { ASSIGNMENT_DEFAULTS } from "@/lib/constants/assignment.constants"
+import { QUESTION_TYPE } from "@/lib/constants/options.constants"
 import { resolver } from "@blitzjs/rpc"
 import { AssignmentStatus } from "@prisma/client"
 import db from "db"
@@ -33,8 +34,31 @@ export default resolver.pipe(
         maxScore: ASSIGNMENT_DEFAULTS.MAX_SCORE,
         assignmentStatus: AssignmentStatus.DRAFT,
         tags: [],
-        rubric: undefined,
+        // Auto-create initial empty rubric as JSON
+        rubric: [
+          {
+            id: Math.random().toString(36).substr(2, 9),
+            title: "",
+            description: "",
+            points: 1,
+          },
+        ],
         createdBy: userId,
+        AssignmentQuestion: {
+          create: {
+            question: "",
+            content: {
+              type: QUESTION_TYPE.SINGLE_CHOICE,
+              options: ["", "", "", ""],
+            },
+            answer: {},
+            order: 1,
+            shouldRequireFileUpload: false,
+          },
+        },
+      },
+      include: {
+        AssignmentQuestion: true,
       },
     })
 

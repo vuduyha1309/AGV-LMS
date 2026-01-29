@@ -4,6 +4,7 @@ import { ErrorDialog, SuccessDialog } from "@/app/(dashboard)/components/assignm
 import { AssignmentForm } from "@/app/(dashboard)/components/assignment/form-cards/AssignmentForm"
 import { AuthErrorBoundary } from "@/components/shared/error/AuthErrorBoundary"
 import { FormHeaderBase } from "@/components/shared/header/FormHeaderBase"
+import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import {
   useAssignmentAutoSave,
   useCreateAssignmentForm,
@@ -71,6 +72,10 @@ export default function CreateAssignmentPage() {
         redirectPath={CLIENT_AUTH.REDIRECT.TEACHER_DASHBOARD}
       />
     )
+  }
+
+  if (!assignmentId) {
+    return <DashboardLoading fullScreen={false} message="Đang tạo bài tập..." />
   }
 
   return (

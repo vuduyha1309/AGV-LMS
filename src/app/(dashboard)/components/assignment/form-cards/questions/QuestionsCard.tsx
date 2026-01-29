@@ -71,6 +71,7 @@ export function QuestionsCard({ assignmentId, initialQuestions = [] }: Questions
                   updateQuestionField(q.id as string, updates as BaseQuizQuestion)
                 }
                 onDelete={() => removeQuestion(q.id as string)}
+                hideDelete={questions.length === 1}
               />
             ))}
 

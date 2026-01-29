@@ -44,6 +44,7 @@ export const ASSIGNMENT_MESSAGES = {
   EMPTY_ANSWER: "Phải có câu trả lời cho câu hỏi",
   EMPTY_OPTIONS: "Các lựa chọn không được để trống",
   INSUFFICIENT_OPTIONS: "Câu hỏi trắc nghiệm phải có ít nhất 2 lựa chọn",
+  INVALID_MAX_SCORE: "Điểm tối đa bài tập phải bằng 100",
 } as const
 
 export const RUBRIC_ERROR_MESSAGES = {

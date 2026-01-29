@@ -39,8 +39,11 @@ export function useQuestionsManagement({
   )
   const [selectedQuestionId, setSelectedQuestionId] = useState<string | null>(null)
 
-  const { addQuestion: mutateAddQuestion, removeQuestion: mutateRemoveQuestion } =
-    useQuestionMutations()
+  const {
+    addQuestion: mutateAddQuestion,
+    removeQuestion: mutateRemoveQuestion,
+    handleSave,
+  } = useQuestionMutations()
 
   useEffect(() => {
     if (initialQuestions && initialQuestions.length > 0) {
@@ -85,10 +88,18 @@ export function useQuestionsManagement({
     if (success) {
       setQuestions((prev) => {
         const filtered = prev.filter((q) => q.id !== questionId)
-        return filtered.map((q, index) => ({
+        const reordered = filtered.map((q, index) => ({
           ...q,
           order: index + 1,
         }))
+        // Auto-save the updated order for remaining questions
+        reordered.forEach((q) => {
+          const oldOrder = prev.find((pq) => pq.id === q.id)?.order
+          if (q.id && q.order !== oldOrder) {
+            handleSave(q)
+          }
+        })
+        return reordered
       })
       if (selectedQuestionId === questionId) {
         setSelectedQuestionId(null)

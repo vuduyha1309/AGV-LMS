@@ -4,23 +4,20 @@ import { ErrorDialog } from "@/app/(dashboard)/components/assignment/dialogs"
 import { RubricForm } from "@/app/(dashboard)/components/assignment/form-cards/RubricForm"
 import { AssignmentFormCard } from "@/app/(dashboard)/components/assignment/form-input"
 import { Button } from "@/components/ui/button"
-import { useRubricAutosave, useRubricManagement } from "@/lib/hooks/assignment"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
+import { useRubricAutosave } from "@/lib/hooks/assignment"
 import type { FormData, RubricItem } from "@/lib/types/assignment.types"
-import { useCallback, useState } from "react"
+import { useCallback, useMemo, useState } from "react"
+import { v4 as uuidv4 } from "uuid"
 
 interface RubricCardProps {
   formData: FormData
   assignmentId: string | null
+  onFormChange: (key: keyof FormData, value: FormData[keyof FormData]) => void
 }
 
-export function RubricCard({ formData, assignmentId }: RubricCardProps) {
-  const initialRubrics = formData.rubric || []
-  const { rubrics, addRubric, updateRubricField, removeRubric } = useRubricManagement({
-    assignmentId,
-    initialRubrics,
-  })
-
+export function RubricCard({ formData, assignmentId, onFormChange }: RubricCardProps) {
+  const rubrics = useMemo(() => formData.rubric || [], [formData.rubric])
   const [isAdding, setIsAdding] = useState(false)
   const [showErrorDialog, setShowErrorDialog] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -30,6 +27,7 @@ export function RubricCard({ formData, assignmentId }: RubricCardProps) {
     setShowErrorDialog(true)
   }
 
+  // Auto-save rubrics with debounce
   useRubricAutosave({
     rubrics,
     assignmentId,
@@ -40,26 +38,34 @@ export function RubricCard({ formData, assignmentId }: RubricCardProps) {
     if (!assignmentId) return
     setIsAdding(true)
     try {
-      await addRubric()
-    } catch (error) {
-      console.error(error)
+      const newRubric: RubricItem = {
+        id: uuidv4(),
+        title: "",
+        description: "",
+        points: 1,
+      }
+      onFormChange("rubric", [...rubrics, newRubric])
     } finally {
       setIsAdding(false)
     }
-  }, [assignmentId, addRubric])
+  }, [assignmentId, rubrics, onFormChange])
 
   const handleRemoveRubric = useCallback(
-    async (rubricId: string) => {
-      await removeRubric(rubricId)
+    (rubricId: string) => {
+      onFormChange(
+        "rubric",
+        rubrics.filter((r) => r.id !== rubricId)
+      )
     },
-    [removeRubric]
+    [rubrics, onFormChange]
   )
 
   const handleUpdateRubricField = useCallback(
     (rubricId: string, updates: Partial<RubricItem>) => {
-      updateRubricField(rubricId, updates)
+      const updated = rubrics.map((r) => (r.id === rubricId ? { ...r, ...updates } : r))
+      onFormChange("rubric", updated)
     },
-    [updateRubricField]
+    [rubrics, onFormChange]
   )
 
   return (
@@ -82,6 +88,7 @@ export function RubricCard({ formData, assignmentId }: RubricCardProps) {
                     rubric={r}
                     onUpdate={(updates) => handleUpdateRubricField(r.id, updates)}
                     onDelete={() => handleRemoveRubric(r.id)}
+                    hideDelete={rubrics.length === 1}
                   />
                 ))}
             </div>
