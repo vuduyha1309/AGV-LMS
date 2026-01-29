@@ -1,5 +1,3 @@
-"use client"
-
 import getStudentAssignmentDetail, {
   type StudentSubmissionAnswer,
 } from "@/app/(dashboard)/data/queries/assigment/get-student-assignment-detail.query"

@@ -10,7 +10,7 @@ export function LessonViewerFooter() {
     useLessonViewerContext()
 
   return (
-    <footer className="h-20 bg-card border-t border-border px-8 flex items-center justify-between shrink-0 shadow-[0_-10px_20px_-5px_hsl(var(--foreground)/0.05)]">
+    <footer className="h-20 bg-card border-t border-border px-8 flex items-center justify-between shrink-0">
       {/* Previous Button */}
       <Button
         variant="ghost"

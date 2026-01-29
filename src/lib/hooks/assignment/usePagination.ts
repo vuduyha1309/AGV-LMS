@@ -1,5 +1,3 @@
-"use client"
-
 import { useMemo, useState } from "react"
 
 interface UsePaginationProps<T> {

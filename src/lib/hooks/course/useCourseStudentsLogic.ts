@@ -1,5 +1,3 @@
-"use client"
-
 import { useCourseDetail, useCourseStudents } from "@/lib/hooks/course"
 import { useEnrollStudents } from "@/lib/hooks/enrollment"
 

@@ -3,7 +3,6 @@
 import { GetCourseDetailSchema } from "@/app/(dashboard)/data/schema/course-detail.schema"
 import { AUTH_ERRORS } from "@/lib/constants"
 import { assertOwnership, assertResourceExists } from "@/lib/helpers/authorization.helper"
-import { ProgressService } from "@/lib/hooks/services/progress.service"
 import { resolver } from "@blitzjs/rpc"
 import { AuthorizationError } from "blitz"
 import db from "db"
@@ -65,15 +64,12 @@ export default resolver.pipe(
 
     if (!course) return null
 
-    // Get lock status for all lessons
-    const lockStatus = await ProgressService.computeLockStatus(course.modules)
-
-    // Add isLocked to each lesson
+    // For teacher/owner: All lessons are unlocked
     const modulesWithLock = course.modules.map((module) => ({
       ...module,
       lessons: module.lessons.map((lesson) => ({
         ...lesson,
-        isLocked: lockStatus.get(lesson.id)?.isLocked ?? false,
+        isLocked: false,
       })),
     }))
 
