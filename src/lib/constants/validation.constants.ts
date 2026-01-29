@@ -4,7 +4,7 @@ export const VALIDATION_LIMITS = {
     TITLE_MAX: 100,
     DESCRIPTION_MAX: 2000,
     MAX_STUDENTS_MIN: 1,
-    MAX_STUDENTS_MAX: 99999999999,
+    MAX_STUDENTS_MAX: 9999999,
   },
   MODULE: {
     TITLE_MIN: 5,
@@ -14,8 +14,7 @@ export const VALIDATION_LIMITS = {
     TITLE_MIN: 5,
     TITLE_MAX: 100,
     DURATION_MIN: 0,
-    DURATION_MAX: 99999999999, // in minutes
-    CONTENT_MAX: 99999999999,
+    DURATION_MAX: 9999999, // in minutes
   },
 } as const
 
@@ -36,7 +35,6 @@ export const VALIDATION_MESSAGES = {
     TITLE_MAX: `Tiêu đề bài học không được vượt quá ${VALIDATION_LIMITS.LESSON.TITLE_MAX} ký tự`,
     DURATION_MIN: `Thời lượng không được nhỏ hơn ${VALIDATION_LIMITS.LESSON.DURATION_MIN} phút`,
     DURATION_MAX: `Thời lượng không được vượt quá ${VALIDATION_LIMITS.LESSON.DURATION_MAX} phút`,
-    CONTENT_MAX: `Nội dung bài học không được vượt quá ${VALIDATION_LIMITS.LESSON.CONTENT_MAX} ký tự`,
     VIDEO_URL_REQUIRED: "URL Video không được để trống",
     VIDEO_URL_INVALID: "URL Video không hợp lệ",
     CONTENT_REQUIRED: "Nội dung bài học không được để trống",

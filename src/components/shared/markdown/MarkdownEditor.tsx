@@ -52,7 +52,7 @@ export function MarkdownEditor({
             value={value}
             onChange={(e) => onChange(e.target.value)}
             placeholder={placeholder}
-            className="min-h-[200px] bg-input/10 border-input rounded-2xl resize-none focus-visible:ring-primary/20 transition-all font-mono text-sm leading-relaxed p-4"
+            className="min-h-[200px] bg-input/10 border-input rounded-2xl resize-y focus-visible:ring-primary/20 transition-all font-mono text-sm leading-relaxed p-4"
             maxLength={maxLength}
           />
         </TabsContent>

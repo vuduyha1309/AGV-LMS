@@ -150,7 +150,6 @@ export function LessonForm({
                       value={field.value || ""}
                       onChange={field.onChange}
                       placeholder={LESSON_FORM_LABELS.MARKDOWN.PLACEHOLDER}
-                      maxLength={VALIDATION_LIMITS.LESSON.CONTENT_MAX}
                     />
                   </FormControl>
                   <FormMessage />

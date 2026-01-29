@@ -50,7 +50,7 @@ export function ImageUpload({
       <div
         className={cn(
           "relative border-2 border-dashed rounded-xl transition-all duration-200 cursor-pointer overflow-hidden",
-          "min-h-[150px] flex items-center justify-center",
+          "aspect-video w-full max-w-[400px] flex items-center justify-center bg-input/5",
           isDragOver && "border-primary bg-primary/5",
           !isDragOver && "border-muted-foreground/25 hover:border-primary/50",
           isDisabled && "opacity-50 cursor-not-allowed"
@@ -95,7 +95,7 @@ function UploadingState() {
 
 function PreviewState({ previewUrl, onRemove }: { previewUrl: string; onRemove: () => void }) {
   return (
-    <div className="relative min-w-[150px] h-full min-h-[150px]">
+    <div className="relative w-full h-full">
       <Image src={previewUrl} alt="Preview" fill className="object-cover" />
       <div className="absolute inset-0 bg-foreground/40 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center">
         <Button
