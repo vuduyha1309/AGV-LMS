@@ -1,9 +1,10 @@
 import getCourseGradebook from "@/app/(dashboard)/data/queries/course/get-course-gradebook.query"
-import { ARRAY_LENGTH, DEFAULT_STATS, TEACHER_ROUTES } from "@/lib/constants"
+import { ARRAY_LENGTH, AUTOSAVE_CONFIG, DEFAULT_STATS, TEACHER_ROUTES } from "@/lib/constants"
+import { useDebounce } from "@/lib/hooks/common"
 import { useQuery } from "@blitzjs/rpc"
 import { Route } from "next"
 import { useRouter } from "next/navigation"
-import { useDeferredValue, useState } from "react"
+import { useState } from "react"
 
 interface UseCourseGradebookProps {
   courseId: string
@@ -12,19 +13,19 @@ interface UseCourseGradebookProps {
 export function useCourseGradebook({ courseId }: UseCourseGradebookProps) {
   const router = useRouter()
   const [searchTerm, setSearchTerm] = useState("")
-  const deferredSearch = useDeferredValue(searchTerm)
+  const debouncedSearch = useDebounce(searchTerm, AUTOSAVE_CONFIG.DEBOUNCE_MS)
 
   const [data, { isLoading, error, refetch }] = useQuery(
     getCourseGradebook,
-    { courseId, search: deferredSearch || undefined },
+    { courseId, search: debouncedSearch || undefined },
     { suspense: false, staleTime: 0 }
   )
 
   const isEmpty =
     (data?.gradebookData.assignments.length ?? ARRAY_LENGTH.EMPTY) === ARRAY_LENGTH.EMPTY &&
-    !deferredSearch
+    !debouncedSearch
   const isNotFound =
-    deferredSearch.length > ARRAY_LENGTH.HAS_ITEMS &&
+    debouncedSearch.length > ARRAY_LENGTH.HAS_ITEMS &&
     (data?.gradebookData.assignments.length ?? ARRAY_LENGTH.EMPTY) === ARRAY_LENGTH.EMPTY
 
   const handleViewAssignmentDetail = (assignmentId: string) => {
