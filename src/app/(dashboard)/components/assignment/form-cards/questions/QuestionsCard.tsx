@@ -63,7 +63,7 @@ export function QuestionsCard({ assignmentId, initialQuestions = [] }: Questions
         {questions.length > 0 &&
           questions
             .filter((q) => q.id)
-            .map((q, index) => (
+            .map((q) => (
               <QuestionForm
                 key={q.id}
                 question={q}
@@ -71,7 +71,7 @@ export function QuestionsCard({ assignmentId, initialQuestions = [] }: Questions
                   updateQuestionField(q.id as string, updates as BaseQuizQuestion)
                 }
                 onDelete={() => removeQuestion(q.id as string)}
-                hideDelete={index === 0}
+                hideDelete={questions.length === 1}
               />
             ))}
 

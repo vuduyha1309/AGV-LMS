@@ -1,9 +1,11 @@
 "use client"
 
+import { ErrorDialog } from "@/app/(dashboard)/components/assignment/dialogs"
 import { RubricForm } from "@/app/(dashboard)/components/assignment/form-cards/RubricForm"
 import { AssignmentFormCard } from "@/app/(dashboard)/components/assignment/form-input"
 import { Button } from "@/components/ui/button"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
+import { useRubricAutosave } from "@/lib/hooks/assignment"
 import type { FormData, RubricItem } from "@/lib/types/assignment.types"
 import { useCallback, useMemo, useState } from "react"
 import { v4 as uuidv4 } from "uuid"
@@ -17,6 +19,20 @@ interface RubricCardProps {
 export function RubricCard({ formData, assignmentId, onFormChange }: RubricCardProps) {
   const rubrics = useMemo(() => formData.rubric || [], [formData.rubric])
   const [isAdding, setIsAdding] = useState(false)
+  const [showErrorDialog, setShowErrorDialog] = useState(false)
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
+
+  const handleAutosaveError = (error: string) => {
+    setErrorMessage(error)
+    setShowErrorDialog(true)
+  }
+
+  // Auto-save rubrics with debounce
+  useRubricAutosave({
+    rubrics,
+    assignmentId,
+    onError: handleAutosaveError,
+  })
 
   const handleAddRubric = useCallback(async () => {
     if (!assignmentId) return
@@ -53,28 +69,36 @@ export function RubricCard({ formData, assignmentId, onFormChange }: RubricCardP
   )
 
   return (
-    <AssignmentFormCard icon={ASSIGNMENT_PAGE_ICONS.TRIPLE_CIRCLE} title="Bảng đánh giá (Rubric)">
-      <div className="space-y-4">
-        {rubrics.length > 0 && (
-          <div className="space-y-3">
-            {rubrics
-              .filter((r) => r.id)
-              .map((r, index) => (
-                <RubricForm
-                  key={r.id}
-                  rubric={r}
-                  onUpdate={(updates) => handleUpdateRubricField(r.id, updates)}
-                  onDelete={() => handleRemoveRubric(r.id)}
-                  hideDelete={index === 0}
-                />
-              ))}
-          </div>
-        )}
+    <>
+      <ErrorDialog
+        open={showErrorDialog}
+        onOpenChange={setShowErrorDialog}
+        message={errorMessage || ""}
+      />
 
-        <Button onClick={handleAddRubric} disabled={isAdding} className="w-full">
-          {isAdding ? "Đang thêm..." : `+ Thêm tiêu chí ${rubrics.length > 0 ? "mới" : ""}`}
-        </Button>
-      </div>
-    </AssignmentFormCard>
+      <AssignmentFormCard icon={ASSIGNMENT_PAGE_ICONS.TRIPLE_CIRCLE} title="Bảng đánh giá (Rubric)">
+        <div className="space-y-4">
+          {rubrics.length > 0 && (
+            <div className="space-y-3">
+              {rubrics
+                .filter((r) => r.id)
+                .map((r) => (
+                  <RubricForm
+                    key={r.id}
+                    rubric={r}
+                    onUpdate={(updates) => handleUpdateRubricField(r.id, updates)}
+                    onDelete={() => handleRemoveRubric(r.id)}
+                    hideDelete={rubrics.length === 1}
+                  />
+                ))}
+            </div>
+          )}
+
+          <Button onClick={handleAddRubric} disabled={isAdding} className="w-full">
+            {isAdding ? "Đang thêm..." : `+ Thêm tiêu chí ${rubrics.length > 0 ? "mới" : ""}`}
+          </Button>
+        </div>
+      </AssignmentFormCard>
+    </>
   )
 }
