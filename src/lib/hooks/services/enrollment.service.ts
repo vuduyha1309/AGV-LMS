@@ -212,9 +212,10 @@ export class EnrollmentService {
     const progress = Math.round((completedLessons / totalLessons) * 100)
 
     // Update enrollment
-    await db.enrollment.update({
+    await db.enrollment.updateMany({
       where: {
-        studentId_courseId: { studentId: userId, courseId },
+        studentId: userId,
+        courseId,
       },
       data: {
         progress,

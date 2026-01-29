@@ -1,5 +1,3 @@
-"use client"
-
 import { useLessonViewer } from "@/lib/hooks/lesson/useLessonViewer"
 import { CourseDetailData, LessonDetail } from "@/lib/types/course.types"
 

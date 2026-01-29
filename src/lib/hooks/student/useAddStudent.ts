@@ -1,5 +1,3 @@
-"use client"
-
 import { useMutation, useQuery } from "@blitzjs/rpc"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useState } from "react"
