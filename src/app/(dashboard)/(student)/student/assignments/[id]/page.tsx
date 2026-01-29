@@ -2,8 +2,6 @@
 
 import {
   StudentAssignmentInfoCard,
-  StudentAssignmentQuestionsCard,
-  StudentAssignmentReviewCard,
   StudentAssignmentStatusCard,
   StudentAssignmentSubmissionCard,
 } from "@/app/(dashboard)/components/assignment/detail"
@@ -59,51 +57,38 @@ export default function StudentAssignmentDetailPage({
         }`}
       >
         <div className={canDoAssignment ? "col-span-12" : "col-span-8"}>
-          <div className="bg-background rounded-[22px] p-6 border border-border">
-            <StudentAssignmentInfoCard
-              title={assignmentData.title}
-              description={assignmentData.description}
-              instructions={assignmentData.instructions}
-              duration={assignmentData.duration}
-              maxScore={assignmentData.maxScore}
-              courseName={assignmentData.courseName}
-              submissionStatus={assignmentData.submission?.status}
-            />
-          </div>
+          <StudentAssignmentInfoCard
+            title={assignmentData.title}
+            description={assignmentData.description}
+            instructions={assignmentData.instructions}
+            duration={assignmentData.duration}
+            maxScore={assignmentData.maxScore}
+            courseName={assignmentData.courseName}
+            submissionStatus={assignmentData.submission?.status}
+            rubric={assignmentData.rubric as string | null | undefined}
+            canDoAssignment={canDoAssignment}
+            questions={assignmentData.questions}
+            answers={answers}
+            onAnswersChange={(newAnswers) => setAnswers(newAnswers)}
+            onFilesChange={undefined}
+            submittedAnswers={assignmentData.submission?.answers}
+            questionsCardRef={questionsCardRef}
+          />
         </div>
 
         {!canDoAssignment && (
           <div className="col-span-4">
-            <div className="bg-background rounded-[22px] p-6 border border-border">
-              <StudentAssignmentStatusCard
-                submission={assignmentData.submission}
-                maxScore={assignmentData.maxScore}
-              />
-            </div>
+            <StudentAssignmentStatusCard
+              submission={assignmentData.submission}
+              maxScore={assignmentData.maxScore}
+            />
           </div>
         )}
       </div>
 
       <div className={`${canDoAssignment ? "p-6 mx-auto max-w-7xl" : "mx-6"} space-y-6`}>
         {canDoAssignment && (
-          <>
-            <StudentAssignmentQuestionsCard
-              ref={questionsCardRef}
-              questions={assignmentData.questions}
-              initialAnswers={answers}
-              onAnswersChange={(newAnswers) => {
-                setAnswers(newAnswers)
-              }}
-            />
-            <StudentAssignmentSubmissionCard onSubmit={onSubmit} isLoading={isLoading} />
-          </>
-        )}
-
-        {!canDoAssignment && assignmentData.submission?.answers && (
-          <StudentAssignmentReviewCard
-            questions={assignmentData.questions}
-            submittedAnswers={assignmentData.submission.answers}
-          />
+          <StudentAssignmentSubmissionCard onSubmit={onSubmit} isLoading={isLoading} />
         )}
 
         <div className="flex justify-center">

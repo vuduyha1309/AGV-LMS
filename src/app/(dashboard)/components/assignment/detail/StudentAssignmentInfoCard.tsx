@@ -1,7 +1,9 @@
 "use client"
 
 import { AssignmentInfoCard } from "@/app/(dashboard)/components/assignment/detail/AssignmentInfoCard"
-import { SubmissionStatus } from "@prisma/client"
+import { StudentSubmissionAnswer } from "@/app/(dashboard)/data/queries/assigment/get-student-assignment-detail.query"
+import type { SubmissionStatus } from "@prisma/client"
+import type { JsonValue } from "@prisma/client/runtime/library"
 
 interface StudentAssignmentInfoCardProps {
   title: string | null
@@ -11,6 +13,21 @@ interface StudentAssignmentInfoCardProps {
   maxScore: number | null
   courseName: string | null
   submissionStatus?: SubmissionStatus
+  rubric?: string | null
+  canDoAssignment?: boolean
+  questions?: Array<{
+    id: string
+    question: string | null
+    content: JsonValue
+    answer: JsonValue
+    order: number | null
+    shouldRequireFileUpload: boolean
+  }>
+  answers?: { questionId: string; answer: unknown }[]
+  onAnswersChange?: (answers: { questionId: string; answer: unknown }[]) => void
+  onFilesChange?: (files: { questionId: string; files: File[] }[]) => void
+  submittedAnswers?: StudentSubmissionAnswer[]
+  questionsCardRef?: React.Ref<HTMLDivElement>
 }
 
 export function StudentAssignmentInfoCard({
@@ -21,6 +38,14 @@ export function StudentAssignmentInfoCard({
   maxScore,
   courseName,
   submissionStatus,
+  rubric,
+  canDoAssignment,
+  questions,
+  answers,
+  onAnswersChange,
+  onFilesChange,
+  submittedAnswers,
+  questionsCardRef,
 }: StudentAssignmentInfoCardProps) {
   return (
     <AssignmentInfoCard
@@ -31,7 +56,16 @@ export function StudentAssignmentInfoCard({
       maxScore={maxScore || 0}
       courseName={courseName}
       submissionStatus={submissionStatus}
-      hideRubric={true}
+      rubric={rubric}
+      hideRubric={false}
+      isStudent={true}
+      canDoAssignment={canDoAssignment}
+      questions={questions}
+      answers={answers}
+      onAnswersChange={onAnswersChange}
+      onFilesChange={onFilesChange}
+      submittedAnswers={submittedAnswers}
+      questionsCardRef={questionsCardRef}
     />
   )
 }

@@ -118,6 +118,12 @@ export default async function getStudentAssignments(
       })
     })
 
+    assignmentsList.sort((a, b) => {
+      const titleA = a.title || ""
+      const titleB = b.title || ""
+      return titleA.localeCompare(titleB)
+    })
+
     return {
       assignments: assignmentsList,
     }

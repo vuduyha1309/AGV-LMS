@@ -1,10 +1,18 @@
 "use client"
 
-import { AssignmentContent } from "@/app/(dashboard)/components/assignment/detail/AssignmentContent"
-import { AssignmentHeader } from "@/app/(dashboard)/components/assignment/detail/AssignmentHeader"
-import { AssignmentSettings } from "@/app/(dashboard)/components/assignment/detail/AssignmentSettings"
+import { AssignmentAttachmentsView } from "@/app/(dashboard)/components/assignment/detail/AssignmentAttachmentsView"
+import { AssignmentBasicInfoView } from "@/app/(dashboard)/components/assignment/detail/AssignmentBasicInfoView"
+import { AssignmentInstructionsView } from "@/app/(dashboard)/components/assignment/detail/AssignmentInstructionsView"
+import { AssignmentRubricView } from "@/app/(dashboard)/components/assignment/detail/AssignmentRubricView"
+import { StudentAssignmentQuestionsCard } from "@/app/(dashboard)/components/assignment/detail/StudentAssignmentQuestionsCard"
+import { StudentAssignmentReviewCard } from "@/app/(dashboard)/components/assignment/detail/StudentAssignmentReviewCard"
+import { TeacherAssignmentQuestionsCard } from "@/app/(dashboard)/components/assignment/detail/TeacherAssignmentQuestionsCard"
+import { TabsBar } from "@/app/(dashboard)/components/assignment/list"
 import type { AssignmentDetail } from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
+import { StudentSubmissionAnswer } from "@/app/(dashboard)/data/queries/assigment/get-student-assignment-detail.query"
+import { CREATE_ASSIGNMENT_TABS, CREATE_ASSIGNMENT_TABS_ARRAY } from "@/lib/constants"
 import { SubmissionStatus } from "@prisma/client"
+import { useState } from "react"
 
 type AssignmentInfoCardProps = Partial<
   Pick<
@@ -18,6 +26,7 @@ type AssignmentInfoCardProps = Partial<
     | "canSubmitLate"
     | "shouldShuffleQuestions"
     | "rubric"
+    | "questions"
   >
 > & {
   assignmentName: string
@@ -25,45 +34,88 @@ type AssignmentInfoCardProps = Partial<
   courseName?: string | null
   submissionStatus?: SubmissionStatus | null
   hideRubric?: boolean
+  isStudent?: boolean
+  canDoAssignment?: boolean
+  answers?: { questionId: string; answer: unknown }[]
+  onAnswersChange?: (answers: { questionId: string; answer: unknown }[]) => void
+  onFilesChange?: (files: { questionId: string; files: File[] }[]) => void
+  submittedAnswers?: StudentSubmissionAnswer[]
+  questionsCardRef?: React.Ref<HTMLDivElement>
 }
 
 export function AssignmentInfoCard({
   assignmentName,
   instructions,
   duration,
-  onEdit,
-  courseName,
-  submissionStatus,
   description,
   maxScore,
   assignmentStatus,
   canSubmitLate,
   shouldShuffleQuestions,
   rubric,
+  questions = [],
+  onEdit,
   hideRubric,
+  isStudent,
+  canDoAssignment,
+  answers,
+  onAnswersChange,
+  onFilesChange,
+  submittedAnswers,
+  questionsCardRef,
 }: AssignmentInfoCardProps) {
+  const [activeTab, setActiveTab] = useState(CREATE_ASSIGNMENT_TABS.QUESTION)
+  const tabsArray = CREATE_ASSIGNMENT_TABS_ARRAY
+
   return (
-    <div className="space-y-4">
-      <AssignmentHeader
-        assignmentName={assignmentName || "Untitled Assignment"}
+    <>
+      <AssignmentBasicInfoView
+        assignmentName={assignmentName}
+        description={description}
         duration={duration}
         maxScore={maxScore}
         assignmentStatus={assignmentStatus}
-        submissionStatus={submissionStatus}
-        courseName={courseName}
+        canSubmitLate={canSubmitLate}
+        shouldShuffleQuestions={shouldShuffleQuestions}
         onEdit={onEdit}
       />
 
-      <AssignmentContent
-        description={description}
-        instructions={instructions}
-        rubric={!hideRubric ? rubric : undefined}
-      />
-
-      <AssignmentSettings
-        canSubmitLate={canSubmitLate}
-        shouldShuffleQuestions={shouldShuffleQuestions}
-      />
-    </div>
+      <div className="mt-6">
+        <TabsBar
+          tabs={tabsArray}
+          defaultTab={CREATE_ASSIGNMENT_TABS.QUESTION}
+          onTabChange={setActiveTab}
+        >
+          <div className="mt-4 bg-background rounded-[22px] p-6 border border-border">
+            {activeTab === CREATE_ASSIGNMENT_TABS.QUESTION &&
+              (isStudent ? (
+                canDoAssignment ? (
+                  <StudentAssignmentQuestionsCard
+                    ref={questionsCardRef}
+                    questions={questions}
+                    initialAnswers={answers}
+                    onAnswersChange={onAnswersChange}
+                    onFilesChange={onFilesChange}
+                  />
+                ) : (
+                  <StudentAssignmentReviewCard
+                    questions={questions}
+                    submittedAnswers={(submittedAnswers || []) as StudentSubmissionAnswer[]}
+                  />
+                )
+              ) : (
+                <TeacherAssignmentQuestionsCard questions={questions} />
+              ))}
+            {activeTab === CREATE_ASSIGNMENT_TABS.INSTRUCTIONS && (
+              <AssignmentInstructionsView instructions={instructions} />
+            )}
+            {activeTab === CREATE_ASSIGNMENT_TABS.RUBRIC && !hideRubric && (
+              <AssignmentRubricView rubric={rubric as unknown as string | null} />
+            )}
+            {activeTab === CREATE_ASSIGNMENT_TABS.ATTACHMENTS && <AssignmentAttachmentsView />}
+          </div>
+        </TabsBar>
+      </div>
+    </>
   )
 }

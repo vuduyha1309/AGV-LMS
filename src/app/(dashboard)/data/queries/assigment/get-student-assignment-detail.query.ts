@@ -5,15 +5,17 @@ import {
   FIRST_ASSIGNMENT_INDEX,
 } from "@/lib/constants/assignment.constants"
 import { AssignmentStatus, SubmissionStatus } from "@prisma/client"
+import type { JsonValue } from "@prisma/client/runtime/library"
 import { Ctx } from "blitz"
 import db from "db"
 
 interface AssignmentQuestion {
   id: string
   question: string | null
-  content: unknown
-  answer: unknown
-  shouldRequireFileUpload?: boolean
+  content: JsonValue
+  answer: JsonValue
+  order: number | null
+  shouldRequireFileUpload: boolean
 }
 
 export interface StudentSubmissionAnswer {
@@ -63,6 +65,7 @@ interface StudentAssignmentDetailReturn {
   shouldShuffleQuestions: boolean
   courseName: string
   moduleName: string
+  rubric?: unknown
   questions: AssignmentQuestion[]
   submission: StudentSubmission | null
   canAccess: boolean // True if prerequisites met, false if NOT_ASSIGNED
@@ -264,6 +267,7 @@ export default async function getStudentAssignmentDetail(
       shouldShuffleQuestions: assignment.shouldShuffleQuestions,
       courseName: lesson.module.course.title,
       moduleName: lesson.module.title,
+      rubric: assignment.rubric,
       questions: assignment.shouldShuffleQuestions
         ? shuffleArray(assignment.AssignmentQuestion)
         : assignment.AssignmentQuestion,

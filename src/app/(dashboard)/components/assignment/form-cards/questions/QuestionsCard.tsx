@@ -4,18 +4,25 @@ import { ErrorDialog } from "@/app/(dashboard)/components/assignment/dialogs"
 import { QuestionForm } from "@/app/(dashboard)/components/assignment/form-cards/questions/QuestionForm"
 import { Button } from "@/components/ui/button"
 import { useQuestionsAutosave, useQuestionsManagement } from "@/lib/hooks/assignment"
-import { BaseQuizQuestion } from "@/lib/types/assignment.types"
-import { useState } from "react"
+import type { BaseQuizQuestion, FormData } from "@/lib/types/assignment.types"
+import { useCallback, useMemo, useState } from "react"
 
 interface QuestionsCardProps {
+  formData: FormData
   assignmentId: string | null
-  initialQuestions?: BaseQuizQuestion[]
+  onFormChange: (key: keyof FormData, value: FormData[keyof FormData]) => void
 }
 
-export function QuestionsCard({ assignmentId, initialQuestions = [] }: QuestionsCardProps) {
-  const { questions, addQuestion, updateQuestionField, removeQuestion } = useQuestionsManagement({
+export function QuestionsCard({ formData, assignmentId, onFormChange }: QuestionsCardProps) {
+  const questions = useMemo(() => formData.questions || [], [formData.questions])
+  const {
+    questions: localQuestions,
+    addQuestion,
+    updateQuestionField,
+    removeQuestion,
+  } = useQuestionsManagement({
     assignmentId,
-    initialQuestions,
+    initialQuestions: questions,
   })
 
   const [isAdding, setIsAdding] = useState(false)
@@ -27,29 +34,53 @@ export function QuestionsCard({ assignmentId, initialQuestions = [] }: Questions
     setShowErrorDialog(true)
   }
 
-  const handleRemoveDeletedQuestion = (questionId: string) => {
-    // Remove the question from state if it was deleted
-    removeQuestion(questionId)
-  }
+  const handleRemoveDeletedQuestion = useCallback(
+    (questionId: string) => {
+      removeQuestion(questionId)
+    },
+    [removeQuestion]
+  )
 
   // Auto-save questions with debounce
   useQuestionsAutosave({
-    questions,
+    questions: localQuestions,
     onError: handleAutosaveError,
     onRemoveQuestion: handleRemoveDeletedQuestion,
   })
 
-  const handleAddQuestion = async () => {
+  const handleAddQuestion = useCallback(async () => {
     if (!assignmentId) return
     setIsAdding(true)
     try {
       await addQuestion()
+      // Sync to parent immediately after adding
+      onFormChange("questions", [...localQuestions])
     } catch (error) {
       console.error(error)
     } finally {
       setIsAdding(false)
     }
-  }
+  }, [assignmentId, addQuestion, localQuestions, onFormChange])
+
+  const handleUpdateQuestion = useCallback(
+    (questionId: string, updates: BaseQuizQuestion) => {
+      updateQuestionField(questionId, updates)
+      // Sync to parent after updating
+      const updated = localQuestions.map((q) => (q.id === questionId ? { ...q, ...updates } : q))
+      onFormChange("questions", updated)
+    },
+    [localQuestions, updateQuestionField, onFormChange]
+  )
+
+  const handleDeleteQuestion = useCallback(
+    (questionId: string) => {
+      removeQuestion(questionId)
+      // Sync to parent after deleting
+      const updated = localQuestions.filter((q) => q.id !== questionId)
+      onFormChange("questions", updated)
+    },
+    [localQuestions, removeQuestion, onFormChange]
+  )
 
   return (
     <>
@@ -60,18 +91,18 @@ export function QuestionsCard({ assignmentId, initialQuestions = [] }: Questions
       />
 
       <div className="space-y-2">
-        {questions.length > 0 &&
-          questions
+        {localQuestions.length > 0 &&
+          localQuestions
             .filter((q) => q.id)
             .map((q) => (
               <QuestionForm
                 key={q.id}
                 question={q}
                 onUpdate={(updates) =>
-                  updateQuestionField(q.id as string, updates as BaseQuizQuestion)
+                  handleUpdateQuestion(q.id as string, updates as BaseQuizQuestion)
                 }
-                onDelete={() => removeQuestion(q.id as string)}
-                hideDelete={questions.length === 1}
+                onDelete={() => handleDeleteQuestion(q.id as string)}
+                hideDelete={localQuestions.length === 1}
               />
             ))}
 
@@ -80,7 +111,7 @@ export function QuestionsCard({ assignmentId, initialQuestions = [] }: Questions
           disabled={isAdding}
           className=" border border-gray-400 rounded-3xl"
         >
-          {isAdding ? "Đang thêm..." : `+ Thêm câu hỏi ${questions.length > 0 ? "mới" : ""}`}
+          {isAdding ? "Đang thêm..." : `+ Thêm câu hỏi ${localQuestions.length > 0 ? "mới" : ""}`}
         </Button>
       </div>
     </>

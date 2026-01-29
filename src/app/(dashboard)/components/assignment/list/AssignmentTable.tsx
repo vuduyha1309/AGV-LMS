@@ -1,8 +1,15 @@
 "use client"
 
-import { ASSIGNMENT_STATUS, ASSIGNMENT_TABLE_ICONS, TEACHER_ROUTES } from "@/lib/constants"
+import { PaginationControls } from "@/app/(dashboard)/components/assignment/detail/PaginationControls"
+import {
+  ASSIGNMENT_PAGINATION,
+  ASSIGNMENT_STATUS,
+  ASSIGNMENT_TABLE_ICONS,
+  TEACHER_ROUTES,
+} from "@/lib/constants"
 import { formatAssignmentId } from "@/lib/helpers"
 import { formatDurationToHours } from "@/lib/helpers/format-times"
+import { usePagination } from "@/lib/hooks/usePagination"
 import { Route } from "next"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
@@ -38,6 +45,19 @@ const getStatusStyles = (status: string): string => {
 export function AssignmentTable({ assignments, loading }: AssignmentTableProps) {
   const router = useRouter()
   const [isLoading, setIsLoading] = useState(true)
+  const {
+    currentPage,
+    totalPages,
+    paginatedItems,
+    goToPage,
+    goToPreviousPage,
+    goToNextPage,
+    canGoToPreviousPage,
+    canGoToNextPage,
+  } = usePagination({
+    items: assignments,
+    itemsPerPage: ASSIGNMENT_PAGINATION.QUESTIONS_PER_PAGE,
+  })
 
   useEffect(() => {
     setIsLoading(loading)
@@ -63,7 +83,7 @@ export function AssignmentTable({ assignments, loading }: AssignmentTableProps) 
         <div className="col-span-2 text-sm font-medium text-gray-900 text-right">Thao tác</div>
       </div>
 
-      {assignments.map((assignment, index) => (
+      {paginatedItems.map((assignment, index) => (
         <div
           key={assignment.id}
           className="grid grid-cols-12 px-3 py-3 border-b border-gray-100 transition-colors items-center group hover:bg-gray-50 cursor-pointer"
@@ -102,6 +122,18 @@ export function AssignmentTable({ assignments, loading }: AssignmentTableProps) 
           </div>
         </div>
       ))}
+
+      {totalPages > 1 && (
+        <PaginationControls
+          currentPage={currentPage}
+          totalPages={totalPages}
+          canGoToPreviousPage={canGoToPreviousPage}
+          canGoToNextPage={canGoToNextPage}
+          onGoToPage={goToPage}
+          onPreviousPage={goToPreviousPage}
+          onNextPage={goToNextPage}
+        />
+      )}
     </div>
   )
 }

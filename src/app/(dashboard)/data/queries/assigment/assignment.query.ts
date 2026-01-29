@@ -62,6 +62,12 @@ export default async function getTeacherAssignments(
       filteredAssignments = allAssignments.filter((a) => a.assignmentStatus === status)
     }
 
+    filteredAssignments = filteredAssignments.sort((a, b) => {
+      const titleA = a.title || ""
+      const titleB = b.title || ""
+      return titleA.localeCompare(titleB)
+    })
+
     const assignmentResults = filteredAssignments.map((assignment) => ({
       id: assignment.id,
       title: assignment.title,

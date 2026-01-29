@@ -59,7 +59,7 @@ export const StudentAssignmentQuestionsCard = forwardRef<
   }
 
   return (
-    <div ref={ref} className="bg-background rounded-[22px] p-6 border border-border space-y-4">
+    <div ref={ref}>
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-semibold text-gray-900">Bài tập</h2>
         <span className="inline-block px-3 py-1 text-sm font-medium text-blue-700 bg-blue-50 rounded-full">
