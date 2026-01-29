@@ -16,10 +16,7 @@ export const LessonInputSchema = z
       .min(VALIDATION_LIMITS.LESSON.DURATION_MIN, VALIDATION_MESSAGES.LESSON.DURATION_MIN)
       .max(VALIDATION_LIMITS.LESSON.DURATION_MAX, VALIDATION_MESSAGES.LESSON.DURATION_MAX)
       .optional(),
-    content: z
-      .string()
-      .max(VALIDATION_LIMITS.LESSON.CONTENT_MAX, VALIDATION_MESSAGES.LESSON.CONTENT_MAX)
-      .optional(),
+    content: z.string().optional(),
     videoUrl: z.string().optional(),
     assignmentId: z.string().optional(),
   })
