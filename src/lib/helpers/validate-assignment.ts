@@ -25,6 +25,10 @@ export function validateAssignmentForPublish(formData: FormData | null): Validat
       return { valid: false, message: ASSIGNMENT_VALIDATION_ERRORS.maxScoreRequired }
     }
 
+    if (formData.maxScore !== 100) {
+      return { valid: false, message: ASSIGNMENT_VALIDATION_ERRORS.maxScoreInvalid }
+    }
+
     if (!formData.instructions || !formData.instructions.trim()) {
       return { valid: false, message: ASSIGNMENT_VALIDATION_ERRORS.instructionsRequired }
     }
