@@ -2,8 +2,7 @@
 
 import { Input } from "@/components/ui/input"
 import { ASSIGNMENT_VALIDATION } from "@/lib/constants/assignment.constants"
-import type { Question } from "@/lib/hooks/assignment/useQuestionsManagement"
-import { BaseQuizQuestion } from "@/lib/types/assignment.types"
+import { BaseQuizQuestion, Question } from "@/lib/types/assignment.types"
 import { isFillBlankAnswer, type FillBlankAnswer } from "@/lib/types/question.types"
 import { useCallback } from "react"
 

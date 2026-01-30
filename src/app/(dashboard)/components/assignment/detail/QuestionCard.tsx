@@ -63,11 +63,7 @@ export function QuestionCard({ question, questionNumber }: QuestionCardProps) {
           ) : (
             <div>
               {question.question && (
-                <ExpandableText
-                  text={question.question}
-                  maxLines={5}
-                  className="font-medium text-gray-900"
-                />
+                <ExpandableText text={question.question} className="font-medium text-gray-900" />
               )}
             </div>
           )}
