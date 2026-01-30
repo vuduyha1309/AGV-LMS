@@ -5,7 +5,6 @@ import {
   StudentAssignmentStatusCard,
   StudentAssignmentSubmissionCard,
 } from "@/app/(dashboard)/components/assignment/detail"
-import { PromptCard } from "@/components/shared/component/PromptCard"
 import { FormHeaderBase } from "@/components/shared/header/FormHeaderBase"
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { useStudentAssignment } from "@/lib/hooks/student/useStudentAssignment"
@@ -56,7 +55,7 @@ export default function StudentAssignmentDetailPage({
           canDoAssignment ? "grid-cols-12" : "grid-cols-12"
         }`}
       >
-        <div className={canDoAssignment ? "col-span-12" : "col-span-8"}>
+        <div className={canDoAssignment ? "col-span-12" : "col-span-9"}>
           <StudentAssignmentInfoCard
             title={assignmentData.title}
             description={assignmentData.description}
@@ -66,6 +65,7 @@ export default function StudentAssignmentDetailPage({
             courseName={assignmentData.courseName}
             submissionStatus={assignmentData.submission?.status}
             rubric={assignmentData.rubric as string | null | undefined}
+            tags={assignmentData.tags}
             canDoAssignment={canDoAssignment}
             questions={assignmentData.questions}
             answers={answers}
@@ -77,7 +77,7 @@ export default function StudentAssignmentDetailPage({
         </div>
 
         {!canDoAssignment && (
-          <div className="col-span-4">
+          <div className="col-span-3">
             <StudentAssignmentStatusCard
               submission={assignmentData.submission}
               maxScore={assignmentData.maxScore}
@@ -90,16 +90,6 @@ export default function StudentAssignmentDetailPage({
         {canDoAssignment && (
           <StudentAssignmentSubmissionCard onSubmit={onSubmit} isLoading={isLoading} />
         )}
-
-        <div className="flex justify-center">
-          <div className="w-1/2">
-            <PromptCard
-              title="Cần giúp đỡ?"
-              description="Nếu bạn có câu hỏi về yêu cầu, hãy kiểm tra bảng thảo luận của khóa học hoặc liên hệ với giáo viên trực tiếp."
-              buttonLabel="Mở diễn đàn Q&A"
-            />
-          </div>
-        </div>
       </div>
     </div>
   )

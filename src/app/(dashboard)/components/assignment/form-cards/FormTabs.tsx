@@ -16,9 +16,10 @@ interface FormTabsProps {
   onFormChange: (key: keyof FormData, value: FormData[keyof FormData]) => void
   assignmentId: string | null
   isEditing?: boolean
+  isLoading?: boolean
 }
 
-export function FormTabs({ formData, onFormChange, assignmentId }: FormTabsProps) {
+export function FormTabs({ formData, onFormChange, assignmentId, isLoading }: FormTabsProps) {
   const [activeTab, setActiveTab] = useState(CREATE_ASSIGNMENT_TABS.QUESTION)
 
   const tabsArray = CREATE_ASSIGNMENT_TABS_ARRAY
@@ -53,6 +54,7 @@ export function FormTabs({ formData, onFormChange, assignmentId }: FormTabsProps
               formData={formData}
               onFormChange={onFormChange}
               assignmentId={assignmentId}
+              isLoading={isLoading}
             />
           )}
         </div>

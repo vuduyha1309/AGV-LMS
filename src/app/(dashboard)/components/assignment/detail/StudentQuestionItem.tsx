@@ -4,6 +4,7 @@ import {
   DisplayFillBlank,
   DisplaySingleChoice,
 } from "@/app/(dashboard)/components/assignment/detail"
+import { ExpandableText } from "@/app/(dashboard)/components/assignment/form-input/ExpandableText"
 import { QUESTION_TYPE } from "@/lib/constants/options.constants"
 import { Question } from "@/lib/types/question.types"
 
@@ -66,7 +67,7 @@ export function StudentQuestionItem({
           ) : (
             <div>
               {question.question && (
-                <p className="font-medium text-gray-900">{question.question}</p>
+                <ExpandableText text={question.question} className="font-medium text-gray-900" />
               )}
             </div>
           )}

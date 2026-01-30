@@ -1,14 +1,21 @@
 "use client"
 
-import { useDocumentUpload } from "@/lib/hooks/assignment/useDocumentUpload"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
+import { useDocumentUpload } from "@/lib/hooks/assignment/useDocumentUpload"
 
 export interface DocumentUploadProps {
   onFilesSelect?: (files: FileList | null) => void | Promise<void>
   isLoading?: boolean
+  existingFilesCount?: number
+  existingFileNames?: string[]
 }
 
-export function DocumentUpload({ onFilesSelect, isLoading }: DocumentUploadProps) {
+export function DocumentUpload({
+  onFilesSelect,
+  isLoading,
+  existingFilesCount = 0,
+  existingFileNames = [],
+}: DocumentUploadProps) {
   const {
     fileInputRef,
     selectedFiles,
@@ -17,7 +24,7 @@ export function DocumentUpload({ onFilesSelect, isLoading }: DocumentUploadProps
     handleButtonClick,
     handleRemoveFile,
     formatFileSize,
-  } = useDocumentUpload(onFilesSelect)
+  } = useDocumentUpload(onFilesSelect, existingFilesCount, existingFileNames)
 
   return (
     <div className="space-y-4">

@@ -36,27 +36,31 @@ export function OptionItem({
         <span className="text-sm font-medium text-gray-600 flex-shrink-0 min-w-fit">
           {indexToLetter(idx)}:
         </span>
-        <div className="flex-1 min-w-0 space-y-1">
-          <div className="text-xs text-gray-500">
-            ({opt?.length || 0}/{ASSIGNMENT_VALIDATION.QUESTION_OPTION_MAX_LENGTH})
+        <div className="flex-1 min-w-0 flex items-end gap-2">
+          <div className="flex-1 min-w-0">
+            <Input
+              value={opt}
+              onChange={(e) => onUpdateOption(idx, e.target.value)}
+              placeholder="Nhập lựa chọn"
+              className="text-sm"
+              maxLength={ASSIGNMENT_VALIDATION.QUESTION_OPTION_MAX_LENGTH}
+            />
           </div>
-          <Input
-            value={opt}
-            onChange={(e) => onUpdateOption(idx, e.target.value)}
-            placeholder="Nhập lựa chọn"
-            className="text-sm"
-            maxLength={ASSIGNMENT_VALIDATION.QUESTION_OPTION_MAX_LENGTH}
-          />
+          {opt?.length === ASSIGNMENT_VALIDATION.QUESTION_OPTION_MAX_LENGTH && (
+            <span className="text-xs text-gray-500 flex-shrink-0 whitespace-nowrap">
+              ({opt.length}/{ASSIGNMENT_VALIDATION.QUESTION_OPTION_MAX_LENGTH})
+            </span>
+          )}
+          <Button
+            onClick={() => onDeleteOption(idx)}
+            variant="ghost"
+            size="sm"
+            className="flex-shrink-0 text-red-500 hover:bg-red-50 h-8 w-8 p-0"
+          >
+            <ASSIGNMENT_PAGE_ICONS.TRASH className="h-3.5 w-3.5" />
+          </Button>
         </div>
       </label>
-      <Button
-        onClick={() => onDeleteOption(idx)}
-        variant="ghost"
-        size="sm"
-        className="flex-shrink-0 text-red-500 hover:bg-red-50 h-8 w-8 p-0"
-      >
-        <ASSIGNMENT_PAGE_ICONS.TRASH className="h-3.5 w-3.5" />
-      </Button>
     </div>
   )
 }

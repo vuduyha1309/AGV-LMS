@@ -5,7 +5,7 @@ import { letterToIndex } from "@/lib/helpers/upload-assignment-files"
 import type { BaseQuizQuestion, FormData, RubricItem } from "@/lib/types/assignment.types"
 import { DbQuestion } from "@/lib/types/question.types"
 import { useQuery } from "@blitzjs/rpc"
-import { AssignmentStatus } from "@prisma/client"
+import { AssignmentFile, AssignmentStatus } from "@prisma/client"
 import { useCallback, useEffect, useRef, useState } from "react"
 
 function mapDbQuestionsToQuizQuestions(dbQuestions: DbQuestion[]): BaseQuizQuestion[] {
@@ -108,10 +108,18 @@ export function useEditAssignmentForm({
         maxScore: data.maxScore || 100,
         assignmentStatus: (data.assignmentStatus as AssignmentStatus) || AssignmentStatus.DRAFT,
         tags: (data.tags as string[]) || [],
-
         questions: data.questions ? mapDbQuestionsToQuizQuestions(data.questions) : [],
         shouldShuffleQuestions: data.shouldShuffleQuestions || false,
         rubric: Array.isArray(data.rubric) ? (data.rubric as unknown as RubricItem[]) : [],
+        attachments: data.attachments
+          ? (data.attachments as AssignmentFile[]).map((file) => ({
+              id: file.id,
+              fileName: file.fileName,
+              objectKey: file.objectKey,
+              fileSize: file.fileSize || 0,
+              fileType: file.fileType || "",
+            }))
+          : [],
       })
       if (!loadedRef.current) {
         loadedRef.current = true

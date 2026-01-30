@@ -19,11 +19,16 @@ export function useExpandableText(
     setDisplayedLines((prev) => Math.min(prev + linesPerPage, totalLines))
   }
 
+  const collapse = () => {
+    setDisplayedLines(linesPerPage)
+  }
+
   return {
     visibleText: visibleLines.join("\n"),
     totalLines,
     displayedLines,
     hasMore,
     loadMore,
+    collapse,
   }
 }

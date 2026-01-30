@@ -68,7 +68,7 @@ export function TagsInput({
               className="inline-flex items-center gap-1 px-2 py-1 bg-gray-200 text-gray-700 rounded text-sm font-medium whitespace-nowrap flex-shrink-0"
             >
               <span className="max-w-[80px] truncate" title={tag}>
-                {tag.length > 8 ? `${tag.slice(0, 7)}...` : tag}
+                {tag.length > 8 ? `${tag.slice(0, 4)}..` : tag}
               </span>
               <button
                 type="button"

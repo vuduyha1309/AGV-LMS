@@ -68,9 +68,7 @@ export function DisplaySingleChoice({
 
   return (
     <div className="space-y-3">
-      {question && (
-        <ExpandableText text={question} maxLines={5} className="font-medium text-gray-900" />
-      )}
+      {question && <ExpandableText text={question} className="font-medium text-gray-900" />}
       {!isTeacherView && (
         <label className="block text-sm font-semibold text-gray-700">Lựa chọn</label>
       )}

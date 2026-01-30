@@ -93,6 +93,7 @@ export default function EditAssignmentPage({ params }: EditAssignmentPageProps) 
             onFormChange={handleFormChangeWithDebounce}
             assignmentId={assignmentId}
             isEditing={true}
+            isLoading={isLoading}
           />
         </div>
       </div>

@@ -1,5 +1,6 @@
 "use client"
 
+import { AssignmentTagsView } from "@/app/(dashboard)/components/assignment/detail/AssignmentTagsView"
 import { ASSIGNMENT_STATUS_UI } from "@/lib/constants"
 import { useExpandableText } from "@/lib/hooks/useExpandableText"
 import { AssignmentStatus } from "@prisma/client"
@@ -13,6 +14,7 @@ interface AssignmentBasicInfoViewProps {
   assignmentStatus?: AssignmentStatus
   canSubmitLate?: boolean
   shouldShuffleQuestions?: boolean
+  tags?: string[]
   onEdit?: () => void
 }
 
@@ -23,15 +25,21 @@ export function AssignmentBasicInfoView({
   maxScore,
   assignmentStatus,
   shouldShuffleQuestions,
+  tags,
   onEdit,
 }: AssignmentBasicInfoViewProps) {
-  const { visibleText, hasMore, loadMore } = useExpandableText(description, { linesPerPage: 10 })
+  const { visibleText, hasMore, loadMore, displayedLines, collapse } = useExpandableText(
+    description,
+    { linesPerPage: 10 }
+  )
   return (
     <div className="bg-background rounded-[22px] p-6 border border-border space-y-6">
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1">
           <label className="block text-sm font-bold text-gray-900 mb-2">Tên bài tập</label>
-          <p className="text-foreground">{assignmentName || "-"}</p>
+          <p className="text-foreground border border-gray-200 rounded-lg p-3">
+            {assignmentName || "-"}
+          </p>
         </div>
 
         <div className="flex items-center gap-3">
@@ -58,32 +66,48 @@ export function AssignmentBasicInfoView({
       {description && (
         <div>
           <label className="block text-sm font-bold text-gray-900 mb-2">Mô tả</label>
-          <p className="text-foreground whitespace-pre-wrap">{visibleText}</p>
-          {hasMore && (
-            <button
-              onClick={loadMore}
-              className="text-xs font-semibold text-blue-600 hover:text-blue-700 mt-2"
-            >
-              Xem thêm
-            </button>
-          )}
+          <p className="text-foreground whitespace-pre-wrap border border-gray-200 rounded-lg p-3">
+            {visibleText}
+          </p>
+          <div className="flex items-center gap-2 mt-2">
+            {hasMore && (
+              <button
+                onClick={loadMore}
+                className="text-xs font-semibold text-blue-600 hover:text-blue-700"
+              >
+                Xem thêm
+              </button>
+            )}
+            {displayedLines > 10 && (
+              <button
+                onClick={collapse}
+                className="text-xs font-semibold text-blue-600 hover:text-blue-700"
+              >
+                Thu gọn
+              </button>
+            )}
+          </div>
         </div>
       )}
 
       <div className="grid grid-cols-3 gap-4">
         <div>
           <label className="block text-sm font-bold text-gray-900 mb-2">Thời lượng (phút)</label>
-          <p className="text-foreground">{duration || "-"}</p>
+          <p className="text-foreground border border-gray-200 rounded-lg p-3">{duration || "-"}</p>
         </div>
         <div>
           <label className="block text-sm font-bold text-gray-900 mb-2">Điểm tối đa</label>
-          <p className="text-foreground">{maxScore || "-"}</p>
+          <p className="text-foreground border border-gray-200 rounded-lg p-3">{maxScore || "-"}</p>
         </div>
         <div>
           <label className="block text-sm font-bold text-gray-900 mb-2">Xáo trộn câu hỏi</label>
-          <p className="text-foreground">{shouldShuffleQuestions ? "Có" : "Không"}</p>
+          <p className="text-foreground border border-gray-200 rounded-lg p-3">
+            {shouldShuffleQuestions ? "Có" : "Không"}
+          </p>
         </div>
       </div>
+
+      <AssignmentTagsView tags={tags} />
     </div>
   )
 }

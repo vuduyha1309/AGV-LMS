@@ -65,6 +65,7 @@ interface StudentAssignmentDetailReturn {
   shouldShuffleQuestions: boolean
   courseName: string
   moduleName: string
+  tags?: string[]
   rubric?: unknown
   questions: AssignmentQuestion[]
   submission: StudentSubmission | null
@@ -268,6 +269,7 @@ export default async function getStudentAssignmentDetail(
       shouldShuffleQuestions: assignment.shouldShuffleQuestions,
       courseName: lesson.module.course.title,
       moduleName: lesson.module.title,
+      tags: (assignment.tags as string[]) || [],
       rubric: assignment.rubric,
       questions: assignment.shouldShuffleQuestions
         ? shuffleArray(assignment.AssignmentQuestion)

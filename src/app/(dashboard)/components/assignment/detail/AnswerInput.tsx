@@ -27,9 +27,7 @@ export function AnswerInput({
 
   return (
     <div className="space-y-3">
-      {question && (
-        <ExpandableText text={question} maxLines={5} className="font-medium text-gray-900" />
-      )}
+      {question && <ExpandableText text={question} className="font-medium text-gray-900" />}
       {!isTeacherView && <label className="block text-sm font-medium mb-2">Đáp án</label>}
       <div className="space-y-2">
         {!isTeacherView && (

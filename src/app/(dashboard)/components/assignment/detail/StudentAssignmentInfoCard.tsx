@@ -14,6 +14,7 @@ interface StudentAssignmentInfoCardProps {
   courseName: string | null
   submissionStatus?: SubmissionStatus
   rubric?: string | null
+  tags?: string[]
   canDoAssignment?: boolean
   questions?: Array<{
     id: string
@@ -39,6 +40,7 @@ export function StudentAssignmentInfoCard({
   courseName,
   submissionStatus,
   rubric,
+  tags,
   canDoAssignment,
   questions,
   answers,
@@ -57,6 +59,7 @@ export function StudentAssignmentInfoCard({
       courseName={courseName}
       submissionStatus={submissionStatus}
       rubric={rubric}
+      tags={tags}
       hideRubric={false}
       isStudent={true}
       canDoAssignment={canDoAssignment}

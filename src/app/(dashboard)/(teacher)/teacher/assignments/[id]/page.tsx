@@ -50,6 +50,7 @@ export default function AssignmentDetailPage({ params }: AssignmentDetailPagePro
             canSubmitLate={assignmentData.canSubmitLate}
             shouldShuffleQuestions={assignmentData.shouldShuffleQuestions}
             rubric={assignmentData.rubric}
+            tags={assignmentData.tags}
             onEdit={() => {
               router.push(TEACHER_ROUTES.ASSIGNMENT.EDIT(assignmentId) as Route)
             }}

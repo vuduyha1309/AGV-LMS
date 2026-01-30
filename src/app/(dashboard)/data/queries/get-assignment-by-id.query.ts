@@ -25,6 +25,7 @@ export default resolver.pipe(
             order: "asc",
           },
         },
+        attachments: true,
       },
     })
 

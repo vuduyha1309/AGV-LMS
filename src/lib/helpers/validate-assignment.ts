@@ -74,6 +74,40 @@ export function validateAssignmentForPublish(formData: FormData | null): Validat
         }
       }
     }
+
+    // Validate rubric if it exists
+    if (formData.rubric && formData.rubric.length > 0) {
+      for (let i = 0; i < formData.rubric.length; i++) {
+        const rubricItem = formData.rubric[i]
+        const itemNumber = i + 1
+
+        if (!rubricItem.title || !rubricItem.title.trim()) {
+          return {
+            valid: false,
+            message: `Tiêu chí đánh giá không được để trống (Tiêu chí ${itemNumber})`,
+          }
+        }
+
+        if (!rubricItem.description || !rubricItem.description.trim()) {
+          return {
+            valid: false,
+            message: `Mô tả tiêu chí không được để trống (Tiêu chí ${itemNumber})`,
+          }
+        }
+
+        if (
+          rubricItem.points === undefined ||
+          rubricItem.points === null ||
+          rubricItem.points < 0
+        ) {
+          return {
+            valid: false,
+            message: `Điểm tiêu chí không được để trống (Tiêu chí ${itemNumber})`,
+          }
+        }
+      }
+    }
+
     return { valid: true }
   }
 

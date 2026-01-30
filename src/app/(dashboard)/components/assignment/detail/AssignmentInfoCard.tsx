@@ -27,6 +27,7 @@ type AssignmentInfoCardProps = Partial<
     | "shouldShuffleQuestions"
     | "rubric"
     | "questions"
+    | "tags"
   >
 > & {
   assignmentName: string
@@ -53,6 +54,7 @@ export function AssignmentInfoCard({
   canSubmitLate,
   shouldShuffleQuestions,
   rubric,
+  tags,
   questions = [],
   onEdit,
   hideRubric,
@@ -77,6 +79,7 @@ export function AssignmentInfoCard({
         assignmentStatus={assignmentStatus}
         canSubmitLate={canSubmitLate}
         shouldShuffleQuestions={shouldShuffleQuestions}
+        tags={tags}
         onEdit={onEdit}
       />
 

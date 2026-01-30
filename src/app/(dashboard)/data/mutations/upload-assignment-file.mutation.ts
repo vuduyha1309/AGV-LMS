@@ -1,5 +1,5 @@
-import { uploadFile } from "@/lib/hooks/services/minio"
 import { STORAGE_BUCKETS } from "@/lib/constants"
+import { uploadFile } from "@/lib/hooks/services/minio"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
 import { z } from "zod"
@@ -32,8 +32,8 @@ export default resolver.pipe(
 
       return { objectKey, bucket: STORAGE_BUCKETS.ASSIGNMENT_FILES, fileId: assignmentFile.id }
     } catch (error) {
-      console.error("File upload error:", error)
-      throw new Error("Failed to upload file")
+      const errorMessage = error instanceof Error ? error.message : "Unknown error"
+      throw new Error(`Failed to upload file: ${errorMessage}`)
     }
   }
 )

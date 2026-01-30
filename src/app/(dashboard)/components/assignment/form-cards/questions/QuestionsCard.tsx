@@ -52,9 +52,11 @@ export function QuestionsCard({ formData, assignmentId, onFormChange }: Question
     if (!assignmentId) return
     setIsAdding(true)
     try {
-      await addQuestion()
-      // Sync to parent immediately after adding
-      onFormChange("questions", [...localQuestions])
+      const newQuestion = await addQuestion()
+      if (newQuestion) {
+        // Sync to parent with new question added
+        onFormChange("questions", [...localQuestions, newQuestion])
+      }
     } catch (error) {
       console.error(error)
     } finally {

@@ -7,8 +7,7 @@ import {
   QUESTION_CONFIRM_MESSAGES,
 } from "@/lib/constants/assignment.constants"
 import { QUESTION_TYPE } from "@/lib/constants/options.constants"
-import type { Question } from "@/lib/hooks/assignment/useQuestionsManagement"
-import { BaseQuizQuestion } from "@/lib/types/assignment.types"
+import { BaseQuizQuestion, Question } from "@/lib/types/assignment.types"
 import { isSingleChoiceAnswer } from "@/lib/types/question.types"
 import { useCallback, useMemo } from "react"
 
@@ -31,11 +30,22 @@ export function SingleChoiceForm({ question, onUpdate }: SingleChoiceFormProps) 
     }
     if (!confirm(QUESTION_CONFIRM_MESSAGES.DELETE_OPTION)) return
     const newOpts = opts.filter((_, idx) => idx !== idxToDelete)
+
     const isAnswerDeleted =
       isSingleChoiceAnswer(question.answer) && question.answer.index === idxToDelete
+
+    let updatedAnswer = question.answer
+    if (isSingleChoiceAnswer(question.answer) && question.answer.index > idxToDelete) {
+      updatedAnswer = {
+        ...question.answer,
+        index: question.answer.index - 1,
+      }
+    }
+
     onUpdate({
       content: { type: QUESTION_TYPE.SINGLE_CHOICE, options: newOpts },
       ...(isAnswerDeleted && { answer: undefined }),
+      ...(!isAnswerDeleted && updatedAnswer && { answer: updatedAnswer }),
     })
   }
 
@@ -58,19 +68,21 @@ export function SingleChoiceForm({ question, onUpdate }: SingleChoiceFormProps) 
   return (
     <div className="space-y-3">
       <label className="block text-sm font-semibold text-gray-700">Lựa chọn</label>
-      <div className="grid grid-cols-2 gap-2">
-        {opts.map((opt, idx) => (
-          <OptionItem
-            key={idx}
-            opt={opt}
-            idx={idx}
-            isSelected={currentAnswerIndex === idx}
-            questionId={question.id}
-            onSelectAnswer={handleSelectAnswer}
-            onUpdateOption={handleUpdateOption}
-            onDeleteOption={handleDeleteOption}
-          />
-        ))}
+      <div className="space-y-2">
+        <div className="grid grid-cols-2 gap-2">
+          {opts.map((opt, idx) => (
+            <OptionItem
+              key={idx}
+              opt={opt}
+              idx={idx}
+              isSelected={currentAnswerIndex === idx}
+              questionId={question.id}
+              onSelectAnswer={handleSelectAnswer}
+              onUpdateOption={handleUpdateOption}
+              onDeleteOption={handleDeleteOption}
+            />
+          ))}
+        </div>
         {opts.length < 10 && (
           <Button
             onClick={() =>
@@ -79,7 +91,7 @@ export function SingleChoiceForm({ question, onUpdate }: SingleChoiceFormProps) 
               })
             }
             variant="outline"
-            className="text-sm text-blue-800 border-dashed border-blue-600 rounded-3xl w-1/3"
+            className="text-sm text-blue-800 border-dashed border-blue-600 rounded-3xl w-1/4"
           >
             + Thêm lựa chọn
           </Button>
