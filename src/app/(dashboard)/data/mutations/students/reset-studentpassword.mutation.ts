@@ -9,7 +9,7 @@ import { Password } from "@/lib/utils/password"
 import { resolver } from "@blitzjs/rpc"
 import { EntityType, LogAction, UserRole } from "@prisma/client"
 import db from "db"
-import { sendStudentNewPassword } from "mailers/sendStudentPassword"
+import { sendStudentNewPassword } from "mailers/send-student-password.mailer"
 
 export default resolver.pipe(
   resolver.zod(ResetPasswordSchema),

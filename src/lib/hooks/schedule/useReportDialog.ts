@@ -1,5 +1,6 @@
 import createDailyReport from "@/app/(dashboard)/data/mutations/report/create-daily-report.mutation"
 import getDailyStats from "@/app/(dashboard)/data/queries/schedule/get-daily-stats.query"
+import { AssignmentStat, LessonProgressStat } from "@/lib/types/report.types"
 import { useMutation, useQuery } from "@blitzjs/rpc"
 import { useEffect, useMemo, useState } from "react"
 
@@ -20,8 +21,8 @@ export const useReportDialog = (date: Date) => {
   const [createReportMutation, { isPending: isSubmitting }] = useMutation(createDailyReport)
 
   useEffect(() => {
-    if (data) {
-      if (data.summary) setNote(data.summary)
+    if (data && data.summary) {
+      setNote(data.summary)
     }
   }, [data])
 
@@ -31,41 +32,38 @@ export const useReportDialog = (date: Date) => {
         date: date,
         note: note,
       })
-
       window.alert("Gửi báo cáo thành công!")
-
       setIsOpen(false)
       refetch()
     } catch (error) {
       console.error(error)
-      window.alert("Gửi báo cáo thất bại. Vui lòng thử lại!")
+      window.alert("Gửi báo cáo thất bại. Vui lòng thử lại.")
     }
   }
 
-  const statsDisplay = useMemo(() => {
+  interface StatsDisplay {
+    progressSummary: string
+    submittedAssignments: AssignmentStat[]
+    gradedAssignments: AssignmentStat[]
+  }
+
+  const statsDisplay = useMemo<StatsDisplay>(() => {
     const stats = data?.stats || {
       scheduledCount: 0,
-      completedLessons: [],
-      submittedAssignments: [],
-      gradedAssignments: [],
+      completedLessons: [] as LessonProgressStat[],
+      submittedAssignments: [] as AssignmentStat[],
+      gradedAssignments: [] as AssignmentStat[],
     }
-
-    const attendancePercent =
-      stats.scheduledCount > 0 ? (stats.completedLessons.length / stats.scheduledCount) * 100 : 0
-    const attendanceRateStr = `${stats.completedLessons.length}/${stats.scheduledCount}`
 
     const progressSummary = JSON.stringify({
       items: stats.completedLessons,
       scheduled: stats.scheduledCount,
     })
 
-    const allAssignments = [...stats.submittedAssignments, ...stats.gradedAssignments]
-
     return {
-      attendancePercent,
-      attendanceRateStr,
       progressSummary,
-      allAssignments,
+      submittedAssignments: stats.submittedAssignments,
+      gradedAssignments: stats.gradedAssignments,
     }
   }, [data])
 
@@ -76,6 +74,7 @@ export const useReportDialog = (date: Date) => {
     setNote,
     isLoading,
     isSubmitting,
+    data,
     ...statsDisplay,
     submitReport,
   }

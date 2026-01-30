@@ -5,7 +5,6 @@ html(lang="vi")
     meta(name="viewport", content="width=device-width, initial-scale=1.0")
     title Báo Cáo Học Tập
     style.
-
       body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f4f6f8; color: #333; }
       .container { max-width: 600px; margin: 20px auto; background-color: #fff; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow: hidden; }
       .header { background-color: #2563eb; color: #fff; padding: 24px; text-align: center; }
@@ -13,7 +12,7 @@ html(lang="vi")
       .content { padding: 32px 24px; }
       .section { margin-bottom: 24px; border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; width: 100%; }
       .section-header { background-color: #f9fafb; padding: 12px 16px; font-weight: 600; font-size: 14px; border-bottom: 1px solid #e5e7eb; }
-
+      
       .list-item { 
         padding: 12px 16px; 
         border-bottom: 1px solid #f3f4f6; 
@@ -23,21 +22,27 @@ html(lang="vi")
         flex-wrap: wrap; 
         gap: 8px;
       }
-
+      
       .note-content { 
         padding: 16px; 
         font-size: 14px; 
         line-height: 1.6; 
         color: #4b5563;
-        white-space: pre-wrap;      
-        word-wrap: break-word;       
-        overflow-wrap: break-word;  
-        word-break: break-word;      
+        white-space: pre-wrap; 
+        word-wrap: break-word;
         background-color: #fff;
       }
 
       .badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; white-space: nowrap; }
-      .badge.late { background-color: #fee2e2; color: #b91c1c; }
+      
+      /* --- MÀU SẮC TRẠNG THÁI --- */
+      .badge.late { background-color: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; } /* Đỏ - Trễ */
+      .badge.early { background-color: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; } /* 👈 Xanh dương - Sớm */
+      .badge.ontime { background-color: #dcfce7; color: #166534; border: 1px solid #bbf7d0; } /* Xanh lá - Đúng */
+      
+      .badge.submitted { background-color: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+      .badge.graded { background-color: #fef9c3; color: #854d0e; border: 1px solid #fef08a; }
+
       .footer { background-color: #f9fafb; padding: 24px; text-align: center; font-size: 12px; color: #6b7280; border-top: 1px solid #e5e7eb; }
       .btn { display: inline-block; padding: 10px 20px; background-color: #2563eb; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 600; margin-top: 10px; }
       .empty-text { padding: 16px; color: #9ca3af; font-style: italic; font-size: 13px; text-align: center; }
@@ -57,11 +62,14 @@ html(lang="vi")
           if stats.completedLessons.length > 0
             each item in stats.completedLessons
               div.list-item
-                span(style="word-break: break-word; max-width: 70%")= item.title
-                if item.lateDays > 0
-                  span.badge.late Trễ #{item.lateDays} ngày
-                else
-                  span.badge(style="background:#dcfce7;color:#166534") Đúng lịch
+                span(style="word-break: break-word; max-width: 65%")= item.title
+                div
+                  if item.lateDays > 0
+                    span.badge.late Trễ #{item.lateDays} ngày
+                  else if item.earlyDays > 0
+                    span.badge.early Sớm #{item.earlyDays} ngày
+                  else
+                    span.badge.ontime Đúng tiến độ
           else
             div.empty-text Chưa hoàn thành bài nào.
 
@@ -71,11 +79,11 @@ html(lang="vi")
             each item in stats.submittedAssignments
               div.list-item
                 span(style="word-break: break-word; max-width: 75%")= item.title
-                span.badge(style="background:#dbeafe;color:#1e40af") Đã nộp
+                span.badge.submitted Đã nộp
             each item in stats.gradedAssignments
               div.list-item
                 span(style="word-break: break-word; max-width: 75%")= item.title
-                span.badge(style="background:#fef9c3;color:#854d0e") #{item.score}/#{item.maxScore}
+                span.badge.graded #{item.score}/#{item.maxScore}
           else
             div.empty-text Không có hoạt động bài tập.
 
@@ -89,4 +97,4 @@ html(lang="vi")
 
       div.footer
         p Email này được gửi tự động từ hệ thống AGV LMS.
-        p © 2025 AGV Academy. All rights reserved.
+        p © 2026 AGV Academy. All rights reserved.

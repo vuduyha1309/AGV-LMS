@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge"
 import { SCHEDULE_CONFIG, type ScheduleType } from "@/lib/constants/schedule.constants"
 import { Clock, MapPin, User } from "lucide-react"
+import Link from "next/link"
 import React from "react"
 
 interface ScheduleItemProps {
@@ -11,6 +12,7 @@ interface ScheduleItemProps {
   location: string
   instructor: string
   type: ScheduleType
+  courseId?: string
 }
 
 export const ScheduleItem: React.FC<ScheduleItemProps> = ({
@@ -21,6 +23,7 @@ export const ScheduleItem: React.FC<ScheduleItemProps> = ({
   location,
   instructor,
   type,
+  courseId,
 }) => {
   const config = SCHEDULE_CONFIG[type] || SCHEDULE_CONFIG.LECTURE
 
@@ -36,7 +39,17 @@ export const ScheduleItem: React.FC<ScheduleItemProps> = ({
         {/* Details Box */}
         <div className="flex-1 space-y-1">
           <div className="flex flex-wrap items-baseline gap-2">
-            <h4 className="text-[14px] font-semibold text-foreground leading-tight">{title}</h4>
+            {courseId ? (
+              <Link
+                href={`/student/courses/${courseId}`}
+                className="text-[14px] font-semibold text-foreground leading-tight hover:text-primary hover:underline transition-colors"
+              >
+                {title}
+              </Link>
+            ) : (
+              <h4 className="text-[14px] font-semibold text-foreground leading-tight">{title}</h4>
+            )}
+
             {subTitle && (
               <>
                 <span className="hidden md:inline text-muted-foreground/40 font-light">|</span>
@@ -65,7 +78,7 @@ export const ScheduleItem: React.FC<ScheduleItemProps> = ({
       <div className="mt-3 md:mt-0 pl-0 md:pl-4 flex items-center">
         <Badge
           variant={config.variant}
-          className={`rounded-[30px] px-3 py-0.5 text-[11px] font-medium h-[24px] pointer-events-none shadow-none ${config.className}`}
+          className={`rounded-[30px] px-3 py-1 font-normal ${config.className}`}
         >
           {config.label}
         </Badge>

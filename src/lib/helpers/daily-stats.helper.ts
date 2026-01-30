@@ -25,6 +25,14 @@ export const getDailyDateRange = (date: Date) => {
   return { startOfDay, endOfDay }
 }
 
+export const calculateScheduleDiff = (
+  completedDate: Date,
+  scheduledDate: Date | undefined
+): number => {
+  if (!scheduledDate) return 0
+  return differenceInCalendarDays(completedDate, scheduledDate)
+}
+
 export const calculateLateDays = (completedDate: Date, scheduledDate: Date | undefined): number => {
   if (!scheduledDate) return 0
   const diff = differenceInCalendarDays(completedDate, scheduledDate)
@@ -38,12 +46,13 @@ export const checkIsScheduledToday = (
   return todaysSessions.some((s) => s.classSession?.courseId === courseId)
 }
 
+// --- 3. DATA PROCESSORS ---
+
 export const processCompletedLessons = async (
   userId: string,
   range: { start: Date; end: Date },
-  todaysSessions: AttendanceInput[]
+  scheduledSessions: AttendanceInput[]
 ): Promise<LessonProgressStat[]> => {
-  // A. Fetch Progress
   const completedProgress = await db.userProgress.findMany({
     where: {
       studentId: userId,
@@ -51,32 +60,32 @@ export const processCompletedLessons = async (
       completedAt: { gte: range.start, lte: range.end },
     },
     include: {
-      lesson: { include: { module: { include: { course: true } } } },
+      lesson: {
+        select: {
+          title: true,
+          module: {
+            select: {
+              courseId: true,
+              course: { select: { teacherId: true } },
+            },
+          },
+        },
+      },
     },
   })
 
-  if (completedProgress.length === 0) return []
-
-  // B. Optimize Query
-  const relevantCourseIds = Array.from(
-    new Set(completedProgress.map((p) => p.lesson.module.courseId))
-  )
-
-  const pastSessions = await db.classSession.findMany({
-    where: {
-      courseId: { in: relevantCourseIds },
-      startTime: { lt: range.start },
-      attendances: { some: { userId } },
-    },
-    orderBy: { startTime: "desc" },
-    select: { id: true, startTime: true, courseId: true },
-  })
-
-  // C. Map Data
   return completedProgress.map((p) => {
-    const completedDate = p.completedAt || new Date()
     const courseId = p.lesson.module.courseId
-    const lastSession = pastSessions.find((s) => s.courseId === courseId)
+
+    const matchedSession = scheduledSessions.find((s) => s.classSession?.courseId === courseId)
+
+    const scheduledDate = matchedSession?.classSession?.startTime
+    const completedDate = p.completedAt || new Date()
+
+    const diff = calculateScheduleDiff(completedDate, scheduledDate)
+
+    const lateDays = diff > 0 ? diff : 0
+    const earlyDays = diff < 0 ? Math.abs(diff) : 0
 
     return {
       id: p.lessonId,
@@ -84,8 +93,9 @@ export const processCompletedLessons = async (
       courseId: courseId,
       teacherId: p.lesson.module.course.teacherId,
       completedAt: completedDate.toISOString(),
-      isScheduledToday: checkIsScheduledToday(courseId, todaysSessions),
-      lateDays: calculateLateDays(completedDate, lastSession?.startTime),
+      isScheduledToday: !!matchedSession,
+      lateDays: lateDays,
+      earlyDays: earlyDays,
     }
   })
 }
@@ -125,7 +135,7 @@ export const formatGradedAssignment = (submission: SubmissionInput): AssignmentS
 }
 
 export const getSafeChecklist = (checklist: unknown): ChecklistState => {
-  if (checklist && typeof checklist === "object") {
+  if (typeof checklist === "object" && checklist !== null) {
     return checklist as ChecklistState
   }
   return DEFAULT_CHECKLIST
