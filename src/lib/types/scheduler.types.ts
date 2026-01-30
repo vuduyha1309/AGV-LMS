@@ -33,6 +33,7 @@ export interface ScheduleItem {
   location: string
   instructor: string
   type: string
+  courseId: string
 }
 
 export interface ExamItem {
@@ -44,6 +45,7 @@ export interface ExamItem {
   location: string
   duration: string
   type: string
+  courseId: string
 }
 
 export interface FormattedSession {
@@ -72,4 +74,5 @@ export interface FormattedExam {
   location: string
   duration: string
   type: ExamType
+  courseId: string
 }

@@ -2,6 +2,7 @@ import { ChecklistState } from "@/lib/types/report.types"
 
 export const REPORT_CONFIG = {
   TITLES: {
+    CREATE_REPORT: "Báo cáo ngày",
     DIALOG: "Báo cáo ngày",
     DESC: "Tổng kết hoạt động học tập của bạn trong ngày hôm nay.",
     ATTENDANCE: "Điểm danh",

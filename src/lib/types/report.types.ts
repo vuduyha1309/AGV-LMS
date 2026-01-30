@@ -18,6 +18,7 @@ export interface LessonProgressStat {
   completedAt: string
   isScheduledToday: boolean
   lateDays?: number
+  earlyDays?: number
 }
 
 export interface ProgressSummaryJson {

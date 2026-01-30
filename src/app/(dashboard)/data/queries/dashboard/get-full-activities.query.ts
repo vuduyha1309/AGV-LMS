@@ -1,20 +1,17 @@
+import { ActivityService } from "@/lib/hooks/services/activity.service"
 import { resolver } from "@blitzjs/rpc"
-import db from "db"
+import { z } from "zod"
 
-export default resolver.pipe(resolver.authorize(), async (_, ctx) => {
-  const userId = ctx.session.userId
-
-  return await db.systemActivityLog.findMany({
-    where: { actorId: userId },
-    orderBy: { createdAt: "desc" },
-    take: 50,
-    select: {
-      id: true,
-      action: true,
-      entityType: true,
-      entityId: true,
-      createdAt: true,
-      metadata: true,
-    },
-  })
+const GetActivitiesSchema = z.object({
+  skip: z.number().nonnegative(),
+  take: z.number().positive(),
 })
+
+export default resolver.pipe(
+  resolver.authorize(),
+  resolver.zod(GetActivitiesSchema),
+  async ({ skip, take }, ctx) => {
+    const userId = ctx.session.userId
+    return await ActivityService.getActivitiesByUser(userId, skip, take)
+  }
+)

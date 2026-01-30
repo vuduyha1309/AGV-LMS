@@ -3,8 +3,8 @@
 import { ActivityHistoryModal } from "@/app/(dashboard)/components/dashboard/ActivityHistoryModal"
 import { Card } from "@/components/ui/card"
 import { RIGHT_PANEL_UI } from "@/lib/constants/dashboard.constants"
-import { getActivityConfig } from "@/lib/helpers/activity-helper"
-import { ActivityMetadata, RightPanelProps } from "@/lib/types/dashboard.types"
+import { formatActivityItem } from "@/lib/helpers/activity-helper"
+import { RightPanelProps } from "@/lib/types/dashboard.types"
 import { Activity, ArrowUpRight } from "lucide-react"
 import { Route } from "next"
 import Link from "next/link"
@@ -49,15 +49,8 @@ export const RightPanel = ({ activities, quickCourses, role = "teacher" }: Right
           )}
 
           {activities.map((item, index) => {
-            const { icon: Icon, color, label, desc } = getActivityConfig(item)
-
-            const meta = item.metadata as unknown as ActivityMetadata
-            const detailText = meta?.description || desc
-
-            const timeString = new Date(item.createdAt).toLocaleString(
-              "vi-VN",
-              RIGHT_PANEL_UI.ACTIVITY.DATE_FORMAT_OPTIONS
-            )
+            const formatted = formatActivityItem(item)
+            const { icon: Icon, color, label, detailText, timeString } = formatted
 
             return (
               <div key={item.id} className="flex gap-4 relative">
