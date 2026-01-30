@@ -14,6 +14,7 @@ export interface DisplayFillBlankProps {
   correctAnswer?: unknown
   submittedAnswer?: unknown
   shouldRequireFileUpload?: boolean
+  onValidationError?: (message: string) => void
 }
 
 export function DisplayFillBlank({
@@ -24,6 +25,7 @@ export function DisplayFillBlank({
   correctAnswer,
   submittedAnswer,
   shouldRequireFileUpload,
+  onValidationError,
 }: DisplayFillBlankProps) {
   const [files, setFiles] = useState<File[]>([])
   const [answerValue, setAnswerValue] = useState("")
@@ -60,6 +62,12 @@ export function DisplayFillBlank({
         setFileError(
           `Tệp quá lớn: ${oversizeFiles.map((f) => f.name).join(", ")}. Tối đa 10MB cho mỗi tệp.`
         )
+        return
+      }
+
+      if (shouldRequireFileUpload && newFiles.length === 0) {
+        onValidationError?.("Vui lòng chọn tệp để tải lên")
+        setFileError("Vui lòng chọn tệp để tải lên")
         return
       }
 

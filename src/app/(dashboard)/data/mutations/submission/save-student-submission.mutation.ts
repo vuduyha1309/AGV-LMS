@@ -24,7 +24,12 @@ interface SaveStudentSubmissionInput {
 }
 
 export default async function saveStudentSubmission(input: SaveStudentSubmissionInput, ctx: Ctx) {
-  if (!ctx.session?.userId) throw new Error(SUBMISSION_ERROR_MESSAGES.NOT_AUTHENTICATED)
+  if (!ctx.session?.userId) {
+    return {
+      success: false,
+      error: SUBMISSION_ERROR_MESSAGES.NOT_AUTHENTICATED,
+    }
+  }
   const studentId = ctx.session.userId
 
   try {
@@ -45,7 +50,10 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
     )
     for (const question of questionsRequiringFile) {
       if (!input.files.some((f) => f.questionId === question.id && f.objectKey)) {
-        throw new Error(SUBMISSION_VALIDATION_MESSAGES.REQUIRED_FILE_MISSING)
+        return {
+          success: false,
+          error: SUBMISSION_VALIDATION_MESSAGES.REQUIRED_FILE_MISSING,
+        }
       }
     }
 
@@ -58,7 +66,12 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
         ...(input.lessonId ? { lessonId: input.lessonId } : {}),
       },
     })
-    if (!submission) throw new Error(SUBMISSION_ERROR_MESSAGES.ASSIGNMENT_NOT_FOUND)
+    if (!submission) {
+      return {
+        success: false,
+        error: SUBMISSION_ERROR_MESSAGES.ASSIGNMENT_NOT_FOUND,
+      }
+    }
 
     // Save submission via Service
     const result = await SubmissionService.saveSubmission(submission.id, studentId, {
@@ -90,6 +103,10 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
     return { success: true, submissionId: result.id, status: result.status }
   } catch (error) {
     console.error(error)
-    throw error
+    return {
+      success: false,
+      error:
+        error instanceof Error ? error.message : SUBMISSION_ERROR_MESSAGES.ASSIGNMENT_NOT_FOUND,
+    }
   }
 }

@@ -4,9 +4,11 @@ import {
   DisplayFillBlank,
   DisplaySingleChoice,
 } from "@/app/(dashboard)/components/assignment/detail"
+import { ErrorDialog } from "@/app/(dashboard)/components/assignment/dialogs"
 import { ExpandableText } from "@/app/(dashboard)/components/assignment/form-input/ExpandableText"
 import { QUESTION_TYPE } from "@/lib/constants/options.constants"
 import { Question } from "@/lib/types/question.types"
+import { useState } from "react"
 
 interface DisplayQuestionProps {
   content: {
@@ -22,6 +24,7 @@ interface StudentQuestionItemProps {
   onAnswerChange: (questionId: string, answer: unknown) => void
   onFileChange: (questionId: string, files: File[]) => void
   submittedAnswer?: unknown
+  onValidationError?: (message: string) => void
 }
 
 export function StudentQuestionItem({
@@ -30,7 +33,17 @@ export function StudentQuestionItem({
   onAnswerChange,
   onFileChange,
   submittedAnswer,
+  onValidationError,
 }: StudentQuestionItemProps) {
+  const [showErrorDialog, setShowErrorDialog] = useState(false)
+  const [errorMessage, setErrorMessage] = useState("")
+
+  const handleValidationError = (message: string) => {
+    setErrorMessage(message)
+    setShowErrorDialog(true)
+    onValidationError?.(message)
+  }
+
   const getQuestionType = (content: unknown): string | null => {
     if (typeof content === "object" && content !== null && "type" in content) {
       return (content as { type?: string }).type || null
@@ -63,6 +76,7 @@ export function StudentQuestionItem({
               onFileChange={(files) => onFileChange(question.id, files)}
               shouldRequireFileUpload={question.shouldRequireFileUpload}
               correctAnswer={submittedAnswer}
+              onValidationError={handleValidationError}
             />
           ) : (
             <div>
@@ -73,6 +87,11 @@ export function StudentQuestionItem({
           )}
         </div>
       </div>
+      <ErrorDialog
+        open={showErrorDialog}
+        onOpenChange={setShowErrorDialog}
+        message={errorMessage}
+      />
     </div>
   )
 }

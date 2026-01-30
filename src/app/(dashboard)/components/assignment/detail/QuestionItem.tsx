@@ -115,7 +115,7 @@ export function QuestionItem({
                               const DownloadIcon = FILE_UPLOAD_ICONS.DOWNLOAD
                               return <DownloadIcon size={14} />
                             })()}
-                            {downloadingFileId === fileId ? "Đang tải..." : "Tải"}
+                            {downloadingFileId === fileId ? "Đang tải..." : "Tải Xuống"}
                           </button>
                         </div>
                       )
