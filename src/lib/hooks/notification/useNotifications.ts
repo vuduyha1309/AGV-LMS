@@ -1,8 +1,10 @@
 import markNotificationsRead from "@/app/(dashboard)/data/mutations/notification/mark-notifications-read.mutation"
 import getNotifications from "@/app/(dashboard)/data/queries/notification/get-notifications.query"
+import { NOTIFICATION_PAGE_LABELS } from "@/lib/constants"
 import { NotificationData } from "@/lib/types/notification.types"
 import { useMutation, useQuery } from "@blitzjs/rpc"
 import { useCallback, useState } from "react"
+import { toast } from "sonner"
 
 interface UseNotificationsReturn {
   notifications: NotificationData[]
@@ -34,8 +36,14 @@ export function useNotifications(initialTake = 10): UseNotificationsReturn {
   const totalCount = data?.totalCount ?? 0
 
   const markAllAsRead = useCallback(async () => {
-    await markAllReadMutation({})
-    await refetch()
+    try {
+      await markAllReadMutation({})
+      toast.success(NOTIFICATION_PAGE_LABELS.MARK_ALL_READ_SUCCESS)
+      await refetch()
+    } catch (error) {
+      console.error("Mark all as read error:", error)
+      toast.error(NOTIFICATION_PAGE_LABELS.MARK_ALL_READ_ERROR)
+    }
   }, [markAllReadMutation, refetch])
 
   const setPage = useCallback(

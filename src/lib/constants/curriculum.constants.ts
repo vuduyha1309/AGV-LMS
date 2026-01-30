@@ -53,3 +53,26 @@ export const LESSON_FORM_LABELS = {
     DURATION_LABEL: "Thời lượng",
   },
 } as const
+
+export const CURRICULUM_MESSAGES = {
+  MODULE: {
+    CREATE_SUCCESS: "Đã tạo mô-đun",
+    CREATE_ERROR: "Không thể tạo mô-đun",
+    UPDATE_SUCCESS: "Đã cập nhật tên mô-đun",
+    UPDATE_ERROR: "Không thể cập nhật tên mô-đun",
+    DELETE_SUCCESS: "Đã xóa mô-đun",
+    DELETE_ERROR: "Không thể xóa mô-đun",
+    REORDER_SUCCESS: "Đã thay đổi thứ tự mô-đun",
+    REORDER_ERROR: "Không thể thay đổi thứ tự mô-đun",
+  },
+  LESSON: {
+    CREATE_SUCCESS: "Đã tạo bài học",
+    CREATE_ERROR: "Không thể tạo bài học",
+    UPDATE_SUCCESS: "Đã cập nhật bài học",
+    UPDATE_ERROR: "Không thể cập nhật bài học",
+    DELETE_SUCCESS: "Đã xóa bài học",
+    DELETE_ERROR: "Không thể xóa bài học",
+    REORDER_SUCCESS: "Đã thay đổi thứ tự bài học",
+    REORDER_ERROR: "Không thể thay đổi thứ tự bài học",
+  },
+} as const

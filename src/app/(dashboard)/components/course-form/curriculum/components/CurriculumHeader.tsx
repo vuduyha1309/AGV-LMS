@@ -26,7 +26,7 @@ export function CurriculumHeader() {
           type="button"
           onClick={addModule}
           disabled={isLoading}
-          className="h-12 rounded-2xl px-6 border-2 border-dashed border-primary/40 text-primary font-black text-[11px] uppercase tracking-[0.2em] gap-2 hover:bg-primary/10 hover:border-primary transition-all duration-300"
+          className="h-12 rounded-2xl px-6 border-2 border-dashed border-primary/40 text-primary font-black text-[11px] uppercase tracking-[0.2em] gap-2 hover:border-primary transition-all duration-300"
         >
           {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
           {CURRICULUM_LABELS.ADD_MODULE}

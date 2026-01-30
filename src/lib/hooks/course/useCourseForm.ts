@@ -4,16 +4,21 @@ import { CategoryType, CourseLevel, CourseStatus } from "@prisma/client"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useCallback, useEffect, useState } from "react"
 import { useForm, UseFormReturn, useWatch } from "react-hook-form"
-import { toast } from "sonner"
 
 import publishCourse from "@/app/(dashboard)/data/mutations/course/publish-course.mutation"
 import updateCourseDraft from "@/app/(dashboard)/data/mutations/course/update-course-draft.mutation"
 import getCourseEdit from "@/app/(dashboard)/data/queries/course/get-course-edit.query"
 import { CreateCourseInput, CreateCourseSchema } from "@/app/(dashboard)/data/schema"
-import { ARRAY_LENGTH, DRAFT_URL_PARAMS, TEACHER_ROUTES } from "@/lib/constants"
+import {
+  ARRAY_LENGTH,
+  COURSE_EDIT_MESSAGES,
+  DRAFT_URL_PARAMS,
+  TEACHER_ROUTES,
+} from "@/lib/constants"
 import { SaveStatus, useAutoSave } from "@/lib/hooks/common"
 import { useSilentDraftInit } from "@/lib/hooks/course"
 import { ModuleWithLessons } from "@/lib/types/course.types"
+import { toast } from "sonner"
 
 interface UseCourseFormReturn {
   form: UseFormReturn<CreateCourseInput>
@@ -62,16 +67,16 @@ export function useCourseForm(): UseCourseFormReturn {
     onDraftCreated: handleDraftCreated,
   })
 
-  // Fetch draft data if draftId exists in URL
+  // Fetch draft data if courseId exists
   const [draftData, { isLoading: isLoadingDraft }] = useQuery(
     getCourseEdit,
     // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-    { courseId: draftIdFromUrl! },
+    { courseId: courseId! },
     { enabled: !!draftIdFromUrl }
   )
 
   // Track if form has been initialized with draft data
-  const [isFormReady, setIsFormReady] = useState(!draftIdFromUrl)
+  const [isFormReady, setIsFormReady] = useState(false)
 
   const form = useForm<CreateCourseInput>({
     resolver: zodResolver(CreateCourseSchema),
@@ -89,7 +94,7 @@ export function useCourseForm(): UseCourseFormReturn {
 
   // Reset form with draft data when loaded
   useEffect(() => {
-    if (draftData) {
+    if (draftData && !isFormReady) {
       form.reset({
         title: draftData.title,
         description: draftData.description ?? "",
@@ -102,7 +107,7 @@ export function useCourseForm(): UseCourseFormReturn {
       })
       setIsFormReady(true)
     }
-  }, [draftData, form])
+  }, [draftData, form, isFormReady])
 
   // useWatch - reactive form values
   const watchedFormData = useWatch({ control: form.control })
@@ -174,11 +179,11 @@ export function useCourseForm(): UseCourseFormReturn {
         // Publish course với targetStatus từ form
         await publishCourseMutation({ courseId, targetStatus: values.status })
 
-        toast.success("Tạo khóa học thành công!")
+        toast.success(COURSE_EDIT_MESSAGES.CREATE_SUCCESS)
         router.push(TEACHER_ROUTES.COURSES.LIST)
       } catch (error) {
         console.error("Create course error:", error)
-        toast.error("Có lỗi xảy ra khi tạo khóa học")
+        toast.error(COURSE_EDIT_MESSAGES.CREATE_ERROR)
       }
     },
     [updateCourseDraftMutation, publishCourseMutation, router, courseId]

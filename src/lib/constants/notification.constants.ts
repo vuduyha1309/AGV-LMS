@@ -19,6 +19,8 @@ export const NOTIFICATION_PAGE_LABELS = {
   PAGE_TITLE: "Thông báo",
   PAGE_DESCRIPTION: "Cập nhật các hoạt động khóa học và cập nhật hệ thống.",
   MARK_ALL_READ: "Đánh dấu đã đọc",
+  MARK_ALL_READ_SUCCESS: "Đã đánh dấu tất cả là đã đọc",
+  MARK_ALL_READ_ERROR: "Không thể đánh dấu tất cả là đã đọc",
   VIEW_DETAILS: "Xem chi tiết",
   BACK: "← Quay lại thông báo",
   EMPTY: "Không có thông báo nào",

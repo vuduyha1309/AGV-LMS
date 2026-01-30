@@ -1,5 +1,6 @@
 import { BlitzProvider } from "@/app/blitz-client"
 import "@/app/globals.css"
+import { Toaster } from "@/components/ui/sonner"
 import { Nunito_Sans } from "next/font/google"
 
 const nunitoSans = Nunito_Sans({
@@ -17,9 +18,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="vi">
       <body className={`${nunitoSans.className} antialiased`}>
-        <BlitzProvider>
-          <>{children}</>
-        </BlitzProvider>
+        <BlitzProvider>{children}</BlitzProvider>
+        <Toaster />
       </body>
     </html>
   )
