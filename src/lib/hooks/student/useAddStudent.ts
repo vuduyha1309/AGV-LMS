@@ -1,5 +1,3 @@
-"use client"
-
 import { useMutation, useQuery } from "@blitzjs/rpc"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useState } from "react"
@@ -10,7 +8,8 @@ import { z } from "zod"
 import createStudent from "@/app/(dashboard)/data/mutations/students/create-student.mutation"
 import searchUsersQuery from "@/app/(dashboard)/data/queries/students/search-users.query"
 import { CreateStudentSchema } from "@/app/(dashboard)/data/schema/students.schemas"
-import { useDebounce } from "@/lib/hooks/student/useDebounce"
+import { AUTOSAVE_CONFIG } from "@/lib/constants"
+import { useDebounce } from "@/lib/hooks/common"
 
 interface UseAddStudentProps {
   onSuccess?: () => void
@@ -29,7 +28,7 @@ export const useAddStudent = ({ onSuccess }: UseAddStudentProps = {}) => {
   const emailValue = form.watch("email")
 
   // 2. Debounce the email value (wait 500ms)
-  const debouncedEmail = useDebounce(emailValue, 500)
+  const debouncedEmail = useDebounce(emailValue, AUTOSAVE_CONFIG.DEBOUNCE_MS)
 
   // 3. Call the search query (Live Search).
   const [existingStudents] = useQuery(

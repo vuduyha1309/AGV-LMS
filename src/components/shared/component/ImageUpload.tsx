@@ -1,8 +1,8 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { useImageUpload } from "@/lib/hooks/upload"
 import { UPLOAD_CONFIG, UPLOAD_MESSAGES } from "@/lib/constants"
+import { useImageUpload } from "@/lib/hooks/upload"
 import { cn } from "@/lib/utils"
 import { ImageIcon, Loader2, Trash2, Upload } from "lucide-react"
 import Image from "next/image"
@@ -50,7 +50,7 @@ export function ImageUpload({
       <div
         className={cn(
           "relative border-2 border-dashed rounded-xl transition-all duration-200 cursor-pointer overflow-hidden",
-          "min-h-[200px] flex items-center justify-center",
+          "aspect-video w-full max-w-[400px] flex items-center justify-center bg-input/5",
           isDragOver && "border-primary bg-primary/5",
           !isDragOver && "border-muted-foreground/25 hover:border-primary/50",
           isDisabled && "opacity-50 cursor-not-allowed"
@@ -95,14 +95,8 @@ function UploadingState() {
 
 function PreviewState({ previewUrl, onRemove }: { previewUrl: string; onRemove: () => void }) {
   return (
-    <div className="relative w-full h-full min-h-[200px]">
-      <Image
-        src={previewUrl}
-        alt="Preview"
-        fill
-        className="object-cover"
-        sizes="(max-width: 768px) 100vw, 50vw"
-      />
+    <div className="relative w-full h-full">
+      <Image src={previewUrl} alt="Preview" fill className="object-cover" />
       <div className="absolute inset-0 bg-foreground/40 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center">
         <Button
           type="button"

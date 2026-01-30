@@ -1,24 +1,36 @@
+import { VALIDATION_LIMITS, VALIDATION_MESSAGES } from "@/lib/constants"
 import { CategoryType, CourseLevel, CourseStatus } from "@prisma/client"
 import { z } from "zod"
 
 // Schema for initializing a silent draft
 export const InitCourseDraftSchema = z.object({
-  title: z.string().min(1, "Tiêu đề không được để trống"),
+  title: z
+    .string()
+    .min(VALIDATION_LIMITS.COURSE.TITLE_MIN, VALIDATION_MESSAGES.COURSE.TITLE_MIN)
+    .max(VALIDATION_LIMITS.COURSE.TITLE_MAX, VALIDATION_MESSAGES.COURSE.TITLE_MAX),
 })
 
 export type InitCourseDraftInput = z.infer<typeof InitCourseDraftSchema>
 
 // Schema for hybrid auto-save
 export const UpdateCourseDraftSchema = z.object({
-  courseId: z.string().uuid("ID khóa học không hợp lệ"),
+  courseId: z.string().uuid(VALIDATION_MESSAGES.COMMON.INVALID_UUID),
   formData: z.object({
-    title: z.string().optional(),
-    description: z.string().optional(),
+    title: z
+      .string()
+      .max(VALIDATION_LIMITS.COURSE.TITLE_MAX, VALIDATION_MESSAGES.COURSE.TITLE_MAX)
+      .optional(),
+    description: z
+      .string()
+      .max(VALIDATION_LIMITS.COURSE.DESCRIPTION_MAX, VALIDATION_MESSAGES.COURSE.DESCRIPTION_MAX)
+      .optional(),
     categoryType: z.nativeEnum(CategoryType).optional(),
     level: z.nativeEnum(CourseLevel).optional(),
     imageUrl: z.string().optional(),
-    maxStudents: z.coerce.number().optional(),
-    price: z.coerce.number().optional(),
+    maxStudents: z.coerce
+      .number()
+      .max(VALIDATION_LIMITS.COURSE.MAX_STUDENTS_MAX, VALIDATION_MESSAGES.COURSE.MAX_STUDENTS_MAX)
+      .optional(),
     autoEnroll: z.boolean().optional(),
     status: z.nativeEnum(CourseStatus).optional(),
   }),

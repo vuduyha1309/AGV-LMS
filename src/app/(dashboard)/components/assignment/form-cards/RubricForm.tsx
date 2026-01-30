@@ -10,9 +10,10 @@ interface RubricFormProps {
   rubric: RubricItem
   onUpdate: (updates: Partial<RubricItem>) => void
   onDelete: () => void
+  hideDelete?: boolean
 }
 
-export function RubricForm({ rubric, onUpdate, onDelete }: RubricFormProps) {
+export function RubricForm({ rubric, onUpdate, onDelete, hideDelete }: RubricFormProps) {
   const [localData, setLocalData] = useState(rubric)
 
   useEffect(() => {
@@ -71,12 +72,14 @@ export function RubricForm({ rubric, onUpdate, onDelete }: RubricFormProps) {
         />
       </div>
       <div>
-        <button
-          onClick={onDelete}
-          className="h-8 w-10 flex items-center justify-center text-red-500 hover:bg-red-50 rounded transition-colors"
-        >
-          <ASSIGNMENT_PAGE_ICONS.TRASH className="h-4 w-4" />
-        </button>
+        {!hideDelete && (
+          <button
+            onClick={onDelete}
+            className="h-8 w-10 flex items-center justify-center text-red-500 hover:bg-red-50 rounded transition-colors"
+          >
+            <ASSIGNMENT_PAGE_ICONS.TRASH className="h-4 w-4" />
+          </button>
+        )}
       </div>
     </div>
   )

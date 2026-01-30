@@ -1,5 +1,3 @@
-"use client"
-
 import getStudentActivityLogs from "@/app/(dashboard)/data/queries/students/get-student-activity-logs.query"
 import getStudentCourseProgress from "@/app/(dashboard)/data/queries/students/get-student-course-progress.query"
 import getStudentProfileDetails from "@/app/(dashboard)/data/queries/students/get-student-profile-details.query"

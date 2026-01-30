@@ -1,7 +1,9 @@
 import getStudentCourses from "@/app/(dashboard)/data/queries/course/get-student-courses.query"
+import { AUTOSAVE_CONFIG } from "@/lib/constants"
+import { useDebounce } from "@/lib/hooks/common"
 import { EnrolledCourse, StudentCourseFilterStatus } from "@/lib/types/course.types"
 import { useQuery } from "@blitzjs/rpc"
-import { useCallback, useDeferredValue, useState } from "react"
+import { useCallback, useState } from "react"
 
 interface UseStudentCourses {
   courses: EnrolledCourse[]
@@ -20,10 +22,10 @@ export function useStudentCourses(): UseStudentCourses {
     StudentCourseFilterStatus.IN_PROGRESS
   )
 
-  const deferredSearch = useDeferredValue(search)
+  const debouncedSearch = useDebounce(search, AUTOSAVE_CONFIG.DEBOUNCE_MS)
 
   const queryParams = {
-    search: deferredSearch || undefined,
+    search: debouncedSearch || undefined,
     status: status === StudentCourseFilterStatus.ALL ? undefined : status,
   }
 
