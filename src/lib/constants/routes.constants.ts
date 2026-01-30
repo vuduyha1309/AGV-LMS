@@ -22,6 +22,7 @@ export const TEACHER_ROUTES = {
     CREATE: "/teacher/assignments/create",
     VIEW: (assignmentId: string) => `/teacher/assignments/${assignmentId}`,
     EDIT: (assignmentId: string) => `/teacher/assignments/${assignmentId}/edit`,
+
     SUBMISSION: {
       GRADE: (assignmentId: string, submissionId: string) =>
         `/teacher/assignments/${assignmentId}/submissions/${submissionId}`,
@@ -44,6 +45,8 @@ export const STUDENT_ROUTES = {
   DASHBOARD: "/student/dashboard",
   ASSIGNMENT: {
     VIEW: (assignmentId: string) => `/student/assignments/${assignmentId}`,
+    DO: (assignmentId: string, lessonId: string) =>
+      `/student/assignments/${assignmentId}?lessonId=${lessonId}`,
   },
 } as const
 

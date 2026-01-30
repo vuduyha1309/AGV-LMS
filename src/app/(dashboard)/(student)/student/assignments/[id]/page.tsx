@@ -66,6 +66,7 @@ export default function StudentAssignmentDetailPage({
             submissionStatus={assignmentData.submission?.status}
             rubric={assignmentData.rubric as string | null | undefined}
             tags={assignmentData.tags}
+            attachments={assignmentData.attachments}
             canDoAssignment={canDoAssignment}
             questions={assignmentData.questions}
             answers={answers}

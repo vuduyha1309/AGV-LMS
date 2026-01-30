@@ -28,6 +28,7 @@ type AssignmentInfoCardProps = Partial<
     | "rubric"
     | "questions"
     | "tags"
+    | "attachments"
   >
 > & {
   assignmentName: string
@@ -55,6 +56,7 @@ export function AssignmentInfoCard({
   shouldShuffleQuestions,
   rubric,
   tags,
+  attachments,
   questions = [],
   onEdit,
   hideRubric,
@@ -115,7 +117,9 @@ export function AssignmentInfoCard({
             {activeTab === CREATE_ASSIGNMENT_TABS.RUBRIC && !hideRubric && (
               <AssignmentRubricView rubric={rubric as unknown as string | null} />
             )}
-            {activeTab === CREATE_ASSIGNMENT_TABS.ATTACHMENTS && <AssignmentAttachmentsView />}
+            {activeTab === CREATE_ASSIGNMENT_TABS.ATTACHMENTS && (
+              <AssignmentAttachmentsView attachments={attachments} />
+            )}
           </div>
         </TabsBar>
       </div>

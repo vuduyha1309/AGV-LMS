@@ -15,6 +15,13 @@ interface StudentAssignmentInfoCardProps {
   submissionStatus?: SubmissionStatus
   rubric?: string | null
   tags?: string[]
+  attachments?: Array<{
+    id: string
+    fileName: string
+    objectKey: string
+    fileSize: number | null
+    fileType: string | null
+  }>
   canDoAssignment?: boolean
   questions?: Array<{
     id: string
@@ -41,6 +48,7 @@ export function StudentAssignmentInfoCard({
   submissionStatus,
   rubric,
   tags,
+  attachments,
   canDoAssignment,
   questions,
   answers,
@@ -60,6 +68,7 @@ export function StudentAssignmentInfoCard({
       submissionStatus={submissionStatus}
       rubric={rubric}
       tags={tags}
+      attachments={attachments}
       hideRubric={false}
       isStudent={true}
       canDoAssignment={canDoAssignment}

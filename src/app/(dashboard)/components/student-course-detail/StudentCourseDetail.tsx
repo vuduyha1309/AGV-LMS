@@ -29,8 +29,10 @@ function ContentTab() {
   }, [selectedLesson, router, courseId])
 
   const handleStartAssignment = useCallback(() => {
-    if (selectedLesson) {
-      router.push(STUDENT_ROUTES.ASSIGNMENT.VIEW(selectedLesson.assignmentId ?? "") as Route)
+    if (selectedLesson && selectedLesson.assignmentId) {
+      router.push(
+        STUDENT_ROUTES.ASSIGNMENT.DO(selectedLesson.assignmentId, selectedLesson.id) as Route
+      )
     }
   }, [selectedLesson, router])
 

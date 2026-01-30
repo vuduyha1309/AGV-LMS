@@ -70,6 +70,13 @@ interface StudentAssignmentDetailReturn {
   questions: AssignmentQuestion[]
   submission: StudentSubmission | null
   canAccess: boolean // True if prerequisites met, false if NOT_ASSIGNED
+  attachments?: Array<{
+    id: string
+    fileName: string
+    objectKey: string
+    fileSize: number | null
+    fileType: string | null
+  }>
 }
 
 function shuffleArray<T>(array: T[]): T[] {
@@ -112,6 +119,15 @@ async function fetchAssignmentWithSubmission(
           answer: true,
           order: true,
           shouldRequireFileUpload: true,
+        },
+      },
+      attachments: {
+        select: {
+          id: true,
+          fileName: true,
+          objectKey: true,
+          fileSize: true,
+          fileType: true,
         },
       },
       submissions: {
@@ -276,6 +292,7 @@ export default async function getStudentAssignmentDetail(
         : assignment.AssignmentQuestion,
       submission: assignment.submissions[0] ? buildSubmissionData(assignment.submissions[0]) : null,
       canAccess,
+      attachments: assignment.attachments || [],
     }
   } catch (error) {
     console.error(ASSIGNMENT_ERROR_MESSAGES.ERROR_FETCHING_ASSIGNMENT_DETAIL, error)

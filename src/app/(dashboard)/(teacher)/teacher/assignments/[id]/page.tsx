@@ -51,6 +51,7 @@ export default function AssignmentDetailPage({ params }: AssignmentDetailPagePro
             shouldShuffleQuestions={assignmentData.shouldShuffleQuestions}
             rubric={assignmentData.rubric}
             tags={assignmentData.tags}
+            attachments={assignmentData.attachments}
             onEdit={() => {
               router.push(TEACHER_ROUTES.ASSIGNMENT.EDIT(assignmentId) as Route)
             }}
