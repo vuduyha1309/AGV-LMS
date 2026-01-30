@@ -8,8 +8,7 @@ import { useRouter } from "next/navigation"
 
 export function GradebookHeader() {
   const router = useRouter()
-  const { course } = useGradebookContext()
-  const courseName = course?.title ?? "Khóa học"
+  const { stats } = useGradebookContext()
 
   return (
     <div className="flex items-center justify-between">
@@ -25,7 +24,7 @@ export function GradebookHeader() {
         <div>
           <h2 className="text-2xl font-bold tracking-tight">{GRADEBOOK_LABELS.PAGE_TITLE}</h2>
           <p className="text-sm text-muted-foreground">
-            {GRADEBOOK_LABELS.PAGE_SUBTITLE(courseName)}
+            {GRADEBOOK_LABELS.PAGE_SUBTITLE(stats.courseTitle || "")}
           </p>
         </div>
       </div>

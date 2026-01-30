@@ -1,6 +1,5 @@
 /* eslint-disable */
 // @ts-nocheck
-import { SecurePassword } from "@blitzjs/auth/secure-password.js"
 import {
   AssignmentStatus,
   CategoryType,
@@ -47,7 +46,7 @@ const seed = async () => {
 
   console.log("🧹 Database cleaned.")
 
-  const hashedPassword = await SecurePassword.hash(DEFAULT_PASSWORD)
+  const hashedPassword = await bcrypt.hash(DEFAULT_PASSWORD, 10)
 
   // 2. Create Users (Teacher & Students)
   const teacher = await prisma.user.create({

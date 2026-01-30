@@ -5,7 +5,7 @@ import {
   TOKEN_TYPES,
 } from "@/lib/constants/student.constants"
 import { logActivity } from "@/lib/helpers/activity-log"
-import { SecurePassword } from "@blitzjs/auth/secure-password"
+import { Password } from "@/lib/utils/password"
 import { resolver } from "@blitzjs/rpc"
 import { EntityType, LogAction, UserRole, UserStatus } from "@prisma/client"
 import crypto from "crypto"
@@ -29,7 +29,7 @@ export default resolver.pipe(
     if (existingUser) throw new Error(CREATE_STUDENT_MESSAGES.EMAIL_EXISTED)
 
     const rawPassword = Math.random().toString(36).slice(-CREATE_STUDENT_CONFIG.PASSWORD_LENGTH)
-    const hashedPassword = await SecurePassword.hash(rawPassword)
+    const hashedPassword = await Password.hash(rawPassword)
 
     const newUser = await db.user.create({
       data: {
