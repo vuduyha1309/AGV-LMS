@@ -1,4 +1,4 @@
-import { AttendanceStatus, ClassType } from "@prisma/client"
+import { AttendanceStatus, ClassType, LessonType } from "@prisma/client"
 import { addDays, addMinutes, getDay, isAfter, setHours, setMinutes } from "date-fns"
 import db from "db"
 
@@ -76,6 +76,13 @@ export const appendScheduleForNewLesson = async (
   durationMinutes = 45
 ) => {
   try {
+    const lesson = await db.lesson.findUnique({
+      where: { id: lessonId },
+      select: {
+        type: true,
+      },
+    })
+
     const moduleInfo = await db.module.findUnique({
       where: { id: moduleId },
       select: { courseId: true, course: { select: { teacherId: true } } },
@@ -89,7 +96,6 @@ export const appendScheduleForNewLesson = async (
     const lastSession = await db.classSession.findFirst({
       where: {
         courseId: courseId,
-        type: ClassType.LECTURE,
       },
       orderBy: { endTime: "desc" },
     })
@@ -118,6 +124,12 @@ export const appendScheduleForNewLesson = async (
     const nextStartTime = findNextAvailableSlot(startFromDate, durationMinutes, busySlots)
     const nextEndTime = addMinutes(nextStartTime, durationMinutes)
 
+    let sessionType: ClassType = ClassType.LECTURE
+
+    if (lesson?.type === LessonType.ASSIGNMENT) {
+      sessionType = ClassType.PRACTICE
+    }
+
     const newSession = await db.classSession.create({
       data: {
         title: title,
@@ -126,7 +138,7 @@ export const appendScheduleForNewLesson = async (
         courseId: courseId,
         moduleId: moduleId,
         instructorId: teacherId,
-        type: ClassType.LECTURE,
+        type: sessionType,
         location: "Online",
       },
     })
