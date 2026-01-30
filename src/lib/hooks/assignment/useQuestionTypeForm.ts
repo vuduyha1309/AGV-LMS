@@ -1,5 +1,5 @@
 import { QUESTION_TYPE } from "@/lib/constants/options.constants"
-import { BaseQuizQuestion, type QuestionContent } from "@/lib/types/assignment.types"
+import { BaseQuizQuestion, type Question, type QuestionContent } from "@/lib/types/assignment.types"
 import { useCallback } from "react"
 
 interface UseQuestionTypeFormProps {
@@ -12,6 +12,7 @@ export function useQuestionTypeForm({ onUpdate }: UseQuestionTypeFormProps) {
     (
       updates:
         | Partial<BaseQuizQuestion>
+        | Partial<Question>
         | Partial<{
             question?: string
             content?: QuestionContent
@@ -48,5 +49,5 @@ export function useQuestionTypeForm({ onUpdate }: UseQuestionTypeFormProps) {
     [onUpdate]
   )
 
-  return handleFormUpdate
+  return handleFormUpdate as (updates: Partial<BaseQuizQuestion> | Partial<Question>) => void
 }

@@ -13,6 +13,7 @@ interface AssignmentFormProps {
   onFormChange: (key: keyof FormData, value: FormData[keyof FormData]) => void
   assignmentId: string | null
   isEditing?: boolean
+  isLoading?: boolean
 }
 
 export function AssignmentForm({
@@ -20,19 +21,21 @@ export function AssignmentForm({
   onFormChange,
   assignmentId,
   isEditing = false,
+  isLoading = false,
 }: AssignmentFormProps) {
-  const { isLoading } = useTeacherCourses()
+  const { isLoading: courseLoading } = useTeacherCourses()
 
   if (!assignmentId) return null
 
   return (
     <div className="space-y-6">
-      <BasicInfoCard isLoading={isLoading} formData={formData} onFormChange={onFormChange} />
+      <BasicInfoCard isLoading={courseLoading} formData={formData} onFormChange={onFormChange} />
       <FormTabs
         formData={formData}
         onFormChange={onFormChange}
         assignmentId={assignmentId}
         isEditing={isEditing}
+        isLoading={isLoading}
       />
       <SubmissionSettingsCard
         shouldShuffleQuestions={formData.shouldShuffleQuestions ?? false}

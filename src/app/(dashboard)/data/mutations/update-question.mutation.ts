@@ -4,7 +4,7 @@ import {
 } from "@/lib/constants/assignment.constants"
 import { QUESTION_TYPE } from "@/lib/constants/options.constants"
 import { resolver } from "@blitzjs/rpc"
-import { AssignmentStatus } from "@prisma/client"
+import { AssignmentStatus, Prisma } from "@prisma/client"
 import db from "db"
 import { z } from "zod"
 
@@ -68,7 +68,7 @@ export default resolver.pipe(
       data: {
         question: input.question,
         content: input.content,
-        answer: input.answer,
+        answer: input.answer === undefined ? Prisma.JsonNull : input.answer,
         order: input.order,
         ...(input.shouldRequireFileUpload !== undefined && {
           shouldRequireFileUpload: input.shouldRequireFileUpload,

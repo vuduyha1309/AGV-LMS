@@ -54,11 +54,12 @@ export function useQuestionMutations() {
           assignmentId,
           question: "",
           content: { type: QUESTION_TYPE.SINGLE_CHOICE, options: ["", "", "", ""] },
-          answer: {},
+          answer: undefined,
           order,
         })
         return newQuestion as unknown as BaseQuizQuestion
       } catch (error) {
+        console.error("Error creating question:", error)
         return null
       }
     },

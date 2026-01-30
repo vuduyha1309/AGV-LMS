@@ -5,15 +5,17 @@ import {
   FIRST_ASSIGNMENT_INDEX,
 } from "@/lib/constants/assignment.constants"
 import { AssignmentStatus, SubmissionStatus } from "@prisma/client"
+import type { JsonValue } from "@prisma/client/runtime/library"
 import { Ctx } from "blitz"
 import db from "db"
 
 interface AssignmentQuestion {
   id: string
   question: string | null
-  content: unknown
-  answer: unknown
-  shouldRequireFileUpload?: boolean
+  content: JsonValue
+  answer: JsonValue
+  order: number | null
+  shouldRequireFileUpload: boolean
 }
 
 export interface StudentSubmissionAnswer {
@@ -63,9 +65,18 @@ interface StudentAssignmentDetailReturn {
   shouldShuffleQuestions: boolean
   courseName: string
   moduleName: string
+  tags?: string[]
+  rubric?: unknown
   questions: AssignmentQuestion[]
   submission: StudentSubmission | null
   canAccess: boolean // True if prerequisites met, false if NOT_ASSIGNED
+  attachments?: Array<{
+    id: string
+    fileName: string
+    objectKey: string
+    fileSize: number | null
+    fileType: string | null
+  }>
 }
 
 function shuffleArray<T>(array: T[]): T[] {
@@ -106,7 +117,17 @@ async function fetchAssignmentWithSubmission(
           question: true,
           content: true,
           answer: true,
+          order: true,
           shouldRequireFileUpload: true,
+        },
+      },
+      attachments: {
+        select: {
+          id: true,
+          fileName: true,
+          objectKey: true,
+          fileSize: true,
+          fileType: true,
         },
       },
       submissions: {
@@ -264,11 +285,14 @@ export default async function getStudentAssignmentDetail(
       shouldShuffleQuestions: assignment.shouldShuffleQuestions,
       courseName: lesson.module.course.title,
       moduleName: lesson.module.title,
+      tags: (assignment.tags as string[]) || [],
+      rubric: assignment.rubric,
       questions: assignment.shouldShuffleQuestions
         ? shuffleArray(assignment.AssignmentQuestion)
         : assignment.AssignmentQuestion,
       submission: assignment.submissions[0] ? buildSubmissionData(assignment.submissions[0]) : null,
       canAccess,
+      attachments: assignment.attachments || [],
     }
   } catch (error) {
     console.error(ASSIGNMENT_ERROR_MESSAGES.ERROR_FETCHING_ASSIGNMENT_DETAIL, error)

@@ -45,9 +45,11 @@ export interface FormData {
   assignmentType?: string
   shouldShuffleQuestions?: boolean
   rubric?: RubricItem[]
+  attachments?: AssignmentFileInput[]
 }
 
 export interface AssignmentFileInput {
+  id?: string
   fileName: string
   objectKey: string
   fileSize: number

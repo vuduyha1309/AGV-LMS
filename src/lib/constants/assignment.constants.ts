@@ -12,6 +12,26 @@ export const ASSIGNMENT_DEFAULTS = {
 
 export const ASSIGNMENT_PAGINATION = {
   QUESTIONS_PER_PAGE: 10,
+  SUBMISSIONS_PER_PAGE: 10,
+} as const
+
+export const SUBMISSION_STATUS_COLORS = {
+  NOT_ASSIGNED: "bg-gray-100 text-gray-700",
+  NOT_SUBMITTED: "bg-yellow-100 text-yellow-700",
+  SUBMITTED: "bg-blue-100 text-blue-700",
+  GRADED: "bg-green-100 text-green-700",
+  LATE: "bg-red-100 text-red-700",
+} as const
+
+export const ASSIGNMENT_STATUS_UI: Record<string, { label: string; className: string }> = {
+  DRAFT: {
+    label: "Bản nháp",
+    className: "bg-yellow-100 text-yellow-700",
+  },
+  PUBLISHED: {
+    label: "Công khai",
+    className: "bg-blue-100 text-blue-700",
+  },
 } as const
 
 export const ASSIGNMENT_LABELS = {

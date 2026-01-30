@@ -26,6 +26,8 @@ export default async function getTeacherSubmissionDetail(submissionId: string, _
           id: true,
           title: true,
           maxScore: true,
+          instructions: true,
+          rubric: true,
           AssignmentQuestion: {
             select: {
               id: true,

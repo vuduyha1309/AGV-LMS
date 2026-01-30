@@ -29,11 +29,17 @@ export function DisplayFillBlank({
   const [answerValue, setAnswerValue] = useState("")
   const [fileError, setFileError] = useState<string>("")
   const correctAnswerValue =
-    typeof correctAnswer === "object" && correctAnswer !== null && "value" in correctAnswer
+    typeof correctAnswer === "object" && correctAnswer !== null && "text" in correctAnswer
+      ? (correctAnswer as { text: string }).text
+      : typeof correctAnswer === "object" && correctAnswer !== null && "value" in correctAnswer
       ? (correctAnswer as { value: string }).value
       : correctAnswer
   const submittedAnswerValue =
-    typeof submittedAnswer === "object" && submittedAnswer !== null && "value" in submittedAnswer
+    typeof submittedAnswer === "object" && submittedAnswer !== null && "text" in submittedAnswer
+      ? (submittedAnswer as { text: string }).text
+      : typeof submittedAnswer === "object" &&
+        submittedAnswer !== null &&
+        "value" in submittedAnswer
       ? (submittedAnswer as { value: string }).value
       : submittedAnswer
 

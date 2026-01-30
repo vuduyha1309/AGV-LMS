@@ -1,9 +1,9 @@
 import getAssignmentByIdQuery from "@/app/(dashboard)/data/queries/get-assignment-by-id.query"
 import { QUESTION_TYPE } from "@/lib/constants"
 import { ASSIGNMENT_DEFAULTS } from "@/lib/constants/assignment.constants"
-import type { FormData, RubricItem } from "@/lib/types/assignment.types"
+import type { AssignmentFileInput, FormData, RubricItem } from "@/lib/types/assignment.types"
 import { useQuery } from "@blitzjs/rpc"
-import type { Assignment, AssignmentQuestion } from "@prisma/client"
+import type { Assignment, AssignmentFile, AssignmentQuestion } from "@prisma/client"
 import { useEffect, useRef } from "react"
 
 interface UseLoadAssignmentProps {
@@ -33,7 +33,10 @@ export function useLoadAssignment({ assignmentId, setFormData }: UseLoadAssignme
   useEffect(() => {
     if (assignment && assignmentId && !loadedRef.current.has(assignmentId)) {
       loadedRef.current.add(assignmentId)
-      const data = assignment as Assignment & { AssignmentQuestion?: AssignmentQuestion[] }
+      const data = assignment as Assignment & {
+        AssignmentQuestion?: AssignmentQuestion[]
+        attachments?: AssignmentFile[]
+      }
 
       const questions = (data.AssignmentQuestion || []).map((q: AssignmentQuestion) => {
         const content = q.content as Record<string, unknown> | null
@@ -92,6 +95,13 @@ export function useLoadAssignment({ assignmentId, setFormData }: UseLoadAssignme
         rubric: (data.rubric as unknown as RubricItem[]) || [],
         shouldShuffleQuestions:
           data.shouldShuffleQuestions || ASSIGNMENT_DEFAULTS.SHOULD_SHUFFLE_QUESTIONS,
+        attachments: (data.attachments || []).map((file: AssignmentFile) => ({
+          id: file.id,
+          fileName: file.fileName,
+          objectKey: file.objectKey,
+          fileSize: file.fileSize || 0,
+          fileType: file.fileType || "",
+        })) as AssignmentFileInput[],
       })
     }
   }, [assignment, assignmentId, setFormData])

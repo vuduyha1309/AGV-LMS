@@ -1,8 +1,12 @@
 import { ALLOWED_DOCUMENT_TYPES, MAX_FILE_SIZE } from "@/lib/constants/document-upload"
 import { useRef, useState } from "react"
 
+const MAX_TOTAL_FILES = 10
+
 export function useDocumentUpload(
-  onFilesSelect?: (files: FileList | null) => void | Promise<void>
+  onFilesSelect?: (files: FileList | null) => void | Promise<void>,
+  existingFilesCount = 0,
+  existingFileNames: string[] = []
 ) {
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [selectedFiles, setSelectedFiles] = useState<File[]>([])
@@ -19,13 +23,15 @@ export function useDocumentUpload(
         (file) => !ALLOWED_DOCUMENT_TYPES.includes(file.type)
       )
 
-      // Check file size
-      const oversizeFiles = validFiles.filter((file) => file.size > MAX_FILE_SIZE)
-
-      // Check for duplicate file names
-      const duplicateFiles = validFiles.filter((file) =>
-        selectedFiles.some((existingFile) => existingFile.name === file.name)
-      )
+      // Check total file count FIRST - before any other validation
+      const totalFilesAfter = existingFilesCount + selectedFiles.length + validFiles.length
+      if (totalFilesAfter > MAX_TOTAL_FILES) {
+        const availableSlots = MAX_TOTAL_FILES - existingFilesCount - selectedFiles.length
+        setError(
+          `Bạn chỉ có thể thêm tối đa ${availableSlots} file nữa. Hiện tại đã có ${existingFilesCount} file, còn ${selectedFiles.length} file chờ upload.`
+        )
+        return
+      }
 
       if (invalidFiles.length > 0) {
         setError(
@@ -36,12 +42,20 @@ export function useDocumentUpload(
         return
       }
 
+      // Check file size
+      const oversizeFiles = validFiles.filter((file) => file.size > MAX_FILE_SIZE)
+
       if (oversizeFiles.length > 0) {
         setError(
           `Tệp quá lớn: ${oversizeFiles.map((f) => f.name).join(", ")}. Tối đa 10MB cho mỗi tệp.`
         )
         return
       }
+
+      // Check for duplicate file names in pending uploads
+      const duplicateFiles = validFiles.filter((file) =>
+        selectedFiles.some((existingFile) => existingFile.name === file.name)
+      )
 
       if (duplicateFiles.length > 0) {
         setError(
@@ -50,16 +64,22 @@ export function useDocumentUpload(
         return
       }
 
+      // Check for duplicate file names in DB
+      const dbDuplicates = validFiles.filter((file) => existingFileNames.includes(file.name))
+
+      if (dbDuplicates.length > 0) {
+        setError(`Những file này đã tồn tại: ${dbDuplicates.map((f) => f.name).join(", ")}`)
+        return
+      }
+
       setError("")
       setSelectedFiles((prevFiles) => [...prevFiles, ...validFiles])
 
-      // Convert File[] to FileList using DataTransfer
+      // Only call onFilesSelect if all validations passed
       if (validFiles.length > 0) {
         const dataTransfer = new DataTransfer()
         validFiles.forEach((file) => dataTransfer.items.add(file))
         await onFilesSelect?.(dataTransfer.files)
-      } else {
-        await onFilesSelect?.(null)
       }
     }
   }

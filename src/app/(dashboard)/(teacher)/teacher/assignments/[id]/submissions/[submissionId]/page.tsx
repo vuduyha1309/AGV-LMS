@@ -1,5 +1,6 @@
 "use client"
 
+import { AssignmentDetailsCard } from "@/app/(dashboard)/components/assignment/grading/AssignmentDetailsCard"
 import { GradingCard } from "@/app/(dashboard)/components/assignment/grading/GradingCard"
 import { GradingReviewCard } from "@/app/(dashboard)/components/assignment/grading/GradingReviewCard"
 import { StudentInfoCard } from "@/app/(dashboard)/components/assignment/grading/StudentInfoCard"
@@ -74,6 +75,13 @@ export default function GradingPage({ params }: GradingPageProps) {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 mx-3 sm:mx-6">
         <div className="lg:col-span-8 space-y-4 sm:space-y-6">
+          <AssignmentDetailsCard
+            assignmentName={submission.assignment.title || "Không có tiêu đề"}
+            maxScore={submission.assignment.maxScore}
+            instructions={submission.assignment.instructions}
+            rubric={submission.assignment.rubric}
+          />
+
           <StudentInfoCard student={submission.student} submittedAt={submission.submittedAt} />
 
           <div>

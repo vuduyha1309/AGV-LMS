@@ -68,10 +68,10 @@ export function DisplaySingleChoice({
 
   return (
     <div className="space-y-3">
-      {question && (
-        <ExpandableText text={question} maxLines={5} className="font-medium text-gray-900" />
+      {question && <ExpandableText text={question} className="font-medium text-gray-900" />}
+      {!isTeacherView && (
+        <label className="block text-sm font-semibold text-gray-700">Lựa chọn</label>
       )}
-      <label className="block text-sm font-semibold text-gray-700">Lựa chọn</label>
       <div className="grid grid-cols-2 gap-2">
         {options.map((option, idx) => {
           const isSelected = correctAnswerIndex === idx
@@ -82,25 +82,27 @@ export function DisplaySingleChoice({
           return (
             <label
               key={idx}
-              className={`flex items-center gap-2 p-2 rounded-lg cursor-pointer transition-all ${
+              className={`flex items-center gap-2 p-2 rounded-lg ${
                 isTeacherView
                   ? isCorrect
                     ? "bg-green-50 border border-green-300"
                     : isWrong
                     ? "bg-red-50 border border-red-300"
                     : "border border-gray-200"
-                  : "border border-gray-200 hover:bg-blue-50 hover:border-blue-300"
+                  : "border border-gray-200 hover:bg-blue-50 hover:border-blue-300 cursor-pointer transition-all"
               }`}
             >
-              <input
-                type="radio"
-                name={radioName}
-                value={indexToLetter(idx)}
-                onChange={(e) => onAnswerChange?.(e.target.value)}
-                disabled={isTeacherView}
-                checked={isSelected}
-                className="flex-shrink-0 w-4 h-4 accent-blue-500 disabled:cursor-not-allowed"
-              />
+              {!isTeacherView && (
+                <input
+                  type="radio"
+                  name={radioName}
+                  value={indexToLetter(idx)}
+                  onChange={(e) => onAnswerChange?.(e.target.value)}
+                  disabled={isTeacherView}
+                  checked={isSelected}
+                  className="flex-shrink-0 w-4 h-4 accent-blue-500 disabled:cursor-not-allowed"
+                />
+              )}
               <span className="text-sm font-medium text-gray-600 flex-shrink-0">
                 {indexToLetter(idx)}:
               </span>
