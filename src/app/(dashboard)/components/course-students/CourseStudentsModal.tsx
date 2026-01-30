@@ -34,15 +34,15 @@ export function CourseStudentsModal() {
 
   return (
     <Dialog open={isModalOpen} onOpenChange={(open) => !open && closeModal()}>
-      <DialogContent className="sm:max-w-2xl max-h-[80vh] overflow-hidden rounded-3xl">
-        <DialogHeader>
+      <DialogContent className="sm:max-w-3xl h-[90vh] sm:h-[80vh] flex flex-col p-0 overflow-hidden rounded-3xl gap-0">
+        <DialogHeader className="p-6 pb-2">
           <DialogTitle className="flex items-center gap-2">
             <COURSE_STUDENTS_ICONS.ADD_STUDENT className="h-5 w-5" />
             {ADD_STUDENT_MODAL.TITLE}
           </DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-4">
+        <div className="flex-1 overflow-hidden flex flex-col p-6 pt-2 gap-4">
           {/* Search */}
           <div className="relative">
             <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
@@ -55,7 +55,7 @@ export function CourseStudentsModal() {
           </div>
 
           {/* Student List */}
-          <div className="border rounded-lg max-h-[400px] overflow-y-auto">
+          <div className="flex-1 border rounded-xl overflow-y-auto">
             {isLoadingAvailable ? (
               <div className="p-8 text-center text-muted-foreground">
                 <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary mx-auto" />
@@ -109,7 +109,7 @@ export function CourseStudentsModal() {
           </div>
         </div>
 
-        <DialogFooter className="gap-2">
+        <DialogFooter className="p-6 pt-2 flex items-center justify-end gap-2 border-t mt-auto">
           <Button
             variant="outline"
             className="rounded-full"
