@@ -52,6 +52,7 @@ export const ASSIGNMENT_STATUS_LABELS = {
 } as const
 
 export const DEFAULT_STATS = {
+  courseTitle: "",
   totalAssignments: 0,
   totalSubmissions: 0,
   pendingReview: 0,
