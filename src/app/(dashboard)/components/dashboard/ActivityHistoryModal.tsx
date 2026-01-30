@@ -1,11 +1,6 @@
 "use client"
 
-import { useState } from "react"
-import { useQuery } from "@blitzjs/rpc"
-import { Loader2, History } from "lucide-react"
-import getFullActivities from "@/app/(dashboard)/data/queries/dashboard/get-full-activities.query"
-import { getActivityConfig } from "@/lib/helpers/activity-helper"
-
+import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -14,14 +9,43 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { ScrollArea } from "@/components/ui/scroll-area"
+import { FormattedActivity } from "@/lib/helpers/activity-helper"
+import { useActivityHistory } from "@/lib/hooks/dashboard/useActivityHistory"
+import { ChevronLeft, ChevronRight, History, Loader2 } from "lucide-react"
+import { useState } from "react"
+
+const ActivityRow = ({ item, isLast }: { item: FormattedActivity; isLast: boolean }) => {
+  const { icon: Icon, color, label, timeString, detailText } = item
+
+  return (
+    <div className="flex gap-4 relative group">
+      {!isLast && (
+        <div className="absolute left-[19px] top-10 bottom-[-24px] w-[1px] bg-border group-hover:bg-primary/30 transition-colors" />
+      )}
+
+      <div
+        className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border ${color} bg-background shadow-sm`}
+      >
+        <Icon className="h-5 w-5" />
+      </div>
+
+      <div className="space-y-1 pt-1 flex-1">
+        <div className="flex justify-between items-start">
+          <p className="text-sm font-semibold text-foreground">{label}</p>
+          <span className="text-[10px] text-muted-foreground bg-muted px-2 py-0.5 rounded-full whitespace-nowrap ml-2">
+            {timeString}
+          </span>
+        </div>
+        <p className="text-xs text-muted-foreground line-clamp-2">{detailText}</p>
+      </div>
+    </div>
+  )
+}
 
 export const ActivityHistoryModal = () => {
   const [isOpen, setIsOpen] = useState(false)
 
-  const [activities, { isLoading }] = useQuery(getFullActivities, null, {
-    enabled: isOpen,
-    suspense: false,
-  })
+  const { activities, pagination, isLoading, nextPage, prevPage } = useActivityHistory(isOpen)
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -31,69 +55,58 @@ export const ActivityHistoryModal = () => {
         </span>
       </DialogTrigger>
 
-      <DialogContent className="sm:max-w-[600px] flex flex-col h-[80vh]">
-        <DialogHeader>
+      <DialogContent className="sm:max-w-[600px] flex flex-col h-[85vh]">
+        <DialogHeader className="pb-2 border-b border-border/40">
           <DialogTitle className="flex items-center gap-2 text-xl">
             <History className="w-5 h-5 text-primary" />
             Lịch sử hoạt động
           </DialogTitle>
         </DialogHeader>
 
-        <ScrollArea className="flex-1 mt-2 pr-4 -mr-4">
-          <div className="space-y-6 pr-2 pb-4">
-            {isLoading && (
-              <div className="flex justify-center py-10 text-muted-foreground">
-                <Loader2 className="w-6 h-6 animate-spin mr-2" /> Đang tải dữ liệu...
+        <ScrollArea className="flex-1 pr-4 -mr-4">
+          <div className="space-y-6 pr-2 py-4">
+            {isLoading && activities.length === 0 ? (
+              <div className="flex justify-center py-20 text-muted-foreground">
+                <Loader2 className="w-8 h-8 animate-spin mr-2" /> Đang tải dữ liệu...
               </div>
-            )}
-
-            {!isLoading && activities && activities.length === 0 && (
+            ) : activities.length === 0 ? (
               <p className="text-center text-muted-foreground py-10">Chưa có dữ liệu lịch sử.</p>
+            ) : (
+              activities.map((item, index) => (
+                <ActivityRow key={item.id} item={item} isLast={index === activities.length - 1} />
+              ))
             )}
-
-            {!isLoading &&
-              activities &&
-              activities.map((item, index) => {
-                const { icon: Icon, color, label, desc } = getActivityConfig(item)
-
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                const meta = item.metadata as any
-                const detailText = meta?.description || meta?.title || meta?.targetEmail || desc
-
-                const timeString = new Date(item.createdAt).toLocaleString("vi-VN", {
-                  hour: "2-digit",
-                  minute: "2-digit",
-                  day: "2-digit",
-                  month: "2-digit",
-                  year: "numeric",
-                })
-
-                return (
-                  <div key={item.id} className="flex gap-4 relative group">
-                    {index !== activities.length - 1 && (
-                      <div className="absolute left-[19px] top-10 bottom-[-24px] w-[1px] bg-border group-hover:bg-primary/30 transition-colors" />
-                    )}
-
-                    <div
-                      className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border ${color} bg-background shadow-sm`}
-                    >
-                      <Icon className="h-5 w-5" />
-                    </div>
-
-                    <div className="space-y-1 pt-1 flex-1">
-                      <div className="flex justify-between items-start">
-                        <p className="text-sm font-semibold text-foreground">{label}</p>
-                        <span className="text-[10px] text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
-                          {timeString}
-                        </span>
-                      </div>
-                      <p className="text-xs text-muted-foreground line-clamp-2">{detailText}</p>
-                    </div>
-                  </div>
-                )
-              })}
           </div>
         </ScrollArea>
+
+        <div className="pt-4 border-t border-border/40 flex items-center justify-between">
+          <p className="text-xs text-muted-foreground">
+            Trang <span className="font-bold text-foreground">{pagination.currentPage}</span> /{" "}
+            {pagination.totalPages || 1}
+            <span className="ml-2 opacity-60">({pagination.totalCount} hoạt động)</span>
+          </p>
+
+          <div className="flex gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={prevPage}
+              disabled={!pagination.hasPrev || isLoading}
+              className="h-8 w-8 p-0"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={nextPage}
+              disabled={!pagination.hasNext || isLoading}
+              className="h-8 w-8 p-0"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </Button>
+          </div>
+        </div>
       </DialogContent>
     </Dialog>
   )

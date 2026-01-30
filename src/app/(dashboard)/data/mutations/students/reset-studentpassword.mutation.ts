@@ -5,11 +5,11 @@ import {
   STUDENT_MESSAGES,
 } from "@/lib/constants/student.constants"
 import { logActivity } from "@/lib/helpers/activity-log"
-import { SecurePassword } from "@blitzjs/auth/secure-password"
+import { Password } from "@/lib/utils/password"
 import { resolver } from "@blitzjs/rpc"
 import { EntityType, LogAction, UserRole } from "@prisma/client"
 import db from "db"
-import { sendStudentNewPassword } from "mailers/sendStudentPassword"
+import { sendStudentNewPassword } from "mailers/send-student-password.mailer"
 
 export default resolver.pipe(
   resolver.zod(ResetPasswordSchema),
@@ -41,7 +41,7 @@ export default resolver.pipe(
 
     // 3. Create password
     const newPassword = Math.random().toString(36).slice(-CREATE_STUDENT_CONFIG.PASSWORD_LENGTH)
-    const hashedPassword = await SecurePassword.hash(newPassword)
+    const hashedPassword = await Password.hash(newPassword)
 
     // 4. Update DB
     await db.user.update({

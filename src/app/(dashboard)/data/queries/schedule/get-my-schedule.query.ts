@@ -10,13 +10,13 @@ export default resolver.pipe(resolver.authorize(), async (_, ctx) => {
     include: {
       classSession: {
         include: {
-          course: { select: { title: true } },
+          course: { select: { id: true, title: true } },
           instructor: { select: { name: true } },
         },
       },
       examSession: {
         include: {
-          course: { select: { title: true } },
+          course: { select: { id: true, title: true } },
         },
       },
     },
@@ -32,12 +32,12 @@ export default resolver.pipe(resolver.authorize(), async (_, ctx) => {
         id: s.id,
         title: s.title,
         subTitle: s.course.title,
-
         startTime: s.startTime,
         endTime: s.endTime,
         location: s.location || SCHEDULE_DEFAULTS.LOCATION_CLASS,
         instructor: s.instructor?.name || SCHEDULE_DEFAULTS.INSTRUCTOR,
         type: s.type,
+        courseId: s.course.id,
       },
     ]
   })
@@ -53,12 +53,12 @@ export default resolver.pipe(resolver.authorize(), async (_, ctx) => {
         id: e.id,
         title: e.title,
         subTitle: e.course.title,
-
         startTime: e.startTime,
         endTime: e.endTime,
         location: e.location || SCHEDULE_DEFAULTS.LOCATION_EXAM,
         duration: `${durationMinutes}${SCHEDULE_DEFAULTS.DURATION_SUFFIX}`,
         type: e.type,
+        courseId: e.course.id,
       },
     ]
   })

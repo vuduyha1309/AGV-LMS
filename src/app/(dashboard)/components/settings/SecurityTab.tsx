@@ -12,8 +12,8 @@ import {
 } from "@/components/ui/card"
 import { Form, FormControl, FormField, FormItem, FormLabel } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
-import { useSecuritySettings } from "@/lib/hooks/settings"
 import { SETTINGS_LABELS } from "@/lib/constants"
+import { useSecuritySettings } from "@/lib/hooks/settings"
 import { Shield } from "lucide-react"
 
 // eslint-disable-next-line max-lines-per-function
@@ -117,7 +117,7 @@ export function SecurityTab() {
             </div>
 
             {/* 2FA Banner */}
-            <div className="pt-4 border-t">
+            {/* <div className="pt-4 border-t">
               <div className="flex items-center justify-between p-4 bg-warning/10 rounded-xl border border-warning/20">
                 <div className="flex gap-3">
                   <Shield className="h-5 w-5 text-warning shrink-0" />
@@ -139,7 +139,7 @@ export function SecurityTab() {
                   {SETTINGS_LABELS.SECURITY.TWO_FACTOR.ENABLE}
                 </Button>
               </div>
-            </div>
+            </div> */}
           </CardContent>
 
           {/* Footer */}

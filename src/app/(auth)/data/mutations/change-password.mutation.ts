@@ -1,18 +1,23 @@
 import { ChangePassword } from "@/app/(auth)/data/schema/validations"
-import { SecurePassword } from "@blitzjs/auth/secure-password"
+import { AUTH_MESSAGES } from "@/lib/constants/auth.constants"
+import { Password } from "@/lib/utils/password"
 import { resolver } from "@blitzjs/rpc"
-import { NotFoundError } from "blitz"
+import { AuthenticationError, NotFoundError } from "blitz"
 import db from "db"
-import { authenticateUser } from "."
 
 export default resolver.pipe(
   resolver.zod(ChangePassword),
   resolver.authorize(),
   async ({ currentPassword, newPassword }, ctx) => {
     const user = await db.user.findFirst({ where: { id: ctx.session.userId } })
-    if (!user) throw new NotFoundError()
-    await authenticateUser({ email: user.email, role: user.role, password: currentPassword }, ctx)
-    const hashedPassword = await SecurePassword.hash(newPassword.trim())
+    if (!user || !user.hashedPassword) throw new NotFoundError()
+
+    const isValid = await Password.verify(user.hashedPassword, currentPassword)
+    if (!isValid) {
+      throw new AuthenticationError(AUTH_MESSAGES.INVALID_CREDENTIALS)
+    }
+
+    const hashedPassword = await Password.hash(newPassword.trim())
     await db.user.update({
       where: { id: user.id },
       data: { hashedPassword },

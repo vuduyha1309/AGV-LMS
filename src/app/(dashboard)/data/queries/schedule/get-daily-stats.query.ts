@@ -30,7 +30,9 @@ export default resolver.pipe(
           },
           include: {
             classSession: {
-              include: { course: { select: { id: true, teacherId: true } } },
+              include: {
+                course: { select: { id: true, teacherId: true } },
+              },
             },
           },
         }),
@@ -78,8 +80,6 @@ export default resolver.pipe(
       },
       checklist,
       summary: existingReport?.note || "",
-      mood: "NEUTRAL",
-      existingReport,
     }
   }
 )

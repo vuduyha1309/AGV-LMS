@@ -65,6 +65,7 @@ export const groupSchedulesByDate = (schedules: ScheduleItem[]): GroupedSchedule
           location: s.location,
           instructor: s.instructor,
           type: (s.type as ScheduleType) || "LECTURE",
+          courseId: s.courseId,
         })) || []
 
       return {
@@ -116,6 +117,7 @@ export const formatExamData = (exams: ExamItem[]): FormattedExam[] => {
       location: exam.location,
       duration: exam.duration,
       type: (exam.type as ExamType) || "MIDTERM",
+      courseId: exam.courseId,
     }
   })
 }

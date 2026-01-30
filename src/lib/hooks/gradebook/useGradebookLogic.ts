@@ -1,39 +1,42 @@
-import { useCourseDetail } from "@/lib/hooks/course"
-import { useCourseGradebook } from "@/lib/hooks/gradebook"
+import { useGradebookAssignments, useGradebookStats } from "@/lib/hooks/gradebook"
+import { useCallback } from "react"
 
 interface UseGradebookLogicProps {
   courseId: string
 }
 
 export function useGradebookLogic({ courseId }: UseGradebookLogicProps) {
-  const { course, error: courseError, isLoading: isCourseLoading } = useCourseDetail(courseId)
+  // Stats and Assignments
+  const {
+    stats,
+    isLoading: isStatsLoading,
+    error: statsError,
+    refetch: refetchStats,
+  } = useGradebookStats({ courseId })
 
   const {
     assignments,
-    stats,
-    totalStudents,
-    isLoading: isGradebookLoading,
-    error: gradebookError,
+    isLoading: isAssignmentsLoading,
+    error: assignmentsError,
     isEmpty,
     isNotFound,
     searchTerm,
     setSearchTerm,
     handleViewAssignmentDetail,
-    refetch,
-  } = useCourseGradebook({ courseId })
+    refetch: refetchAssignments,
+  } = useGradebookAssignments({ courseId })
+
+  const handleRefetchAll = useCallback(async () => {
+    await Promise.all([refetchStats(), refetchAssignments()])
+  }, [refetchStats, refetchAssignments])
 
   return {
-    // Course Data
-    course,
-    isCourseLoading,
-    courseError,
-
     // Gradebook Data
     assignments,
     stats,
-    totalStudents,
-    isGradebookLoading,
-    gradebookError,
+    totalStudents: stats.totalStudents,
+    isGradebookLoading: isStatsLoading || isAssignmentsLoading,
+    gradebookError: statsError || assignmentsError,
     isEmpty,
     isNotFound,
 
@@ -41,6 +44,6 @@ export function useGradebookLogic({ courseId }: UseGradebookLogicProps) {
     searchTerm,
     setSearchTerm,
     handleViewAssignmentDetail,
-    refetch,
+    refetch: handleRefetchAll,
   }
 }
