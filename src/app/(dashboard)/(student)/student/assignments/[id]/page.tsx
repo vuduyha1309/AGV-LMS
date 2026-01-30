@@ -5,6 +5,8 @@ import {
   StudentAssignmentStatusCard,
   StudentAssignmentSubmissionCard,
 } from "@/app/(dashboard)/components/assignment/detail"
+import { ErrorDialog } from "@/app/(dashboard)/components/assignment/dialogs"
+import { SuccessDialog } from "@/app/(dashboard)/components/assignment/dialogs/SuccessDialog"
 import { FormHeaderBase } from "@/components/shared/header/FormHeaderBase"
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { useStudentAssignment } from "@/lib/hooks/student/useStudentAssignment"
@@ -34,6 +36,12 @@ export default function StudentAssignmentDetailPage({
     setAnswers,
     canDoAssignment,
     onSubmit,
+    showErrorDialog,
+    setShowErrorDialog,
+    errorMessage,
+    showSuccessDialog,
+    setShowSuccessDialog,
+    successMessage,
   } = useStudentAssignment(assignmentId, lessonId)
 
   if (isLoading || !assignmentData) {
@@ -50,41 +58,33 @@ export default function StudentAssignmentDetailPage({
         backButtonText="Quay lại danh sách"
       />
 
-      <div
-        className={`grid gap-6 ${canDoAssignment ? "p-6 mx-auto max-w-7xl" : "mx-6"} ${
-          canDoAssignment ? "grid-cols-12" : "grid-cols-12"
-        }`}
-      >
-        <div className={canDoAssignment ? "col-span-12" : "col-span-9"}>
-          <StudentAssignmentInfoCard
-            title={assignmentData.title}
-            description={assignmentData.description}
-            instructions={assignmentData.instructions}
-            duration={assignmentData.duration}
-            maxScore={assignmentData.maxScore}
-            courseName={assignmentData.courseName}
-            submissionStatus={assignmentData.submission?.status}
-            rubric={assignmentData.rubric as string | null | undefined}
-            tags={assignmentData.tags}
-            attachments={assignmentData.attachments}
-            canDoAssignment={canDoAssignment}
-            questions={assignmentData.questions}
-            answers={answers}
-            onAnswersChange={(newAnswers) => setAnswers(newAnswers)}
-            onFilesChange={undefined}
-            submittedAnswers={assignmentData.submission?.answers}
-            questionsCardRef={questionsCardRef}
-          />
-        </div>
-
+      <div className={`flex flex-col gap-6 ${canDoAssignment ? "p-6 mx-auto max-w-7xl" : "mx-6"}`}>
         {!canDoAssignment && (
-          <div className="col-span-3">
-            <StudentAssignmentStatusCard
-              submission={assignmentData.submission}
-              maxScore={assignmentData.maxScore}
-            />
-          </div>
+          <StudentAssignmentStatusCard
+            submission={assignmentData.submission}
+            maxScore={assignmentData.maxScore}
+          />
         )}
+
+        <StudentAssignmentInfoCard
+          title={assignmentData.title}
+          description={assignmentData.description}
+          instructions={assignmentData.instructions}
+          duration={assignmentData.duration}
+          maxScore={assignmentData.maxScore}
+          courseName={assignmentData.courseName}
+          submissionStatus={assignmentData.submission?.status}
+          rubric={assignmentData.rubric as string | null | undefined}
+          tags={assignmentData.tags}
+          attachments={assignmentData.attachments}
+          canDoAssignment={canDoAssignment}
+          questions={assignmentData.questions}
+          answers={answers}
+          onAnswersChange={(newAnswers) => setAnswers(newAnswers)}
+          onFilesChange={undefined}
+          submittedAnswers={assignmentData.submission?.answers}
+          questionsCardRef={questionsCardRef}
+        />
       </div>
 
       <div className={`${canDoAssignment ? "p-6 mx-auto max-w-7xl" : "mx-6"} space-y-6`}>
@@ -92,6 +92,17 @@ export default function StudentAssignmentDetailPage({
           <StudentAssignmentSubmissionCard onSubmit={onSubmit} isLoading={isLoading} />
         )}
       </div>
+
+      <ErrorDialog
+        open={showErrorDialog}
+        onOpenChange={setShowErrorDialog}
+        message={errorMessage}
+      />
+      <SuccessDialog
+        open={showSuccessDialog}
+        onOpenChange={setShowSuccessDialog}
+        message={successMessage}
+      />
     </div>
   )
 }

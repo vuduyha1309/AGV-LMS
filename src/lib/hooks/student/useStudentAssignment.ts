@@ -15,7 +15,15 @@ export function useStudentAssignment(assignmentId: string, lessonId?: string) {
     lessonId,
   })
 
-  const { handleSubmit } = useSubmitAssignment()
+  const {
+    handleSubmit,
+    showErrorDialog,
+    setShowErrorDialog,
+    errorMessage,
+    showSuccessDialog,
+    setShowSuccessDialog,
+    successMessage,
+  } = useSubmitAssignment()
 
   const questionsCardRef = useRef<HTMLDivElement>(null)
   const [answers, setAnswers] = useState<AnswerType[]>([])
@@ -65,5 +73,11 @@ export function useStudentAssignment(assignmentId: string, lessonId?: string) {
     setAnswers,
     canDoAssignment,
     onSubmit,
+    showErrorDialog,
+    setShowErrorDialog,
+    errorMessage,
+    showSuccessDialog,
+    setShowSuccessDialog,
+    successMessage,
   }
 }
