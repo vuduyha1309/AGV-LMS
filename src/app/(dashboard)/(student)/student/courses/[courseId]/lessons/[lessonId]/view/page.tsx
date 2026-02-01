@@ -6,6 +6,8 @@ import {
   useStudentCourseDetailContext,
 } from "@/app/(dashboard)/components/student-course-detail/context/student-course-detail.context"
 import { STUDENT_ROUTES } from "@/lib/constants"
+import { useStudentAssignmentActions } from "@/lib/hooks/assignment/useStudentAssignmentActions"
+import { SubmissionStatus } from "@prisma/client"
 import { Route } from "next"
 import { useParams, useRouter } from "next/navigation"
 
@@ -29,6 +31,7 @@ function StudentLessonViewPageContent({
   lessonId: string
 }) {
   const router = useRouter()
+  const { handleViewAssignment } = useStudentAssignmentActions()
   const {
     course,
     isLoading,
@@ -42,8 +45,13 @@ function StudentLessonViewPageContent({
     router.push(STUDENT_ROUTES.LESSONS.VIEW(courseId, targetLessonId) as Route)
   }
 
-  const handleStartAssignment = (assignmentId: string) => {
-    router.push(STUDENT_ROUTES.ASSIGNMENT.VIEW(assignmentId) as Route)
+  const handleStartAssignment = (
+    assignmentId: string,
+    submissionStatus: SubmissionStatus | null,
+    lessonIdParam?: string
+  ) => {
+    const finalLessonId = lessonIdParam || lessonId
+    handleViewAssignment(assignmentId, submissionStatus, finalLessonId)
   }
 
   return (

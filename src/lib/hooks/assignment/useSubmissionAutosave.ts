@@ -44,7 +44,7 @@ export function useSubmissionAutosave({
 
   useDebounce(
     answers,
-    1000, // Auto save after 1 second of inactivity
+    500, // Auto save after 1 second of inactivity
     useCallback(
       (debouncedAnswers) => {
         // Don't save if no submissionId or no answers

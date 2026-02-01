@@ -48,6 +48,8 @@ export const useSubmitAssignment = () => {
             fileBuffer: base64,
             contentType: file.type,
             filePath: `submissions/${assignmentId}/questions/${questionId}`,
+            submissionId: undefined, // Will be set when saving submission
+            questionId,
           })
 
           submissionFiles.push({

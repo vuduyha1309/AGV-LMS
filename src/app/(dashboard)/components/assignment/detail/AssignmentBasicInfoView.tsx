@@ -1,6 +1,7 @@
 "use client"
 
 import { AssignmentTagsView } from "@/app/(dashboard)/components/assignment/detail/AssignmentTagsView"
+import { Switch } from "@/components/ui/switch"
 import { ASSIGNMENT_STATUS_UI } from "@/lib/constants"
 import { useExpandableText } from "@/lib/hooks/useExpandableText"
 import { AssignmentStatus } from "@prisma/client"
@@ -100,14 +101,20 @@ export function AssignmentBasicInfoView({
           <p className="text-foreground border border-gray-200 rounded-lg p-3">{maxScore || "-"}</p>
         </div>
         <div>
-          <label className="block text-sm font-bold text-gray-900 mb-2">Xáo trộn câu hỏi</label>
-          <p className="text-foreground border border-gray-200 rounded-lg p-3">
-            {shouldShuffleQuestions ? "Có" : "Không"}
-          </p>
+          <label className="block text-sm font-bold text-gray-900 mb-2">Tags</label>
+          <div className="text-foreground border border-gray-200 rounded-lg p-3">
+            <AssignmentTagsView tags={tags} />
+          </div>
         </div>
       </div>
 
-      <AssignmentTagsView tags={tags} />
+      <div>
+        <label className="block text-sm font-bold text-gray-900 mb-2">Xáo trộn câu hỏi</label>
+        <div className="flex items-center gap-2">
+          <Switch checked={shouldShuffleQuestions || false} disabled />
+          <span className="text-sm text-gray-600">{shouldShuffleQuestions ? "Có" : "Không"}</span>
+        </div>
+      </div>
     </div>
   )
 }

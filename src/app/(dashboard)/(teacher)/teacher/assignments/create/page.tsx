@@ -1,9 +1,7 @@
 "use client"
 
-import { ErrorDialog, SuccessDialog } from "@/app/(dashboard)/components/assignment/dialogs"
-import { AssignmentForm } from "@/app/(dashboard)/components/assignment/form-cards/AssignmentForm"
+import { CreateAssignmentPageContent } from "@/app/(dashboard)/components/assignment/form-cards/CreateAssignmentPageContent"
 import { AuthErrorBoundary } from "@/components/shared/error/AuthErrorBoundary"
-import { FormHeaderBase } from "@/components/shared/header/FormHeaderBase"
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import {
   useAssignmentAutoSave,
@@ -14,16 +12,11 @@ import {
 } from "@/lib/hooks/assignment"
 
 import getCurrentUserQuery from "@/app/users/queries/getCurrentUser"
-import { ASSIGNMENT_PAGE_ICONS, FORM_HEADER_ICONS } from "@/lib/constants"
 import { CLIENT_AUTH } from "@/lib/constants/authorization.constants"
-import type { FormData } from "@/lib/types/assignment.types"
 import { useQuery } from "@blitzjs/rpc"
 import { UserRole } from "@prisma/client"
-import { useRouter } from "next/navigation"
-import { useCallback } from "react"
 
 export default function CreateAssignmentPage() {
-  const router = useRouter()
   const [currentUser] = useQuery(getCurrentUserQuery, null)
 
   const { formData, handleFormChange, setFormData } = useCreateAssignmentForm()
@@ -51,18 +44,11 @@ export default function CreateAssignmentPage() {
     setFormData,
   })
 
-  useAssignmentAutoSave({
+  const { saveStatus, lastSavedAt } = useAssignmentAutoSave({
     formData,
     assignmentId,
     autosaveAssignment,
   })
-
-  const handleFormChangeWithDebounce = useCallback(
-    (key: keyof FormData, value: FormData[keyof FormData]) => {
-      handleFormChange(key, value)
-    },
-    [handleFormChange]
-  )
 
   if (currentUser && currentUser.role !== UserRole.TEACHER) {
     return (
@@ -79,54 +65,23 @@ export default function CreateAssignmentPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <FormHeaderBase
-        title="Tạo bài tập mới"
-        description="Tạo bài tập mới cho học sinh"
-        showBackButton={false}
-        showBackButtonText={true}
-        backButtonIcon={FORM_HEADER_ICONS.ARROW_LEFT}
-        onBack={() => router.back()}
-        actions={[
-          {
-            icon: ASSIGNMENT_PAGE_ICONS.SAVE,
-            label: "Tạo bài tập",
-            onClick: async () => {
-              try {
-                await handlePublish()
-              } catch (e) {
-                console.error("Publish error:", e)
-              }
-            },
-            isLoading: isSubmitting,
-            loadingText: "Đang lưu...",
-          },
-        ]}
-      />
-      <div className="border-t px-4 lg:px-6 py-8">
-        <div className="space-y-6">
-          <AssignmentForm
-            formData={formData}
-            onFormChange={handleFormChangeWithDebounce}
-            assignmentId={assignmentId}
-          />
-        </div>
-      </div>
-
-      <ErrorDialog
-        open={showCreateErrorDialog || showPublishErrorDialog}
-        onOpenChange={(open) => {
-          setShowCreateErrorDialog(open)
-          setShowPublishErrorDialog(open)
-        }}
-        message={createErrorMessage || publishErrorMessage}
-      />
-
-      <SuccessDialog
-        open={showSuccessDialog}
-        onOpenChange={setShowSuccessDialog}
-        message={successMessage}
-      />
-    </div>
+    <CreateAssignmentPageContent
+      formData={formData}
+      handleFormChange={handleFormChange}
+      assignmentId={assignmentId}
+      isSubmitting={isSubmitting}
+      handlePublish={handlePublish}
+      showCreateErrorDialog={showCreateErrorDialog}
+      setShowCreateErrorDialog={setShowCreateErrorDialog}
+      showPublishErrorDialog={showPublishErrorDialog}
+      setShowPublishErrorDialog={setShowPublishErrorDialog}
+      createErrorMessage={createErrorMessage}
+      publishErrorMessage={publishErrorMessage}
+      showSuccessDialog={showSuccessDialog}
+      setShowSuccessDialog={setShowSuccessDialog}
+      successMessage={successMessage}
+      saveStatus={saveStatus}
+      lastSavedAt={lastSavedAt}
+    />
   )
 }

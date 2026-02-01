@@ -37,15 +37,7 @@ export function useQuestionsState({ initialQuestions = [] }: UseQuestionsStatePr
       )
       hasInitializedRef.current = true
     }
-    if (hasInitializedRef.current && initialQuestions.length !== questions.length) {
-      setQuestions(
-        initialQuestions.map((q, index) => ({
-          ...q,
-          order: q.order || index + 1,
-        }))
-      )
-    }
-  }, [initialQuestions, questions.length])
+  }, [initialQuestions])
 
   const updateQuestionField = useCallback(
     (questionId: string, updates: Partial<BaseQuizQuestion>) => {

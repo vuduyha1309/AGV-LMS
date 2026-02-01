@@ -10,10 +10,16 @@ import { useEffect, useRef, useState } from "react"
 export type AnswerType = { questionId: string; answer: unknown }
 
 export function useStudentAssignment(assignmentId: string, lessonId?: string) {
-  const [assignmentData, { isLoading }] = useQuery(getStudentAssignmentDetail, {
-    assignmentId,
-    lessonId,
-  })
+  const [assignmentData, { isLoading }] = useQuery(
+    getStudentAssignmentDetail,
+    {
+      assignmentId,
+      lessonId,
+    },
+    {
+      refetchOnWindowFocus: false,
+    }
+  )
 
   const {
     handleSubmit,
@@ -34,6 +40,10 @@ export function useStudentAssignment(assignmentId: string, lessonId?: string) {
     answers,
     onError: (error) => {
       console.error(error)
+    },
+    onSuccess: () => {
+      // Don't refetch to avoid reshuffling questions
+      // The answers state is already updated locally
     },
   })
 

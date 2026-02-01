@@ -4,8 +4,9 @@ import {
   SUBMISSION_ERROR_MESSAGES,
   SUBMISSION_VALIDATION_MESSAGES,
 } from "@/lib/constants/submission.constants"
+import { logActivity } from "@/lib/helpers/activity-log"
 import { SubmissionService } from "@/lib/hooks/services/submission.service"
-import { NotificationType, SubmissionStatus } from "@prisma/client"
+import { EntityType, LogAction, NotificationType, SubmissionStatus } from "@prisma/client"
 import { Ctx } from "blitz"
 import db from "db"
 
@@ -99,6 +100,22 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
         },
       })
     }
+
+    await logActivity({
+      actorId: studentId,
+      action: LogAction.CREATE,
+      entityType: EntityType.SUBMISSION,
+      entityId: result.id,
+      metadata: {
+        assignmentId: input.assignmentId,
+        assignmentTitle: assignment.title,
+        studentName: student.name,
+        answersCount: input.answers.length,
+        filesCount: input.files.length,
+      },
+    }).catch((err) => {
+      console.error(err)
+    })
 
     return { success: true, submissionId: result.id, status: result.status }
   } catch (error) {

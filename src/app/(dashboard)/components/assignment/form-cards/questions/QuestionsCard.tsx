@@ -96,6 +96,7 @@ export function QuestionsCard({ formData, assignmentId, onFormChange }: Question
         {localQuestions.length > 0 &&
           localQuestions
             .filter((q) => q.id)
+            .sort((a, b) => (a.order || 0) - (b.order || 0))
             .map((q) => (
               <QuestionForm
                 key={q.id}

@@ -2,19 +2,30 @@ interface GradedScoreProps {
   score: number
   feedback: string | null
   gradedAt: Date | null
+  maxScore?: number
 }
 
+import { DEFAULT_VALUES } from "@/lib/constants"
 import { formatDateWithTimeVN } from "@/lib/helpers/format-times"
+import { getScoreColor } from "@/lib/helpers/score-color.helper"
 
-export function GradedScore({ score, feedback, gradedAt }: GradedScoreProps) {
+export function GradedScore({
+  score,
+  feedback,
+  gradedAt,
+  maxScore = DEFAULT_VALUES.MAX_ASSIGNMENT_SCORE,
+}: GradedScoreProps) {
+  const { backgroundColor, textColor } = getScoreColor(score, maxScore)
   return (
     <div className="bg-background rounded-[22px] p-6 border border-border">
       <h3 className="text-lg font-semibold text-gray-900 mb-4">Kết quả chấm điểm</h3>
 
       <div className="space-y-4">
-        <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
-          <p className="text-sm font-medium text-green-700 mb-1">Điểm số</p>
-          <p className="text-3xl font-bold text-green-600">{score}/100</p>
+        <div className={`p-4 border rounded-lg ${backgroundColor}`}>
+          <p className="text-sm font-medium text-gray-700 mb-1">Điểm số</p>
+          <p className={`text-3xl font-bold ${textColor}`}>
+            {score}/{maxScore}
+          </p>
         </div>
 
         {feedback && (
