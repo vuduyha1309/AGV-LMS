@@ -14,9 +14,9 @@ import { ReactNode } from "react"
 // --- Sub-components ---
 
 function Main({ children }: { children: ReactNode }) {
-  const { isLoading, isSubmitting } = useEditCourseData()
+  const { isLoading } = useEditCourseData()
 
-  if (isLoading || isSubmitting) {
+  if (isLoading) {
     return <DashboardLoading />
   }
 
