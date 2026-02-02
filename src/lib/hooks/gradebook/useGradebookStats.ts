@@ -14,7 +14,7 @@ export function useGradebookStats({ courseId }: UseGradebookStatsProps) {
     { courseId },
     {
       suspense: false,
-      staleTime: 1000 * 60 * 5,
+      staleTime: 5000,
     }
   )
 

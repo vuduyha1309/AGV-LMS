@@ -74,7 +74,15 @@ export const useReportDialog = (date: Date) => {
       return submittedDate === reportDate
     })
 
-    const displaySubmitted = [...stats.submittedAssignments, ...gradedButSubmittedToday]
+    const rawList = [...stats.submittedAssignments, ...gradedButSubmittedToday]
+
+    const uniqueMap = new Map<string, AssignmentStat>()
+
+    rawList.forEach((item) => {
+      uniqueMap.set(item.id, item)
+    })
+
+    const displaySubmitted = Array.from(uniqueMap.values())
 
     const progressSummary = JSON.stringify({
       items: stats.completedLessons,

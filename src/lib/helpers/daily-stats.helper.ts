@@ -49,7 +49,6 @@ export const calculateEarlyDays = (
 }
 
 // --- 3. PROCESSORS ---
-
 export const processCompletedLessons = async (
   userId: string,
   dateRange: { start: Date; end: Date },
@@ -78,27 +77,21 @@ export const processCompletedLessons = async (
     .filter((id): id is string => !!id)
 
   const originalSchedules = await db.classSession.findMany({
-    where: {
-      moduleId: { in: moduleIds },
-    },
-    select: {
-      moduleId: true,
-      startTime: true,
-    },
+    where: { moduleId: { in: moduleIds } },
+    select: { moduleId: true, startTime: true },
   })
 
   return completedProgress.map((p) => {
     const originalSession = originalSchedules.find((s) => s.moduleId === p.lesson.moduleId)
-    const scheduledDate = originalSession?.startTime
-
     const matchedTodaySession = scheduledSessions.find(
       (s) => s.classSession?.courseId === p.lesson.module.courseId
     )
 
     const completedAt = p.completedAt as Date
+    const deadlineDate = originalSession?.startTime
 
-    const lateDays = calculateLateDays(completedAt, scheduledDate)
-    const earlyDays = calculateEarlyDays(completedAt, scheduledDate)
+    const lateDays = calculateLateDays(completedAt, deadlineDate)
+    const earlyDays = calculateEarlyDays(completedAt, deadlineDate)
 
     const link = `/student/courses/${p.lesson.module.courseId}/lessons/${p.lessonId}`
 
@@ -109,21 +102,24 @@ export const processCompletedLessons = async (
       teacherId: p.lesson.module.course.teacherId,
       completedAt: completedAt.toISOString(),
       isScheduledToday: !!matchedTodaySession,
-      lateDays: lateDays,
-      earlyDays: earlyDays,
+      lateDays,
+      earlyDays,
       link,
     }
   })
 }
 
-// --- 4. FORMATTERS ---
+const generateAssignmentLink = (
+  submission: SubmissionInput,
+  role: "student" | "teacher" = "student"
+): string | undefined => {
+  const assignmentId = submission.assignmentId
 
-const generateAssignmentLink = (submission: SubmissionInput): string | undefined => {
-  const linkedLesson = submission.assignment.lessons[0]
-  const course = linkedLesson?.module.course
-
-  if (course?.id && linkedLesson?.id) {
-    return `/student/courses/${course.id}/lessons/${linkedLesson.id}`
+  if (assignmentId) {
+    if (role === "teacher") {
+      return `/teacher/assignments/${assignmentId}`
+    }
+    return `/student/assignments/${assignmentId}`
   }
   return undefined
 }
@@ -142,7 +138,7 @@ export const formatSubmittedAssignment = (submission: SubmissionInput): Assignme
     teacherId: course?.teacherId || submission.assignment.createdBy,
     submittedAt: submission.submittedAt.toISOString(),
     status: submission.status,
-    link: generateAssignmentLink(submission),
+    link: generateAssignmentLink(submission, "student"),
   }
 }
 
@@ -161,7 +157,7 @@ export const formatGradedAssignment = (submission: SubmissionInput): AssignmentS
     gradedAt: submission.gradedAt?.toISOString(),
     submittedAt: submission.submittedAt.toISOString(),
     status: submission.status,
-    link: generateAssignmentLink(submission),
+    link: generateAssignmentLink(submission, "student"),
   }
 }
 

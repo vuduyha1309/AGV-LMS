@@ -16,10 +16,7 @@ export const SubmittedExercises = ({ items }: SubmittedExercisesProps) => (
     <div className="flex flex-col gap-2">
       {items.length > 0 ? (
         items.map((item) => {
-          const linkHref =
-            item.courseId && item.lessonId
-              ? `/student/courses/${item.courseId}/lessons/${item.lessonId}`
-              : "#"
+          const linkHref = item.link || "#"
 
           return (
             <Link key={item.id} href={linkHref as Route} className="block group">
@@ -38,9 +35,9 @@ export const SubmittedExercises = ({ items }: SubmittedExercisesProps) => (
           )
         })
       ) : (
-        <span className="text-xs text-muted-foreground italic pl-1">
-          Chưa có bài tập nào nộp hôm nay.
-        </span>
+        <div className="py-6 text-center">
+          <p className="text-xs text-muted-foreground italic">Chưa có bài tập nào được nộp.</p>
+        </div>
       )}
     </div>
   </div>
