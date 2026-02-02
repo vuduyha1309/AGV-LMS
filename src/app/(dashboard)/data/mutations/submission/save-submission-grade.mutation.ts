@@ -2,8 +2,9 @@
 
 import { AUTH_ERRORS } from "@/lib/constants"
 import { GRADING_ERROR_MESSAGES, GRADING_NOTIFICATIONS } from "@/lib/constants/grading.constants"
+import { logActivity } from "@/lib/helpers/activity-log"
 import { Ctx } from "blitz"
-import db, { NotificationType, SubmissionStatus } from "db"
+import db, { EntityType, LogAction, NotificationType, SubmissionStatus } from "db"
 
 interface SaveSubmissionGradeInput {
   submissionId: string
@@ -97,6 +98,23 @@ export default async function saveSubmissionGrade(input: SaveSubmissionGradeInpu
       submissionId: submissionId,
       isRead: false,
     },
+  })
+
+  // Log activity
+  await logActivity({
+    actorId: ctx.session.userId,
+    action: LogAction.UPDATE,
+    entityType: EntityType.SUBMISSION,
+    entityId: submissionId,
+    metadata: {
+      score,
+      feedback,
+      studentId: submission.student.id,
+      assignmentId: updatedSubmission.assignment.id,
+      assignmentTitle: updatedSubmission.assignment.title,
+    },
+  }).catch((err) => {
+    console.error("Failed to write activity log", err)
   })
 
   return updatedSubmission

@@ -20,23 +20,47 @@ export function useGradingForm({
   const [error, setError] = useState<string | null>(null)
   const [showErrorDialog, setShowErrorDialog] = useState(false)
   const [isConfirming, setIsConfirming] = useState(false)
+  const [scoreError, setScoreError] = useState<string | null>(null)
 
   const [saveGrade] = useMutation(saveSubmissionGrade)
+
+  const handleScoreChange = (value: string) => {
+    if (value === "") {
+      setScore("")
+      setScoreError(null)
+      return
+    }
+
+    const scoreNum = Number(value)
+    const maxScore = assignmentMaxScore ?? 100
+
+    if (!isNaN(scoreNum) && scoreNum >= 1 && scoreNum <= maxScore) {
+      setScore(value)
+      setScoreError(null)
+    } else if (!isNaN(scoreNum)) {
+      const errorMsg = GRADING_ERROR_MESSAGES.INVALID_SCORE.replace("{maxScore}", String(maxScore))
+      setScoreError(errorMsg)
+    }
+  }
 
   const handleSubmit = async (e?: React.FormEvent) => {
     e?.preventDefault()
     setError(null)
 
     if (!score || isNaN(Number(score))) {
-      setError(GRADING_ERROR_MESSAGES.SCORE_REQUIRED)
+      const errorMsg = GRADING_ERROR_MESSAGES.SCORE_REQUIRED
+      setScoreError(errorMsg)
+      setError(errorMsg)
       setShowErrorDialog(true)
       return
     }
 
     const scoreNum = Number(score)
     const maxScore = assignmentMaxScore ?? 100
-    if (scoreNum < 0 || scoreNum > maxScore) {
-      setError(GRADING_ERROR_MESSAGES.INVALID_SCORE.replace("{maxScore}", String(maxScore)))
+    if (scoreNum < 1 || scoreNum > maxScore) {
+      const errorMsg = GRADING_ERROR_MESSAGES.INVALID_SCORE.replace("{maxScore}", String(maxScore))
+      setScoreError(errorMsg)
+      setError(errorMsg)
       setShowErrorDialog(true)
       return
     }
@@ -48,6 +72,7 @@ export function useGradingForm({
 
     try {
       setIsLoading(true)
+      const scoreNum = Number(score)
       await saveGrade({
         submissionId,
         score: scoreNum,
@@ -57,6 +82,7 @@ export function useGradingForm({
       setScore("")
       setFeedback("")
       setIsConfirming(false)
+      setScoreError(null)
 
       onSuccess?.(scoreNum, feedback, new Date())
     } catch (err) {
@@ -70,7 +96,7 @@ export function useGradingForm({
 
   return {
     score,
-    setScore,
+    handleScoreChange,
     feedback,
     setFeedback,
     isLoading,
@@ -80,5 +106,6 @@ export function useGradingForm({
     isConfirming,
     setIsConfirming,
     handleSubmit,
+    scoreError,
   }
 }

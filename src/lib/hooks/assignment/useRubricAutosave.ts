@@ -8,15 +8,45 @@ interface UseRubricAutosaveProps {
   rubrics: RubricItem[]
   assignmentId: string | null
   onError?: (error: string) => void
+  maxScore?: number | null
 }
 
-export function useRubricAutosave({ rubrics, assignmentId, onError }: UseRubricAutosaveProps) {
+export function useRubricAutosave({
+  rubrics,
+  assignmentId,
+  onError,
+  maxScore,
+}: UseRubricAutosaveProps) {
   const previousRubricsRef = useRef<RubricItem[] | null>(null)
   const { handleSave } = useRubricMutations()
+
+  // Validate rubric points
+  const isValid = useCallback(() => {
+    // Check if maxScore is set
+    if (!maxScore && maxScore !== 0) {
+      return false
+    }
+
+    // Calculate total rubric points
+    const totalPoints = rubrics.reduce((sum, r) => sum + (r.points || 0), 0)
+
+    // Check if total points exceed maxScore
+    if (totalPoints > maxScore) {
+      onError?.("Tổng điểm rubric không được vượt quá điểm của bài tập")
+      return false
+    }
+
+    return true
+  }, [rubrics, maxScore, onError])
 
   const saveChanges = useCallback(
     async (rubricsToSave: RubricItem[]) => {
       if (!assignmentId) return
+
+      // Validate before saving
+      if (!isValid()) {
+        return
+      }
 
       try {
         for (const rubric of rubricsToSave) {
@@ -34,7 +64,7 @@ export function useRubricAutosave({ rubrics, assignmentId, onError }: UseRubricA
         onError?.(errorMessage)
       }
     },
-    [assignmentId, handleSave, onError]
+    [assignmentId, handleSave, onError, isValid]
   )
 
   useDebounce(

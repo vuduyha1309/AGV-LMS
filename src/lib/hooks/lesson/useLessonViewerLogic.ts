@@ -1,5 +1,6 @@
 import { useLessonViewer } from "@/lib/hooks/lesson/useLessonViewer"
 import { CourseDetailData, LessonDetail } from "@/lib/types/course.types"
+import { SubmissionStatus } from "@prisma/client"
 
 interface UseLessonViewerLogicProps {
   course: CourseDetailData | null
@@ -9,7 +10,11 @@ interface UseLessonViewerLogicProps {
   onMarkComplete?: (lessonId: string) => void
   onClose: () => void
   onViewDiscussion: () => void
-  onStartAssignment?: (assignmentId: string) => void
+  onStartAssignment?: (
+    assignmentId: string,
+    submissionStatus: SubmissionStatus | null,
+    lessonId?: string
+  ) => void
 }
 
 export function useLessonViewerLogic({
@@ -32,7 +37,10 @@ export function useLessonViewerLogic({
 
   const handleStartAssignment = () => {
     if (onStartAssignment && viewerLogic.currentLesson?.assignmentId) {
-      onStartAssignment(viewerLogic.currentLesson.assignmentId)
+      const assignmentId = viewerLogic.currentLesson.assignmentId
+      const lessonIdParam = viewerLogic.currentLesson.id
+      // Note: submissionStatus will be fetched/determined by the assignment viewer page
+      onStartAssignment(assignmentId, null, lessonIdParam)
     }
   }
 

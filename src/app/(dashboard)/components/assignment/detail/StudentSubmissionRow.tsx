@@ -43,14 +43,14 @@ export function StudentSubmissionRow({ submission, onGradeClick }: StudentSubmis
             onClick={() => onGradeClick(submission.id)}
             className="text-xs font-black text-blue-600 hover:text-blue-700 no-underline cursor-pointer"
           >
-            Grade Now
+            Chấm điểm
           </button>
         ) : (
           <button
             onClick={() => onGradeClick(submission.id)}
             className="text-xs font-black text-gray-600 hover:text-gray-700 no-underline cursor-pointer"
           >
-            View Review
+            Xem chi tiết
           </button>
         )}
       </div>

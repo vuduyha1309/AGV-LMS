@@ -2,20 +2,60 @@
 
 import { useState } from "react"
 
+interface SubmittedAnswer {
+  questionId: string
+  answer: unknown
+}
+
+interface Question {
+  id: string
+  order?: number | null
+  title?: string
+}
+
 interface StudentAssignmentSubmissionCardProps {
   onSubmit?: (notes: string) => Promise<void>
   isLoading?: boolean
+  questions?: Question[]
+  submittedAnswers?: SubmittedAnswer[]
 }
 
 export function StudentAssignmentSubmissionCard({
   onSubmit,
   isLoading = false,
+  questions = [],
+  submittedAnswers = [],
 }: StudentAssignmentSubmissionCardProps) {
   const [notes, setNotes] = useState("")
   const [isSubmitting, setIsSubmitting] = useState(false)
 
+  const getUnansweredQuestionIndices = (): number[] => {
+    return questions
+      .map((question, index) => {
+        const submittedAnswer = submittedAnswers.find((a) => a.questionId === question.id)
+        const hasAnswer =
+          submittedAnswer?.answer &&
+          typeof submittedAnswer.answer === "string" &&
+          submittedAnswer.answer.trim() !== ""
+        return !hasAnswer ? index + 1 : -1
+      })
+      .filter((index) => index !== -1)
+  }
+
   const handleSubmit = async () => {
     if (isSubmitting || !onSubmit) return
+
+    const unansweredIndices = getUnansweredQuestionIndices()
+
+    if (unansweredIndices.length > 0) {
+      const questionNumbers = unansweredIndices.join(", ")
+
+      const confirmed = window.confirm(
+        `Còn câu ${questionNumbers} chưa làm, bạn có muốn tiếp tục nộp bài không?`
+      )
+
+      if (!confirmed) return
+    }
 
     setIsSubmitting(true)
     try {

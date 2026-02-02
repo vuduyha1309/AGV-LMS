@@ -1,6 +1,8 @@
+import { SAVE_STATUS } from "@/lib/constants"
 import { useDebounce } from "@/lib/hooks/assignment/useDebounce"
 import type { FormData } from "@/lib/types/assignment.types"
-import { useCallback, useEffect, useRef } from "react"
+import type { SaveStatus } from "@/lib/types/autosave.types"
+import { useCallback, useEffect, useRef, useState } from "react"
 
 interface UseAssignmentAutosaveProps {
   formData: FormData
@@ -15,6 +17,8 @@ export function useAssignmentAutoSave({
 }: UseAssignmentAutosaveProps) {
   const callbackRef = useRef<(() => void) | undefined>(undefined)
   const previousDataRef = useRef<Partial<FormData> | null>(null)
+  const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle")
+  const [lastSavedAt, setLastSavedAt] = useState<Date | null>(null)
 
   const getChangedFields = useCallback(
     (current: Partial<FormData>, previous: Partial<FormData> | null): Partial<FormData> => {
@@ -53,7 +57,7 @@ export function useAssignmentAutoSave({
   )
 
   useEffect(() => {
-    callbackRef.current = () => {
+    callbackRef.current = async () => {
       if (!assignmentId) return
 
       const autosaveData = {
@@ -76,7 +80,15 @@ export function useAssignmentAutoSave({
       const changedFields = getChangedFields(autosaveData, previousDataRef.current)
       if (Object.keys(changedFields).length > 0) {
         previousDataRef.current = autosaveData
-        autosaveAssignment.current(changedFields as Record<string, unknown>)
+        try {
+          setSaveStatus(SAVE_STATUS.SAVING as SaveStatus)
+          await autosaveAssignment.current(changedFields as Record<string, unknown>)
+          setSaveStatus(SAVE_STATUS.SAVED as SaveStatus)
+          setLastSavedAt(new Date())
+        } catch (error) {
+          console.error("Autosave error:", error)
+          setSaveStatus(SAVE_STATUS.ERROR as SaveStatus)
+        }
       }
     }
   }, [assignmentId, formData, autosaveAssignment, getChangedFields])
@@ -84,4 +96,6 @@ export function useAssignmentAutoSave({
   useDebounce(formData, 500, () => {
     callbackRef.current?.()
   })
+
+  return { saveStatus, lastSavedAt }
 }

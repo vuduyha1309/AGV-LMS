@@ -1,6 +1,6 @@
-import { uploadFile } from "@/lib/hooks/services/minio"
 import { STORAGE_BUCKETS } from "@/lib/constants"
 import { SUBMISSION_ERROR_MESSAGES } from "@/lib/constants/submission.constants"
+import { uploadFile } from "@/lib/hooks/services/minio"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
 import { z } from "zod"
@@ -11,12 +11,13 @@ const UploadSubmissionFileSchema = z.object({
   contentType: z.string(),
   filePath: z.string().default("submissions"),
   submissionId: z.string().uuid().optional(),
+  questionId: z.string().uuid().optional(),
 })
 
 export default resolver.pipe(
   resolver.zod(UploadSubmissionFileSchema),
   resolver.authorize(),
-  async ({ fileName, fileBuffer, contentType, filePath, submissionId }) => {
+  async ({ fileName, fileBuffer, contentType, filePath, submissionId, questionId }) => {
     try {
       const buffer = Buffer.from(fileBuffer, "base64")
       const objectKey = await uploadFile(fileName, buffer, contentType, filePath)
@@ -29,6 +30,7 @@ export default resolver.pipe(
             objectKey,
             fileSize: buffer.length,
             fileType: contentType,
+            assignmentQuestionId: questionId || null,
           },
         })
       }

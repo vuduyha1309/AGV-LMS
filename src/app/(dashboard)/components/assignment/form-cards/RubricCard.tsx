@@ -22,6 +22,10 @@ export function RubricCard({ formData, assignmentId, onFormChange }: RubricCardP
   const [showErrorDialog, setShowErrorDialog] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
+  const totalRubricPoints = useMemo(() => {
+    return rubrics.reduce((sum, r) => sum + (r.points || 0), 0)
+  }, [rubrics])
+
   const handleAutosaveError = (error: string) => {
     setErrorMessage(error)
     setShowErrorDialog(true)
@@ -32,6 +36,7 @@ export function RubricCard({ formData, assignmentId, onFormChange }: RubricCardP
     rubrics,
     assignmentId,
     onError: handleAutosaveError,
+    maxScore: formData.maxScore,
   })
 
   const handleAddRubric = useCallback(async () => {
@@ -89,6 +94,8 @@ export function RubricCard({ formData, assignmentId, onFormChange }: RubricCardP
                     onUpdate={(updates) => handleUpdateRubricField(r.id, updates)}
                     onDelete={() => handleRemoveRubric(r.id)}
                     hideDelete={rubrics.length === 1}
+                    maxScore={formData.maxScore}
+                    totalRubricPoints={totalRubricPoints}
                   />
                 ))}
             </div>
