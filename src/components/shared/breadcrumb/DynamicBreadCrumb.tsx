@@ -1,5 +1,6 @@
 "use client"
 
+import { useBreadcrumb } from "@/components/shared/breadcrumb/BreadCrumbContext"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -22,7 +23,7 @@ interface DynamicBreadcrumbProps {
 export function DynamicBreadcrumb({ role }: DynamicBreadcrumbProps) {
   const pathname = usePathname()
   const basePath = BREADCRUMB_BASE_PATH[role]
-
+  const { labels } = useBreadcrumb()
   const paths = pathname.split("/").filter((path) => path)
 
   return (
@@ -30,7 +31,7 @@ export function DynamicBreadcrumb({ role }: DynamicBreadcrumbProps) {
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink asChild>
-            <Link href={basePath as Route}>Dashboard</Link>
+            <Link href={basePath as Route}>Bảng điều khiển</Link>
           </BreadcrumbLink>
         </BreadcrumbItem>
 
@@ -40,7 +41,8 @@ export function DynamicBreadcrumb({ role }: DynamicBreadcrumbProps) {
 
           const isLast = index === paths.length - 1
           const href = `/${paths.slice(0, index + 1).join("/")}`
-          const label = ROUTE_NAME_MAP[path] || path
+          // Ưu tiên: Context labels > ROUTE_NAME_MAP > Truncated ID
+          const label = labels[path] || ROUTE_NAME_MAP[path] || truncateId(path)
 
           return (
             <React.Fragment key={path}>
@@ -60,4 +62,11 @@ export function DynamicBreadcrumb({ role }: DynamicBreadcrumbProps) {
       </BreadcrumbList>
     </Breadcrumb>
   )
+}
+
+function truncateId(id: string): string {
+  if (id.length === 36 && id.includes("-")) {
+    return `#${id.slice(0, 8)}...`
+  }
+  return id
 }

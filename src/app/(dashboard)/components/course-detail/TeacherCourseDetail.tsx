@@ -34,12 +34,9 @@ function ContentTab() {
           selectedLesson={selectedLesson}
           description={course?.description ?? undefined}
           onLessonClick={handleLessonClick}
-          onStartAssignment={() => {
-            if (selectedLesson?.assignmentId) {
-              handleAssignmentClick()
-            }
-          }}
+          onStartAssignment={handleAssignmentClick}
           hidePreview={true}
+          isTeacher={true}
         />
       </div>
 

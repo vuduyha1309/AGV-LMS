@@ -1,6 +1,6 @@
 // Auto-save Configuration
 export const AUTOSAVE_CONFIG = {
-  DEBOUNCE_MS: 3000, // 3 seconds debounce
+  DEBOUNCE_MS: 500, // 0.5 seconds debounce
   INTERVAL_MS: 30000, // 30 seconds interval
   MAX_DRAFTS_PER_USER: 10,
   DRAFT_EXPIRY_DAYS: 7,

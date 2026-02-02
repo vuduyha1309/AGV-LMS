@@ -2,19 +2,19 @@ import { UserRole } from "@prisma/client"
 
 // Breadcrumb Route Name Mapping
 export const ROUTE_NAME_MAP: Record<string, string> = {
-  dashboard: "Dashboard",
-  teacher: "Teacher",
-  student: "Student",
-  courses: "Courses",
-  create: "Create",
-  edit: "Edit",
-  students: "Students",
-  settings: "Settings",
-  assignments: "Assignments",
-  assignment: "Assignment",
-  schedule: "Schedule",
-  notifications: "Notifications",
-  progress: "Progress",
+  dashboard: "Bảng điều khiển",
+  teacher: "Giáo viên",
+  student: "Học sinh",
+  courses: "Khóa học",
+  create: "Tạo",
+  edit: "Chỉnh sửa",
+  students: "Học sinh",
+  settings: "Cài đặt",
+  assignments: "Bài tập",
+  assignment: "Bài tập",
+  schedule: "Lịch học",
+  notifications: "Thông báo",
+  progress: "Tiến độ",
 }
 
 // Role prefixes to skip in breadcrumb
