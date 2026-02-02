@@ -6,7 +6,7 @@ interface AssignmentTagsViewProps {
 
 export function AssignmentTagsView({ tags }: AssignmentTagsViewProps) {
   if (!tags || tags.length === 0) {
-    return null
+    return <span className="text-gray-500">Chưa có</span>
   }
 
   return (

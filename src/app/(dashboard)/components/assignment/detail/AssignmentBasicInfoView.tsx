@@ -16,6 +16,7 @@ interface AssignmentBasicInfoViewProps {
   canSubmitLate?: boolean
   shouldShuffleQuestions?: boolean
   tags?: string[]
+  isStudent?: boolean
   onEdit?: () => void
 }
 
@@ -27,6 +28,7 @@ export function AssignmentBasicInfoView({
   assignmentStatus,
   shouldShuffleQuestions,
   tags,
+  isStudent,
   onEdit,
 }: AssignmentBasicInfoViewProps) {
   const { visibleText, hasMore, loadMore, displayedLines, collapse } = useExpandableText(
@@ -108,13 +110,15 @@ export function AssignmentBasicInfoView({
         </div>
       </div>
 
-      <div>
-        <label className="block text-sm font-bold text-gray-900 mb-2">Xáo trộn câu hỏi</label>
-        <div className="flex items-center gap-2">
-          <Switch checked={shouldShuffleQuestions || false} disabled />
-          <span className="text-sm text-gray-600">{shouldShuffleQuestions ? "Có" : "Không"}</span>
+      {!isStudent && (
+        <div>
+          <label className="block text-sm font-bold text-gray-900 mb-2">Xáo trộn câu hỏi</label>
+          <div className="flex items-center gap-2">
+            <Switch checked={shouldShuffleQuestions || false} disabled />
+            <span className="text-sm text-gray-600">{shouldShuffleQuestions ? "Có" : "Không"}</span>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   )
 }

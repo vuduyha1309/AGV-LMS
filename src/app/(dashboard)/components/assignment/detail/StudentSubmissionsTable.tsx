@@ -44,13 +44,13 @@ export function StudentSubmissionsTable({
   }
 
   if (submissions.length === 0) {
-    return <div className="text-center py-8 text-muted-foreground">No submissions yet</div>
+    return <div className="text-center py-8 text-muted-foreground">Chưa có bài nộp</div>
   }
 
   return (
     <div className="space-y-3">
       <h3 className="text-xs font-black text-gray-400 uppercase tracking-wider px-4">
-        STUDENT SUBMISSIONS ({submissions.length})
+        BÀI NỘP CỦA HỌC SINH ({submissions.length})
       </h3>
 
       <div className="border border-border rounded-lg py-6">
@@ -59,13 +59,15 @@ export function StudentSubmissionsTable({
             className="grid gap-0 border-b border-border py-3 sticky top-0 bg-background px-4"
             style={{ gridTemplateColumns: "repeat(12, minmax(0, 1fr))" }}
           >
-            <div className="col-span-3 text-left text-sm font-medium text-foreground">Student</div>
-            <div className="col-span-3 text-left text-sm font-medium text-foreground">
-              Submitted At
+            <div className="col-span-3 text-left text-sm font-medium text-foreground">Học sinh</div>
+            <div className="col-span-3 text-left text-sm font-medium text-foreground">Nộp lúc</div>
+            <div className="col-span-2 text-left text-sm font-medium text-foreground">
+              Trạng thái
             </div>
-            <div className="col-span-2 text-left text-sm font-medium text-foreground">Status</div>
-            <div className="col-span-2 text-left text-sm font-medium text-foreground">Grade</div>
-            <div className="col-span-2 text-right text-sm font-medium text-foreground">Action</div>
+            <div className="col-span-2 text-left text-sm font-medium text-foreground">Điểm</div>
+            <div className="col-span-2 text-right text-sm font-medium text-foreground">
+              Hành động
+            </div>
           </div>
 
           {paginatedItems.map((submission) => (
