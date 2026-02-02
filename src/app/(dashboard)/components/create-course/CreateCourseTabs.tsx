@@ -8,7 +8,7 @@ import { Tabs, TabsContent } from "@/components/ui/tabs"
 import { CREATE_COURSE_CONSTANTS } from "@/lib/constants/create-course.constants"
 
 export function CreateCourseTabs() {
-  const { form, courseId, initialModules } = useCreateCourseData()
+  const { form, courseId, initialModules, refetch } = useCreateCourseData()
 
   return (
     <Tabs
@@ -30,7 +30,11 @@ export function CreateCourseTabs() {
         value={CREATE_COURSE_CONSTANTS.TABS.CURRICULUM.VALUE}
         className="outline-none animate-in fade-in slide-in-from-bottom-2 duration-300"
       >
-        <AtomicCurriculumProvider courseId={courseId} initialModules={initialModules}>
+        <AtomicCurriculumProvider
+          courseId={courseId}
+          initialModules={initialModules}
+          onMutationSuccess={refetch}
+        >
           <CurriculumTab />
         </AtomicCurriculumProvider>
       </TabsContent>

@@ -19,6 +19,8 @@ interface UseEditCourseFormReturn {
   isLoading: boolean
   courseName: string
   onSubmit: () => void
+  refetch: () => Promise<void>
+
   // Auto-save
   saveStatus: SaveStatus
   lastSavedAt: Date | null
@@ -28,7 +30,6 @@ interface UseEditCourseFormReturn {
 
 // eslint-disable-next-line max-lines-per-function
 export function useEditCourseForm(courseId: string): UseEditCourseFormReturn {
-  // const router = useRouter()
   const [publishCourseMutation, { isPending: isPublishing }] = useMutation(publishCourse)
   const [updateCourseDraftMutation] = useMutation(updateCourseDraft)
 
@@ -86,6 +87,9 @@ export function useEditCourseForm(courseId: string): UseEditCourseFormReturn {
     },
     enabled: !isLoading,
   })
+  const handleRefetch = useCallback(async () => {
+    await refetch()
+  }, [refetch])
 
   // Submit = Final save + publish
   const handleSubmit = useCallback(
@@ -111,7 +115,6 @@ export function useEditCourseForm(courseId: string): UseEditCourseFormReturn {
         await refetch()
 
         toast.success(COURSE_EDIT_MESSAGES.UPDATE_SUCCESS)
-        // router.push(TEACHER_ROUTES.COURSES.VIEW(courseId) as Route)
       } catch (error) {
         console.error("Update course error:", error)
         toast.error(COURSE_EDIT_MESSAGES.UPDATE_ERROR)
@@ -130,6 +133,7 @@ export function useEditCourseForm(courseId: string): UseEditCourseFormReturn {
     isLoading,
     courseName: courseData?.title ?? "",
     onSubmit,
+    refetch: handleRefetch,
     // Auto-save
     saveStatus,
     lastSavedAt,
