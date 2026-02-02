@@ -37,7 +37,7 @@ export default function CreateAssignmentPage() {
     showSuccessDialog,
     setShowSuccessDialog,
     successMessage,
-  } = usePublishAssignment({ assignmentId, assignmentStatus: formData.assignmentStatus })
+  } = usePublishAssignment({ assignmentId, assignmentStatus: formData.assignmentStatus, formData })
 
   useLoadAssignment({
     assignmentId,

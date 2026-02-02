@@ -20,9 +20,9 @@ export const CreateAssignmentSchema = z
       .array(
         z.object({
           id: z.string(),
-          title: z.string(),
-          description: z.string(),
-          points: z.number(),
+          title: z.string().min(1, ASSIGNMENT_VALIDATION_ERRORS.rubricRequired),
+          description: z.string().min(1, ASSIGNMENT_VALIDATION_ERRORS.rubricRequired),
+          points: z.number().positive(ASSIGNMENT_VALIDATION_ERRORS.rubricRequired),
         })
       )
       .optional(),
