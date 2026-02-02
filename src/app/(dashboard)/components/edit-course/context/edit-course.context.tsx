@@ -13,6 +13,7 @@ type EditCourseDataType = Pick<
   | "saveStatus"
   | "lastSavedAt"
   | "initialModules"
+  | "refetch"
 >
 
 type EditCourseActionsType = Pick<ReturnType<typeof useEditCourseForm>, "onSubmit">

@@ -7,21 +7,24 @@ import { CurriculumTab } from "@/app/(dashboard)/components/course-form/curricul
 import { SettingsTab } from "@/app/(dashboard)/components/course-form/settings/SettingsTab"
 import { useEditCourseData } from "@/app/(dashboard)/components/edit-course/context/edit-course.context"
 import { Tabs, TabsContent } from "@/components/ui/tabs"
-import { FORM_MODE } from "@/lib/constants"
+import { CREATE_COURSE_CONSTANTS, FORM_MODE } from "@/lib/constants"
 import { useParams } from "next/navigation"
 
 export function EditCourseTabs() {
-  const { form, initialModules } = useEditCourseData()
   const params = useParams()
   const courseId = params.courseId as string
+  const { form, initialModules, refetch } = useEditCourseData()
 
   return (
-    <Tabs defaultValue="basic" className="w-full space-y-8 mt-8 gap-2">
+    <Tabs
+      defaultValue={CREATE_COURSE_CONSTANTS.TABS.BASIC.VALUE}
+      className="w-full space-y-8 mt-8 gap-2"
+    >
       <CourseFormTabsList />
 
       {/* Tab Basic */}
       <TabsContent
-        value="basic"
+        value={CREATE_COURSE_CONSTANTS.TABS.BASIC.VALUE}
         className="outline-none animate-in fade-in slide-in-from-bottom-2 duration-300"
       >
         <BasicInfoTab form={form} mode={FORM_MODE.EDIT} />
@@ -29,17 +32,21 @@ export function EditCourseTabs() {
 
       {/* Tab Curriculum */}
       <TabsContent
-        value="curriculum"
+        value={CREATE_COURSE_CONSTANTS.TABS.CURRICULUM.VALUE}
         className="outline-none animate-in fade-in slide-in-from-bottom-2 duration-300"
       >
-        <AtomicCurriculumProvider courseId={courseId} initialModules={initialModules}>
+        <AtomicCurriculumProvider
+          courseId={courseId}
+          initialModules={initialModules}
+          onMutationSuccess={refetch}
+        >
           <CurriculumTab />
         </AtomicCurriculumProvider>
       </TabsContent>
 
       {/* Tab Settings */}
       <TabsContent
-        value="settings"
+        value={CREATE_COURSE_CONSTANTS.TABS.SETTINGS.VALUE}
         className="outline-none animate-in fade-in slide-in-from-bottom-2 duration-300"
       >
         <SettingsTab form={form} />

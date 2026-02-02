@@ -30,6 +30,7 @@ interface UseCourseFormReturn {
   isCreatingDraft: boolean
   isDraftReady: boolean
   isLoadingDraft: boolean
+  refetch: () => Promise<void>
   // Initial modules for curriculum
   initialModules: ModuleWithLessons[]
   // Auto-save
@@ -68,15 +69,14 @@ export function useCourseForm(): UseCourseFormReturn {
   })
 
   // Fetch draft data if courseId exists
-  const [draftData, { isLoading: isLoadingDraft }] = useQuery(
+  const [draftData, { isLoading: isLoadingDraft, refetch }] = useQuery(
     getCourseEdit,
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-    { courseId: courseId! },
+    { courseId: courseId || "" },
     { enabled: !!draftIdFromUrl }
   )
 
   // Track if form has been initialized with draft data
-  const [isFormReady, setIsFormReady] = useState(false)
+  const [isFormReady, setIsFormReady] = useState(!draftIdFromUrl)
 
   const form = useForm<CreateCourseInput>({
     resolver: zodResolver(CreateCourseSchema),
@@ -143,6 +143,10 @@ export function useCourseForm(): UseCourseFormReturn {
     [courseId, initDraft]
   )
 
+  const handleRefetch = useCallback(async () => {
+    await refetch()
+  }, [refetch])
+
   // Watch title field and init draft on first input
   useEffect(() => {
     const subscription = form.watch((value, { name }) => {
@@ -203,6 +207,7 @@ export function useCourseForm(): UseCourseFormReturn {
     isCreatingDraft,
     isDraftReady,
     isLoadingDraft,
+    refetch: handleRefetch,
     // Initial modules for curriculum (from draft data)
     initialModules: (draftData?.modules ?? []) as ModuleWithLessons[],
     // Auto-save
