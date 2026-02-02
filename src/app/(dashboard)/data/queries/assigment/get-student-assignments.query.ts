@@ -50,11 +50,6 @@ export default async function getStudentAssignments(
             modules: {
               include: {
                 lessons: {
-                  where: {
-                    assignmentId: {
-                      not: null,
-                    },
-                  },
                   include: {
                     assignment: {
                       where: {
@@ -86,19 +81,25 @@ export default async function getStudentAssignments(
 
     enrollments.forEach((enrollment) => {
       const courseName = enrollment.course.title
-      enrollment.course.modules.forEach((module) => {
-        const lessonsWithAssignments = module.lessons
+      const modules = enrollment.course.modules
+
+      modules.forEach((module, moduleIndex) => {
+        // Get all lessons in this module (sorted by position)
+        const allLessonsInModule = module.lessons.sort((a, b) => a.position - b.position)
+
+        const lessonsWithAssignments = allLessonsInModule
           .filter((l) => l.assignment && l.assignmentId)
           .sort((a, b) => a.position - b.position)
 
-        lessonsWithAssignments.forEach((lesson, index) => {
+        lessonsWithAssignments.forEach((lesson) => {
           if (lesson.assignment && lesson.assignmentId) {
             const submission = lesson.assignment.submissions.find((s) => s.lessonId === lesson.id)
-            const isCompleted =
-              index === 0 ||
-              lessonsWithAssignments
-                .slice(0, index)
-                .every((prev) => prev.userProgress.some((p) => p.isCompleted))
+            const isCompleted = canAccessAssignment(
+              lesson,
+              allLessonsInModule,
+              moduleIndex,
+              modules
+            )
 
             assignmentsList.push({
               id: lesson.assignment.id,
@@ -139,4 +140,59 @@ function calculateSubmissionStatus(
 ): SubmissionStatus {
   if (submission) return submission.status
   return isCompleted ? SubmissionStatus.NOT_SUBMITTED : SubmissionStatus.NOT_ASSIGNED
+}
+
+interface LessonWithProgress {
+  id: string
+  position: number
+  assignmentId: string | null
+  assignment: {
+    id: string
+    title: string | null
+    duration: number | null
+    assignmentStatus: AssignmentStatus
+    submissions: {
+      lessonId: string | null
+      status: SubmissionStatus
+      submittedAt: Date
+      score: number | null
+    }[]
+  } | null
+  userProgress: { isCompleted: boolean }[]
+}
+
+interface ModuleWithLessons {
+  id: string
+  title: string
+  lessons: LessonWithProgress[]
+}
+
+function canAccessAssignment(
+  lesson: LessonWithProgress,
+  allLessonsInModule: LessonWithProgress[],
+  moduleIndex: number,
+  modules: ModuleWithLessons[]
+): boolean {
+  // Find current lesson index in ALL lessons
+  const currentLessonIndexInModule = allLessonsInModule.findIndex((l) => l.id === lesson.id)
+
+  // Check if all previous lessons in current module are completed
+  const isPreviousLessonCompleted =
+    currentLessonIndexInModule === 0 ||
+    allLessonsInModule
+      .slice(0, currentLessonIndexInModule)
+      .every((prev) => prev.userProgress.some((p) => p.isCompleted))
+
+  // Check if all modules before current module are fully completed
+  const isModuleAccessible =
+    moduleIndex === 0 ||
+    modules.slice(0, moduleIndex).every((prevModule) => {
+      const prevModuleLessons = prevModule.lessons
+      return (
+        prevModuleLessons.length === 0 ||
+        prevModuleLessons.every((l) => l.userProgress.some((p) => p.isCompleted))
+      )
+    })
+
+  return isPreviousLessonCompleted && isModuleAccessible
 }
