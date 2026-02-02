@@ -20,6 +20,7 @@ interface CourseContentProps {
   onLessonClick?: () => void
   onStartAssignment?: () => void
   hidePreview?: boolean
+  isTeacher?: boolean
 }
 
 export function CourseContent({
@@ -30,7 +31,9 @@ export function CourseContent({
   lessonId,
   onView,
   onLessonClick,
+  onStartAssignment,
   hidePreview = false,
+  isTeacher = false,
 }: CourseContentProps) {
   const showLessonInfo = selectedLesson?.type
 
@@ -48,6 +51,8 @@ export function CourseContent({
           submissionStatus={submissionStatus}
           onView={onView}
           onNavigation={onLessonClick}
+          onStartAssignment={onStartAssignment}
+          isTeacher={isTeacher}
         />
       )}
     </Card>

@@ -70,7 +70,7 @@ export function LessonActions({
               onClick={onStartAssignment}
             >
               <PlayCircle className="h-5 w-5 mr-2" />
-              {LESSON_VIEWER_LABELS.ACTIONS.START_ASSIGNMENT}
+              {LESSON_VIEWER_LABELS.ACTIONS.VIEW_ASSIGNMENT_TEACHER}
             </Button>
           )}
         </>

@@ -21,6 +21,8 @@ interface CourseLessonInfoProps {
     lessonId?: string
   ) => void
   onNavigation?: () => void
+  onStartAssignment?: () => void
+  isTeacher?: boolean
 }
 
 export function CourseLessonInfo({
@@ -29,8 +31,10 @@ export function CourseLessonInfo({
   description,
   submissionStatus,
   assignmentId,
-  onView,
   onNavigation,
+  onView,
+  onStartAssignment,
+  isTeacher = false,
 }: CourseLessonInfoProps) {
   if (!lesson) return null
 
@@ -58,14 +62,18 @@ export function CourseLessonInfo({
             variant="default"
             className="rounded-3xl px-6 font-bold"
             onClick={() => {
-              if (assignmentId) {
+              if (isTeacher && onStartAssignment) {
+                onStartAssignment()
+              } else if (assignmentId) {
                 const idToPass = lessonId || lesson?.id
                 onView?.(assignmentId, submissionStatus ?? null, idToPass)
               }
             }}
           >
             <PlayCircle className="h-4 w-4 mr-2" />
-            {LESSON_VIEWER_LABELS.ACTIONS.START_ASSIGNMENT}
+            {isTeacher
+              ? LESSON_VIEWER_LABELS.ACTIONS.VIEW_ASSIGNMENT_TEACHER
+              : LESSON_VIEWER_LABELS.ACTIONS.START_ASSIGNMENT}
           </Button>
         )}
       </div>
