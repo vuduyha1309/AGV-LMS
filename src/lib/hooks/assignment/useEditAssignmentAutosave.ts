@@ -1,8 +1,10 @@
 import updateAssignmentMutation from "@/app/(dashboard)/data/mutations/update-assignment.mutation"
+import { SAVE_STATUS } from "@/lib/constants"
 import { useDebounce } from "@/lib/hooks/assignment/useDebounce"
 import type { FormData } from "@/lib/types/assignment.types"
+import type { SaveStatus } from "@/lib/types/autosave.types"
 import { useMutation } from "@blitzjs/rpc"
-import { useCallback, useRef } from "react"
+import { useCallback, useRef, useState } from "react"
 
 interface UseEditAssignmentAutosaveProps {
   formData: Partial<FormData> | null
@@ -15,10 +17,13 @@ export function useEditAssignmentAutosave({
 }: UseEditAssignmentAutosaveProps) {
   const previousDataRef = useRef<Partial<FormData> | null>(null)
   const [updateAssignment] = useMutation(updateAssignmentMutation)
+  const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle")
+  const [lastSavedAt, setLastSavedAt] = useState<Date | null>(null)
 
   const saveChanges = useCallback(
     async (data: Partial<FormData>) => {
       try {
+        setSaveStatus(SAVE_STATUS.SAVING as SaveStatus)
         await updateAssignment({
           id: assignmentId,
           ...(data.title !== undefined && { title: data.title }),
@@ -32,8 +37,11 @@ export function useEditAssignmentAutosave({
             shouldShuffleQuestions: data.shouldShuffleQuestions,
           }),
         })
+        setSaveStatus(SAVE_STATUS.SAVED as SaveStatus)
+        setLastSavedAt(new Date())
       } catch (error) {
-        console.error(error)
+        console.error("Autosave error:", error)
+        setSaveStatus(SAVE_STATUS.ERROR as SaveStatus)
       }
     },
     [assignmentId, updateAssignment]
@@ -94,4 +102,6 @@ export function useEditAssignmentAutosave({
       [saveChanges, getChangedFields]
     )
   )
+
+  return { saveStatus, lastSavedAt }
 }

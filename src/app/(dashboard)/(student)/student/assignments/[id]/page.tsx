@@ -89,7 +89,12 @@ export default function StudentAssignmentDetailPage({
 
       <div className={`${canDoAssignment ? "p-6 mx-auto max-w-7xl" : "mx-6"} space-y-6`}>
         {canDoAssignment && (
-          <StudentAssignmentSubmissionCard onSubmit={onSubmit} isLoading={isLoading} />
+          <StudentAssignmentSubmissionCard
+            onSubmit={onSubmit}
+            isLoading={isLoading}
+            questions={assignmentData.questions}
+            submittedAnswers={assignmentData.submission?.answers}
+          />
         )}
       </div>
 

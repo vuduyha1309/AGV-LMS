@@ -1,7 +1,6 @@
 "use client"
 
 import { GradedScore } from "@/app/(dashboard)/components/assignment/grading/GradedScore"
-import { GradingActions } from "@/app/(dashboard)/components/assignment/grading/GradingActions"
 import { GradingForm } from "@/app/(dashboard)/components/assignment/grading/GradingForm"
 import { SubmissionStatus } from "@prisma/client"
 import { useState } from "react"
@@ -42,7 +41,6 @@ export function GradingCard({
     return (
       <div className="space-y-3">
         <GradedScore score={localScore} feedback={localFeedback} gradedAt={localGradedAt} />
-        <GradingActions />
       </div>
     )
   }
@@ -56,9 +54,6 @@ export function GradingCard({
           assignmentMaxScore={assignmentMaxScore}
           onSuccess={handleGradingSuccess}
         />
-        <div className="mt-4 pt-4 border-t border-gray-200">
-          <GradingActions />
-        </div>
       </div>
     </div>
   )

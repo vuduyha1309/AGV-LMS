@@ -82,6 +82,7 @@ export function AssignmentInfoCard({
         canSubmitLate={canSubmitLate}
         shouldShuffleQuestions={shouldShuffleQuestions}
         tags={tags}
+        isStudent={isStudent}
         onEdit={onEdit}
       />
 

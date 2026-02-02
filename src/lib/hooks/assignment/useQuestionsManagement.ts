@@ -28,16 +28,15 @@ export function useQuestionsManagement({
     shuffleQuestions,
   } = useQuestionsState({ initialQuestions })
 
-  const {
-    addQuestion: mutateAddQuestion,
-    removeQuestion: mutateRemoveQuestion,
-    handleSave,
-  } = useQuestionMutations()
+  const { addQuestion: mutateAddQuestion, removeQuestion: mutateRemoveQuestion } =
+    useQuestionMutations()
 
   const addQuestion = async (): Promise<BaseQuizQuestion | null> => {
     if (!assignmentId) return null
 
-    const nextOrder = questions.length + 1
+    // Get max order from existing questions, or use length if empty
+    const maxOrder = questions.length > 0 ? Math.max(...questions.map((q) => q.order || 0)) : 0
+    const nextOrder = maxOrder + 1
 
     const newQuestion = await mutateAddQuestion(assignmentId, nextOrder)
     if (newQuestion && newQuestion.id) {
@@ -54,19 +53,8 @@ export function useQuestionsManagement({
     if (success) {
       setQuestions((prev) => {
         const filtered = prev.filter((q) => q.id !== questionId)
-        const reordered = filtered.map((q, index) => ({
-          ...q,
-          order: index + 1,
-        }))
-        ;(async () => {
-          for (const q of reordered) {
-            const oldOrder = prev.find((pq) => pq.id === q.id)?.order
-            if (q.id && q.order !== oldOrder) {
-              await handleSave(q)
-            }
-          }
-        })()
-        return reordered
+        // Don't reorder - keep existing orders to prevent swapping
+        return filtered
       })
       if (selectedQuestionId === questionId) {
         setSelectedQuestionId(null)

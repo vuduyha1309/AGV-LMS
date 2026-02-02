@@ -2,6 +2,7 @@
 
 import { ErrorDialog, SuccessDialog } from "@/app/(dashboard)/components/assignment/dialogs"
 import { AssignmentForm } from "@/app/(dashboard)/components/assignment/form-cards/AssignmentForm"
+import { AutoSaveIndicator } from "@/app/(dashboard)/components/course-form/AutoSaveIndicator"
 import { AuthErrorBoundary } from "@/components/shared/error/AuthErrorBoundary"
 import { FormHeaderBase } from "@/components/shared/header/FormHeaderBase"
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
@@ -37,7 +38,7 @@ export default function EditAssignmentPage({ params }: EditAssignmentPageProps) 
     successMessage,
   } = useSaveAssignment({ assignmentId })
 
-  useEditAssignmentAutosave({
+  const { saveStatus, lastSavedAt } = useEditAssignmentAutosave({
     formData,
     assignmentId,
   })
@@ -86,6 +87,9 @@ export default function EditAssignmentPage({ params }: EditAssignmentPageProps) 
           },
         ]}
       />
+      <div className="border-t px-4 lg:px-6 py-4 flex justify-end">
+        <AutoSaveIndicator status={saveStatus} lastSavedAt={lastSavedAt} />
+      </div>
       <div className="border-t px-4 lg:px-6 py-8">
         <div className="space-y-6">
           <AssignmentForm

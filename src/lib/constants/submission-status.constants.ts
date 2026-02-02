@@ -5,7 +5,7 @@ export const SUBMISSION_STATUS_LABEL: Record<SubmissionStatus, string> = {
   [SubmissionStatus.NOT_SUBMITTED]: "Chưa nộp",
   [SubmissionStatus.SUBMITTED]: "Đã nộp",
   [SubmissionStatus.GRADED]: "Đã chấm điểm",
-  [SubmissionStatus.LATE]: "Nộp trễ",
+  [SubmissionStatus.LATE]: "Trễ hạn",
 }
 
 export const SUBMISSION_STATUS_COLOR: Record<SubmissionStatus, string> = {
@@ -22,5 +22,4 @@ export const STUDENT_ASSIGNMENT_TABS = [
   { id: SubmissionStatus.NOT_SUBMITTED, label: "Chưa nộp" },
   { id: SubmissionStatus.SUBMITTED, label: "Đã nộp" },
   { id: SubmissionStatus.GRADED, label: "Đã chấm" },
-  { id: SubmissionStatus.LATE, label: "Nộp trễ" },
 ]

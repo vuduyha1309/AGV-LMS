@@ -67,10 +67,10 @@ export const CREATE_ASSIGNMENT_TABS = {
   ATTACHMENTS: "attachments",
 }
 export const CREATE_ASSIGNMENT_TABS_ARRAY = [
-  { id: CREATE_ASSIGNMENT_TABS.QUESTION, label: "Questions" },
-  { id: CREATE_ASSIGNMENT_TABS.INSTRUCTIONS, label: "Instructions" },
-  { id: CREATE_ASSIGNMENT_TABS.RUBRIC, label: "Rubric" },
-  { id: CREATE_ASSIGNMENT_TABS.ATTACHMENTS, label: "Attachments" },
+  { id: CREATE_ASSIGNMENT_TABS.QUESTION, label: "Câu hỏi" },
+  { id: CREATE_ASSIGNMENT_TABS.INSTRUCTIONS, label: "Hướng dẫn" },
+  { id: CREATE_ASSIGNMENT_TABS.RUBRIC, label: "Tiêu chí chấm điểm" },
+  { id: CREATE_ASSIGNMENT_TABS.ATTACHMENTS, label: "Tệp đính kèm" },
 ]
 
 // Filter Options

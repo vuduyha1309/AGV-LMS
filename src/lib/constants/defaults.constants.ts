@@ -19,6 +19,7 @@ export const DEFAULT_VALUES = {
   MIN_DURATION: 0,
   MIN_SCORE: 0,
   IS_PUBLISHED: false,
+  MAX_ASSIGNMENT_SCORE: 100,
 } as const
 
 export const ALL_VALUE = "ALL" as const

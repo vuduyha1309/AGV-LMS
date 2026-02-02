@@ -6,19 +6,30 @@ import { LESSON_TYPE_OPTIONS, LESSON_VIEWER_LABELS } from "@/lib/constants"
 import { formatDuration } from "@/lib/helpers/format-times"
 import { isCompletableLesson } from "@/lib/helpers/lesson-type.helpers"
 import { LessonDetail } from "@/lib/types/course.types"
+import { SubmissionStatus } from "@prisma/client"
 import { PlayCircle } from "lucide-react"
 
 interface CourseLessonInfoProps {
   lesson: LessonDetail | null
+  lessonId?: string
   description?: string
-  onStartAssignment?: () => void
+  submissionStatus?: SubmissionStatus | null
+  assignmentId?: string
+  onView?: (
+    assignmentId: string,
+    submissionStatus: SubmissionStatus | null,
+    lessonId?: string
+  ) => void
   onNavigation?: () => void
 }
 
 export function CourseLessonInfo({
   lesson,
+  lessonId,
   description,
-  onStartAssignment,
+  submissionStatus,
+  assignmentId,
+  onView,
   onNavigation,
 }: CourseLessonInfoProps) {
   if (!lesson) return null
@@ -46,7 +57,12 @@ export function CourseLessonInfo({
           <Button
             variant="default"
             className="rounded-3xl px-6 font-bold"
-            onClick={onStartAssignment}
+            onClick={() => {
+              if (assignmentId) {
+                const idToPass = lessonId || lesson?.id
+                onView?.(assignmentId, submissionStatus ?? null, idToPass)
+              }
+            }}
           >
             <PlayCircle className="h-4 w-4 mr-2" />
             {LESSON_VIEWER_LABELS.ACTIONS.START_ASSIGNMENT}

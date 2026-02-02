@@ -3,6 +3,39 @@
 import { Ctx } from "blitz"
 import db from "db"
 
+function groupAttachmentsByQuestion(
+  attachments: Array<{
+    id: string
+    fileName: string
+    objectKey: string
+    fileSize: number | null
+    fileType: string | null
+    assignmentQuestionId: string | null
+  }>,
+  questionIds: Set<string>
+) {
+  const attachmentsWithoutAnswer = attachments.filter(
+    (file) => file.assignmentQuestionId && !questionIds.has(file.assignmentQuestionId)
+  )
+
+  return attachmentsWithoutAnswer.reduce((acc, file) => {
+    const questionId = file.assignmentQuestionId
+    if (questionId) {
+      if (!acc[questionId]) {
+        acc[questionId] = []
+      }
+      acc[questionId].push({
+        id: file.id,
+        fileName: file.fileName,
+        objectKey: file.objectKey,
+        fileSize: file.fileSize,
+        fileType: file.fileType,
+      })
+    }
+    return acc
+  }, {} as Record<string, Array<{ id: string; fileName: string; objectKey: string; fileSize: number | null; fileType: string | null }>>)
+}
+
 export default async function getTeacherSubmissionDetail(submissionId: string, _ctx?: Ctx) {
   const submission = await db.submission.findUniqueOrThrow({
     where: { id: submissionId },
@@ -74,6 +107,20 @@ export default async function getTeacherSubmissionDetail(submissionId: string, _
       answer: ans.answer,
       ...(files.length > 0 && { files }),
     }
+  })
+
+  const questionIdsWithAnswers = new Set(submission.answers.map((ans) => ans.assignmentQuestionId))
+  const groupedFilesByQuestion = groupAttachmentsByQuestion(
+    submission.attachments,
+    questionIdsWithAnswers
+  )
+
+  Object.entries(groupedFilesByQuestion).forEach(([questionId, files]) => {
+    answersWithFiles.push({
+      questionId,
+      answer: null,
+      files,
+    })
   })
 
   return {

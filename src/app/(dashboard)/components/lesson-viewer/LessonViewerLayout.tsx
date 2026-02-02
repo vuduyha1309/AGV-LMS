@@ -2,6 +2,7 @@ import { useLessonViewerContext } from "@/app/(dashboard)/components/lesson-view
 import { LessonViewer } from "@/app/(dashboard)/components/lesson-viewer/LessonViewer"
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { CourseDetailData, LessonDetail } from "@/lib/types/course.types"
+import { SubmissionStatus } from "@prisma/client"
 
 interface LessonViewerLayoutProps {
   lessonId: string
@@ -11,7 +12,11 @@ interface LessonViewerLayoutProps {
   onClose: () => void
   onViewDiscussion: () => void
   onNavigateToLesson: (lessonId: string) => void
-  onStartAssignment?: (assignmentId: string) => void
+  onStartAssignment?: (
+    assignmentId: string,
+    submissionStatus: SubmissionStatus | null,
+    lessonId?: string
+  ) => void
   onMarkComplete?: (lessonId: string) => void
 }
 

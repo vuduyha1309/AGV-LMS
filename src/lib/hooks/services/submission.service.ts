@@ -43,7 +43,6 @@ export class SubmissionService {
         })
       }
 
-      // 3. Save submission files
       if (input.files.length > 0) {
         await tx.submissionFile.createMany({
           data: input.files.map((file) => ({
@@ -54,6 +53,7 @@ export class SubmissionService {
             fileSize: file.fileSize,
             fileType: file.fileType,
           })),
+          skipDuplicates: true,
         })
       }
 
