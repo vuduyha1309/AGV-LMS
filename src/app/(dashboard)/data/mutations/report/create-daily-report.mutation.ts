@@ -1,3 +1,5 @@
+"use server"
+
 import getDailyStats from "@/app/(dashboard)/data/queries/schedule/get-daily-stats.query"
 import { prepareReportSnapshots } from "@/lib/helpers/report.helper"
 import { ReportNotificationService } from "@/lib/hooks/services/report-notification.service"
@@ -30,9 +32,12 @@ export default resolver.pipe(
       },
     })
 
-    const { summary, assignmentData } = prepareReportSnapshots(stats, scheduledCount)
+    const { progressSummaryJson, assignmentDataJson } = prepareReportSnapshots(
+      stats,
+      scheduledCount
+    )
 
-    const assignmentJson = assignmentData ? JSON.parse(assignmentData) : {}
+    const assignmentJson = assignmentDataJson ? JSON.parse(assignmentDataJson) : {}
 
     const report = await db.dailyReport.upsert({
       where: {
@@ -45,13 +50,13 @@ export default resolver.pipe(
         studentId: userId,
         date: startOfDay,
         note: note,
-        progressSummary: summary,
+        progressSummary: progressSummaryJson,
         checklist: {},
         assignmentData: assignmentJson,
       },
       update: {
         note: note,
-        progressSummary: summary,
+        progressSummary: progressSummaryJson,
         assignmentData: assignmentJson,
       },
     })

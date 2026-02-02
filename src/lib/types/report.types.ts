@@ -9,6 +9,7 @@ export interface AssignmentStat {
   gradedAt?: string
   status: string
   lessonId?: string
+  link?: string
 }
 export interface ReportStatsInput {
   completedLessons: LessonProgressStat[]
@@ -25,6 +26,7 @@ export interface LessonProgressStat {
   isScheduledToday: boolean
   lateDays: number
   earlyDays?: number
+  link?: string
 }
 
 export interface AttendanceInput {

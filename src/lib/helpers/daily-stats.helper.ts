@@ -49,6 +49,7 @@ export const calculateEarlyDays = (
 }
 
 // --- 3. PROCESSORS ---
+
 export const processCompletedLessons = async (
   userId: string,
   dateRange: { start: Date; end: Date },
@@ -56,30 +57,50 @@ export const processCompletedLessons = async (
 ): Promise<LessonProgressStat[]> => {
   const completedProgress = await db.userProgress.findMany({
     where: {
-      studentId: userId, // ✅ ĐÃ SỬA: userId -> studentId
+      studentId: userId,
       isCompleted: true,
       completedAt: { gte: dateRange.start, lte: dateRange.end },
     },
     include: {
       lesson: {
         select: {
+          id: true,
           title: true,
+          moduleId: true,
           module: { select: { courseId: true, course: { select: { teacherId: true } } } },
         },
       },
     },
   })
 
+  const moduleIds = completedProgress
+    .map((p) => p.lesson.moduleId)
+    .filter((id): id is string => !!id)
+
+  const originalSchedules = await db.classSession.findMany({
+    where: {
+      moduleId: { in: moduleIds },
+    },
+    select: {
+      moduleId: true,
+      startTime: true,
+    },
+  })
+
   return completedProgress.map((p) => {
-    const matchedSession = scheduledSessions.find(
+    const originalSession = originalSchedules.find((s) => s.moduleId === p.lesson.moduleId)
+    const scheduledDate = originalSession?.startTime
+
+    const matchedTodaySession = scheduledSessions.find(
       (s) => s.classSession?.courseId === p.lesson.module.courseId
     )
 
     const completedAt = p.completedAt as Date
-    const scheduledDate = matchedSession?.classSession?.startTime
 
     const lateDays = calculateLateDays(completedAt, scheduledDate)
     const earlyDays = calculateEarlyDays(completedAt, scheduledDate)
+
+    const link = `/student/courses/${p.lesson.module.courseId}/lessons/${p.lessonId}`
 
     return {
       id: p.lessonId,
@@ -87,14 +108,25 @@ export const processCompletedLessons = async (
       courseId: p.lesson.module.courseId,
       teacherId: p.lesson.module.course.teacherId,
       completedAt: completedAt.toISOString(),
-      isScheduledToday: !!matchedSession,
+      isScheduledToday: !!matchedTodaySession,
       lateDays: lateDays,
       earlyDays: earlyDays,
+      link,
     }
   })
 }
 
 // --- 4. FORMATTERS ---
+
+const generateAssignmentLink = (submission: SubmissionInput): string | undefined => {
+  const linkedLesson = submission.assignment.lessons[0]
+  const course = linkedLesson?.module.course
+
+  if (course?.id && linkedLesson?.id) {
+    return `/student/courses/${course.id}/lessons/${linkedLesson.id}`
+  }
+  return undefined
+}
 
 export const formatSubmittedAssignment = (submission: SubmissionInput): AssignmentStat => {
   const linkedLesson = submission.assignment.lessons[0]
@@ -110,6 +142,7 @@ export const formatSubmittedAssignment = (submission: SubmissionInput): Assignme
     teacherId: course?.teacherId || submission.assignment.createdBy,
     submittedAt: submission.submittedAt.toISOString(),
     status: submission.status,
+    link: generateAssignmentLink(submission),
   }
 }
 
@@ -126,7 +159,9 @@ export const formatGradedAssignment = (submission: SubmissionInput): AssignmentS
     lessonId: linkedLesson?.id || "",
     teacherId: course?.teacherId || submission.assignment.createdBy,
     gradedAt: submission.gradedAt?.toISOString(),
+    submittedAt: submission.submittedAt.toISOString(),
     status: submission.status,
+    link: generateAssignmentLink(submission),
   }
 }
 

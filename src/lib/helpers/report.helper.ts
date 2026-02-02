@@ -3,8 +3,10 @@ import { ReportStatsInput } from "@/lib/types/report.types"
 export const calculateProgressPercentage = (summary: string | null | undefined): number => {
   if (!summary || !summary.includes("/")) return 0
   const [done, total] = summary.split("/").map((n) => parseInt(n, 10))
+
   if (done === undefined || total === undefined) return 0
   if (isNaN(done) || isNaN(total) || total <= 0) return 0
+
   return Math.round((done / total) * 100)
 }
 
@@ -13,10 +15,13 @@ export const parseLearningProgress = (summary: string | null | undefined) => {
   if (!summary || !summary.includes("/")) {
     return DEFAULT
   }
+
   const [done, total] = summary.split("/").map(Number)
+
   if (done === undefined || total === undefined || isNaN(done) || isNaN(total) || total <= 0) {
     return DEFAULT
   }
+
   return {
     percent: (done / total) * 100,
     display: summary,
@@ -35,8 +40,8 @@ export const prepareReportSnapshots = (stats: ReportStatsInput, scheduledCount: 
   }
 
   return {
-    summary: JSON.stringify(progressSummaryJson),
-    assignmentData: JSON.stringify(assignmentDataJson),
+    progressSummaryJson: JSON.stringify(progressSummaryJson),
+    assignmentDataJson: JSON.stringify(assignmentDataJson),
   }
 }
 
@@ -55,17 +60,16 @@ export const filterStatsForTeacher = (
       title: i.title,
       completedAt: i.completedAt,
       lateDays: i.lateDays,
-      link: `${appUrl}/student/courses/${i.courseId}/lessons/${i.id}`,
+
+      link: i.link ? `${appUrl}${i.link}` : undefined,
     }))
 
   const submittedAssignments = stats.submittedAssignments
     .filter((i) => i.teacherId === teacherId && !gradedIds.has(i.id))
     .map((i) => ({
       title: i.title,
-      link:
-        i.courseId && i.lessonId
-          ? `${appUrl}/student/courses/${i.courseId}/lessons/${i.lessonId}`
-          : undefined,
+
+      link: i.link ? `${appUrl}${i.link}` : undefined,
     }))
 
   const gradedAssignments = stats.gradedAssignments
@@ -74,10 +78,8 @@ export const filterStatsForTeacher = (
       title: i.title,
       score: i.score || 0,
       maxScore: i.maxScore,
-      link:
-        i.courseId && i.lessonId
-          ? `${appUrl}/student/courses/${i.courseId}/lessons/${i.lessonId}`
-          : undefined,
+
+      link: i.link ? `${appUrl}${i.link}` : undefined,
     }))
 
   const hasData =
