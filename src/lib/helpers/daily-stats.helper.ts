@@ -1,10 +1,10 @@
 import {
   AssignmentStat,
   AttendanceInput,
+  ChecklistState,
   LessonProgressStat,
   SubmissionInput,
-} from "@/lib/types/daily-stats.types"
-import { ChecklistState } from "@/lib/types/report.types"
+} from "@/lib/types/report.types"
 import { differenceInCalendarDays } from "date-fns"
 import db from "db"
 
@@ -39,60 +39,54 @@ export const calculateLateDays = (completedDate: Date, scheduledDate: Date | und
   return diff > 0 ? diff : 0
 }
 
-export const checkIsScheduledToday = (
-  courseId: string,
-  todaysSessions: AttendanceInput[]
-): boolean => {
-  return todaysSessions.some((s) => s.classSession?.courseId === courseId)
+export const calculateEarlyDays = (
+  completedDate: Date,
+  scheduledDate: Date | undefined
+): number => {
+  if (!scheduledDate) return 0
+  const diff = differenceInCalendarDays(scheduledDate, completedDate)
+  return diff > 0 ? diff : 0
 }
 
-// --- 3. DATA PROCESSORS ---
-
+// --- 3. PROCESSORS ---
 export const processCompletedLessons = async (
   userId: string,
-  range: { start: Date; end: Date },
+  dateRange: { start: Date; end: Date },
   scheduledSessions: AttendanceInput[]
 ): Promise<LessonProgressStat[]> => {
   const completedProgress = await db.userProgress.findMany({
     where: {
-      studentId: userId,
+      studentId: userId, // ✅ ĐÃ SỬA: userId -> studentId
       isCompleted: true,
-      completedAt: { gte: range.start, lte: range.end },
+      completedAt: { gte: dateRange.start, lte: dateRange.end },
     },
     include: {
       lesson: {
         select: {
           title: true,
-          module: {
-            select: {
-              courseId: true,
-              course: { select: { teacherId: true } },
-            },
-          },
+          module: { select: { courseId: true, course: { select: { teacherId: true } } } },
         },
       },
     },
   })
 
   return completedProgress.map((p) => {
-    const courseId = p.lesson.module.courseId
+    const matchedSession = scheduledSessions.find(
+      (s) => s.classSession?.courseId === p.lesson.module.courseId
+    )
 
-    const matchedSession = scheduledSessions.find((s) => s.classSession?.courseId === courseId)
-
+    const completedAt = p.completedAt as Date
     const scheduledDate = matchedSession?.classSession?.startTime
-    const completedDate = p.completedAt || new Date()
 
-    const diff = calculateScheduleDiff(completedDate, scheduledDate)
-
-    const lateDays = diff > 0 ? diff : 0
-    const earlyDays = diff < 0 ? Math.abs(diff) : 0
+    const lateDays = calculateLateDays(completedAt, scheduledDate)
+    const earlyDays = calculateEarlyDays(completedAt, scheduledDate)
 
     return {
       id: p.lessonId,
       title: p.lesson.title,
-      courseId: courseId,
+      courseId: p.lesson.module.courseId,
       teacherId: p.lesson.module.course.teacherId,
-      completedAt: completedDate.toISOString(),
+      completedAt: completedAt.toISOString(),
       isScheduledToday: !!matchedSession,
       lateDays: lateDays,
       earlyDays: earlyDays,
@@ -112,6 +106,7 @@ export const formatSubmittedAssignment = (submission: SubmissionInput): Assignme
     score: submission.score,
     maxScore: submission.assignment.maxScore,
     courseId: course?.id || "",
+    lessonId: linkedLesson?.id || "",
     teacherId: course?.teacherId || submission.assignment.createdBy,
     submittedAt: submission.submittedAt.toISOString(),
     status: submission.status,
@@ -128,6 +123,7 @@ export const formatGradedAssignment = (submission: SubmissionInput): AssignmentS
     score: submission.score,
     maxScore: submission.assignment.maxScore,
     courseId: course?.id || "",
+    lessonId: linkedLesson?.id || "",
     teacherId: course?.teacherId || submission.assignment.createdBy,
     gradedAt: submission.gradedAt?.toISOString(),
     status: submission.status,

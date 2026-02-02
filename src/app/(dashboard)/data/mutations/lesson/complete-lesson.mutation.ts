@@ -57,7 +57,7 @@ export default resolver.pipe(
     await db.systemActivityLog.create({
       data: {
         actorId: userId,
-        action: LogAction.UPDATE,
+        action: LogAction.COMPLETE,
         entityType: EntityType.LESSON,
         entityId: lessonId,
         metadata: {
