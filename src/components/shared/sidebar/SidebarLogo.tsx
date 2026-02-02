@@ -1,31 +1,18 @@
-import {
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from "@/components/ui/sidebar"
-import { BookOpen } from "lucide-react"
-
+import { SidebarHeader, SidebarMenu, SidebarMenuItem } from "@/components/ui/sidebar"
+import Image from "next/image"
 export function SidebarLogo() {
   return (
     <SidebarHeader>
       <SidebarMenu>
         <SidebarMenuItem>
-          <SidebarMenuButton
-            size="lg"
-            asChild
-            className="hover:bg-primary hover:text-primary-foreground"
-          >
-            <a href="/dashboard">
-              <div className="flex aspect-square size-8 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-                <BookOpen className="size-4" />
-              </div>
-              <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-semibold">AGV Academy</span>
-                <span className="truncate text-xs text-muted-foreground">Learning Platform</span>
-              </div>
-            </a>
-          </SidebarMenuButton>
+          <div className="flex flex-col items-start gap-2 px-2">
+            <div>
+              <Image src="/image.webp" alt="AGV Academy Logo" width={140} height={60} />
+            </div>
+            <div>
+              <p className="text-md">Hệ thống quản lý học tập</p>
+            </div>
+          </div>
         </SidebarMenuItem>
       </SidebarMenu>
     </SidebarHeader>

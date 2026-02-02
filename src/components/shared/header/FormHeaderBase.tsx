@@ -107,7 +107,7 @@ export function FormHeaderBase({
                 className={
                   action.variant === "outline"
                     ? "gap-1 px-4 h-10 rounded-3xl font-bold"
-                    : "gap-1 h-9 rounded-3xl px-4 bg-primary shadow-xl shadow-primary/20 text-primary-foreground hover:bg-primary/90"
+                    : "gap-1 h-9 rounded-3xl px-4 bg-primary shadow-xs shadow-primary/20 text-primary-foreground hover:bg-primary/90"
                 }
               >
                 {Icon && <Icon className="h-4 w-4 mr-2" />}

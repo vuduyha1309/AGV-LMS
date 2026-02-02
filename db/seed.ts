@@ -57,7 +57,7 @@ const seed = async () => {
       role: UserRole.TEACHER,
       hashedPassword,
       bio: "Giảng viên chuyên ngành Công nghệ phần mềm.",
-      image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Teacher",
+      image: "/avatar.svg",
       notificationSetting: { create: {} },
     },
   })
@@ -68,7 +68,7 @@ const seed = async () => {
       hashedPassword,
       role: UserRole.STUDENT,
       name: "Nguyễn Văn A",
-      image: "https://api.dicebear.com/7.x/avataaars/svg?seed=NguyenVanA",
+      image: "/avatar.svg",
       notificationSetting: { create: {} },
     },
   })
@@ -79,7 +79,7 @@ const seed = async () => {
       hashedPassword,
       role: UserRole.STUDENT,
       name: "Sinh Viên Demo",
-      image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Demo",
+      image: "/avatar.svg",
       notificationSetting: { create: {} },
     },
   })

@@ -18,7 +18,7 @@ export function StudentCourseCard({ course }: StudentCourseCardProps) {
 
   return (
     <Card
-      className="group overflow-hidden flex flex-col hover:shadow-xl transition-shadow duration-300 cursor-pointer py-0 h-full"
+      className="group overflow-hidden flex flex-col hover:shadow-xs transition-shadow duration-300 cursor-pointer py-0 h-full"
       onClick={handleClick}
     >
       {/* Image Section */}

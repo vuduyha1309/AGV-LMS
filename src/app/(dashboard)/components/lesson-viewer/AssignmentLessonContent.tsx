@@ -76,7 +76,7 @@ export function AssignmentLessonContent({
           </Button>
           <Button
             variant="default"
-            className="flex-1 sm:flex-none h-11 rounded-xl font-black px-8 bg-primary shadow-xl shadow-primary/20"
+            className="flex-1 sm:flex-none h-11 rounded-xl font-black px-8 bg-primary shadow-xs shadow-primary/20"
             onClick={onStartAssignment}
           >
             <PlayCircle className="h-4 w-4 mr-2" />

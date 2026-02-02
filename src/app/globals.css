@@ -10,13 +10,13 @@
   --card-foreground: oklch(14.5% 0 0);
   --popover: oklch(100% 0 0);
   --popover-foreground: oklch(14.5% 0 0);
-  --primary: oklch(48.8% 0.243 264.376);
+  --primary: #006bab;
   --primary-foreground: oklch(97% 0.014 254.604);
   --secondary: oklch(96.7% 0.001 286.375);
   --secondary-foreground: oklch(21% 0.006 285.885);
   --muted: oklch(97% 0 0);
   --muted-foreground: oklch(55.6% 0 0);
-  --accent: oklch(48.8% 0.243 264.376);
+  --accent: #006bab;
   --accent-foreground: oklch(97% 0.014 254.604);
   --destructive: oklch(58% 0.22 27);
   --border: oklch(92.2% 0 0);
@@ -99,10 +99,10 @@
 }
 
 .sidebar-gradient {
-  background: radial-gradient(circle at top, #fff9, #0000 40vw), linear-gradient(#162a68, #0a3d8d),
-    radial-gradient(farthest-side at 50% 0, #0b236c, #0000 50vw),
+  background: radial-gradient(circle at top, #fff9, #0000 40vw), linear-gradient(#0069ab87, #006bab),
+    radial-gradient(farthest-side at 50% 0, #006bab, #0000 50vw),
     radial-gradient(farthest-side at 50% 0, #fff, #0000 70vw),
-    linear-gradient(-10deg, #ebebeb, #0000 70%), #1447e6;
+    linear-gradient(-10deg, #ebebeb, #0000 70%), #006bab;
 }
 
 @layer utilities {

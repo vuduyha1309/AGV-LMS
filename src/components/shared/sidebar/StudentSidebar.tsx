@@ -51,7 +51,9 @@ export function StudentSidebar() {
                       {item.icon && <item.icon />}
                       <span>{item.title}</span>
                       {item.badge && (
-                        <span className="ml-auto text-xs text-muted-foreground">{item.badge}</span>
+                        <span className="ml-auto text-xs text-muted-foreground  bg-white w-5 h-5 flex items-center justify-center rounded-full">
+                          {item.badge}
+                        </span>
                       )}
                     </Link>
                   </SidebarMenuButton>
@@ -77,7 +79,9 @@ export function StudentSidebar() {
                       <item.icon />
                       <span>{item.title}</span>
                       {item.badgeKey === "notifications" && (
-                        <span className="ml-auto text-xs text-muted-foreground">{unreadCount}</span>
+                        <span className="ml-auto text-xs text-muted-foreground bg-white w-5 h-5 flex items-center justify-center rounded-full">
+                          {unreadCount}
+                        </span>
                       )}
                     </Link>
                   </SidebarMenuButton>

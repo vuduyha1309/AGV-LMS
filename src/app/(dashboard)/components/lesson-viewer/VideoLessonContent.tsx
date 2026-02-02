@@ -81,7 +81,7 @@ export function VideoLessonContent({
           </Button>
           <Button
             variant="default"
-            className="flex-1 sm:flex-none h-11 rounded-xl font-black px-8 bg-primary shadow-xl shadow-primary/20"
+            className="flex-1 sm:flex-none h-11 rounded-xl font-black px-8 bg-primary shadow-xs shadow-primary/20"
             onClick={onComplete}
             disabled={isCompleting || isCompleted}
           >

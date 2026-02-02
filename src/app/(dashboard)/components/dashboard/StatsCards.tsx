@@ -1,7 +1,7 @@
 "use client"
 
 import { Card } from "@/components/ui/card"
-import { BookOpen, Users, Star, TrendingUp, LucideIcon } from "lucide-react"
+import { BookOpen, LucideIcon, Star, TrendingUp, Users } from "lucide-react"
 
 interface StatsCardsProps {
   stats: {
@@ -90,7 +90,7 @@ function StatItem({
   isPercent = false,
 }: StatItemProps) {
   return (
-    <Card className="rounded-[22px] p-6 border-none shadow-sm flex flex-col justify-between h-full bg-card">
+    <Card className="rounded-[22px] p-6 border-solid border-[0.8px] border-border shadow-sm flex flex-col justify-between h-full bg-card">
       {/* Header */}
       <div className="flex items-start justify-between mb-4">
         {/* Label */}
