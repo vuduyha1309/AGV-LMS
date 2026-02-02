@@ -69,7 +69,7 @@ export function StudentAssignmentStatusCard({
               <p className="text-xs text-gray-600 uppercase tracking-wider">Điểm số</p>
               <p
                 className={`text-2xl font-bold mt-1 ${
-                  getScoreColor(submission.score, maxScore).textColor
+                  getScoreColor(submission.score, maxScore as 100).textColor
                 }`}
               >
                 {submission.score} / {maxScore}

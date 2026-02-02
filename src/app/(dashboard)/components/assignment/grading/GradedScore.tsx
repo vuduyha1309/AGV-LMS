@@ -15,7 +15,7 @@ export function GradedScore({
   gradedAt,
   maxScore = DEFAULT_VALUES.MAX_ASSIGNMENT_SCORE,
 }: GradedScoreProps) {
-  const { backgroundColor, textColor } = getScoreColor(score, maxScore)
+  const { backgroundColor, textColor } = getScoreColor(score, maxScore as 100)
   return (
     <div className="bg-background rounded-[22px] p-6 border border-border">
       <h3 className="text-lg font-semibold text-gray-900 mb-4">Kết quả chấm điểm</h3>
