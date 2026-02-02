@@ -97,10 +97,11 @@ export function QuestionsCard({ formData, assignmentId, onFormChange }: Question
           localQuestions
             .filter((q) => q.id)
             .sort((a, b) => (a.order || 0) - (b.order || 0))
-            .map((q) => (
+            .map((q, index) => (
               <QuestionForm
                 key={q.id}
                 question={q}
+                questionNumber={index + 1}
                 onUpdate={(updates) =>
                   handleUpdateQuestion(q.id as string, updates as BaseQuizQuestion)
                 }

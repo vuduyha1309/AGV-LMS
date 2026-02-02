@@ -19,12 +19,19 @@ import { useEffect, useMemo, useState } from "react"
 
 interface QuestionFormProps {
   question: BaseQuizQuestion
+  questionNumber: number
   onUpdate: (updates: Partial<BaseQuizQuestion>) => void
   onDelete: () => void
   hideDelete?: boolean
 }
 
-export function QuestionForm({ question, onUpdate, onDelete, hideDelete }: QuestionFormProps) {
+export function QuestionForm({
+  question,
+  questionNumber,
+  onUpdate,
+  onDelete,
+  hideDelete,
+}: QuestionFormProps) {
   const currentType = question.content?.type || QUESTION_TYPE.SINGLE_CHOICE
   const [activeType, setActiveType] = useState<QuestionType>(currentType)
 
@@ -69,7 +76,7 @@ export function QuestionForm({ question, onUpdate, onDelete, hideDelete }: Quest
   return (
     <div className="p-4 border rounded-[22px] bg-white space-y-4">
       <QuestionHeader
-        order={question.order || 1}
+        order={questionNumber}
         activeType={activeType}
         onTypeChange={handleTypeChange}
         onDelete={handleDeleteQuestion}
