@@ -3,6 +3,7 @@ import { ENROLLMENT_CONSTANTS } from "@/lib/constants/enrollment.constants"
 import { SchedulerService } from "@/lib/hooks/schedule/useScheduler"
 import { AttendanceWithSession } from "@/lib/types/prisma.types"
 import { LessonInput } from "@/lib/types/scheduler.types"
+import { AuthorizationError } from "blitz"
 import db, { AttendanceStatus, ClassType, NotificationType, Prisma } from "db"
 
 export async function updateEnrollmentsAfterLessons(
@@ -10,7 +11,7 @@ export async function updateEnrollmentsAfterLessons(
   studentId: string,
   lessonIds: string[]
 ) {
-  if (!lessonIds || lessonIds.length === 0) return
+  if (!lessonIds || lessonIds.length === ARRAY_LENGTH.EMPTY) return
 
   const lessons = await tx.lesson.findMany({
     where: { id: { in: lessonIds } },
@@ -19,7 +20,7 @@ export async function updateEnrollmentsAfterLessons(
 
   type LessonWithModule = { id: string; module: { courseId: string } }
   const courseIds = Array.from(new Set(lessons.map((l: LessonWithModule) => l.module.courseId)))
-  if (courseIds.length === 0) return
+  if (courseIds.length === ARRAY_LENGTH.EMPTY) return
 
   const lessonsForCourses = await tx.lesson.findMany({
     where: { module: { courseId: { in: courseIds } } },
@@ -56,10 +57,10 @@ export async function updateEnrollmentsAfterLessons(
   )
 
   for (const courseId of courseIds) {
-    const totalLessons = totalByCourse[courseId] ?? 0
+    const totalLessons = totalByCourse[courseId] ?? ARRAY_LENGTH.EMPTY
     if (totalLessons === ARRAY_LENGTH.EMPTY) continue
 
-    const completedLessons = completedByCourse[courseId] ?? 0
+    const completedLessons = completedByCourse[courseId] ?? ARRAY_LENGTH.EMPTY
     const progress = Math.round((completedLessons / totalLessons) * 100)
 
     await tx.enrollment.updateMany({
@@ -92,6 +93,22 @@ export class EnrollmentService {
 
     if (!course) throw new Error(ENROLLMENT_CONSTANTS.ERRORS.COURSE_NOT_FOUND)
 
+    // Check maxStudents limit
+    if (course.maxStudents) {
+      const currentEnrollmentCount = await db.enrollment.count({
+        where: { courseId },
+      })
+      const remainingSlots = course.maxStudents - currentEnrollmentCount
+
+      if (studentIds.length > remainingSlots) {
+        throw new AuthorizationError(
+          ENROLLMENT_CONSTANTS.ERRORS.MAX_STUDENTS_EXCEEDED(
+            Math.max(ARRAY_LENGTH.EMPTY, remainingSlots)
+          )
+        )
+      }
+    }
+
     const allLessons: LessonInput[] = course.modules.flatMap((m) =>
       m.lessons.map((l) => ({
         id: l.id,
@@ -101,8 +118,8 @@ export class EnrollmentService {
       }))
     )
 
-    if (allLessons.length === 0) {
-      throw new Error(
+    if (allLessons.length === ARRAY_LENGTH.EMPTY) {
+      throw new AuthorizationError(
         "Khóa học này chưa có nội dung bài học nào. Vui lòng thêm bài học trước khi ghi danh sinh viên để hệ thống có thể xếp lịch."
       )
     }
