@@ -88,11 +88,7 @@ function StatItem({
   bgColor = "bg-muted/20",
 }: StatItemProps) {
   return (
-<<<<<<< HEAD
-    <Card className="rounded-[22px] p-6 border-solid border-[0.8px] border-border shadow-sm flex flex-col justify-between h-full bg-card">
-=======
     <Card className="rounded-xl p-6 shadow-sm border border-border flex flex-col justify-between h-full bg-card">
->>>>>>> a6394893f0f52178be5ae54c74b2d28762de39f4
       {/* Header */}
       <div className="flex items-start justify-between mb-4">
         {/* Label */}
