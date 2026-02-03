@@ -1,4 +1,5 @@
 import logout from "@/app/(auth)/data/mutations/logout.mutation"
+import { useCurrentUser } from "@/app/users/hooks/useCurrentUser"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
   SidebarFooter,
@@ -6,7 +7,6 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { useCurrentUser } from "@/app/users/hooks/useCurrentUser"
 import { AUTH_ROUTES } from "@/lib/constants/routes.constants"
 
 import { useMutation } from "@blitzjs/rpc"
@@ -49,7 +49,7 @@ export function UserFooter() {
             className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
           >
             <Avatar className="h-8 w-8 rounded-lg">
-              <AvatarImage src={currentUser?.name || ""} alt={currentUser?.name || "User"} />
+              <AvatarImage src={currentUser?.image || ""} alt={currentUser?.image || "User"} />
               <AvatarFallback className="rounded-lg">{userInitials}</AvatarFallback>
             </Avatar>
             <div className="grid flex-1 text-left text-sm leading-tight">

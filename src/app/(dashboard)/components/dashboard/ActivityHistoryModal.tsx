@@ -9,8 +9,8 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { FormattedActivity } from "@/lib/helpers/activity-helper"
 import { useActivityHistory } from "@/lib/hooks/dashboard/useActivityHistory"
+import { FormattedActivity } from "@/lib/types/activity.types"
 import { ChevronLeft, ChevronRight, History, Loader2 } from "lucide-react"
 import { useState } from "react"
 

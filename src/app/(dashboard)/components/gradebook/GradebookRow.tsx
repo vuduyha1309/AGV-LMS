@@ -2,7 +2,8 @@
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { ASSIGNMENT_STATUS_LABELS, GRADEBOOK_LABELS } from "@/lib/constants"
+import { ARRAY_LENGTH, ASSIGNMENT_STATUS_LABELS, GRADEBOOK_LABELS } from "@/lib/constants"
+import { getScoreColor } from "@/lib/helpers/score-color.helper"
 import { GradebookAssignmentResult } from "@/lib/types/course.types"
 import { cn } from "@/lib/utils"
 
@@ -15,10 +16,11 @@ export function GradebookRow({ assignment, onViewDetail }: GradebookRowProps) {
   const avgScoreFormatted =
     assignment.avgScore !== null ? `${assignment.avgScore.toFixed(0)}%` : "0%"
 
-  const avgScoreColor =
-    assignment.avgScore !== null && assignment.avgScore >= 70
-      ? "text-completed border-completed/20 bg-completed/10"
-      : "text-muted-foreground border-muted bg-muted/50"
+  const scoreColor = getScoreColor(
+    assignment.avgScore ?? ARRAY_LENGTH.EMPTY,
+    ARRAY_LENGTH.COMPLETED
+  )
+  const avgScoreColor = `${scoreColor.textColor} ${scoreColor.backgroundColor}`
 
   const statusLabel = ASSIGNMENT_STATUS_LABELS[assignment.assignmentStatus]
 

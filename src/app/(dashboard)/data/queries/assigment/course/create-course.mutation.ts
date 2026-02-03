@@ -92,6 +92,7 @@ export default resolver.pipe(
       metadata: {
         id: course.id,
         title: course.title,
+        description: `Đã tạo khóa học: ${course.title}`,
       },
     }).catch((err) => {
       console.error("Failed to write activity log", err)

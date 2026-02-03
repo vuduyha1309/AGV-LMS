@@ -51,7 +51,7 @@ export default resolver.pipe(
         action: LogAction.UPDATE,
         entityType: EntityType.COURSE,
         entityId: id,
-        metadata: { title: result.title },
+        metadata: { title: result.title, description: `Đã cập nhật khóa học: ${result.title}` },
       }),
       NotificationService.notifyCourseUpdate(id, result.title, userId),
     ]).catch((err) => {

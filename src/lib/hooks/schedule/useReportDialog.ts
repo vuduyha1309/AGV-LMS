@@ -32,12 +32,22 @@ export const useReportDialog = (date: Date) => {
         date: date,
         note: note,
       })
+
       window.alert("Gửi báo cáo thành công!")
       setIsOpen(false)
       refetch()
-    } catch (error) {
+    } catch (error: unknown) {
       console.error(error)
-      window.alert("Gửi báo cáo thất bại. Vui lòng thử lại.")
+
+      let message = "Gửi báo cáo thất bại. Vui lòng thử lại."
+
+      if (error instanceof Error) {
+        message = error.message
+      } else if (typeof error === "string") {
+        message = error
+      }
+
+      window.alert(message)
     }
   }
 
@@ -55,6 +65,25 @@ export const useReportDialog = (date: Date) => {
       gradedAssignments: [] as AssignmentStat[],
     }
 
+    const gradedButSubmittedToday = stats.gradedAssignments.filter((item) => {
+      if (!item.submittedAt) return false
+
+      const submittedDate = new Date(item.submittedAt).toLocaleDateString("vi-VN")
+      const reportDate = new Date(date).toLocaleDateString("vi-VN")
+
+      return submittedDate === reportDate
+    })
+
+    const rawList = [...stats.submittedAssignments, ...gradedButSubmittedToday]
+
+    const uniqueMap = new Map<string, AssignmentStat>()
+
+    rawList.forEach((item) => {
+      uniqueMap.set(item.id, item)
+    })
+
+    const displaySubmitted = Array.from(uniqueMap.values())
+
     const progressSummary = JSON.stringify({
       items: stats.completedLessons,
       scheduled: stats.scheduledCount,
@@ -62,10 +91,10 @@ export const useReportDialog = (date: Date) => {
 
     return {
       progressSummary,
-      submittedAssignments: stats.submittedAssignments,
+      submittedAssignments: displaySubmitted,
       gradedAssignments: stats.gradedAssignments,
     }
-  }, [data])
+  }, [data, date])
 
   return {
     isOpen,

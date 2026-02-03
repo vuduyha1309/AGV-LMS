@@ -69,17 +69,21 @@ export default resolver.pipe(
 
     const submittedData = submittedAssignments.map(formatSubmittedAssignment) as AssignmentStat[]
     const gradedData = gradedAssignments.map(formatGradedAssignment) as AssignmentStat[]
+
+    const gradedIds = new Set(gradedData.map((g) => g.id))
+    const filteredSubmittedData = submittedData.filter((s) => !gradedIds.has(s.id))
+
     const checklist = getSafeChecklist(existingReport?.checklist)
 
     return {
       stats: {
         scheduledCount: scheduledSessions.length,
         completedLessons: completedLessonsData,
-        submittedAssignments: submittedData,
+        submittedAssignments: filteredSubmittedData,
         gradedAssignments: gradedData,
       },
-      checklist,
       summary: existingReport?.note || "",
+      checklist: checklist,
     }
   }
 )

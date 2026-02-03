@@ -1,7 +1,9 @@
 "use client"
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { getScoreColor } from "@/lib/helpers/score-color.helper"
+import { cn } from "@/lib/utils"
 import { Trophy } from "lucide-react"
 
 interface Props {
@@ -10,6 +12,8 @@ interface Props {
 }
 
 export const PerformanceCard = ({ avgScore, grade }: Props) => {
+  const colors = getScoreColor(avgScore, 100)
+
   return (
     <Card className="rounded-[22px] border-none shadow-sm bg-card">
       <CardHeader className="px-6 pt-6 pb-2">
@@ -21,7 +25,13 @@ export const PerformanceCard = ({ avgScore, grade }: Props) => {
         <div className="flex items-center justify-between py-1">
           <span className="text-sm text-muted-foreground">Điểm trung bình:</span>
 
-          <span className="text-xs font-medium text-primary bg-primary/10 py-[2px] px-[8px] rounded-[30px]">
+          <span
+            className={cn(
+              "text-xs font-medium py-[2px] px-[8px] rounded-[30px]",
+              colors.backgroundColor,
+              colors.textColor
+            )}
+          >
             {avgScore}/100
           </span>
         </div>

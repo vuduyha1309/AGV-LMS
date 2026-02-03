@@ -87,14 +87,30 @@ export default resolver.pipe(
         console.warn(`Skipped corrupted Assignment JSON in Report ID: ${report.id}`)
       }
 
-      // 3. Filter data relevant to this teacher
-      const myCompletedLessons = (progressObj.items || []).filter(
-        (item) => item.teacherId === teacherId
-      )
-      const mySubmitted = (assignmentObj.submitted || []).filter(
-        (item) => item.teacherId === teacherId
-      )
-      const myGraded = (assignmentObj.graded || []).filter((item) => item.teacherId === teacherId)
+      // 3. Filter data relevant to this teacher & FIX LINKS
+
+      const myCompletedLessons = (progressObj.items || [])
+        .filter((item) => item.teacherId === teacherId)
+        .map((item) => ({
+          ...item,
+          link: item.link ? item.link.replace("/student/", "/teacher/") : undefined,
+        }))
+
+      const mySubmitted = (assignmentObj.submitted || [])
+        .filter((item) => item.teacherId === teacherId)
+        .map((item) => ({
+          ...item,
+
+          link: `/teacher/assignments/${item.id}`,
+        }))
+
+      const myGraded = (assignmentObj.graded || [])
+        .filter((item) => item.teacherId === teacherId)
+        .map((item) => ({
+          ...item,
+
+          link: `/teacher/assignments/${item.id}`,
+        }))
 
       return {
         id: report.id,
