@@ -90,6 +90,7 @@ export const ENTITY_NAMES: Record<string, string> = {
   LESSON: "bài học",
   ASSIGNMENT: "bài tập",
   SUBMISSION: "bài nộp",
+  EXAM: "bài tập",
   USER: "tài khoản",
   SYSTEM: "hệ thống",
 }
