@@ -8,8 +8,8 @@ import {
 import { STUDENT_ROUTES } from "@/lib/constants"
 import { useStudentAssignmentActions } from "@/lib/hooks/assignment/useStudentAssignmentActions"
 import { SubmissionStatus } from "@prisma/client"
-import { Route } from "next"
-import { useParams, useRouter } from "next/navigation"
+import { useParams } from "next/navigation"
+import { useCallback, useState } from "react"
 
 export default function StudentLessonViewPage() {
   const params = useParams()
@@ -18,19 +18,21 @@ export default function StudentLessonViewPage() {
 
   return (
     <StudentCourseDetailProvider courseId={courseId}>
-      <StudentLessonViewPageContent courseId={courseId} lessonId={lessonId} />
+      <StudentLessonViewPageContent courseId={courseId} initialLessonId={lessonId} />
     </StudentCourseDetailProvider>
   )
 }
 
 function StudentLessonViewPageContent({
   courseId,
-  lessonId,
+  initialLessonId,
 }: {
   courseId: string
-  lessonId: string
+  initialLessonId: string
 }) {
-  const router = useRouter()
+  // Local state for current lesson - allows smooth navigation without page re-render
+  const [currentLessonId, setCurrentLessonId] = useState(initialLessonId)
+
   const { handleViewAssignment } = useStudentAssignmentActions()
   const {
     course,
@@ -41,22 +43,28 @@ function StudentLessonViewPageContent({
     markLessonAsCompleted,
   } = useStudentCourseDetailContext()
 
-  const handleNavigateToLesson = (targetLessonId: string) => {
-    router.push(STUDENT_ROUTES.LESSONS.VIEW(courseId, targetLessonId) as Route)
-  }
+  const handleNavigateToLesson = useCallback(
+    (targetLessonId: string) => {
+      // Update local state (triggers sidebar re-render only)
+      setCurrentLessonId(targetLessonId)
+      // Update URL without triggering Next.js navigation
+      const url = STUDENT_ROUTES.LESSONS.VIEW(courseId, targetLessonId)
+      window.history.replaceState({ ...window.history.state, as: url, url }, "", url)
+    },
+    [courseId]
+  )
 
-  const handleStartAssignment = (
-    assignmentId: string,
-    submissionStatus: SubmissionStatus | null,
-    lessonIdParam?: string
-  ) => {
-    const finalLessonId = lessonIdParam || lessonId
-    handleViewAssignment(assignmentId, submissionStatus, finalLessonId)
-  }
+  const handleStartAssignment = useCallback(
+    (assignmentId: string, submissionStatus: SubmissionStatus | null, lessonIdParam?: string) => {
+      const finalLessonId = lessonIdParam || currentLessonId
+      handleViewAssignment(assignmentId, submissionStatus, finalLessonId)
+    },
+    [currentLessonId, handleViewAssignment]
+  )
 
   return (
     <LessonViewerLayout
-      lessonId={lessonId}
+      lessonId={currentLessonId}
       course={course}
       isLoading={isLoading}
       setSelectedLesson={setSelectedLesson}

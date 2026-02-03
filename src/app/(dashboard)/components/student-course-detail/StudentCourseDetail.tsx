@@ -46,7 +46,7 @@ function ContentTab() {
       </div>
 
       {/* Sidebar - 1 col */}
-      <div className="space-y-6 px-6">
+      <div className="space-y-6">
         <CourseCurriculum
           modules={course?.modules || []}
           selectedLesson={selectedLesson}

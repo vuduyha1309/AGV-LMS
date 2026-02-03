@@ -1,4 +1,5 @@
 import { ARRAY_LENGTH } from "@/lib/constants"
+import { isAssignmentLesson } from "@/lib/helpers/lesson-type.helpers"
 import { useLessonCompletion } from "@/lib/hooks/lesson/useLessonCompletion"
 import { CourseDetailData, LessonDetail } from "@/lib/types/course.types"
 import { useCallback, useMemo, useState } from "react"
@@ -54,6 +55,10 @@ export function useLessonViewer({
     return Math.round(((currentIndex + 1) / totalLessons) * 100)
   }, [currentIndex, totalLessons])
 
+  // Derived state
+  const isStudent = !!course?.enrollment
+  const isAssignment = currentLesson ? isAssignmentLesson(currentLesson.type) : false
+
   // Navigation: Previous
   const handlePrevious = useCallback(() => {
     if (hasPrevious) {
@@ -107,6 +112,15 @@ export function useLessonViewer({
     setIsFooterVisible((prev) => !prev)
   }, [])
 
+  // Complete and navigate to next
+  const handleCompleteAndNext = useCallback(() => {
+    if (isStudent && !isCompleted && !isAssignment) {
+      handleComplete()
+    } else {
+      handleNext()
+    }
+  }, [isStudent, isCompleted, isAssignment, handleComplete, handleNext])
+
   return {
     // State
     isSidebarOpen,
@@ -124,9 +138,12 @@ export function useLessonViewer({
     handleNext,
     handleSelectLesson,
     handleComplete,
+    handleCompleteAndNext,
     toggleSidebar,
     toggleFooter,
     bottomRef,
     isAtBottom,
+    isStudent,
+    isAssignment,
   }
 }

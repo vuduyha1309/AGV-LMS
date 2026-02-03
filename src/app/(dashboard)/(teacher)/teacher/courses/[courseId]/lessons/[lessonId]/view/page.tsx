@@ -7,6 +7,7 @@ import {
 import { LessonViewerLayout } from "@/app/(dashboard)/components/lesson-viewer/LessonViewerLayout"
 import { useTeacherLessonViewActions } from "@/lib/hooks/lesson"
 import { useParams } from "next/navigation"
+import { useState } from "react"
 
 export default function LessonViewPage() {
   const params = useParams()
@@ -15,12 +16,21 @@ export default function LessonViewPage() {
 
   return (
     <CourseDetailProvider courseId={courseId}>
-      <LessonViewPageContent courseId={courseId} lessonId={lessonId} />
+      <LessonViewPageContent courseId={courseId} initialLessonId={lessonId} />
     </CourseDetailProvider>
   )
 }
 
-function LessonViewPageContent({ courseId, lessonId }: { courseId: string; lessonId: string }) {
+function LessonViewPageContent({
+  courseId,
+  initialLessonId,
+}: {
+  courseId: string
+  initialLessonId: string
+}) {
+  // Local state for current lesson - allows smooth navigation without page re-render
+  const [currentLessonId, setCurrentLessonId] = useState(initialLessonId)
+
   const {
     course,
     isLoading,
@@ -34,12 +44,13 @@ function LessonViewPageContent({ courseId, lessonId }: { courseId: string; lesso
     {
       courseId,
       course,
+      onNavigate: setCurrentLessonId,
     }
   )
 
   return (
     <LessonViewerLayout
-      lessonId={lessonId}
+      lessonId={currentLessonId}
       course={courseData}
       isLoading={isLoading}
       setSelectedLesson={setSelectedLesson}
