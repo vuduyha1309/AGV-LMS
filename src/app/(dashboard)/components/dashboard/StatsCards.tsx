@@ -1,7 +1,7 @@
 "use client"
 
 import { Card } from "@/components/ui/card"
-import { BookOpen, Users, Star, TrendingUp, LucideIcon } from "lucide-react"
+import { BookOpen, LucideIcon, Star, TrendingUp, Users } from "lucide-react"
 
 interface StatsCardsProps {
   stats: {
@@ -19,18 +19,17 @@ interface StatsCardsProps {
 export const StatsCards = ({ stats }: StatsCardsProps) => {
   return (
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-      {/* 1. TỔNG SỐ KHÓA HỌC */}
       <StatItem
         label="Tổng số khóa học"
         value={stats.totalCourses}
         growth={stats.coursesGrowth}
         growthLabel="từ tháng trước"
         icon={BookOpen}
-        iconColor="text-[var(--chart-1)]"
+        iconColor="text-primary"
+        bgColor="bg-primary/10"
         growthClass="text-primary"
       />
 
-      {/* 2. TỔNG SỐ SINH VIÊN */}
       <StatItem
         label="Tổng số sinh viên"
         value={stats.totalStudents}
@@ -41,7 +40,6 @@ export const StatsCards = ({ stats }: StatsCardsProps) => {
         growthClass="text-primary"
       />
 
-      {/* 3. CHẤM BÀI ĐANG CHỜ */}
       <StatItem
         label="Chấm bài đang chờ"
         value={stats.currentPending}
@@ -52,7 +50,6 @@ export const StatsCards = ({ stats }: StatsCardsProps) => {
         growthClass="text-destructive"
       />
 
-      {/* 4. ĐIỂM TRUNG BÌNH */}
       <StatItem
         label="Điểm trung bình"
         value={`${stats.currentAvg}%`}
@@ -67,7 +64,6 @@ export const StatsCards = ({ stats }: StatsCardsProps) => {
   )
 }
 
-// --- Component con: StatItem ---
 interface StatItemProps {
   label: string
   value: string | number
@@ -77,6 +73,7 @@ interface StatItemProps {
   iconColor: string
   growthClass: string
   isPercent?: boolean
+  bgColor?: string
 }
 
 function StatItem({
@@ -88,9 +85,10 @@ function StatItem({
   iconColor,
   growthClass,
   isPercent = false,
+  bgColor = "bg-muted/20",
 }: StatItemProps) {
   return (
-    <Card className="rounded-[22px] p-6 border-none shadow-sm flex flex-col justify-between h-full bg-card">
+    <Card className="rounded-xl p-6 shadow-sm border border-border flex flex-col justify-between h-full bg-card">
       {/* Header */}
       <div className="flex items-start justify-between mb-4">
         {/* Label */}
@@ -99,7 +97,9 @@ function StatItem({
         </span>
 
         {/* ICON BOX */}
-        <div className="flex h-8 w-8 min-w-8 items-center justify-center rounded-[14px] border-[0.8px] border-border bg-muted/20">
+        <div
+          className={`flex h-8 w-8 min-w-8 items-center justify-center rounded-[14px] border-[0.8px] border-border ${bgColor}`}
+        >
           <Icon className={`h-4 w-4 ${iconColor}`} />
         </div>
       </div>
