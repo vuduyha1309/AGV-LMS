@@ -38,7 +38,11 @@ const nextConfig = {
   },
 
   blitz: {
-    resolverPath: "root",
+    resolverPath: {
+      prefix: "",
+      suffix: ".mutation",
+      folderPath: "src/app",
+    },
   },
 }
 

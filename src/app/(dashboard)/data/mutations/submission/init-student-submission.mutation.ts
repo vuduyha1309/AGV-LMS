@@ -9,12 +9,13 @@ import { z } from "zod"
 
 const InitStudentSubmissionSchema = z.object({
   assignmentId: z.string().min(1, SUBMISSION_VALIDATION_MESSAGES.ASSIGNMENT_ID_REQUIRED),
+  lessonId: z.string().optional(),
 })
 
 export default resolver.pipe(
   resolver.zod(InitStudentSubmissionSchema),
   resolver.authorize(),
-  async ({ assignmentId }, ctx) => {
+  async ({ assignmentId, lessonId: providedLessonId }, ctx) => {
     if (!ctx.session?.userId) {
       throw new Error(SUBMISSION_ERROR_MESSAGES.NOT_AUTHENTICATED)
     }
@@ -22,14 +23,13 @@ export default resolver.pipe(
     const userId = ctx.session.userId
 
     try {
-      // Verify the assignment exists and get its lesson
+      // Verify the assignment exists and get its lessons
       const assignment = await db.assignment.findUnique({
         where: { id: assignmentId },
         select: {
           id: true,
           lessons: {
             select: { id: true },
-            take: 1,
           },
         },
       })
@@ -38,15 +38,20 @@ export default resolver.pipe(
         throw new Error(`${SUBMISSION_ERROR_MESSAGES.ASSIGNMENT_NOT_FOUND}: ${assignmentId}`)
       }
 
-      // Get the first lesson linked to this assignment
-      const lessonId = assignment.lessons[0]?.id
+      const lessonId = providedLessonId || assignment.lessons[0]?.id
 
-      // Check if submission already exists
+      const existingWhere: {
+        assignmentId: string
+        studentId: string
+        lessonId?: string | undefined
+      } = {
+        assignmentId,
+        studentId: userId,
+      }
+      if (lessonId) existingWhere.lessonId = lessonId
+
       const existingSubmission = await db.submission.findFirst({
-        where: {
-          assignmentId,
-          studentId: userId,
-        },
+        where: existingWhere,
       })
 
       if (existingSubmission) {

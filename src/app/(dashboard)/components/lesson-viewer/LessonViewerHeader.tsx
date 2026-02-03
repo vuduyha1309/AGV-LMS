@@ -1,24 +1,14 @@
 "use client"
 
+import { useLessonViewerContext } from "@/app/(dashboard)/components/lesson-viewer/context/lesson-viewer.context"
 import { Button } from "@/components/ui/button"
 import { LESSON_VIEWER_LABELS } from "@/lib/constants"
 import { List, X } from "lucide-react"
 
-interface LessonViewerHeaderProps {
-  courseTitle: string
-  completionPercent: number
-  onToggleSidebar: () => void
-  isSidebarOpen: boolean
-  onClose: () => void
-}
+export function LessonViewerHeader() {
+  const { course, isSidebarOpen, toggleSidebar, onClose } = useLessonViewerContext()
+  const courseTitle = course?.title ?? ""
 
-export function LessonViewerHeader({
-  courseTitle,
-  completionPercent,
-  onToggleSidebar,
-  isSidebarOpen,
-  onClose,
-}: LessonViewerHeaderProps) {
   return (
     <header className="h-14 border-b border-border px-4 flex items-center justify-between bg-foreground text-background shrink-0">
       {/* Left Section */}
@@ -50,12 +40,14 @@ export function LessonViewerHeader({
             <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
               {LESSON_VIEWER_LABELS.HEADER.COMPLETION}
             </span>
-            <span className="text-[11px] font-black text-primary">{completionPercent}%</span>
+            <span className="text-[11px] font-black text-primary">
+              {course?.enrollment?.progress}%
+            </span>
           </div>
           <div className="h-1 w-32 bg-background/10 rounded-full overflow-hidden">
             <div
               className="h-full bg-primary transition-[width] duration-700"
-              style={{ width: `${completionPercent}%` }}
+              style={{ width: `${course?.enrollment?.progress}%` }}
             />
           </div>
         </div>
@@ -69,7 +61,7 @@ export function LessonViewerHeader({
               ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
               : "bg-background/10 text-background hover:bg-background/20"
           }`}
-          onClick={onToggleSidebar}
+          onClick={toggleSidebar}
         >
           <List className="h-5 w-5" />
         </Button>

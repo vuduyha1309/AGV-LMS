@@ -37,7 +37,6 @@ export default resolver.pipe(
           level: formData.level,
           imageUrl: formData.imageUrl,
           maxStudents: formData.maxStudents,
-          price: formData.price,
           isAutoEnroll: formData.autoEnroll,
           ...(formData.status && { status: formData.status }),
           draftMetadata: Prisma.DbNull,

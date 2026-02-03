@@ -14,11 +14,19 @@ export function useQuestionMutations() {
   const handleSave = useCallback(
     async (question: BaseQuizQuestion) => {
       try {
-        const answerValue = Array.isArray(question.answer)
-          ? { values: question.answer }
-          : typeof question.answer === "string"
-          ? { value: question.answer }
-          : undefined
+        let answerValue: Record<string, unknown> | undefined = undefined
+
+        if (Array.isArray(question.answer)) {
+          answerValue = { values: question.answer }
+        } else if (typeof question.answer === "string") {
+          answerValue = { value: question.answer }
+        } else if (
+          question.answer &&
+          typeof question.answer === "object" &&
+          Object.keys(question.answer).length > 0
+        ) {
+          answerValue = question.answer as Record<string, unknown>
+        }
 
         await updateQuestion({
           id: question.id || "",
@@ -45,12 +53,13 @@ export function useQuestionMutations() {
         const newQuestion = await createQuestion({
           assignmentId,
           question: "",
-          content: { type: QUESTION_TYPE.SINGLE_CHOICE, options: ["", "", "", ""], body: "" },
-          answer: {},
+          content: { type: QUESTION_TYPE.SINGLE_CHOICE, options: ["", "", "", ""] },
+          answer: undefined,
           order,
         })
         return newQuestion as unknown as BaseQuizQuestion
       } catch (error) {
+        console.error("Error creating question:", error)
         return null
       }
     },

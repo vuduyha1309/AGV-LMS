@@ -3,15 +3,9 @@
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { NOTIFICATION_ICONS } from "@/lib/constants"
-import {
-  NOTIFICATION_COLOR_MAP,
-  NOTIFICATION_PAGE_LABELS,
-  NOTIFICATION_TYPE_CONFIG,
-} from "@/lib/constants/notification.constants"
-import { formatTimeAgo } from "@/lib/helpers/time-format"
+import { NOTIFICATION_PAGE_LABELS } from "@/lib/constants/notification.constants"
+import { useNotification } from "@/lib/hooks/notification/useNotification"
 import { NotificationDetailData } from "@/lib/types/notification.types"
-import { NotificationType } from "@prisma/client"
 import { ExternalLink } from "lucide-react"
 import { Route } from "next"
 import Link from "next/link"
@@ -41,11 +35,13 @@ export function NotificationDetailCard({
   isLoading,
   backLink,
 }: NotificationDetailCardProps) {
+  const { timeAgo, config, formattedFullTime } = useNotification({ notification })
+
   if (isLoading) {
     return <DashboardLoading />
   }
 
-  if (!notification) {
+  if (!notification || !config) {
     return (
       <div className="text-center py-12 text-muted-foreground">
         {NOTIFICATION_PAGE_LABELS.EMPTY}
@@ -53,9 +49,7 @@ export function NotificationDetailCard({
     )
   }
 
-  const config = NOTIFICATION_TYPE_CONFIG[notification.type as NotificationType]
-  const IconComponent = NOTIFICATION_ICONS[config.icon as keyof typeof NOTIFICATION_ICONS]
-  const colorClass = NOTIFICATION_COLOR_MAP[config.color as keyof typeof NOTIFICATION_COLOR_MAP]
+  const { IconComponent, colorClass } = config
 
   return (
     <div className="space-y-6">
@@ -75,9 +69,7 @@ export function NotificationDetailCard({
             </div>
             <div className="flex-1">
               <CardTitle className="text-xl">{notification.title}</CardTitle>
-              <p className="text-sm text-muted-foreground mt-1">
-                {formatTimeAgo(notification.createdAt)}
-              </p>
+              <p className="text-sm text-muted-foreground mt-1">{timeAgo}</p>
             </div>
             <div
               className={`px-3 py-1 rounded-full text-xs font-medium ${
@@ -113,10 +105,7 @@ export function NotificationDetailCard({
               />
             )}
 
-            <DetailRow
-              label={NOTIFICATION_PAGE_LABELS.DETAIL.TIME}
-              value={new Date(notification.createdAt).toLocaleString("vi-VN")}
-            />
+            <DetailRow label={NOTIFICATION_PAGE_LABELS.DETAIL.TIME} value={formattedFullTime} />
           </div>
         </CardContent>
 

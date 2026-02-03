@@ -1,18 +1,14 @@
 "use client"
 
+import { useGradebookContext } from "@/app/(dashboard)/components/gradebook/context/gradebook.context"
 import { Button } from "@/components/ui/button"
 import { GRADEBOOK_LABELS } from "@/lib/constants"
 import { ChevronLeft } from "lucide-react"
 import { useRouter } from "next/navigation"
 
-interface GradebookHeaderProps {
-  courseName: string
-  // onExport?: () => void
-  // onFilter?: () => void
-}
-
-export function GradebookHeader({ courseName }: GradebookHeaderProps) {
+export function GradebookHeader() {
   const router = useRouter()
+  const { stats } = useGradebookContext()
 
   return (
     <div className="flex items-center justify-between">
@@ -28,20 +24,10 @@ export function GradebookHeader({ courseName }: GradebookHeaderProps) {
         <div>
           <h2 className="text-2xl font-bold tracking-tight">{GRADEBOOK_LABELS.PAGE_TITLE}</h2>
           <p className="text-sm text-muted-foreground">
-            {GRADEBOOK_LABELS.PAGE_SUBTITLE(courseName)}
+            {GRADEBOOK_LABELS.PAGE_SUBTITLE(stats.courseTitle || "")}
           </p>
         </div>
       </div>
-      {/* <div className="flex items-center gap-2">
-        <Button variant="secondary" size="sm" onClick={onExport}>
-          <GRADEBOOK_ICONS.EXPORT className="h-4 w-4 mr-2" />
-          {GRADEBOOK_LABELS.EXPORT_BTN}
-        </Button>
-        <Button size="sm" onClick={onFilter}>
-          <GRADEBOOK_ICONS.FILTER className="h-4 w-4 mr-2" />
-          {GRADEBOOK_LABELS.FILTER_BTN}
-        </Button>
-      </div> */}
     </div>
   )
 }

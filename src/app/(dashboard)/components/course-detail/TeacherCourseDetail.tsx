@@ -7,7 +7,6 @@ import {
 } from "@/app/(dashboard)/components/course-detail/context/course-detail.context"
 import { CourseDetailHeader as HeaderComponent } from "@/app/(dashboard)/components/course-detail/CourseDetailHeader"
 import { CourseDetailTabs as TabsComponent } from "@/app/(dashboard)/components/course-detail/CourseDetailTabs"
-import { CourseNeedHelp } from "@/app/(dashboard)/components/course-detail/CourseNeedHelp"
 import { CourseCurriculum } from "@/app/(dashboard)/components/course-detail/curriculum/CourseCurriculum"
 import { CourseDiscussion } from "@/app/(dashboard)/components/course-detail/discussion/CourseDiscussion"
 import { CourseOverview } from "@/app/(dashboard)/components/course-detail/overview/CourseOverview"
@@ -18,8 +17,7 @@ import { ReactNode } from "react"
 // --- Tabs Content ---
 
 function ContentTab() {
-  const { course, selectedLesson, setSelectedLesson, viewDiscussion, courseId } =
-    useCourseDetailContext()
+  const { course, selectedLesson, setSelectedLesson, courseId } = useCourseDetailContext()
 
   const { handleLessonClick, handleAssignmentClick } = useTeacherCourseDetailActions({
     courseId,
@@ -38,6 +36,7 @@ function ContentTab() {
           onLessonClick={handleLessonClick}
           onStartAssignment={handleAssignmentClick}
           hidePreview={true}
+          isTeacher={true}
         />
       </div>
 
@@ -48,7 +47,7 @@ function ContentTab() {
           selectedLesson={selectedLesson}
           onLessonSelect={setSelectedLesson}
         />
-        <CourseNeedHelp onViewDiscussion={viewDiscussion} />
+        {/* <CourseNeedHelp onViewDiscussion={viewDiscussion} /> */}
       </div>
     </div>
   )

@@ -2,6 +2,7 @@ import saveStudentSubmission from "@/app/(dashboard)/data/mutations/submission/s
 import uploadSubmissionFile from "@/app/(dashboard)/data/mutations/submission/upload-submission-file.mutation"
 import { SUBMISSION_MESSAGES } from "@/lib/constants/submission.constants"
 import { useMutation } from "@blitzjs/rpc"
+import { useState } from "react"
 
 const getFilesFromWindow = () => {
   return (
@@ -14,6 +15,10 @@ const getFilesFromWindow = () => {
 export const useSubmitAssignment = () => {
   const [uploadFile] = useMutation(uploadSubmissionFile)
   const [saveSubmission] = useMutation(saveStudentSubmission)
+  const [showErrorDialog, setShowErrorDialog] = useState(false)
+  const [showSuccessDialog, setShowSuccessDialog] = useState(false)
+  const [errorMessage, setErrorMessage] = useState("")
+  const [successMessage, setSuccessMessage] = useState("")
 
   const handleSubmit = async (
     assignmentId: string,
@@ -43,6 +48,8 @@ export const useSubmitAssignment = () => {
             fileBuffer: base64,
             contentType: file.type,
             filePath: `submissions/${assignmentId}/questions/${questionId}`,
+            submissionId: undefined, // Will be set when saving submission
+            questionId,
           })
 
           submissionFiles.push({
@@ -55,7 +62,7 @@ export const useSubmitAssignment = () => {
         }
       }
 
-      await saveSubmission({
+      const result = await saveSubmission({
         assignmentId,
         answers,
         files: submissionFiles,
@@ -63,13 +70,31 @@ export const useSubmitAssignment = () => {
         lessonId,
       })
 
-      alert(SUBMISSION_MESSAGES.SUCCESS)
-      window.location.reload()
+      if (!result.success) {
+        setErrorMessage(result.error || SUBMISSION_MESSAGES.FAILURE)
+        setShowErrorDialog(true)
+        return
+      }
+
+      setSuccessMessage(SUBMISSION_MESSAGES.SUCCESS)
+      setShowSuccessDialog(true)
+      setTimeout(() => {
+        window.location.reload()
+      }, 1500)
     } catch (error) {
       console.error("Error submitting assignment:", error)
-      alert(SUBMISSION_MESSAGES.FAILURE)
+      setErrorMessage(error instanceof Error ? error.message : SUBMISSION_MESSAGES.FAILURE)
+      setShowErrorDialog(true)
     }
   }
 
-  return { handleSubmit }
+  return {
+    handleSubmit,
+    showErrorDialog,
+    setShowErrorDialog,
+    errorMessage,
+    showSuccessDialog,
+    setShowSuccessDialog,
+    successMessage,
+  }
 }

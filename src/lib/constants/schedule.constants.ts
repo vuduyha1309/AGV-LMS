@@ -10,19 +10,20 @@ export const SCHEDULE_CONFIG: Record<ScheduleType, ScheduleTypeConfig> = {
   LECTURE: {
     label: "Bài giảng",
     variant: "secondary",
-    className: "bg-blue-50 text-blue-600 hover:bg-blue-100 border-transparent",
+    className: "bg-blue-50 text-blue-600 hover:bg-blue-100 border-blue-200",
   },
   PRACTICE: {
-    label: "Thực hành",
+    label: "Bài tập",
     variant: "secondary",
-    className: "bg-green-50 text-green-600 hover:bg-green-100 border-transparent",
+    className: "bg-orange-50 text-orange-600 hover:bg-orange-100 border-orange-200",
   },
   EXAM: {
-    label: "Thi",
+    label: "Lịch thi",
     variant: "destructive",
     className: "",
   },
 }
+
 export type ExamType = "MIDTERM" | "FINAL" | "QUIZ" | "DEFENSE"
 
 export const EXAM_CONFIG: Record<ExamType, ScheduleTypeConfig> = {
@@ -39,43 +40,29 @@ export const EXAM_CONFIG: Record<ExamType, ScheduleTypeConfig> = {
   QUIZ: {
     label: "Kiểm tra",
     variant: "outline",
-    className: "bg-purple-50 text-purple-700 hover:bg-purple-100 border-transparent",
+    className: "",
   },
   DEFENSE: {
-    label: "Bảo vệ",
+    label: "Bảo vệ đồ án",
     variant: "default",
-    className: "bg-slate-800 text-white hover:bg-slate-700 border-transparent",
+    className: "",
   },
 }
+
 export const SCHEDULE_DEFAULTS = {
   LOCATION_CLASS: "Phòng học trực tuyến",
-  LOCATION_EXAM: "Phòng thi",
+  LOCATION_ONLINE: "Online Meeting",
   INSTRUCTOR: "Giảng viên",
-  DURATION_SUFFIX: " phút",
-  LOCATION_ONLINE: "Online",
-  TEACHER_SELF: "Tôi (Giáo viên)",
-  STUDENT_FALLBACK: "Sinh viên",
-} as const
-
-export const SCHEDULE_UI = {
-  CARD: {
-    REPORT_BTN: "Report",
-    NO_DATA: "Không có lịch học",
-  },
-  EXAM_CARD: {
-    TITLE: "Lịch thi sắp tới",
-    SUBTITLE: "Các kỳ thi trong thời gian tới",
-    REPORT_BTN: "Report",
-    NO_DATA: "Chưa có lịch thi nào",
-  },
-} as const
+  STUDENT_FALLBACK: "Sinh viên ẩn danh",
+  TEACHER_SELF: "Tôi",
+  LOCATION_EXAM: "Phòng thi", // Thêm
+  DURATION_SUFFIX: " phút", // Thêm
+}
 
 export const TEACHER_SCHEDULE_UI = {
   PAGE: {
-    TITLE: "Lịch trình giảng dạy",
-    DESC: "Theo dõi toàn bộ lịch dạy và lịch thi của sinh viên",
-    LOADING: "Đang tải dữ liệu...",
-    EMPTY_SCHEDULE: "Bạn chưa có lịch dạy nào sắp tới.",
+    TITLE: "Lịch giảng dạy",
+    DESC: "Quản lý lịch dạy và lịch thi của bạn",
   },
   TABS: {
     SCHEDULE: "Lịch giảng dạy",
@@ -123,10 +110,11 @@ export const STUDENT_SCHEDULE_UI = {
     EXAM: "Lịch thi",
   },
   FILTER: {
-    LABEL: "Chọn ngày để xem tuần:",
-    RESET_BTN: "Về tuần này",
+    LABEL: "Xem lịch:",
+    RESET_BTN: "Về hôm nay",
     WEEK_PREFIX: "Tuần:",
   },
+
   EMPTY: {
     TITLE: "Không có lịch học nào trong tuần này.",
     DESC: "Vui lòng chọn tuần khác ở bộ lọc phía trên.",
@@ -138,6 +126,11 @@ export const STUDENT_SCHEDULE_UI = {
   },
 } as const
 
-export const REPORT_FILTER_VALUES = ["DAY", "WEEK", "MONTH", "YEAR", "ALL"] as const
+export const SCHEDULE_UI = {
+  CARD: {
+    NO_DATA: "Không có lịch học",
+  },
+}
 
-export const DEFAULT_FILTER_TYPE = "DAY"
+export const DEFAULT_FILTER_TYPE = "WEEK"
+export const REPORT_FILTER_VALUES = ["DAY", "WEEK", "MONTH", "YEAR", "ALL"] as const

@@ -1,14 +1,14 @@
 "use client"
 
 import { ExpandableText } from "@/app/(dashboard)/components/assignment/form-input/ExpandableText"
+import { ASSIGNMENT_PATTERNS } from "@/lib/constants"
 import { extractAnswerValue, extractOptions } from "@/lib/helpers/assignment.helpers"
-import { indexToLetter } from "@/lib/helpers/upload-assignment-files"
+import { indexToLetter, letterToIndex } from "@/lib/helpers/upload-assignment-files"
 import { Check } from "lucide-react"
 
 export interface DisplaySingleChoiceContent {
   type?: string
   options?: string[] | Record<string, string>
-  body?: string
 }
 
 export interface DisplaySingleChoiceProps {
@@ -38,6 +38,20 @@ export function DisplaySingleChoice({
   const correctAnswerValue = extractAnswerValue(correctAnswer)
   const submittedAnswerValue = extractAnswerValue(submittedAnswer)
 
+  // Convert letter-based answers (A, B, C, D) to option index for comparison
+  const getOptionIndex = (answer: string | null): number | null => {
+    if (!answer) return null
+    // If answer is just a letter (A, B, C, D), convert to index
+    if (ASSIGNMENT_PATTERNS.SINGLE_CHOICE_LETTER.test(answer)) {
+      return letterToIndex(answer)
+    }
+    // Otherwise find index in options array (for backwards compatibility)
+    return options.indexOf(answer)
+  }
+
+  const correctAnswerIndex = getOptionIndex(correctAnswerValue)
+  const submittedAnswerIndex = getOptionIndex(submittedAnswerValue)
+
   if (options.length === 0) {
     return (
       <div className="space-y-3">
@@ -54,59 +68,56 @@ export function DisplaySingleChoice({
 
   return (
     <div className="space-y-3">
-      {question && (
-        <ExpandableText text={question} maxLines={5} className="font-medium text-gray-900" />
+      {question && <ExpandableText text={question} className="font-medium text-gray-900" />}
+      {!isTeacherView && (
+        <label className="block text-sm font-semibold text-gray-700">Lựa chọn</label>
       )}
       <div className="grid grid-cols-2 gap-2">
         {options.map((option, idx) => {
-          const isSelected = correctAnswerValue === option
-          const isSubmitted = isTeacherView && submittedAnswerValue === option
+          const isSelected = correctAnswerIndex === idx
+          const isSubmitted = isTeacherView && submittedAnswerIndex === idx
           const isCorrect = isTeacherView && isSelected
           const isWrong = isTeacherView && isSubmitted && !isCorrect
 
           return (
             <label
               key={idx}
-              className={`flex flex-col gap-2 p-2 border rounded-lg cursor-pointer transition-all ${
+              className={`flex items-center gap-2 p-2 rounded-lg ${
                 isTeacherView
                   ? isCorrect
-                    ? "bg-green-50 border-green-300"
+                    ? "bg-green-50 border border-green-300"
                     : isWrong
-                    ? "bg-red-50 border-red-300"
-                    : "border-gray-200"
-                  : "border-gray-200 hover:bg-blue-50 hover:border-blue-300"
+                    ? "bg-red-50 border border-red-300"
+                    : "border border-gray-200"
+                  : "border border-gray-200 hover:bg-blue-50 hover:border-blue-300 cursor-pointer transition-all"
               }`}
             >
-              <div className="flex items-start gap-2">
+              {!isTeacherView && (
                 <input
                   type="radio"
                   name={radioName}
-                  value={option}
+                  value={indexToLetter(idx)}
                   onChange={(e) => onAnswerChange?.(e.target.value)}
                   disabled={isTeacherView}
                   checked={isSelected}
-                  className="w-4 h-4 flex-shrink-0 mt-0.5 accent-primary-blue disabled:cursor-not-allowed"
+                  className="flex-shrink-0 w-4 h-4 accent-blue-500 disabled:cursor-not-allowed"
                 />
-                <span
-                  className={`font-semibold flex-shrink-0 ${
-                    isCorrect ? "text-green-700" : isWrong ? "text-red-700" : "text-blue-700"
-                  }`}
-                >
-                  {indexToLetter(idx)}.
-                </span>
-                <span className="text-gray-900 text-sm flex-1">{option}</span>
-                <div className="flex items-center gap-1 pl-6">
-                  {isSubmitted && (
-                    <span className="text-xs font-semibold text-blue-700 bg-blue-100 px-2 py-0.5 rounded whitespace-nowrap">
-                      Chọn
-                    </span>
-                  )}
-                  {isCorrect && (
-                    <span className="text-xs font-semibold text-green-700 bg-green-100 px-2 py-0.5 rounded">
-                      <Check className="w-3.5 h-3.5 inline-block mr-1" />
-                    </span>
-                  )}
-                </div>
+              )}
+              <span className="text-sm font-medium text-gray-600 flex-shrink-0">
+                {indexToLetter(idx)}:
+              </span>
+              <span className="text-gray-900 text-sm flex-1">{option}</span>
+              <div className="flex items-center gap-1 flex-shrink-0">
+                {isSubmitted && (
+                  <span className="text-xs font-semibold text-blue-700 bg-blue-100 px-2 py-0.5 rounded whitespace-nowrap">
+                    Chọn
+                  </span>
+                )}
+                {isCorrect && (
+                  <span className="text-xs font-semibold text-green-700 bg-green-100 px-2 py-0.5 rounded">
+                    <Check className="w-3.5 h-3.5 inline-block mr-1" />
+                  </span>
+                )}
               </div>
             </label>
           )

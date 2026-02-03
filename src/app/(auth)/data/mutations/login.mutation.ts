@@ -1,9 +1,9 @@
 import { logActivity } from "@/lib/helpers/activity-log"
-import { SecurePassword } from "@blitzjs/auth/secure-password"
 import { resolver } from "@blitzjs/rpc"
 
-import { AUTH_CONFIG, AUTH_MESSAGES, ROLE_LABELS } from "@/lib/constants/auth.constants"
+import { AUTH_CONFIG, AUTH_MESSAGES } from "@/lib/constants/auth.constants"
 
+import { Password } from "@/lib/utils/password"
 import { EntityType, LogAction, UserRole, UserStatus } from "@prisma/client"
 import { AuthenticationError } from "blitz"
 import db from "db"
@@ -33,9 +33,9 @@ export const authenticateUser = async (email: string, password: string) => {
     throw new AuthenticationError(AUTH_MESSAGES.ACCOUNT_BLOCKED)
   }
 
-  const passwordResult = await SecurePassword.verify(user.hashedPassword, password)
+  const isValidPassword = await Password.verify(user.hashedPassword, password)
 
-  if (passwordResult === SecurePassword.VALID) {
+  if (isValidPassword) {
     return user
   }
 
@@ -47,8 +47,9 @@ export default resolver.pipe(resolver.zod(Login), async ({ email, password, role
   const user = await authenticateUser(email, password)
 
   if (user.role !== UserRole.ADMIN && user.role !== role) {
-    const requiredRoleLabel = ROLE_LABELS[user.role] || user.role
-    throw new AuthenticationError(AUTH_MESSAGES.WRONG_ROLE(user.role, requiredRoleLabel))
+    await new Promise((resolve) => setTimeout(resolve, AUTH_CONFIG.DELAY_MS))
+
+    throw new AuthenticationError(AUTH_MESSAGES.INVALID_CREDENTIALS)
   }
 
   await ctx.session.$create({

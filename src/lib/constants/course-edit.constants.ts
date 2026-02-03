@@ -30,6 +30,8 @@ export const COURSE_EDIT_TABS = {
 
 // Toast Messages
 export const COURSE_EDIT_MESSAGES = {
+  CREATE_SUCCESS: "Tạo khóa học thành công!",
+  CREATE_ERROR: "Có lỗi xảy ra khi tạo khóa học",
   UPDATE_SUCCESS: "Cập nhật khóa học thành công!",
   UPDATE_ERROR: "Có lỗi xảy ra khi cập nhật khóa học",
   LOADING_ERROR: "Không thể tải thông tin khóa học",

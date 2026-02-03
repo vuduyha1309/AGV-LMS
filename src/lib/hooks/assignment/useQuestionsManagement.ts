@@ -1,19 +1,6 @@
 import { useQuestionMutations } from "@/lib/hooks/assignment/useQuestionMutations"
+import { useQuestionsState } from "@/lib/hooks/assignment/useQuestionsState"
 import { BaseQuizQuestion } from "@/lib/types/assignment.types"
-import { QuestionType } from "@/lib/types/question.types"
-import { useCallback, useEffect, useState } from "react"
-
-export interface Question {
-  id: string
-  question: string
-  content?: {
-    type: QuestionType
-    options?: string[]
-    body?: string
-    [key: string]: unknown
-  }
-  answer?: Record<string, unknown>
-}
 
 interface UseQuestionsManagementProps {
   assignmentId: string | null
@@ -27,95 +14,52 @@ export function useQuestionsManagement({
   questions: BaseQuizQuestion[]
   selectedQuestionId: string | null
   setSelectedQuestionId: (id: string | null) => void
-  addQuestion: () => Promise<void>
+  addQuestion: () => Promise<BaseQuizQuestion | null>
   updateQuestionField: (id: string, updates: Partial<BaseQuizQuestion>) => void
   removeQuestion: (id: string) => Promise<void>
   shuffleQuestions: () => void
 } {
-  const [questions, setQuestions] = useState<BaseQuizQuestion[]>(() =>
-    initialQuestions.map((q, index) => ({
-      ...q,
-      order: q.order || index + 1,
-    }))
-  )
-  const [selectedQuestionId, setSelectedQuestionId] = useState<string | null>(null)
-
   const {
-    addQuestion: mutateAddQuestion,
-    removeQuestion: mutateRemoveQuestion,
-    handleSave,
-  } = useQuestionMutations()
+    questions,
+    setQuestions,
+    selectedQuestionId,
+    setSelectedQuestionId,
+    updateQuestionField,
+    shuffleQuestions,
+  } = useQuestionsState({ initialQuestions })
 
-  useEffect(() => {
-    if (initialQuestions && initialQuestions.length > 0) {
-      setQuestions(
-        initialQuestions.map((q, index) => ({
-          ...q,
-          order: q.order || index + 1,
-        }))
-      )
-    }
-  }, [initialQuestions])
+  const { addQuestion: mutateAddQuestion, removeQuestion: mutateRemoveQuestion } =
+    useQuestionMutations()
 
-  const addQuestion = async () => {
-    if (!assignmentId) return
+  const addQuestion = async (): Promise<BaseQuizQuestion | null> => {
+    if (!assignmentId) return null
 
-    const nextOrder = questions.length + 1
+    // Get max order from existing questions, or use length if empty
+    const maxOrder = questions.length > 0 ? Math.max(...questions.map((q) => q.order || 0)) : 0
+    const nextOrder = maxOrder + 1
 
     const newQuestion = await mutateAddQuestion(assignmentId, nextOrder)
     if (newQuestion && newQuestion.id) {
-      setQuestions((prev) => [...prev, { ...newQuestion, order: nextOrder }])
+      const questionWithOrder = { ...newQuestion, order: nextOrder }
+      setQuestions((prev) => [...prev, questionWithOrder])
       setSelectedQuestionId(newQuestion.id)
+      return questionWithOrder
     }
+    return null
   }
-
-  const updateQuestionField = useCallback(
-    (questionId: string, updates: Partial<BaseQuizQuestion>) => {
-      let updatedQuestion: BaseQuizQuestion | undefined
-
-      setQuestions((prev) =>
-        prev.map((q) => {
-          if (q.id === questionId) {
-            const updated = { ...q, ...updates }
-            updatedQuestion = updated
-            return updated
-          }
-          return q
-        })
-      )
-
-      if (updatedQuestion && updatedQuestion.id) {
-        handleSave(updatedQuestion)
-      }
-    },
-    [handleSave]
-  )
 
   const removeQuestion = async (questionId: string) => {
     const success = await mutateRemoveQuestion(questionId)
     if (success) {
       setQuestions((prev) => {
         const filtered = prev.filter((q) => q.id !== questionId)
-        return filtered.map((q, index) => ({
-          ...q,
-          order: index + 1,
-        }))
+        // Don't reorder - keep existing orders to prevent swapping
+        return filtered
       })
       if (selectedQuestionId === questionId) {
         setSelectedQuestionId(null)
       }
     }
-  }
-
-  const shuffleQuestions = () => {
-    setQuestions((prev) => {
-      const shuffled = [...prev]
-      for (let i = shuffled.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1))
-        ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
-      }
-      return shuffled
-    })
   }
 
   return {

@@ -1,50 +1,65 @@
 import publishAssignmentMutation from "@/app/(dashboard)/data/mutations/publish-assignment.mutation"
 import { TEACHER_ROUTES } from "@/lib/constants"
-import { validateAssignmentForPublish } from "@/lib/helpers/validate-assignment"
-import type { FormData } from "@/lib/types/assignment.types"
+import { ASSIGNMENT_MESSAGES } from "@/lib/constants/assignment.constants"
 import { useMutation } from "@blitzjs/rpc"
+import { AssignmentStatus } from "db"
 import { Route } from "next"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 
 interface UsePublishAssignmentProps {
   assignmentId: string | null
+  assignmentStatus?: string
 }
 
-export function usePublishAssignment({ assignmentId }: UsePublishAssignmentProps) {
+export function usePublishAssignment({
+  assignmentId,
+  assignmentStatus,
+}: UsePublishAssignmentProps) {
   const router = useRouter()
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [showErrorDialog, setShowErrorDialog] = useState(false)
   const [errorMessage, setErrorMessage] = useState("")
   const [showSuccessDialog, setShowSuccessDialog] = useState(false)
+  const successMessage = ASSIGNMENT_MESSAGES.SUCCESS_PUBLISHED
 
-  const [publishAssignment] = useMutation(publishAssignmentMutation)
+  const [publishAssignment] = useMutation(publishAssignmentMutation, {
+    onError: (error) => {
+      const message = error instanceof Error ? error.message : ASSIGNMENT_MESSAGES.ERROR_PUBLISHED
+      setErrorMessage(message)
+      setShowErrorDialog(true)
+    },
+  })
 
-  const handlePublish = async (formData: FormData) => {
+  const handlePublish = async () => {
     setIsSubmitting(true)
     try {
       if (!assignmentId) {
-        throw new Error("Assignment ID không tồn tại")
+        throw new Error(ASSIGNMENT_MESSAGES.ASSIGNMENT_ID_MISSING)
       }
 
-      const validation = validateAssignmentForPublish(formData)
-      if (!validation.valid) {
-        throw new Error(validation.message || "Validation failed")
-      }
+      // Only validate if already PUBLISHED (re-publish case)
+      const isPublishing = assignmentStatus !== AssignmentStatus.DRAFT
 
-      await publishAssignment({
+      const result = await publishAssignment({
         id: assignmentId,
+        isPublishing,
       })
+
+      if (!result.success) {
+        setErrorMessage(result.error || ASSIGNMENT_MESSAGES.ERROR_GENERIC)
+        setShowErrorDialog(true)
+        return
+      }
 
       setShowSuccessDialog(true)
       setTimeout(() => {
         router.push(TEACHER_ROUTES.ASSIGNMENT.EDIT(assignmentId) as Route)
       }, 1500)
     } catch (error) {
-      const message = error instanceof Error ? error.message : "Có lỗi xảy ra khi xuất bản bài tập"
+      const message = error instanceof Error ? error.message : ASSIGNMENT_MESSAGES.ERROR_PUBLISHED
       setErrorMessage(message)
       setShowErrorDialog(true)
-      console.error("Publish error:", error)
     } finally {
       setIsSubmitting(false)
     }
@@ -58,5 +73,6 @@ export function usePublishAssignment({ assignmentId }: UsePublishAssignmentProps
     errorMessage,
     showSuccessDialog,
     setShowSuccessDialog,
+    successMessage,
   }
 }

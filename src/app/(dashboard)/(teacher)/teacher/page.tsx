@@ -6,7 +6,8 @@ import { StatsCards } from "@/app/(dashboard)/components/dashboard/StatsCards"
 import { PageHeader } from "@/components/shared/component/PageHeader"
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { useTeacherDashboard } from "@/lib/hooks/dashboard/useTeacherDashboard"
-import { BarChart3, Calendar } from "lucide-react"
+import { Calendar } from "lucide-react"
+import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 
 export default function TeacherDashboardPage() {
@@ -14,6 +15,7 @@ export default function TeacherDashboardPage() {
     useTeacherDashboard()
 
   const [isMounted, setIsMounted] = useState(false)
+  const router = useRouter()
 
   useEffect(() => {
     setIsMounted(true)
@@ -30,12 +32,9 @@ export default function TeacherDashboardPage() {
         title="Bảng điều khiển"
         description={`Chào mừng trở lại, ${teacherName}. Đây là những gì đang diễn ra hôm nay.`}
         primaryAction={{
-          label: "Xem thống kê",
-          icon: <BarChart3 className="w-4 h-4" />,
-        }}
-        secondaryAction={{
           label: "Lịch trình",
           icon: <Calendar className="w-4 h-4" />,
+          onClick: () => router.push("/teacher/schedule"),
         }}
       />
 

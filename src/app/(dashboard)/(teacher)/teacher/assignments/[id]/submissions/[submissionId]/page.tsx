@@ -1,10 +1,12 @@
 "use client"
 
+import { AssignmentDetailsCard } from "@/app/(dashboard)/components/assignment/grading/AssignmentDetailsCard"
 import { GradingCard } from "@/app/(dashboard)/components/assignment/grading/GradingCard"
 import { GradingReviewCard } from "@/app/(dashboard)/components/assignment/grading/GradingReviewCard"
 import { StudentInfoCard } from "@/app/(dashboard)/components/assignment/grading/StudentInfoCard"
 import getTeacherSubmissionDetail from "@/app/(dashboard)/data/queries/submission/get-teacher-submission-detail.query"
 import { FormHeaderBase } from "@/components/shared/header/FormHeaderBase"
+import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { FORM_HEADER_ICONS } from "@/lib/constants"
 import { useQuery } from "@blitzjs/rpc"
 import { useRouter } from "next/navigation"
@@ -39,14 +41,7 @@ export default function GradingPage({ params }: GradingPageProps) {
   }
 
   if (isLoading) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-primary-blue"></div>
-          <p className="mt-4 text-gray-600">Đang tải...</p>
-        </div>
-      </div>
-    )
+    return <DashboardLoading />
   }
 
   if (error || !submission) {
@@ -78,12 +73,21 @@ export default function GradingPage({ params }: GradingPageProps) {
         onBack={handleGoBack}
       />
 
-      <div className="grid grid-cols-12 gap-6 mx-6">
-        <div className="col-span-8 space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 mx-3 sm:mx-6">
+        <div className="lg:col-span-8 space-y-4 sm:space-y-6">
+          <AssignmentDetailsCard
+            assignmentName={submission.assignment.title || "Không có tiêu đề"}
+            maxScore={submission.assignment.maxScore}
+            instructions={submission.assignment.instructions}
+            rubric={submission.assignment.rubric}
+          />
+
           <StudentInfoCard student={submission.student} submittedAt={submission.submittedAt} />
 
           <div>
-            <h2 className="text-lg font-semibold text-gray-900 mb-4">Bài nộp của sinh viên</h2>
+            <h2 className="text-base sm:text-lg font-semibold text-gray-900 mb-3 sm:mb-4">
+              Bài nộp của sinh viên
+            </h2>
             <GradingReviewCard
               questions={submission.assignment.AssignmentQuestion}
               submittedAnswers={submission.answers}
@@ -91,7 +95,7 @@ export default function GradingPage({ params }: GradingPageProps) {
           </div>
         </div>
 
-        <div className="col-span-4">
+        <div className="lg:col-span-4">
           <GradingCard
             submissionId={submission.id}
             submissionStatus={submission.status}

@@ -1,90 +1,76 @@
-"use client"
-
+import { useLessonViewerContext } from "@/app/(dashboard)/components/lesson-viewer/context/lesson-viewer.context"
+import { LessonViewer } from "@/app/(dashboard)/components/lesson-viewer/LessonViewer"
 import { MarkdownRenderer } from "@/components/shared/markdown/MarkdownRenderer"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { LESSON_TYPE_ICONS, LESSON_VIEWER_LABELS } from "@/lib/constants"
+import { useLessonContent } from "@/lib/hooks/lesson/useLessonContent"
 import { LessonDetail } from "@/lib/types/course.types"
-import { MessageSquare } from "lucide-react"
 
 interface TextLessonContentProps {
   lesson: LessonDetail
-  lessonIndex: number
-  totalLessons: number
-  onComplete: () => void
-  isCompleting: boolean
-  onViewDiscussion: () => void
 }
 
-export function TextLessonContent({
-  lesson,
-  lessonIndex,
-  totalLessons,
-  onComplete,
-  isCompleting,
-  onViewDiscussion,
-}: TextLessonContentProps) {
-  const isCompleted = lesson.userProgress?.[0]?.isCompleted
+export function TextLessonContent({ lesson }: TextLessonContentProps) {
+  const { currentIndex, totalLessons, handleComplete, isCompleting, onViewDiscussion } =
+    useLessonViewerContext()
+
+  const { lessonTypeInfo, durationText, isStudent, isCompleted, lessonIndexLabel } =
+    useLessonContent({
+      lesson,
+      currentIndex,
+      totalLessons,
+    })
 
   return (
-    <div className="w-full p-4 sm:p-12 space-y-10">
+    <div className="w-full sm:p-4 space-y-12">
       {/* Text Content Area */}
-      <div className="w-full aspect-video bg-foreground rounded-3xl shadow-2xl overflow-hidden relative border-4 border-card">
-        <div className="absolute inset-0 bg-card p-12 overflow-y-auto no-scrollbar">
-          <div className="prose prose-slate max-w-none">
-            <Badge variant="default" className="mb-4">
+      <LessonViewer.Display>
+        <div className="absolute inset-0 bg-card p-6 sm:p-12 overflow-y-auto no-scrollbar selection:bg-primary/20">
+          <div className="prose prose-slate dark:prose-invert max-w-none">
+            <Badge
+              variant="default"
+              className="mb-8 bg-primary/10 text-primary border-primary/20 font-black tracking-widest rounded-full"
+            >
               TEXT
             </Badge>
-            <h1 className="text-4xl font-black text-foreground mb-8">{lesson.title}</h1>
+            <h1 className="text-4xl font-black text-foreground mb-10 tracking-tight leading-tight">
+              {lesson.title}
+            </h1>
             {lesson.description && (
-              <p className="text-xl text-muted-foreground leading-relaxed font-medium">
+              <p className="text-xl text-muted-foreground leading-relaxed font-medium mb-12 border-l-4 border-primary/30 pl-6 italic">
                 {lesson.description}
               </p>
             )}
-            <div className="h-px bg-border my-10" />
-            <div className="space-y-6 text-foreground/80 leading-relaxed">
+            <div className="h-px bg-gradient-to-r from-border/0 via-border to-border/0 my-12" />
+            <div className="space-y-8 text-foreground/90 leading-relaxed text-lg">
               {lesson.content ? (
                 <MarkdownRenderer content={lesson.content} />
               ) : (
-                <p>Nội dung bài học sẽ được hiển thị tại đây.</p>
+                <p className="text-muted-foreground italic">
+                  Nội dung bài học đang được cập nhật...
+                </p>
               )}
             </div>
           </div>
         </div>
-      </div>
+      </LessonViewer.Display>
 
-      {/* Lesson Info */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-20 border-b border-border">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-black text-primary uppercase tracking-widest">
-              {LESSON_VIEWER_LABELS.CONTENT.LESSON_PREFIX} {lessonIndex}{" "}
-              {LESSON_VIEWER_LABELS.CONTENT.OF} {totalLessons}
-            </span>
-          </div>
-          <h1 className="text-3xl font-black text-foreground tracking-tight">{lesson.title}</h1>
-        </div>
+      {/* Lesson Info & Actions */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <LessonViewer.Info
+          indexLabel={lessonIndexLabel}
+          title={lesson.title}
+          typeLabel={lessonTypeInfo.label}
+          durationText={durationText}
+        />
 
-        {/* Actions */}
-        <div className="flex items-center gap-2 w-full sm:w-auto">
-          <Button
-            variant="secondary"
-            className="flex-1 sm:flex-none h-11 rounded-xl font-bold bg-card"
-            onClick={onViewDiscussion}
-          >
-            <MessageSquare className="h-4 w-4 mr-2" />
-            {LESSON_VIEWER_LABELS.ACTIONS.DISCUSSION}
-          </Button>
-          <Button
-            variant="default"
-            className="flex-1 sm:flex-none h-11 rounded-xl font-black px-8 bg-primary shadow-xs shadow-primary/20"
-            onClick={onComplete}
-            disabled={isCompleting || isCompleted}
-          >
-            <LESSON_TYPE_ICONS.CHECK_COMPLETE className="h-4 w-4 mr-2" />
-            {isCompleting ? "Đang xử lý..." : LESSON_VIEWER_LABELS.ACTIONS.COMPLETE_LESSON}
-          </Button>
-        </div>
+        <LessonViewer.Actions
+          isStudent={isStudent}
+          isAssignment={false}
+          isCompleted={isCompleted}
+          isCompleting={isCompleting}
+          onComplete={handleComplete}
+          onViewDiscussion={onViewDiscussion}
+        />
       </div>
     </div>
   )

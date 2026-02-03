@@ -1,8 +1,8 @@
 "use client"
 
 import { Input } from "@/components/ui/input"
-import type { Question } from "@/lib/hooks/assignment/useQuestionsManagement"
-import { BaseQuizQuestion } from "@/lib/types/assignment.types"
+import { ASSIGNMENT_VALIDATION } from "@/lib/constants/assignment.constants"
+import { BaseQuizQuestion, Question } from "@/lib/types/assignment.types"
 import { isFillBlankAnswer, type FillBlankAnswer } from "@/lib/types/question.types"
 import { useCallback } from "react"
 
@@ -28,13 +28,18 @@ export function FillBlankForm({ question, onUpdate }: FillBlankFormProps) {
     [onUpdate]
   )
 
+  const answerLength = currentAnswer?.length || 0
+
   return (
     <div>
-      <label className="block text-sm font-medium mb-2">Đáp án</label>
+      <label className="block text-sm font-medium mb-2">
+        Đáp án ({answerLength}/{ASSIGNMENT_VALIDATION.FILL_BLANK_ANSWER_MAX_LENGTH})
+      </label>
       <Input
         value={currentAnswer}
         onChange={(e) => handleAnswerChange(e.target.value)}
         placeholder="Nhập đáp án"
+        maxLength={ASSIGNMENT_VALIDATION.FILL_BLANK_ANSWER_MAX_LENGTH}
       />
     </div>
   )

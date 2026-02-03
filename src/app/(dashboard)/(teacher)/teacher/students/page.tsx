@@ -3,10 +3,11 @@
 import { AddStudentModal } from "@/app/(dashboard)/components/students/AddStudentModal"
 import { StudentTable } from "@/app/(dashboard)/components/students/StudentTable"
 import { StudentToolbar } from "@/app/(dashboard)/components/students/StudentToolbar"
+import { PageHeader } from "@/components/shared/component/PageHeader"
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { STUDENT_PAGE, STUDENT_TABS } from "@/lib/constants/student.constants"
 import { useStudentList } from "@/lib/hooks/student/useStudentList"
-import { Suspense, useCallback } from "react"
+import { useCallback } from "react"
 
 const StudentListView = () => {
   const {
@@ -22,6 +23,7 @@ const StudentListView = () => {
     isNotFound,
     isEmpty,
     refetch,
+    isLoading,
   } = useStudentList()
 
   const handleRefreshData = useCallback(async () => {
@@ -29,47 +31,50 @@ const StudentListView = () => {
   }, [refetch])
 
   return (
-    <div className="space-y-8 font-sans p-6 max-w-[1400px] w-full mx-auto min-w-0">
-      <div className="flex flex-col gap-1">
-        <h2 className="text-3xl font-bold tracking-tight">{STUDENT_PAGE.TITLE}</h2>
-        <p className="text-muted-foreground">{STUDENT_PAGE.DESCRIPTION}</p>
-      </div>
+    <div className="px-4 lg:px-6 space-y-6">
+      <PageHeader title={STUDENT_PAGE.TITLE} description={STUDENT_PAGE.DESCRIPTION} />
 
-      <div className="min-w-0">
-        <StudentToolbar
-          searchTerm={searchTerm}
-          onSearchChange={setSearchTerm}
-          currentTab={currentTab}
-          onTabChange={setCurrentTab}
-          action={
-            currentTab === STUDENT_TABS.ALL ? (
-              <AddStudentModal onSuccess={handleRefreshData} />
-            ) : null
-          }
+      {isLoading ? (
+        <DashboardLoading
+          showLogo={false}
+          message="Đang tải danh sách học viên..."
+          className="min-h-[50vh] border border-dashed border-border/50 rounded-[22px]"
         />
-      </div>
+      ) : (
+        <>
+          <div className="min-w-0">
+            <StudentToolbar
+              searchTerm={searchTerm}
+              onSearchChange={setSearchTerm}
+              currentTab={currentTab}
+              onTabChange={setCurrentTab}
+              action={
+                currentTab === STUDENT_TABS.ALL ? (
+                  <AddStudentModal onSuccess={handleRefreshData} />
+                ) : null
+              }
+            />
+          </div>
 
-      <div className="min-w-0">
-        <StudentTable
-          students={students}
-          isEmpty={isEmpty}
-          isNotFound={isNotFound}
-          searchTerm={searchTerm}
-          currentPage={currentPage}
-          totalPages={totalPages}
-          onPageChange={setCurrentPage}
-          totalCount={totalCount}
-          currentTab={currentTab}
-        />
-      </div>
+          <div className="min-w-0">
+            <StudentTable
+              students={students}
+              isEmpty={isEmpty}
+              isNotFound={isNotFound}
+              searchTerm={searchTerm}
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={setCurrentPage}
+              totalCount={totalCount}
+              currentTab={currentTab}
+            />
+          </div>
+        </>
+      )}
     </div>
   )
 }
 
 export default function StudentsPage() {
-  return (
-    <Suspense fallback={<DashboardLoading />}>
-      <StudentListView />
-    </Suspense>
-  )
+  return <StudentListView />
 }

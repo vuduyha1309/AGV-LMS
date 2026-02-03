@@ -12,6 +12,26 @@ export const ASSIGNMENT_DEFAULTS = {
 
 export const ASSIGNMENT_PAGINATION = {
   QUESTIONS_PER_PAGE: 10,
+  SUBMISSIONS_PER_PAGE: 10,
+} as const
+
+export const SUBMISSION_STATUS_COLORS = {
+  NOT_ASSIGNED: "bg-gray-100 text-gray-700",
+  NOT_SUBMITTED: "bg-yellow-100 text-yellow-700",
+  SUBMITTED: "bg-blue-100 text-blue-700",
+  GRADED: "bg-green-100 text-green-700",
+  LATE: "bg-red-100 text-red-700",
+} as const
+
+export const ASSIGNMENT_STATUS_UI: Record<string, { label: string; className: string }> = {
+  DRAFT: {
+    label: "Bản nháp",
+    className: "bg-yellow-100 text-yellow-700",
+  },
+  PUBLISHED: {
+    label: "Công khai",
+    className: "bg-blue-100 text-blue-700",
+  },
 } as const
 
 export const ASSIGNMENT_LABELS = {
@@ -24,20 +44,27 @@ export const ASSIGNMENT_LABELS = {
 export const ASSIGNMENT_MESSAGES = {
   MIN_OPTIONS_REQUIRED: "Phải có ít nhất 2 lựa chọn",
   ASSIGNMENT_NOT_FOUND: "Không tìm thấy bài tập",
+  ASSIGNMENT_ID_MISSING: "Assignment ID không tồn tại",
   NO_PERMISSION: "Bạn không có quyền thực hiện thao tác này",
   NO_QUESTIONS: "Bài tập phải có ít nhất một câu hỏi",
   INVALID_DURATION: "Thời lượng phải lớn hơn 0",
   INVALID_TITLE: "Tiêu đề bài tập là bắt buộc",
   INVALID_INSTRUCTIONS: "Hướng dẫn là bắt buộc",
+  INVALID_DESCRIPTION: "Mô tả bài tập là bắt buộc",
+  INVALID_RUBRIC: "Tiêu chí đánh giá là bắt buộc",
   INVALID_PERMISSIONS: "Bạn không có quyền chỉnh sửa bài tập này",
   SUCCESS_CREATED: "Tạo bài tập thành công",
   SUCCESS_UPDATED: "Cập nhật bài tập thành công",
-  SUCCESS_PUBLISHED: "Công bố bài tập thành công",
+  SUCCESS_PUBLISHED: "Tạo bài tập thành công",
   SUCCESS_UPDATED_EDIT: "Bài tập đã được cập nhật thành công!",
+  ERROR_PUBLISHED: "Có lỗi xảy ra khi xuất bản bài tập",
+  ERROR_GENERIC: "Có lỗi xảy ra",
+  VALIDATION_ERROR: "Lỗi xác thực",
   EMPTY_QUESTION: "Câu hỏi không được để trống",
   EMPTY_ANSWER: "Phải có câu trả lời cho câu hỏi",
   EMPTY_OPTIONS: "Các lựa chọn không được để trống",
   INSUFFICIENT_OPTIONS: "Câu hỏi trắc nghiệm phải có ít nhất 2 lựa chọn",
+  INVALID_MAX_SCORE: "Điểm tối đa bài tập phải bằng 100",
 } as const
 
 export const RUBRIC_ERROR_MESSAGES = {
@@ -73,6 +100,14 @@ export const ASSIGNMENT_VALIDATION = {
   MAX_DURATION: 360,
   MIN_MAX_SCORE: 1,
   MAX_MAX_SCORE: 1000,
+  TITLE_MAX_LENGTH: 200,
+  DESCRIPTION_MAX_LENGTH: 1000,
+  INSTRUCTIONS_MAX_LENGTH: 2000,
+  RUBRIC_TITLE_MAX_LENGTH: 100,
+  RUBRIC_DESCRIPTION_MAX_LENGTH: 500,
+  QUESTION_TEXT_MAX_LENGTH: 500,
+  QUESTION_OPTION_MAX_LENGTH: 200,
+  FILL_BLANK_ANSWER_MAX_LENGTH: 300,
 } as const
 export const UPLOAD_FILE_ERROR_MESSAGES = {
   UPLOAD_FAILED: "Lỗi khi tải lên tệp",
@@ -80,6 +115,7 @@ export const UPLOAD_FILE_ERROR_MESSAGES = {
 }
 export const ASSIGNMENT_PATTERNS = {
   EXTRACT_NUMBER: /(\d+)$/,
+  SINGLE_CHOICE_LETTER: /^[A-D]/i,
 } as const
 
 export const FIRST_ASSIGNMENT_INDEX = 0

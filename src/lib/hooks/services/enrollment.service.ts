@@ -1,9 +1,77 @@
-import { NOTIFICATION_MESSAGES } from "@/lib/constants"
+import { ARRAY_LENGTH, NOTIFICATION_MESSAGES } from "@/lib/constants"
 import { ENROLLMENT_CONSTANTS } from "@/lib/constants/enrollment.constants"
 import { SchedulerService } from "@/lib/hooks/schedule/useScheduler"
 import { AttendanceWithSession } from "@/lib/types/prisma.types"
 import { LessonInput } from "@/lib/types/scheduler.types"
 import db, { AttendanceStatus, ClassType, NotificationType, Prisma } from "db"
+
+export async function updateEnrollmentsAfterLessons(
+  tx: Prisma.TransactionClient,
+  studentId: string,
+  lessonIds: string[]
+) {
+  if (!lessonIds || lessonIds.length === 0) return
+
+  const lessons = await tx.lesson.findMany({
+    where: { id: { in: lessonIds } },
+    select: { id: true, module: { select: { courseId: true } } },
+  })
+
+  type LessonWithModule = { id: string; module: { courseId: string } }
+  const courseIds = Array.from(new Set(lessons.map((l: LessonWithModule) => l.module.courseId)))
+  if (courseIds.length === 0) return
+
+  const lessonsForCourses = await tx.lesson.findMany({
+    where: { module: { courseId: { in: courseIds } } },
+    select: { id: true, module: { select: { courseId: true } } },
+  })
+
+  type LessonForCourse = { id: string; module: { courseId: string } }
+  const totalByCourse = lessonsForCourses.reduce<Record<string, number>>(
+    (acc, l: LessonForCourse) => {
+      const cid = l.module.courseId
+      acc[cid] = (acc[cid] || 0) + 1
+      return acc
+    },
+    {}
+  )
+
+  const completedProgress = await tx.userProgress.findMany({
+    where: {
+      studentId,
+      isCompleted: true,
+      lesson: { module: { courseId: { in: courseIds } } },
+    },
+    select: { lesson: { select: { module: { select: { courseId: true } } } } },
+  })
+
+  type CompletedProgressItem = { lesson: { module: { courseId: string } } }
+  const completedByCourse = completedProgress.reduce<Record<string, number>>(
+    (acc, p: CompletedProgressItem) => {
+      const cid = p.lesson.module.courseId
+      acc[cid] = (acc[cid] || 0) + 1
+      return acc
+    },
+    {}
+  )
+
+  for (const courseId of courseIds) {
+    const totalLessons = totalByCourse[courseId] ?? 0
+    if (totalLessons === ARRAY_LENGTH.EMPTY) continue
+
+    const completedLessons = completedByCourse[courseId] ?? 0
+    const progress = Math.round((completedLessons / totalLessons) * 100)
+
+    await tx.enrollment.updateMany({
+      where: { studentId, courseId },
+      data: {
+        progress,
+        lastActiveAt: new Date(),
+        ...(progress === ARRAY_LENGTH.COMPLETED ? { completedAt: new Date() } : {}),
+      },
+    })
+  }
+}
 
 export class EnrollmentService {
   static async enrollStudents(courseId: string, studentIds: string[], teacherId: string) {
@@ -119,5 +187,116 @@ export class EnrollmentService {
         return null
       })
       .filter((slot): slot is { start: Date; end: Date } => slot !== null)
+  }
+
+  static async updateEnrollmentProgress(userId: string, courseId: string) {
+    const totalLessons = await db.lesson.count({
+      where: {
+        module: { courseId },
+      },
+    })
+
+    if (totalLessons === ARRAY_LENGTH.EMPTY) return
+
+    // Count completed lessons
+    const completedLessons = await db.userProgress.count({
+      where: {
+        studentId: userId,
+        isCompleted: true,
+        lesson: {
+          module: { courseId },
+        },
+      },
+    })
+
+    const progress = Math.round((completedLessons / totalLessons) * 100)
+
+    // Update enrollment
+    await db.enrollment.updateMany({
+      where: {
+        studentId: userId,
+        courseId,
+      },
+      data: {
+        progress,
+        lastActiveAt: new Date(),
+        ...(progress === ARRAY_LENGTH.COMPLETED ? { completedAt: new Date() } : {}),
+      },
+    })
+  }
+  // Update progress for all students
+  static async updateAllEnrollmentsProgress(courseId: string) {
+    // Count total lessons in the course
+    const totalLessons = await db.lesson.count({
+      where: {
+        module: { courseId },
+      },
+    })
+
+    // If no lessons, reset progress to 0 for all
+    if (totalLessons === ARRAY_LENGTH.EMPTY) {
+      await db.enrollment.updateMany({
+        where: { courseId },
+        data: { progress: 0, completedAt: null },
+      })
+      return
+    }
+
+    const BATCH_SIZE = 100
+    let skip = 0
+    while (true) {
+      // Get all enrollments for the course
+      const enrollments = await db.enrollment.findMany({
+        where: { courseId },
+        select: { studentId: true },
+        take: BATCH_SIZE,
+        skip: skip,
+      })
+
+      if (enrollments.length === 0) break
+
+      const studentIds = enrollments.map((e) => e.studentId)
+
+      // Update progress for each student
+      // GroupBy UserProgress to get completed count for each student
+      const progressCounts = await db.userProgress.groupBy({
+        by: ["studentId"],
+        where: {
+          isCompleted: true,
+          lesson: { module: { courseId } },
+          studentId: { in: studentIds },
+        },
+        _count: { lessonId: true },
+      })
+
+      // Map studentId -> completedCount
+      const completedMap = new Map<string, number>()
+      progressCounts.forEach((p) => {
+        completedMap.set(p.studentId, p._count.lessonId)
+      })
+
+      const updates = enrollments.map((enrollment) => {
+        const completedCount = completedMap.get(enrollment.studentId) ?? 0
+        const progress = Math.round((completedCount / totalLessons) * 100)
+        const isCompleted = progress === 100 // Giả sử ARRAY_LENGTH.COMPLETED là 100
+
+        return db.enrollment.update({
+          where: {
+            studentId_courseId: {
+              studentId: enrollment.studentId,
+              courseId,
+            },
+          },
+          data: {
+            progress,
+            completedAt: isCompleted ? new Date() : null,
+          },
+        })
+      })
+
+      await db.$transaction(updates)
+
+      skip += BATCH_SIZE
+    }
   }
 }

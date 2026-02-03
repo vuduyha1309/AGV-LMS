@@ -5,15 +5,17 @@ import {
   FIRST_ASSIGNMENT_INDEX,
 } from "@/lib/constants/assignment.constants"
 import { AssignmentStatus, SubmissionStatus } from "@prisma/client"
+import type { JsonValue } from "@prisma/client/runtime/library"
 import { Ctx } from "blitz"
 import db from "db"
 
 interface AssignmentQuestion {
   id: string
   question: string | null
-  content: unknown
-  answer: unknown
-  shouldRequireFileUpload?: boolean
+  content: JsonValue
+  answer: JsonValue
+  order: number | null
+  shouldRequireFileUpload: boolean
 }
 
 export interface StudentSubmissionAnswer {
@@ -63,9 +65,18 @@ interface StudentAssignmentDetailReturn {
   shouldShuffleQuestions: boolean
   courseName: string
   moduleName: string
+  tags?: string[]
+  rubric?: unknown
   questions: AssignmentQuestion[]
   submission: StudentSubmission | null
   canAccess: boolean // True if prerequisites met, false if NOT_ASSIGNED
+  attachments?: Array<{
+    id: string
+    fileName: string
+    objectKey: string
+    fileSize: number | null
+    fileType: string | null
+  }>
 }
 
 function shuffleArray<T>(array: T[]): T[] {
@@ -77,7 +88,11 @@ function shuffleArray<T>(array: T[]): T[] {
   return shuffled
 }
 
-async function fetchAssignmentWithSubmission(assignmentId: string, userId: string) {
+async function fetchAssignmentWithSubmission(
+  assignmentId: string,
+  userId: string,
+  lessonId?: string
+) {
   return db.assignment.findUniqueOrThrow({
     where: { id: assignmentId },
     include: {
@@ -102,13 +117,28 @@ async function fetchAssignmentWithSubmission(assignmentId: string, userId: strin
           question: true,
           content: true,
           answer: true,
+          order: true,
           shouldRequireFileUpload: true,
         },
       },
-      submissions: {
-        where: {
-          studentId: userId,
+      attachments: {
+        select: {
+          id: true,
+          fileName: true,
+          objectKey: true,
+          fileSize: true,
+          fileType: true,
         },
+      },
+      submissions: {
+        where: lessonId
+          ? {
+              studentId: userId,
+              lessonId,
+            }
+          : {
+              studentId: userId,
+            },
         select: {
           id: true,
           status: true,
@@ -181,16 +211,22 @@ function buildSubmissionData(submission: SubmissionWithAttachments): StudentSubm
 }
 
 export default async function getStudentAssignmentDetail(
-  assignmentId: string,
-  ctx: Ctx
+  input: { assignmentId: string; lessonId?: string },
+  ctx?: Ctx
 ): Promise<StudentAssignmentDetailReturn> {
-  if (!ctx.session?.userId) {
+  const resolvedCtx = ctx
+
+  if (!resolvedCtx?.session?.userId) {
     throw new Error(ASSIGNMENT_ERROR_MESSAGES.NOT_AUTHENTICATED)
   }
 
   try {
-    const userId = ctx.session.userId
-    const assignment = await fetchAssignmentWithSubmission(assignmentId, userId)
+    const userId = resolvedCtx.session.userId
+    const assignment = await fetchAssignmentWithSubmission(
+      input.assignmentId,
+      userId,
+      input.lessonId
+    )
 
     const lesson = assignment.lessons[0]
     if (!lesson || !lesson.module) {
@@ -224,7 +260,7 @@ export default async function getStudentAssignmentDetail(
       .sort((a, b) => a.position - b.position)
 
     const assignmentIndex = lessonsWithAssignments.findIndex(
-      (l) => l.assignment?.id === assignmentId
+      (l) => l.assignment?.id === input.assignmentId
     )
 
     let canAccess = true
@@ -249,11 +285,14 @@ export default async function getStudentAssignmentDetail(
       shouldShuffleQuestions: assignment.shouldShuffleQuestions,
       courseName: lesson.module.course.title,
       moduleName: lesson.module.title,
+      tags: (assignment.tags as string[]) || [],
+      rubric: assignment.rubric,
       questions: assignment.shouldShuffleQuestions
         ? shuffleArray(assignment.AssignmentQuestion)
         : assignment.AssignmentQuestion,
       submission: assignment.submissions[0] ? buildSubmissionData(assignment.submissions[0]) : null,
       canAccess,
+      attachments: assignment.attachments || [],
     }
   } catch (error) {
     console.error(ASSIGNMENT_ERROR_MESSAGES.ERROR_FETCHING_ASSIGNMENT_DETAIL, error)

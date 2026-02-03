@@ -3,11 +3,11 @@
 import { AssignmentInfoCard } from "@/app/(dashboard)/components/assignment/detail/AssignmentInfoCard"
 import { AssignmentStatsCard } from "@/app/(dashboard)/components/assignment/detail/AssignmentStatsCard"
 import { StudentSubmissionsTable } from "@/app/(dashboard)/components/assignment/detail/StudentSubmissionsTable"
-import { TeacherAssignmentQuestionsCard } from "@/app/(dashboard)/components/assignment/detail/TeacherAssignmentQuestionsCard"
 import getAssignmentDetail from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
 import { FormHeaderBase } from "@/components/shared/header/FormHeaderBase"
 import { useAssignmentStats } from "@/lib/hooks"
 
+import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { TEACHER_ROUTES } from "@/lib/constants"
 import { useQuery } from "@blitzjs/rpc"
 import { Route } from "next"
@@ -26,7 +26,7 @@ export default function AssignmentDetailPage({ params }: AssignmentDetailPagePro
   const { submittedCount, averageGrade } = useAssignmentStats(assignmentData?.submissions || [])
   const router = useRouter()
   if (isLoading || !assignmentData) {
-    return <div>Loading...</div>
+    return <DashboardLoading />
   }
 
   return (
@@ -39,16 +39,23 @@ export default function AssignmentDetailPage({ params }: AssignmentDetailPagePro
 
       <div className="grid grid-cols-12 gap-6 mx-6">
         <div className="col-span-8">
-          <div className="bg-background rounded-[22px] p-6 border border-border">
-            <AssignmentInfoCard
-              assignmentName={assignmentData.assignmentName}
-              instructions={assignmentData.instructions}
-              duration={assignmentData.duration}
-              onEdit={() => {
-                router.push(TEACHER_ROUTES.ASSIGNMENT.EDIT(assignmentId) as Route)
-              }}
-            />
-          </div>
+          <AssignmentInfoCard
+            assignmentName={assignmentData.assignmentName || "Không có tiêu đề"}
+            description={assignmentData.description}
+            instructions={assignmentData.instructions}
+            duration={assignmentData.duration}
+            maxScore={assignmentData.maxScore}
+            assignmentStatus={assignmentData.assignmentStatus}
+            questions={assignmentData.questions}
+            canSubmitLate={assignmentData.canSubmitLate}
+            shouldShuffleQuestions={assignmentData.shouldShuffleQuestions}
+            rubric={assignmentData.rubric}
+            tags={assignmentData.tags}
+            attachments={assignmentData.attachments}
+            onEdit={() => {
+              router.push(TEACHER_ROUTES.ASSIGNMENT.EDIT(assignmentId) as Route)
+            }}
+          />
         </div>
 
         <div className="col-span-4">
@@ -63,7 +70,6 @@ export default function AssignmentDetailPage({ params }: AssignmentDetailPagePro
       </div>
 
       <div className="mx-6 space-y-6">
-        <TeacherAssignmentQuestionsCard questions={assignmentData.questions} />
         <StudentSubmissionsTable
           submissions={assignmentData.submissions}
           assignmentId={assignmentId}

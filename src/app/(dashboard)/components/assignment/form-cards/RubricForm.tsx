@@ -1,7 +1,8 @@
 "use client"
 
-import { AssignmentInput } from "@/app/(dashboard)/components/assignment/form-input"
+import { RubricFormFields } from "@/app/(dashboard)/components/assignment/form-cards/RubricFormFields"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants/icons.constants"
+import { useDebouncedCallback } from "@/lib/hooks/assignment/useDebounce"
 import { RubricItem } from "@/lib/types/assignment.types"
 import { useEffect, useState } from "react"
 
@@ -9,31 +10,53 @@ interface RubricFormProps {
   rubric: RubricItem
   onUpdate: (updates: Partial<RubricItem>) => void
   onDelete: () => void
+  hideDelete?: boolean
+  maxScore?: number | null
+  totalRubricPoints?: number
 }
 
-export function RubricForm({ rubric, onUpdate, onDelete }: RubricFormProps) {
+export function RubricForm({
+  rubric,
+  onUpdate,
+  onDelete,
+  hideDelete,
+  maxScore,
+  totalRubricPoints,
+}: RubricFormProps) {
   const [localData, setLocalData] = useState(rubric)
 
   useEffect(() => {
     setLocalData(rubric)
   }, [rubric])
 
-  const handleTitleChange = (value: string) => {
-    setLocalData((prev) => ({ ...prev, title: value }))
+  const validateAndUpdate = (points: number) => {
+    if (!points || points <= 0 || (!maxScore && maxScore !== 0)) return
+    const newTotal = (totalRubricPoints || 0) - (rubric.points || 0) + points
+    if (newTotal > maxScore) return
+    onUpdate({ points })
+  }
+
+  const debouncedTitleUpdate = useDebouncedCallback((value: string) => {
     onUpdate({ title: value })
-  }
+  }, 2000)
 
-  const handleDescriptionChange = (value: string) => {
-    setLocalData((prev) => ({ ...prev, description: value }))
+  const debouncedDescriptionUpdate = useDebouncedCallback((value: string) => {
     onUpdate({ description: value })
-  }
+  }, 2000)
 
-  const handlePointsChange = (value: string) => {
-    const points = value ? parseInt(value) : null
-    setLocalData((prev) => ({ ...prev, points: points || 0 }))
-    if (points && points > 0) {
-      onUpdate({ points })
+  const debouncedPointsUpdate = useDebouncedCallback(validateAndUpdate, 2000)
+
+  const getPointsError = () => {
+    if (!maxScore && maxScore !== 0) {
+      return "Vui lòng điền điểm của bài tập"
     }
+
+    const newTotal = (totalRubricPoints || 0) - (rubric.points || 0) + (localData.points || 0)
+    if (newTotal > maxScore) {
+      return `Tổng điểm rubric (${newTotal}) phải nhỏ hơn hoặc bằng điểm của bài tập (${maxScore})`
+    }
+
+    return undefined
   }
 
   if (!rubric.id) {
@@ -42,38 +65,24 @@ export function RubricForm({ rubric, onUpdate, onDelete }: RubricFormProps) {
 
   return (
     <div className="flex gap-3 items-end border rounded-lg p-4 bg-white">
-      <div className="flex-1">
-        <label className="block text-xs font-semibold text-gray-600 mb-1">Tiêu chí</label>
-        <AssignmentInput
-          placeholder="Nhập tiêu chí"
-          value={localData.title}
-          onChange={(e) => handleTitleChange(e.target.value)}
-        />
-      </div>
-      <div className="flex-1">
-        <label className="block text-xs font-semibold text-gray-600 mb-1">Số điểm</label>
-        <AssignmentInput
-          placeholder="Nhập số điểm"
-          type="number"
-          value={localData.points || ""}
-          onChange={(e) => handlePointsChange(e.target.value)}
-        />
-      </div>
-      <div className="flex-1">
-        <label className="block text-xs font-semibold text-gray-600 mb-1">Mô tả</label>
-        <AssignmentInput
-          placeholder="Nhập mô tả"
-          value={localData.description}
-          onChange={(e) => handleDescriptionChange(e.target.value)}
-        />
-      </div>
+      <RubricFormFields
+        localData={localData}
+        setLocalData={setLocalData}
+        onTitleChange={debouncedTitleUpdate}
+        onPointsChange={debouncedPointsUpdate}
+        onDescriptionChange={debouncedDescriptionUpdate}
+        pointsError={getPointsError()}
+        maxScore={maxScore}
+      />
       <div>
-        <button
-          onClick={onDelete}
-          className="h-8 w-10 flex items-center justify-center text-red-500 hover:bg-red-50 rounded transition-colors"
-        >
-          <ASSIGNMENT_PAGE_ICONS.TRASH className="h-4 w-4" />
-        </button>
+        {!hideDelete && (
+          <button
+            onClick={onDelete}
+            className="h-8 w-10 flex items-center justify-center text-red-500 hover:bg-red-50 rounded transition-colors"
+          >
+            <ASSIGNMENT_PAGE_ICONS.TRASH className="h-4 w-4" />
+          </button>
+        )}
       </div>
     </div>
   )

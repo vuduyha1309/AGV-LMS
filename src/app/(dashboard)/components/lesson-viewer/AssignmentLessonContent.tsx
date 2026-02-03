@@ -1,88 +1,69 @@
-"use client"
-
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { LESSON_TYPE_ICONS, LESSON_TYPE_OPTIONS, LESSON_VIEWER_LABELS } from "@/lib/constants"
+import { useLessonViewerContext } from "@/app/(dashboard)/components/lesson-viewer/context/lesson-viewer.context"
+import { LessonViewer } from "@/app/(dashboard)/components/lesson-viewer/LessonViewer"
+import { LESSON_TYPE_ICONS, LESSON_VIEWER_LABELS } from "@/lib/constants"
+import { useLessonContent } from "@/lib/hooks/lesson/useLessonContent"
 import { LessonDetail } from "@/lib/types/course.types"
-import { Clock, MessageSquare, PlayCircle } from "lucide-react"
+import { Clock } from "lucide-react"
 
 interface AssignmentLessonContentProps {
   lesson: LessonDetail
-  lessonIndex: number
-  totalLessons: number
-  onStartAssignment: () => void
-  onViewDiscussion: () => void
 }
 
-export function AssignmentLessonContent({
-  lesson,
-  lessonIndex,
-  totalLessons,
-  onStartAssignment,
-  onViewDiscussion,
-}: AssignmentLessonContentProps) {
+export function AssignmentLessonContent({ lesson }: AssignmentLessonContentProps) {
+  const { currentIndex, totalLessons, onStartAssignment, onViewDiscussion } =
+    useLessonViewerContext()
+
+  const { lessonTypeInfo, durationText, isStudent, lessonIndexLabel } = useLessonContent({
+    lesson,
+    currentIndex,
+    totalLessons,
+  })
+
   const Icon = LESSON_TYPE_ICONS[lesson.type] || LESSON_TYPE_ICONS.ASSIGNMENT
-  const lessonTypeInfo = LESSON_TYPE_OPTIONS[lesson.type]
-  const durationText = lesson.duration
-    ? `${lesson.duration} ${LESSON_VIEWER_LABELS.QUIZ_ASSIGNMENT.MINUTES_SUFFIX}`
-    : ""
 
   return (
-    <div className="w-full p-4 sm:p-12 space-y-10">
+    <div className="w-full sm:p-4 space-y-12">
       {/* Assignment Display Area */}
-      <div className="w-full aspect-video bg-foreground rounded-3xl shadow-2xl overflow-hidden relative border-4 border-card flex flex-col items-center justify-center">
-        <div className="text-center">
-          <div className="h-24 w-24 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
-            <Icon className="h-12 w-12 text-primary" />
-          </div>
-          <p className="text-background text-lg font-bold">
-            {LESSON_VIEWER_LABELS.QUIZ_ASSIGNMENT.READY_TEXT}
-          </p>
-          {durationText && (
-            <div className="flex items-center justify-center gap-2 mt-4 text-background/60">
-              <Clock className="h-4 w-4" />
-              <span className="text-sm font-medium">
-                {LESSON_VIEWER_LABELS.QUIZ_ASSIGNMENT.DURATION_LABEL}: {durationText}
-              </span>
+      <LessonViewer.Display>
+        <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-foreground to-foreground/90 overflow-hidden">
+          {/* Decorative Background Elements */}
+          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -mr-32 -mt-32 animate-pulse" />
+          <div className="absolute bottom-0 left-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -ml-32 -mb-32 animate-pulse" />
+
+          <div className="text-center relative z-10">
+            <div className="h-28 w-28 rounded-[2rem] bg-background/10 backdrop-blur-2xl flex items-center justify-center mx-auto mb-8 border border-background/20 shadow-2xl transform hover:rotate-6 transition-transform duration-500">
+              <Icon className="h-14 w-14 text-background/80" />
             </div>
-          )}
-        </div>
-      </div>
-
-      {/* Lesson Info */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-20 border-b border-border">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-black text-primary uppercase tracking-widest">
-              {LESSON_VIEWER_LABELS.CONTENT.LESSON_PREFIX} {lessonIndex}{" "}
-              {LESSON_VIEWER_LABELS.CONTENT.OF} {totalLessons}
-            </span>
+            <p className="text-background text-2xl font-black tracking-tight mb-4">
+              {LESSON_VIEWER_LABELS.QUIZ_ASSIGNMENT.READY_TEXT}
+            </p>
+            {durationText && (
+              <div className="flex items-center justify-center gap-3 py-2 px-6 rounded-full bg-background/5 backdrop-blur-md border border-background/10 text-background/60">
+                <Clock className="h-5 w-5 text-primary" />
+                <span className="text-sm font-bold tracking-wide">
+                  {LESSON_VIEWER_LABELS.QUIZ_ASSIGNMENT.DURATION_LABEL}: {durationText}
+                </span>
+              </div>
+            )}
           </div>
-          <h1 className="text-3xl font-black text-foreground tracking-tight">{lesson.title}</h1>
-          <Badge variant="secondary" className="mt-2">
-            {lessonTypeInfo.label.toUpperCase()} • {durationText}
-          </Badge>
         </div>
+      </LessonViewer.Display>
 
-        {/* Actions */}
-        <div className="flex items-center gap-2 w-full sm:w-auto">
-          <Button
-            variant="secondary"
-            className="flex-1 sm:flex-none h-11 rounded-xl font-bold bg-card"
-            onClick={onViewDiscussion}
-          >
-            <MessageSquare className="h-4 w-4 mr-2" />
-            {LESSON_VIEWER_LABELS.ACTIONS.DISCUSSION}
-          </Button>
-          <Button
-            variant="default"
-            className="flex-1 sm:flex-none h-11 rounded-xl font-black px-8 bg-primary shadow-xs shadow-primary/20"
-            onClick={onStartAssignment}
-          >
-            <PlayCircle className="h-4 w-4 mr-2" />
-            {LESSON_VIEWER_LABELS.ACTIONS.START_ASSIGNMENT}
-          </Button>
-        </div>
+      {/* Lesson Info & Actions */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <LessonViewer.Info
+          indexLabel={lessonIndexLabel}
+          title={lesson.title}
+          typeLabel={lessonTypeInfo.label}
+          durationText={durationText}
+        />
+
+        <LessonViewer.Actions
+          isStudent={isStudent}
+          isAssignment={true}
+          onStartAssignment={onStartAssignment}
+          onViewDiscussion={onViewDiscussion}
+        />
       </div>
     </div>
   )

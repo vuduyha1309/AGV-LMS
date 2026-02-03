@@ -55,9 +55,9 @@ export function QuestionItem({
   const options = extractOptions(question.content)
 
   return (
-    <div className="p-5 border border-gray-200 rounded-lg bg-white space-y-4">
+    <div className="p-4 border rounded-[22px] bg-white space-y-4">
       <div className="flex items-start gap-3">
-        <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-primary-blue text-white rounded-full text-sm font-bold">
+        <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center border-2 border-gray-400 rounded-full text-sm font-semibold text-gray-700">
           {index + 1}
         </span>
         <div className="flex-1 w-full">
@@ -67,7 +67,7 @@ export function QuestionItem({
 
           {questionType === "single-choice" && (
             <div className="mb-4">
-              <p className="text-sm font-medium text-gray-700 mb-2">Các lựa chọn:</p>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">Lựa chọn</label>
               <div>
                 {options ? (
                   <OptionRenderer options={options} submittedAnswer={submittedAnswer} />
@@ -86,21 +86,20 @@ export function QuestionItem({
 
               {submittedFiles && submittedFiles.length > 0 && (
                 <div className="mt-4 space-y-2">
-                  <p className="text-sm font-medium text-gray-700">Các file đã tải lên:</p>
-                  <div className="space-y-1">
+                  <label className="block text-sm font-medium text-gray-700">
+                    Các file đã tải lên:
+                  </label>
+                  <div className="space-y-2">
                     {submittedFiles.map((file, idx) => {
                       const fileId = file.id || `file-${idx}`
                       return (
                         <div
                           key={idx}
-                          className="flex items-center justify-between bg-gray-50 p-3 rounded-lg border border-gray-200 hover:bg-gray-100 transition-colors"
+                          className="flex items-center justify-between gap-3 bg-gray-50 p-2 px-3 rounded-lg border border-gray-200 hover:bg-gray-100 transition-colors"
                         >
-                          <div className="flex items-center gap-2 flex-1 min-w-0">
-                            <span className="text-sm text-gray-900 truncate">{file.fileName}</span>
-                            <span className="text-xs text-gray-500 whitespace-nowrap">
-                              ({file.fileSize ? (file.fileSize / 1024 / 1024).toFixed(2) : "0"} MB)
-                            </span>
-                          </div>
+                          <span className="text-sm text-gray-900 truncate flex-1">
+                            {file.fileName}
+                          </span>
                           <button
                             onClick={() =>
                               handleDownloadFile({
@@ -110,13 +109,13 @@ export function QuestionItem({
                               })
                             }
                             disabled={downloadingFileId === fileId}
-                            className="ml-2 flex items-center gap-1 text-xs text-blue-600 hover:text-blue-700 font-medium hover:bg-blue-50 px-2 py-1 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="flex items-center gap-1 text-xs text-blue-600 hover:text-blue-700 font-medium hover:bg-blue-50 px-2 py-1 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
                           >
                             {(() => {
                               const DownloadIcon = FILE_UPLOAD_ICONS.DOWNLOAD
                               return <DownloadIcon size={14} />
                             })()}
-                            {downloadingFileId === fileId ? "Đang tải..." : "Tải xuống"}
+                            {downloadingFileId === fileId ? "Đang tải..." : "Tải Xuống"}
                           </button>
                         </div>
                       )

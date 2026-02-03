@@ -1,3 +1,4 @@
+import { updateEnrollmentsAfterLessons } from "@/lib/hooks/services/enrollment.service"
 import { SubmissionStatus } from "@prisma/client"
 import db from "db"
 
@@ -42,7 +43,6 @@ export class SubmissionService {
         })
       }
 
-      // 3. Save submission files
       if (input.files.length > 0) {
         await tx.submissionFile.createMany({
           data: input.files.map((file) => ({
@@ -53,6 +53,7 @@ export class SubmissionService {
             fileSize: file.fileSize,
             fileType: file.fileType,
           })),
+          skipDuplicates: true,
         })
       }
 
@@ -78,6 +79,9 @@ export class SubmissionService {
             },
           })
         }
+
+        const lessonIds = input.lessons.map((l) => l.id)
+        await updateEnrollmentsAfterLessons(tx, studentId, lessonIds)
       }
 
       return updatedSubmission

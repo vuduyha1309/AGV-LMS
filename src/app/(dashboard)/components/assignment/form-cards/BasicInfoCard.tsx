@@ -6,7 +6,9 @@ import {
   TagsInput,
 } from "@/app/(dashboard)/components/assignment/form-input"
 
-import { ASSIGNMENT_PAGE_ICONS, ASSIGNMENT_STATUS } from "@/lib/constants"
+import { ASSIGNMENT_PAGE_ICONS, ASSIGNMENT_STATUS, DEFAULT_VALUES } from "@/lib/constants"
+import { ASSIGNMENT_VALIDATION_ERRORS } from "@/lib/constants/assignment-validation"
+import { ASSIGNMENT_VALIDATION } from "@/lib/constants/assignment.constants"
 import type { FormData } from "@/lib/types/assignment.types"
 import type { AssignmentStatus } from "@prisma/client"
 
@@ -17,6 +19,26 @@ interface BasicInfoCardProps {
 }
 
 export function BasicInfoCard({ formData, onFormChange }: BasicInfoCardProps) {
+  // Validation logic for maxScore
+  const isPublished = formData.assignmentStatus === ASSIGNMENT_STATUS.PUBLISHED
+  const maxScoreError =
+    isPublished && formData.maxScore && formData.maxScore !== 100
+      ? ASSIGNMENT_VALIDATION_ERRORS.maxScoreInvalid
+      : undefined
+
+  const handleMaxScoreChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value
+    if (value === "") {
+      onFormChange("maxScore", DEFAULT_VALUES.MIN_SCORE)
+      return
+    }
+
+    const numValue = parseInt(value, 10)
+    if (!isNaN(numValue) && numValue >= 0 && numValue <= DEFAULT_VALUES.MAX_ASSIGNMENT_SCORE) {
+      onFormChange("maxScore", numValue)
+    }
+  }
+
   return (
     <AssignmentFormCard icon={ASSIGNMENT_PAGE_ICONS.FILE_TEXT} title="Thông tin cơ bản">
       <div className="grid grid-cols-1 md:grid-cols-6 gap-4 mb-4">
@@ -26,6 +48,7 @@ export function BasicInfoCard({ formData, onFormChange }: BasicInfoCardProps) {
             placeholder="Nhập tiêu đề bài tập"
             value={formData.title ?? ""}
             onChange={(e) => onFormChange("title", e.target.value)}
+            maxLength={ASSIGNMENT_VALIDATION.TITLE_MAX_LENGTH}
           />
         </div>
         <div className="md:col-span-2">
@@ -59,6 +82,7 @@ export function BasicInfoCard({ formData, onFormChange }: BasicInfoCardProps) {
           rows={2}
           value={formData.description ?? ""}
           onChange={(e) => onFormChange("description", e.target.value)}
+          maxLength={ASSIGNMENT_VALIDATION.DESCRIPTION_MAX_LENGTH}
         />
       </div>
 
@@ -74,10 +98,11 @@ export function BasicInfoCard({ formData, onFormChange }: BasicInfoCardProps) {
         <AssignmentInput
           label="Điểm tối đa"
           type="number"
+          min="0"
+          max="100"
           value={String(formData.maxScore ?? "")}
-          onChange={(e) =>
-            onFormChange("maxScore", e.target.value ? parseInt(e.target.value, 10) : 0)
-          }
+          onChange={handleMaxScoreChange}
+          error={maxScoreError}
         />
       </div>
     </AssignmentFormCard>

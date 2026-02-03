@@ -3,15 +3,8 @@
 import { UpdateProfileInput } from "@/app/(dashboard)/data/schema/settings.schema"
 import { FormControl, FormField, FormItem, FormLabel } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
-import { LANGUAGE_OPTIONS, SETTINGS_LABELS, TIMEZONE_OPTIONS } from "@/lib/constants"
+import { SETTINGS_LABELS } from "@/lib/constants"
 import { UseFormReturn } from "react-hook-form"
 
 interface ProfileFormProps {
@@ -84,7 +77,7 @@ export function ProfileForm({ form, email }: ProfileFormProps) {
       />
 
       {/* Timezone and Language row */}
-      <div className="grid gap-6 md:grid-cols-2">
+      {/* <div className="grid gap-6 md:grid-cols-2">
         <FormField
           control={form.control}
           name="timezone"
@@ -142,7 +135,7 @@ export function ProfileForm({ form, email }: ProfileFormProps) {
             </FormItem>
           )}
         />
-      </div>
+      </div> */}
     </div>
   )
 }

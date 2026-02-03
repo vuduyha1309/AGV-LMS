@@ -29,23 +29,27 @@ export async function uploadAssignmentFiles(
   const uploadedFiles = []
 
   for (const file of files) {
-    const fileBuffer = Buffer.from(await file.arrayBuffer())
-    const fileBufferBase64 = fileBuffer.toString("base64")
+    try {
+      const fileBuffer = Buffer.from(await file.arrayBuffer())
+      const fileBufferBase64 = fileBuffer.toString("base64")
 
-    const { objectKey } = await uploadFileMutation({
-      fileName: file.name,
-      fileBuffer: fileBufferBase64,
-      contentType: file.type || "application/octet-stream",
-      filePath: "assignments",
-      assignmentId,
-    })
+      const { objectKey } = await uploadFileMutation({
+        fileName: file.name,
+        fileBuffer: fileBufferBase64,
+        contentType: file.type || "application/octet-stream",
+        filePath: "assignments",
+        assignmentId,
+      })
 
-    uploadedFiles.push({
-      fileName: file.name,
-      objectKey,
-      fileSize: file.size,
-      fileType: file.type || "application/octet-stream",
-    })
+      uploadedFiles.push({
+        fileName: file.name,
+        objectKey,
+        fileSize: file.size,
+        fileType: file.type || "application/octet-stream",
+      })
+    } catch (error) {
+      throw error
+    }
   }
 
   return uploadedFiles
@@ -55,4 +59,10 @@ export async function uploadAssignmentFiles(
 
 export const indexToLetter = (index: number): string => {
   return String.fromCharCode(65 + index)
+}
+
+//convert letter to index (A -> 0, B -> 1, C -> 2, etc.)
+export const letterToIndex = (letter: string): number => {
+  const upperLetter = letter.toUpperCase()
+  return upperLetter.charCodeAt(0) - 65
 }

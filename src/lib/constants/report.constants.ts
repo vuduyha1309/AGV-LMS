@@ -2,6 +2,7 @@ import { ChecklistState } from "@/lib/types/report.types"
 
 export const REPORT_CONFIG = {
   TITLES: {
+    CREATE_REPORT: "Báo cáo ngày",
     DIALOG: "Báo cáo ngày",
     DESC: "Tổng kết hoạt động học tập của bạn trong ngày hôm nay.",
     ATTENDANCE: "Điểm danh",
@@ -69,4 +70,43 @@ export const TEACHER_REPORT_CONFIG = {
     NO_ASSIGNMENT: "Không có bài tập",
     NO_CHECKLIST: "Không ghi nhận",
   },
+}
+export const REPORT_UI_CONFIG = {
+  NOTE_TRUNCATE_LENGTH: 80,
+  TRUNCATE_SUFFIX: "...",
+  EMPTY_NOTE: "--",
+}
+export const ASSIGNMENT_STATUS_UI: Record<
+  string,
+  { label: string; bg: string; text: string; border: string }
+> = {
+  SUBMITTED: {
+    label: "Đã nộp",
+    bg: "bg-info/10",
+    text: "text-info",
+    border: "border-info/20",
+  },
+  LATE: {
+    label: "Trễ hạn",
+    bg: "bg-destructive/10",
+    text: "text-destructive",
+    border: "border-destructive/20",
+  },
+  GRADED: {
+    label: "Đã chấm",
+    bg: "bg-[var(--success)]/10",
+    text: "text-[var(--success)]",
+    border: "border-[var(--success)]/20",
+  },
+  PENDING: {
+    label: "Đang làm",
+    bg: "bg-muted",
+    text: "text-muted-foreground",
+    border: "border-border",
+  },
+}
+
+export const ASSIGNMENT_SCORE_UI = {
+  container: "bg-warning/10 border-warning/20",
+  badge: "text-warning bg-warning/20",
 }

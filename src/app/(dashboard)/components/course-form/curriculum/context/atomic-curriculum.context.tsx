@@ -2,7 +2,8 @@
 
 import { createContext, ReactNode, useContext } from "react"
 
-import { ModuleWithLessons, useAtomicCurriculum } from "@/lib/hooks"
+import { useAtomicCurriculum } from "@/lib/hooks"
+import { ModuleWithLessons } from "@/lib/types/course.types"
 
 type AtomicCurriculumContextType = ReturnType<typeof useAtomicCurriculum>
 
@@ -12,14 +13,16 @@ interface AtomicCurriculumProviderProps {
   children: ReactNode
   courseId: string | null
   initialModules?: ModuleWithLessons[]
+  onMutationSuccess?: () => Promise<void> | void
 }
 
 export function AtomicCurriculumProvider({
   children,
   courseId,
   initialModules = [],
+  onMutationSuccess,
 }: AtomicCurriculumProviderProps) {
-  const curriculum = useAtomicCurriculum({ courseId, initialModules })
+  const curriculum = useAtomicCurriculum({ courseId, initialModules, onMutationSuccess })
 
   return (
     <AtomicCurriculumContext.Provider value={curriculum}>

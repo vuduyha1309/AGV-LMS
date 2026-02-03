@@ -1,74 +1,129 @@
 "use client"
 
+import { AssignmentAttachmentsView } from "@/app/(dashboard)/components/assignment/detail/AssignmentAttachmentsView"
+import { AssignmentBasicInfoView } from "@/app/(dashboard)/components/assignment/detail/AssignmentBasicInfoView"
+import { AssignmentInstructionsView } from "@/app/(dashboard)/components/assignment/detail/AssignmentInstructionsView"
+import { AssignmentRubricView } from "@/app/(dashboard)/components/assignment/detail/AssignmentRubricView"
+import { StudentAssignmentQuestionsCard } from "@/app/(dashboard)/components/assignment/detail/StudentAssignmentQuestionsCard"
+import { StudentAssignmentReviewCard } from "@/app/(dashboard)/components/assignment/detail/StudentAssignmentReviewCard"
+import { TeacherAssignmentQuestionsCard } from "@/app/(dashboard)/components/assignment/detail/TeacherAssignmentQuestionsCard"
+import { TabsBar } from "@/app/(dashboard)/components/assignment/list"
 import type { AssignmentDetail } from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
-import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
+import { StudentSubmissionAnswer } from "@/app/(dashboard)/data/queries/assigment/get-student-assignment-detail.query"
+import { CREATE_ASSIGNMENT_TABS, CREATE_ASSIGNMENT_TABS_ARRAY } from "@/lib/constants"
 import { SubmissionStatus } from "@prisma/client"
+import { useState } from "react"
 
-type AssignmentInfoCardProps = Pick<
-  AssignmentDetail,
-  "assignmentName" | "instructions" | "duration"
+type AssignmentInfoCardProps = Partial<
+  Pick<
+    AssignmentDetail,
+    | "assignmentName"
+    | "instructions"
+    | "duration"
+    | "description"
+    | "maxScore"
+    | "assignmentStatus"
+    | "canSubmitLate"
+    | "shouldShuffleQuestions"
+    | "rubric"
+    | "questions"
+    | "tags"
+    | "attachments"
+  >
 > & {
+  assignmentName: string
   onEdit?: () => void
   courseName?: string | null
   submissionStatus?: SubmissionStatus | null
+  hideRubric?: boolean
+  isStudent?: boolean
+  canDoAssignment?: boolean
+  answers?: { questionId: string; answer: unknown }[]
+  onAnswersChange?: (answers: { questionId: string; answer: unknown }[]) => void
+  onFilesChange?: (files: { questionId: string; files: File[] }[]) => void
+  submittedAnswers?: StudentSubmissionAnswer[]
+  questionsCardRef?: React.Ref<HTMLDivElement>
 }
 
 export function AssignmentInfoCard({
   assignmentName,
   instructions,
   duration,
+  description,
+  maxScore,
+  assignmentStatus,
+  canSubmitLate,
+  shouldShuffleQuestions,
+  rubric,
+  tags,
+  attachments,
+  questions = [],
   onEdit,
-  courseName,
-  submissionStatus,
+  hideRubric,
+  isStudent,
+  canDoAssignment,
+  answers,
+  onAnswersChange,
+  onFilesChange,
+  submittedAnswers,
+  questionsCardRef,
 }: AssignmentInfoCardProps) {
+  const [activeTab, setActiveTab] = useState(CREATE_ASSIGNMENT_TABS.QUESTION)
+  const tabsArray = CREATE_ASSIGNMENT_TABS_ARRAY
+
   return (
-    <div className="space-y-4">
-      <div className="flex items-start justify-between">
-        <div className="flex-1">
-          {courseName && (
-            <div className="inline-block px-2 mb-4 bg-blue-50 border border-blue-100 rounded-[12px] text-blue-700 font-semibold text-xs">
-              {courseName}
-            </div>
-          )}
-          <h2 className="text-3xl font-black text-foreground">{assignmentName}</h2>
+    <>
+      <AssignmentBasicInfoView
+        assignmentName={assignmentName}
+        description={description}
+        duration={duration}
+        maxScore={maxScore}
+        assignmentStatus={assignmentStatus}
+        canSubmitLate={canSubmitLate}
+        shouldShuffleQuestions={shouldShuffleQuestions}
+        tags={tags}
+        isStudent={isStudent}
+        onEdit={onEdit}
+      />
 
-          <div className="flex items-center gap-4 mt-6">
-            {duration && (
-              <div className="flex items-center gap-2 text-sm text-muted-foreground py-2">
-                <ASSIGNMENT_PAGE_ICONS.CLOCK className="w-4 h-4" />
-                <span>
-                  Duration: <span className="font-bold text-foreground">{duration} minutes</span>
-                </span>
-              </div>
+      <div className="mt-6">
+        <TabsBar
+          tabs={tabsArray}
+          defaultTab={CREATE_ASSIGNMENT_TABS.QUESTION}
+          onTabChange={setActiveTab}
+        >
+          <div className="mt-4 bg-background rounded-[22px] p-6 border border-border">
+            {activeTab === CREATE_ASSIGNMENT_TABS.QUESTION &&
+              (isStudent ? (
+                canDoAssignment ? (
+                  <StudentAssignmentQuestionsCard
+                    ref={questionsCardRef}
+                    questions={questions}
+                    initialAnswers={answers}
+                    onAnswersChange={onAnswersChange}
+                    onFilesChange={onFilesChange}
+                  />
+                ) : (
+                  <StudentAssignmentReviewCard
+                    questions={questions}
+                    submittedAnswers={(submittedAnswers || []) as StudentSubmissionAnswer[]}
+                  />
+                )
+              ) : (
+                <TeacherAssignmentQuestionsCard questions={questions} />
+              ))}
+            {activeTab === CREATE_ASSIGNMENT_TABS.INSTRUCTIONS && (
+              <AssignmentInstructionsView instructions={instructions} />
             )}
-            {submissionStatus && (
-              <div className="text-xs py-2">
-                <span className="text-muted-foreground">Status: </span>
-                <span className="font-bold text-foreground">{submissionStatus}</span>
-              </div>
+            {activeTab === CREATE_ASSIGNMENT_TABS.RUBRIC && !hideRubric && (
+              <AssignmentRubricView rubric={rubric as unknown as string | null} />
+            )}
+            {activeTab === CREATE_ASSIGNMENT_TABS.ATTACHMENTS && (
+              <AssignmentAttachmentsView attachments={attachments} />
             )}
           </div>
-        </div>
-        {onEdit && (
-          <button
-            onClick={onEdit}
-            className="px-3 py-1 bg-gray-100 border border-gray-200 rounded-lg text-sm font-semibold text-foreground hover:bg-gray-100 transition-colors"
-          >
-            Edit
-          </button>
-        )}
+        </TabsBar>
       </div>
-
-      {instructions && (
-        <div className="space-y-2 pt-10 border-t border-border">
-          <div className="py-2">
-            <h3 className="text-xs font-black text-gray-400 uppercase tracking-wider">
-              Instructions
-            </h3>
-          </div>
-          <p className="text-sm text-foreground leading-relaxed">{instructions}</p>
-        </div>
-      )}
-    </div>
+    </>
   )
 }

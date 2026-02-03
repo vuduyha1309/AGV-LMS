@@ -18,18 +18,12 @@ export function CourseTableRow({ course, onEdit, onView }: CourseTableRowProps) 
   return (
     <TableRow className="group">
       {/* Course Content */}
-      <TableCell className="font-medium">
+      <TableCell className="font-medium max-w-0 w-full">
         <div className="flex items-center gap-4">
-          <div className="h-12 w-20 rounded overflow-hidden shrink-0 border">
-            <Image
-              src={imageUrl}
-              alt={course.title}
-              width={80}
-              height={48}
-              className="w-full h-full object-cover"
-            />
+          <div className="relative aspect-video w-24 rounded-lg overflow-hidden shrink-0 border bg-muted">
+            <Image src={imageUrl} alt={course.title} fill className="w-full h-full object-cover" />
           </div>
-          <div className="min-w-0">
+          <div className="flex-1 min-w-0">
             <p
               className="font-bold truncate group-hover:text-primary transition-colors cursor-pointer"
               onClick={() => onView?.(course.id)}
@@ -49,7 +43,7 @@ export function CourseTableRow({ course, onEdit, onView }: CourseTableRowProps) 
       </TableCell>
 
       {/* Students - enrollment count */}
-      <TableCell>
+      <TableCell className="whitespace-nowrap">
         <div className="flex items-center gap-1.5 text-xs">
           <Users className="h-3 w-3 text-muted-foreground" />
           <span className="font-bold ">{course._count.enrollments}</span> sinh viên

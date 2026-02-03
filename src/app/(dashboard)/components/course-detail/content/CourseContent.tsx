@@ -4,21 +4,36 @@ import { CourseLessonInfo } from "@/app/(dashboard)/components/course-detail/con
 import { LessonContentRenderer } from "@/app/(dashboard)/components/course-detail/content/LessonContentRenderer"
 import { Card } from "@/components/ui/card"
 import { LessonDetail } from "@/lib/types/course.types"
+import { SubmissionStatus } from "@prisma/client"
 
 interface CourseContentProps {
   selectedLesson: LessonDetail | null
   description?: string
+  assignmentId?: string
+  submissionStatus?: SubmissionStatus | null
+  lessonId?: string
+  onView?: (
+    assignmentId: string,
+    submissionStatus: SubmissionStatus | null,
+    lessonId?: string
+  ) => void
   onLessonClick?: () => void
   onStartAssignment?: () => void
   hidePreview?: boolean
+  isTeacher?: boolean
 }
 
 export function CourseContent({
   selectedLesson,
   description,
+  assignmentId,
+  submissionStatus,
+  lessonId,
+  onView,
   onLessonClick,
   onStartAssignment,
   hidePreview = false,
+  isTeacher = false,
 }: CourseContentProps) {
   const showLessonInfo = selectedLesson?.type
 
@@ -30,9 +45,14 @@ export function CourseContent({
       {showLessonInfo && (
         <CourseLessonInfo
           lesson={selectedLesson}
+          lessonId={lessonId}
           description={description}
-          onStartAssignment={onStartAssignment}
+          assignmentId={assignmentId}
+          submissionStatus={submissionStatus}
+          onView={onView}
           onNavigation={onLessonClick}
+          onStartAssignment={onStartAssignment}
+          isTeacher={isTeacher}
         />
       )}
     </Card>

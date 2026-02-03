@@ -4,8 +4,9 @@ import {
   SUBMISSION_ERROR_MESSAGES,
   SUBMISSION_VALIDATION_MESSAGES,
 } from "@/lib/constants/submission.constants"
+import { logActivity } from "@/lib/helpers/activity-log"
 import { SubmissionService } from "@/lib/hooks/services/submission.service"
-import { NotificationType, SubmissionStatus } from "@prisma/client"
+import { EntityType, LogAction, NotificationType, SubmissionStatus } from "@prisma/client"
 import { Ctx } from "blitz"
 import db from "db"
 
@@ -24,7 +25,12 @@ interface SaveStudentSubmissionInput {
 }
 
 export default async function saveStudentSubmission(input: SaveStudentSubmissionInput, ctx: Ctx) {
-  if (!ctx.session?.userId) throw new Error(SUBMISSION_ERROR_MESSAGES.NOT_AUTHENTICATED)
+  if (!ctx.session?.userId) {
+    return {
+      success: false,
+      error: SUBMISSION_ERROR_MESSAGES.NOT_AUTHENTICATED,
+    }
+  }
   const studentId = ctx.session.userId
 
   try {
@@ -45,7 +51,10 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
     )
     for (const question of questionsRequiringFile) {
       if (!input.files.some((f) => f.questionId === question.id && f.objectKey)) {
-        throw new Error(SUBMISSION_VALIDATION_MESSAGES.REQUIRED_FILE_MISSING)
+        return {
+          success: false,
+          error: SUBMISSION_VALIDATION_MESSAGES.REQUIRED_FILE_MISSING,
+        }
       }
     }
 
@@ -55,15 +64,21 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
         assignmentId: input.assignmentId,
         studentId: studentId,
         status: SubmissionStatus.NOT_SUBMITTED,
+        ...(input.lessonId ? { lessonId: input.lessonId } : {}),
       },
     })
-    if (!submission) throw new Error(SUBMISSION_ERROR_MESSAGES.ASSIGNMENT_NOT_FOUND)
+    if (!submission) {
+      return {
+        success: false,
+        error: SUBMISSION_ERROR_MESSAGES.ASSIGNMENT_NOT_FOUND,
+      }
+    }
 
     // Save submission via Service
     const result = await SubmissionService.saveSubmission(submission.id, studentId, {
       answers: input.answers,
       files: input.files,
-      lessons: assignment.lessons.map((l) => ({ id: l.id })),
+      lessons: input.lessonId ? [{ id: input.lessonId }] : [],
     })
 
     // Handle Notifications
@@ -86,9 +101,29 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
       })
     }
 
+    await logActivity({
+      actorId: studentId,
+      action: LogAction.CREATE,
+      entityType: EntityType.SUBMISSION,
+      entityId: result.id,
+      metadata: {
+        assignmentId: input.assignmentId,
+        assignmentTitle: assignment.title,
+        studentName: student.name,
+        answersCount: input.answers.length,
+        filesCount: input.files.length,
+      },
+    }).catch((err) => {
+      console.error(err)
+    })
+
     return { success: true, submissionId: result.id, status: result.status }
   } catch (error) {
     console.error(error)
-    throw error
+    return {
+      success: false,
+      error:
+        error instanceof Error ? error.message : SUBMISSION_ERROR_MESSAGES.ASSIGNMENT_NOT_FOUND,
+    }
   }
 }

@@ -14,6 +14,7 @@ type CreateCourseDataType = Pick<
   | "isDraftReady"
   | "isLoadingDraft"
   | "initialModules"
+  | "refetch"
   | "saveStatus"
   | "lastSavedAt"
 >

@@ -2,10 +2,11 @@
 
 import { PaginationControls } from "@/app/(dashboard)/components/assignment/detail/PaginationControls"
 import { StudentQuestionItem } from "@/app/(dashboard)/components/assignment/detail/StudentQuestionItem"
+import { ErrorDialog } from "@/app/(dashboard)/components/assignment/dialogs"
 import { ASSIGNMENT_PAGINATION } from "@/lib/constants/assignment.constants"
 import { useHandleAnswerQuestions } from "@/lib/hooks/assignment/useHandleAnswerQuestions"
 import { usePagination } from "@/lib/hooks/assignment/usePagination"
-import { forwardRef } from "react"
+import { forwardRef, useState } from "react"
 
 interface Question {
   id: string
@@ -20,6 +21,7 @@ interface StudentAssignmentQuestionsCardProps {
   onAnswersChange?: (answers: { questionId: string; answer: unknown }[]) => void
   onFilesChange?: (files: { questionId: string; files: File[] }[]) => void
   initialAnswers?: { questionId: string; answer: unknown }[]
+  onValidationError?: (message: string) => void
 }
 
 export const StudentAssignmentQuestionsCard = forwardRef<
@@ -31,9 +33,19 @@ export const StudentAssignmentQuestionsCard = forwardRef<
     onAnswersChange,
     onFilesChange,
     initialAnswers,
+    onValidationError,
   }: StudentAssignmentQuestionsCardProps,
   ref
 ) {
+  const [showErrorDialog, setShowErrorDialog] = useState(false)
+  const [errorMessage, setErrorMessage] = useState("")
+
+  const handleValidationError = (message: string) => {
+    setErrorMessage(message)
+    setShowErrorDialog(true)
+    onValidationError?.(message)
+  }
+
   const { handleAnswerChange, handleFileChange } = useHandleAnswerQuestions({
     initialAnswers,
     onAnswersChange,
@@ -59,7 +71,7 @@ export const StudentAssignmentQuestionsCard = forwardRef<
   }
 
   return (
-    <div ref={ref} className="bg-background rounded-[22px] p-6 border border-border space-y-4">
+    <div ref={ref}>
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-semibold text-gray-900">Bài tập</h2>
         <span className="inline-block px-3 py-1 text-sm font-medium text-blue-700 bg-blue-50 rounded-full">
@@ -81,6 +93,7 @@ export const StudentAssignmentQuestionsCard = forwardRef<
               onAnswerChange={handleAnswerChange}
               onFileChange={handleFileChange}
               submittedAnswer={submittedAnswer}
+              onValidationError={handleValidationError}
             />
           )
         })}
@@ -93,6 +106,11 @@ export const StudentAssignmentQuestionsCard = forwardRef<
         onGoToPage={goToPage}
         onPreviousPage={goToPreviousPage}
         onNextPage={goToNextPage}
+      />
+      <ErrorDialog
+        open={showErrorDialog}
+        onOpenChange={setShowErrorDialog}
+        message={errorMessage}
       />
     </div>
   )

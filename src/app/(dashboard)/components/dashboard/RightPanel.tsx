@@ -3,27 +3,12 @@
 import { ActivityHistoryModal } from "@/app/(dashboard)/components/dashboard/ActivityHistoryModal"
 import { Card } from "@/components/ui/card"
 import { RIGHT_PANEL_UI } from "@/lib/constants/dashboard.constants"
-import { ActivityLogItem, getActivityConfig } from "@/lib/helpers/activity-helper"
+import { formatActivityItem } from "@/lib/helpers/activity-helper"
+import { RightPanelProps } from "@/lib/types/dashboard.types"
 import { Activity, ArrowUpRight } from "lucide-react"
 import { Route } from "next"
 import Link from "next/link"
 import * as React from "react"
-
-interface ActivityMetadata {
-  description?: string
-  [key: string]: unknown
-}
-
-interface QuickCourse {
-  id: string
-  title: string
-  status: string
-}
-
-interface RightPanelProps {
-  activities: ActivityLogItem[]
-  quickCourses: QuickCourse[]
-}
 
 function StarIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -39,7 +24,7 @@ function StarIcon(props: React.SVGProps<SVGSVGElement>) {
   )
 }
 
-export const RightPanel = ({ activities, quickCourses }: RightPanelProps) => {
+export const RightPanel = ({ activities, quickCourses, role = "teacher" }: RightPanelProps) => {
   return (
     <div className="col-span-4 lg:col-span-3 space-y-6">
       <Card className="rounded-[22px] p-6 border-none shadow-sm bg-card h-fit">
@@ -64,31 +49,21 @@ export const RightPanel = ({ activities, quickCourses }: RightPanelProps) => {
           )}
 
           {activities.map((item, index) => {
-            const { icon: Icon, color, label, desc } = getActivityConfig(item)
-
-            const meta = item.metadata as unknown as ActivityMetadata
-            const detailText = meta?.description || desc
-
-            const timeString = new Date(item.createdAt).toLocaleString(
-              "vi-VN",
-              RIGHT_PANEL_UI.ACTIVITY.DATE_FORMAT_OPTIONS
-            )
+            const formatted = formatActivityItem(item)
+            const { icon: Icon, color, label, detailText, timeString } = formatted
 
             return (
               <div key={item.id} className="flex gap-4 relative">
-                {/* Timeline Line */}
                 {index !== activities.length - 1 && (
                   <div className="absolute left-[15px] top-8 bottom-[-24px] w-[1px] bg-border/60 border-l border-dashed" />
                 )}
 
-                {/* Icon Box */}
                 <div
                   className={`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border ${color} bg-background shadow-sm`}
                 >
                   <Icon className="h-4 w-4" />
                 </div>
 
-                {/* Content */}
                 <div className="space-y-1 pt-0.5">
                   <p className="text-sm font-medium leading-none text-foreground">{label}</p>
                   <p className="text-xs text-muted-foreground">
@@ -101,7 +76,8 @@ export const RightPanel = ({ activities, quickCourses }: RightPanelProps) => {
         </div>
       </Card>
 
-      <div className="relative rounded-[22px] p-6 bg-[#0f172a] text-white shadow-lg overflow-hidden">
+      {/* QUICK ACCESS SECTION */}
+      <div className="relative rounded-[22px] p-6 bg-[var(--quick-access-bg)] text-[var(--quick-access-fg)] shadow-lg overflow-hidden">
         <div className="absolute -top-2 -right-4 opacity-5 pointer-events-none">
           <StarIcon width={120} height={120} />
         </div>
@@ -110,25 +86,34 @@ export const RightPanel = ({ activities, quickCourses }: RightPanelProps) => {
           <div className="flex justify-between items-start mb-2">
             <h3 className="font-semibold text-lg">{RIGHT_PANEL_UI.QUICK_ACCESS.TITLE}</h3>
           </div>
-          <p className="text-xs text-slate-400 mb-5 leading-relaxed max-w-[80%]">
+          <p className="text-xs text-[var(--quick-access-muted)] mb-5 leading-relaxed max-w-[80%]">
             {RIGHT_PANEL_UI.QUICK_ACCESS.DESC}
           </p>
 
           <div className="space-y-2">
             {quickCourses.length === 0 && (
-              <p className="text-xs text-slate-500">{RIGHT_PANEL_UI.QUICK_ACCESS.EMPTY}</p>
+              <p className="text-xs text-[var(--quick-access-muted)]">
+                {RIGHT_PANEL_UI.QUICK_ACCESS.EMPTY}
+              </p>
             )}
 
-            {quickCourses.map((course) => (
-              <Link
-                key={course.id}
-                href={`/teacher/courses/${course.id}` as Route}
-                className="flex items-center justify-between bg-white/10 p-3 rounded-xl hover:bg-white/20 transition-all border border-white/5"
-              >
-                <span className="text-sm font-medium line-clamp-1">{course.title}</span>
-                <ArrowUpRight className="h-4 w-4 opacity-70" />
-              </Link>
-            ))}
+            {quickCourses.map((course) => {
+              const href =
+                role === "teacher"
+                  ? `/teacher/courses/${course.id}`
+                  : `/student/courses/${course.id}`
+
+              return (
+                <Link
+                  key={course.id}
+                  href={href as Route}
+                  className="flex items-center justify-between bg-[var(--quick-access-item-bg)] p-3 rounded-xl hover:bg-[var(--quick-access-item-hover)] transition-all border border-[var(--quick-access-item-border)]"
+                >
+                  <span className="text-sm font-medium line-clamp-1">{course.title}</span>
+                  <ArrowUpRight className="h-4 w-4 opacity-70" />
+                </Link>
+              )
+            })}
           </div>
         </div>
       </div>

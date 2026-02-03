@@ -69,7 +69,15 @@ const getAssignmentDetail = resolver.pipe(async (assignmentId: string, ctx: Ctx)
       AssignmentQuestion: {
         include: {},
       },
-
+      attachments: {
+        select: {
+          id: true,
+          fileName: true,
+          objectKey: true,
+          fileSize: true,
+          fileType: true,
+        },
+      },
       submissions: {
         include: {
           student: {
@@ -124,6 +132,7 @@ const getAssignmentDetail = resolver.pipe(async (assignmentId: string, ctx: Ctx)
     canSubmitLate: fullAssignment.canSubmitLate,
     shouldShuffleQuestions: fullAssignment.shouldShuffleQuestions,
     totalEnrolledStudents,
+    attachments: fullAssignment.attachments,
     submissions: fullAssignment.submissions.map(mapSubmissionToDetail),
     questions: assignmentQuestions.map((q) => ({
       id: q.id,

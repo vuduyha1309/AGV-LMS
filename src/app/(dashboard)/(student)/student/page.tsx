@@ -3,7 +3,8 @@
 import { PageHeader } from "@/components/shared/component/PageHeader"
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { useStudentDashboard } from "@/lib/hooks/dashboard/useStudentDashboard"
-import { BarChart3, Calendar } from "lucide-react"
+import { Calendar } from "lucide-react"
+import { useRouter } from "next/navigation" // 1. Import useRouter
 import { useEffect, useState } from "react"
 
 import { EnrollmentChart } from "@/app/(dashboard)/components/dashboard/EnrollmentChart"
@@ -16,6 +17,7 @@ export default function StudentDashboardPage() {
     useStudentDashboard()
 
   const [isMounted, setIsMounted] = useState(false)
+  const router = useRouter()
 
   useEffect(() => {
     setIsMounted(true)
@@ -34,12 +36,9 @@ export default function StudentDashboardPage() {
         title="Bảng điều khiển"
         description={`Chào mừng trở lại, ${studentName}. Chúc bạn một ngày học tập hiệu quả!`}
         primaryAction={{
-          label: "Xem tiến độ",
-          icon: <BarChart3 className="w-4 h-4" />,
-        }}
-        secondaryAction={{
           label: "Lịch trình",
           icon: <Calendar className="w-4 h-4" />,
+          onClick: () => router.push("/student/schedule"),
         }}
       />
 
@@ -58,7 +57,11 @@ export default function StudentDashboardPage() {
           <ContinueLearningList courses={activeCourses || []} />
         </div>
 
-        <RightPanel activities={recentActivities || []} quickCourses={quickAccessCourses} />
+        <RightPanel
+          activities={recentActivities || []}
+          quickCourses={quickAccessCourses}
+          role="student"
+        />
       </div>
     </div>
   )

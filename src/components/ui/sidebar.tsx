@@ -742,6 +742,7 @@ const SidebarMenuUser = React.forwardRef<HTMLDivElement, SidebarMenuUserProps>(
   ({ className, user, onLogout, ...props }, ref) => {
     const { state } = useSidebar()
     // Filter out data-sidebar prop to prevent conflicts
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { "data-sidebar": _, ...filteredProps } = props as unknown as Record<string, unknown>
 
     return (

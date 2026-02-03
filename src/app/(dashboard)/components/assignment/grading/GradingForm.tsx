@@ -13,7 +13,7 @@ interface GradingFormProps {
 export function GradingForm({ submissionId, assignmentMaxScore, onSuccess }: GradingFormProps) {
   const {
     score,
-    setScore,
+    handleScoreChange,
     feedback,
     setFeedback,
     isLoading,
@@ -23,6 +23,7 @@ export function GradingForm({ submissionId, assignmentMaxScore, onSuccess }: Gra
     isConfirming,
     setIsConfirming,
     handleSubmit,
+    scoreError,
   } = useGradingForm({ submissionId, assignmentMaxScore, onSuccess })
 
   return (
@@ -33,16 +34,21 @@ export function GradingForm({ submissionId, assignmentMaxScore, onSuccess }: Gra
           <div className="flex items-center gap-2">
             <input
               type="number"
-              min="0"
+              min="1"
               max={assignmentMaxScore ?? 100}
               value={score}
-              onChange={(e) => setScore(e.currentTarget.value)}
+              onChange={(e) => handleScoreChange(e.currentTarget.value)}
               disabled={isLoading}
               placeholder="Nhập điểm số"
-              className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-blue disabled:bg-gray-100 disabled:cursor-not-allowed"
+              className={`flex-1 px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 disabled:bg-gray-100 disabled:cursor-not-allowed ${
+                scoreError
+                  ? "border-red-500 focus:ring-red-500"
+                  : "border-gray-300 focus:ring-primary-blue"
+              }`}
             />
             <span className="text-sm font-medium text-gray-500">/{assignmentMaxScore ?? 100}</span>
           </div>
+          {scoreError && <p className="mt-1 text-sm text-red-600">{scoreError}</p>}
         </div>
 
         <div>

@@ -42,6 +42,12 @@
   --completed: oklch(72.3% 0.219 149.579);
   --info: oklch(62.3% 0.214 259.815);
   --warning: oklch(75% 0.18 55);
+  --quick-access-bg: #0f172a;
+  --quick-access-fg: #ffffff;
+  --quick-access-muted: #94a3b8;
+  --quick-access-item-bg: rgba(255, 255, 255, 0.1);
+  --quick-access-item-hover: rgba(255, 255, 255, 0.2);
+  --quick-access-item-border: rgba(255, 255, 255, 0.05);
   --auth-bg: linear-gradient(
     to right bottom,
     oklch(0.97 0.014 254.604) 0px,

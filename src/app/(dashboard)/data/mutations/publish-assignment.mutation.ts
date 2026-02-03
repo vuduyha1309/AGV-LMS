@@ -9,6 +9,7 @@ import { z } from "zod"
 
 const PublishAssignmentSchema = z.object({
   id: z.string().uuid(),
+  isPublishing: z.boolean().optional().default(true),
 })
 
 export default resolver.pipe(
@@ -32,31 +33,53 @@ export default resolver.pipe(
       throw new Error(ASSIGNMENT_MESSAGES.ASSIGNMENT_NOT_FOUND)
     }
 
-    // Validate only when publishing from DRAFT status
-    if (assignment.assignmentStatus === AssignmentStatus.DRAFT) {
+    // Only validate if user is publishing (not just saving)
+    if (input.isPublishing) {
       const isDefaultTitle =
         assignment.title === ASSIGNMENT_DEFAULTS.TITLE ||
         assignment.title?.startsWith(`${ASSIGNMENT_DEFAULTS.TITLE} `)
 
       if (!assignment.title || (!isDefaultTitle && assignment.title.trim() === "")) {
-        throw new Error(ASSIGNMENT_MESSAGES.INVALID_TITLE)
+        return { error: ASSIGNMENT_MESSAGES.INVALID_TITLE, success: false }
+      }
+
+      if (!assignment.instructions || !assignment.instructions.trim()) {
+        return { error: ASSIGNMENT_MESSAGES.INVALID_INSTRUCTIONS, success: false }
+      }
+
+      if (!assignment.description || !assignment.description.trim()) {
+        return { error: ASSIGNMENT_MESSAGES.INVALID_DESCRIPTION, success: false }
+      }
+
+      if (!assignment.rubric) {
+        return { error: ASSIGNMENT_MESSAGES.INVALID_RUBRIC, success: false }
       }
 
       if (!assignment.duration || assignment.duration <= 0) {
-        throw new Error(ASSIGNMENT_MESSAGES.INVALID_DURATION)
+        return { error: ASSIGNMENT_MESSAGES.INVALID_DURATION, success: false }
+      }
+
+      if (!assignment.maxScore || assignment.maxScore !== 100) {
+        return { error: ASSIGNMENT_MESSAGES.INVALID_MAX_SCORE, success: false }
       }
 
       if (assignment.AssignmentQuestion.length === 0) {
-        throw new Error(ASSIGNMENT_MESSAGES.NO_QUESTIONS)
+        return { error: ASSIGNMENT_MESSAGES.NO_QUESTIONS, success: false }
       }
 
       for (const question of assignment.AssignmentQuestion) {
         if (!question.question || !question.question.trim()) {
-          throw new Error(`${ASSIGNMENT_MESSAGES.EMPTY_QUESTION} (Câu ${question.order || 1})`)
+          return {
+            error: `${ASSIGNMENT_MESSAGES.EMPTY_QUESTION} (Câu ${question.order || 1})`,
+            success: false,
+          }
         }
 
         if (!question.answer) {
-          throw new Error(`${ASSIGNMENT_MESSAGES.EMPTY_ANSWER} (Câu ${question.order || 1})`)
+          return {
+            error: `${ASSIGNMENT_MESSAGES.EMPTY_ANSWER} (Câu ${question.order || 1})`,
+            success: false,
+          }
         }
 
         if (question.content && typeof question.content === "object") {
@@ -64,29 +87,33 @@ export default resolver.pipe(
           if (content.type === QUESTION_TYPE.SINGLE_CHOICE) {
             const options = Array.isArray(content.options) ? content.options : []
             if (options.length < 2) {
-              throw new Error(
-                `${ASSIGNMENT_MESSAGES.INSUFFICIENT_OPTIONS} (Câu ${question.order || 1})`
-              )
+              return {
+                error: `${ASSIGNMENT_MESSAGES.INSUFFICIENT_OPTIONS} (Câu ${question.order || 1})`,
+                success: false,
+              }
             }
 
             const emptyOptions = options.filter(
               (opt: unknown) => typeof opt !== "string" || !opt.trim()
             )
             if (emptyOptions.length > 0) {
-              throw new Error(`${ASSIGNMENT_MESSAGES.EMPTY_OPTIONS} (Câu ${question.order || 1})`)
+              return {
+                error: `${ASSIGNMENT_MESSAGES.EMPTY_OPTIONS} (Câu ${question.order || 1})`,
+                success: false,
+              }
             }
           }
         }
       }
     }
 
-    const newStatus = AssignmentStatus.PUBLISHED
+    const newStatus = input.isPublishing ? AssignmentStatus.PUBLISHED : AssignmentStatus.DRAFT
 
     const updated = await db.assignment.update({
       where: { id: input.id },
       data: { assignmentStatus: newStatus },
     })
 
-    return updated
+    return { success: true, data: updated }
   }
 )

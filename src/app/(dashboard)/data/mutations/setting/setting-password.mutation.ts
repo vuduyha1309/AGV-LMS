@@ -1,7 +1,7 @@
 "use server"
 import { ChangePasswordSchema } from "@/app/(dashboard)/data/schema/settings.schema"
 import { AUTH_ERRORS } from "@/lib/constants"
-import { SecurePassword } from "@blitzjs/auth/secure-password"
+import { Password } from "@/lib/utils/password"
 import { resolver } from "@blitzjs/rpc"
 import { AuthorizationError } from "blitz"
 import db from "db"
@@ -23,6 +23,7 @@ export default resolver.pipe(
 
     // Verify current password
     let finalHash = user.hashedPassword
+    // Simple check for potential base64 wrapped hashes from previous system if any
     if (!finalHash.startsWith("$")) {
       try {
         const decoded = Buffer.from(finalHash, "base64").toString("utf-8")
@@ -36,20 +37,20 @@ export default resolver.pipe(
       }
     }
 
-    let result = SecurePassword.INVALID
+    let isValid = false
     try {
-      result = await SecurePassword.verify(finalHash, input.currentPassword.trim())
+      isValid = await Password.verify(finalHash, input.currentPassword.trim())
     } catch (error) {
       console.error("Crash khi verify:", error)
       return { success: false, error: "WRONG_PASSWORD" }
     }
 
-    if (result === SecurePassword.INVALID) {
+    if (!isValid) {
       return { success: false, error: "WRONG_PASSWORD" }
     }
 
     // Hash new password
-    const hashedPassword = await SecurePassword.hash(input.newPassword.trim())
+    const hashedPassword = await Password.hash(input.newPassword.trim())
 
     // Update password
     await db.user.update({

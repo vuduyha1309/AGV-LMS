@@ -1,7 +1,6 @@
 "use client"
 
 import { CourseContent } from "@/app/(dashboard)/components/course-detail/content/CourseContent"
-import { CourseNeedHelp } from "@/app/(dashboard)/components/course-detail/CourseNeedHelp"
 import { CourseCurriculum } from "@/app/(dashboard)/components/course-detail/curriculum/CourseCurriculum"
 import { CourseDiscussion } from "@/app/(dashboard)/components/course-detail/discussion/CourseDiscussion"
 import { CourseOverview } from "@/app/(dashboard)/components/course-detail/overview/CourseOverview"
@@ -13,6 +12,7 @@ import { StudentCourseDetailHeader as HeaderComponent } from "@/app/(dashboard)/
 import { StudentCourseTabs as TabsComponent } from "@/app/(dashboard)/components/student-course-detail/StudentCourseTabs"
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { STUDENT_ROUTES } from "@/lib/constants"
+import { useStudentAssignmentActions } from "@/lib/hooks/assignment/useStudentAssignmentActions"
 import { Route } from "next"
 import { useRouter } from "next/navigation"
 import { ReactNode, useCallback } from "react"
@@ -21,20 +21,14 @@ import { ReactNode, useCallback } from "react"
 
 function ContentTab() {
   const router = useRouter()
-  const { course, selectedLesson, setSelectedLesson, viewDiscussion, courseId } =
-    useStudentCourseDetailContext()
+  const { course, selectedLesson, setSelectedLesson, courseId } = useStudentCourseDetailContext()
+  const { handleViewAssignment } = useStudentAssignmentActions()
 
   const handleFocusModeClick = useCallback(() => {
     if (selectedLesson) {
       router.push(STUDENT_ROUTES.LESSONS.VIEW(courseId, selectedLesson.id) as Route)
     }
   }, [selectedLesson, router, courseId])
-
-  const handleStartAssignment = useCallback(() => {
-    if (selectedLesson) {
-      router.push(STUDENT_ROUTES.ASSIGNMENT.VIEW(selectedLesson.assignmentId ?? "") as Route)
-    }
-  }, [selectedLesson, router])
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -43,8 +37,10 @@ function ContentTab() {
         <CourseContent
           selectedLesson={selectedLesson}
           description={course?.description || undefined}
+          assignmentId={selectedLesson?.assignmentId || undefined}
+          lessonId={selectedLesson?.id}
+          onView={handleViewAssignment}
           onLessonClick={handleFocusModeClick}
-          onStartAssignment={handleStartAssignment}
           hidePreview={true}
         />
       </div>
@@ -56,7 +52,7 @@ function ContentTab() {
           selectedLesson={selectedLesson}
           onLessonSelect={setSelectedLesson}
         />
-        <CourseNeedHelp onViewDiscussion={viewDiscussion} />
+        {/* <CourseNeedHelp onViewDiscussion={viewDiscussion} /> */}
       </div>
     </div>
   )

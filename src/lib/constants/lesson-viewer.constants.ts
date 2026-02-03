@@ -20,6 +20,7 @@ export const LESSON_VIEWER_LABELS = {
     COMPLETE_LESSON: "Hoàn thành bài học",
     CONTINUE_LEARNING: "Tiếp tục học",
     START_ASSIGNMENT: "Bắt đầu làm bài",
+    VIEW_ASSIGNMENT_TEACHER: "Xem bài tập",
     VIEW_ASSIGNMENT: "Xem bài làm",
   },
   CONTENT: {

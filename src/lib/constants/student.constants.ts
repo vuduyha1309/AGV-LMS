@@ -37,7 +37,7 @@ export const STUDENT_MESSAGES = {
 export const STUDENT_STATUS_CONFIG: Record<string, { label: string; className: string }> = {
   [UserStatus.ACTIVE]: {
     label: "Hoạt động",
-    className: "bg-green-100 text-green-700 hover:bg-green-100 border-none",
+    className: "bg-primary text-primary-foreground hover:bg-primary/90 border-none",
   },
   [UserStatus.PENDING]: {
     label: "Chờ kích hoạt",

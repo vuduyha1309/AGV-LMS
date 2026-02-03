@@ -2,8 +2,8 @@
 
 import { useStudentCourseDetailContext } from "@/app/(dashboard)/components/student-course-detail/context/student-course-detail.context"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { CourseDetailTab } from "@/lib/hooks"
 import { COURSE_DETAIL_TABS } from "@/lib/constants"
+import { CourseDetailTab } from "@/lib/hooks"
 import { ReactNode } from "react"
 
 interface StudentCourseTabsProps {
@@ -39,21 +39,9 @@ export function StudentCourseTabs({
 
       <TabsContent value={COURSE_DETAIL_TABS.CONTENT.value}>{contentSlot}</TabsContent>
 
-      <TabsContent value={COURSE_DETAIL_TABS.DISCUSSION.value}>
-        {discussionSlot || (
-          <div className="text-center text-muted-foreground py-12">
-            Chức năng thảo luận đang được phát triển...
-          </div>
-        )}
-      </TabsContent>
+      <TabsContent value={COURSE_DETAIL_TABS.DISCUSSION.value}>{discussionSlot}</TabsContent>
 
-      <TabsContent value={COURSE_DETAIL_TABS.INFO.value}>
-        {infoSlot || (
-          <div className="text-center text-muted-foreground py-12">
-            Thông tin tổng quan khóa học...
-          </div>
-        )}
-      </TabsContent>
+      <TabsContent value={COURSE_DETAIL_TABS.INFO.value}>{infoSlot}</TabsContent>
     </Tabs>
   )
 }

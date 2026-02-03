@@ -31,6 +31,7 @@ import {
   FORM_MODE,
   FormMode,
   LESSON_FORM_LABELS,
+  VALIDATION_LIMITS,
 } from "@/lib/constants"
 import { useLessonForm } from "@/lib/hooks"
 
@@ -77,10 +78,16 @@ export function LessonForm({
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="text-[10px] font-black uppercase text-muted-foreground tracking-[0.2em]">
-                  Tiêu đề bài học *
+                  {LESSON_FORM_LABELS.FIELDS.TITLE_LABEL}
                 </FormLabel>
                 <FormControl>
-                  <Input {...field} placeholder="Nhập tiêu đề bài học" className="bg-input/30" />
+                  <Input
+                    {...field}
+                    placeholder={LESSON_FORM_LABELS.FIELDS.TITLE_PLACEHOLDER}
+                    className="bg-input/30"
+                    minLength={VALIDATION_LIMITS.LESSON.TITLE_MIN}
+                    maxLength={VALIDATION_LIMITS.LESSON.TITLE_MAX}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -94,7 +101,7 @@ export function LessonForm({
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="text-[10px] font-black uppercase text-muted-foreground tracking-[0.2em]">
-                  Loại bài học
+                  {LESSON_FORM_LABELS.FIELDS.TYPE_LABEL}
                 </FormLabel>
                 <FormControl>
                   <LessonTypeSelector value={field.value} onChange={field.onChange} />
@@ -112,7 +119,7 @@ export function LessonForm({
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="text-xs font-bold text-muted-foreground uppercase">
-                    Video *
+                    {LESSON_FORM_LABELS.FIELDS.VIDEO_LABEL}
                   </FormLabel>
                   <FormControl>
                     <VideoUploadSection
@@ -136,7 +143,7 @@ export function LessonForm({
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="text-xs font-bold text-muted-foreground uppercase">
-                    Nội dung bài học *
+                    {LESSON_FORM_LABELS.FIELDS.CONTENT_LABEL}
                   </FormLabel>
                   <FormControl>
                     <MarkdownEditor
@@ -159,7 +166,7 @@ export function LessonForm({
               render={({ field }) => (
                 <FormItem className="space-y-2">
                   <FormLabel className="text-xs font-bold text-muted-foreground uppercase">
-                    Chọn bài tập *
+                    {LESSON_FORM_LABELS.FIELDS.ASSIGNMENT_LABEL}
                   </FormLabel>
                   <Select
                     key={field.value}
@@ -168,13 +175,17 @@ export function LessonForm({
                   >
                     <SelectTrigger className="h-11 bg-input/30 border-input rounded-2xl">
                       <SelectValue
-                        placeholder={isLoadingAssignments ? "Đang tải..." : "Chọn từ thư viện"}
+                        placeholder={
+                          isLoadingAssignments
+                            ? CURRICULUM_LABELS.CREATING
+                            : LESSON_FORM_LABELS.FIELDS.ASSIGNMENT_PLACEHOLDER
+                        }
                       />
                     </SelectTrigger>
                     <SelectContent>
                       {assignmentOptions.length === ARRAY_LENGTH.EMPTY ? (
                         <SelectItem value="empty" disabled>
-                          Không có bài tập nào
+                          {LESSON_FORM_LABELS.FIELDS.ASSIGNMENT_EMPTY}
                         </SelectItem>
                       ) : (
                         assignmentOptions.map((assignment) => (
@@ -206,7 +217,8 @@ export function LessonForm({
               return (
                 <FormItem>
                   <FormLabel className="text-xs font-bold text-muted-foreground uppercase">
-                    Thời lượng ({CURRICULUM_LABELS.DURATION_UNIT}) {!isAssignmentType && "*"}
+                    {LESSON_FORM_LABELS.FIELDS.DURATION_LABEL} ({CURRICULUM_LABELS.DURATION_UNIT}){" "}
+                    {!isAssignmentType && "*"}
                   </FormLabel>
                   <FormControl>
                     <Input
@@ -216,8 +228,11 @@ export function LessonForm({
                       disabled={isAssignmentType}
                       readOnly={isAssignmentType}
                       placeholder={CURRICULUM_LABELS.DURATION_UNIT}
+                      min={VALIDATION_LIMITS.LESSON.DURATION_MIN}
+                      max={VALIDATION_LIMITS.LESSON.DURATION_MAX}
                     />
                   </FormControl>
+
                   <FormMessage />
                 </FormItem>
               )

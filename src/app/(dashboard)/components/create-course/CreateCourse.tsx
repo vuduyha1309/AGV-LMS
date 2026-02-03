@@ -14,9 +14,9 @@ import { ReactNode } from "react"
 // --- Sub-components ---
 
 function Main({ children }: { children: ReactNode }) {
-  const { isLoadingDraft } = useCreateCourseData()
+  const { isLoadingDraft, courseId } = useCreateCourseData()
 
-  if (isLoadingDraft) {
+  if (isLoadingDraft && !courseId) {
     return <DashboardLoading />
   }
 

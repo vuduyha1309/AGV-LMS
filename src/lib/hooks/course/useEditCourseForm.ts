@@ -1,7 +1,6 @@
 import { useMutation, useQuery } from "@blitzjs/rpc"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { CategoryType, CourseLevel, CourseStatus } from "@prisma/client"
-import { useRouter } from "next/navigation"
 import { useCallback, useEffect } from "react"
 import { useForm, UseFormReturn } from "react-hook-form"
 import { toast } from "sonner"
@@ -10,10 +9,9 @@ import publishCourse from "@/app/(dashboard)/data/mutations/course/publish-cours
 import updateCourseDraft from "@/app/(dashboard)/data/mutations/course/update-course-draft.mutation"
 import getCourseEdit from "@/app/(dashboard)/data/queries/course/get-course-edit.query"
 import { CreateCourseInput, CreateCourseSchema } from "@/app/(dashboard)/data/schema"
-import { COURSE_EDIT_MESSAGES, TEACHER_ROUTES } from "@/lib/constants"
+import { COURSE_EDIT_MESSAGES } from "@/lib/constants"
 import { SaveStatus, useAutoSave } from "@/lib/hooks/common"
 import { ModuleWithLessons } from "@/lib/types/course.types"
-import { Route } from "next"
 
 interface UseEditCourseFormReturn {
   form: UseFormReturn<CreateCourseInput>
@@ -21,6 +19,8 @@ interface UseEditCourseFormReturn {
   isLoading: boolean
   courseName: string
   onSubmit: () => void
+  refetch: () => Promise<void>
+
   // Auto-save
   saveStatus: SaveStatus
   lastSavedAt: Date | null
@@ -30,11 +30,10 @@ interface UseEditCourseFormReturn {
 
 // eslint-disable-next-line max-lines-per-function
 export function useEditCourseForm(courseId: string): UseEditCourseFormReturn {
-  const router = useRouter()
   const [publishCourseMutation, { isPending: isPublishing }] = useMutation(publishCourse)
   const [updateCourseDraftMutation] = useMutation(updateCourseDraft)
 
-  const [courseData, { isLoading }] = useQuery(
+  const [courseData, { isLoading, refetch }] = useQuery(
     getCourseEdit,
     { courseId },
     { suspense: false, staleTime: 0 }
@@ -88,6 +87,9 @@ export function useEditCourseForm(courseId: string): UseEditCourseFormReturn {
     },
     enabled: !isLoading,
   })
+  const handleRefetch = useCallback(async () => {
+    await refetch()
+  }, [refetch])
 
   // Submit = Final save + publish
   const handleSubmit = useCallback(
@@ -110,14 +112,15 @@ export function useEditCourseForm(courseId: string): UseEditCourseFormReturn {
         // Publish course với targetStatus từ form
         await publishCourseMutation({ courseId, targetStatus: values.status })
 
+        await refetch()
+
         toast.success(COURSE_EDIT_MESSAGES.UPDATE_SUCCESS)
-        router.push(TEACHER_ROUTES.COURSES.VIEW(courseId) as Route)
       } catch (error) {
         console.error("Update course error:", error)
         toast.error(COURSE_EDIT_MESSAGES.UPDATE_ERROR)
       }
     },
-    [updateCourseDraftMutation, publishCourseMutation, router, courseId]
+    [updateCourseDraftMutation, publishCourseMutation, refetch, courseId]
   )
 
   const onSubmit = useCallback(() => {
@@ -130,6 +133,7 @@ export function useEditCourseForm(courseId: string): UseEditCourseFormReturn {
     isLoading,
     courseName: courseData?.title ?? "",
     onSubmit,
+    refetch: handleRefetch,
     // Auto-save
     saveStatus,
     lastSavedAt,

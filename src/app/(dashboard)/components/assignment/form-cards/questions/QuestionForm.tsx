@@ -7,7 +7,10 @@ import {
 import { FileUploadSection } from "@/app/(dashboard)/components/assignment/form-cards/questions/FileUploadSection"
 import { QuestionHeader } from "@/app/(dashboard)/components/assignment/form-cards/questions/QuestionHeader"
 import { Textarea } from "@/components/ui/textarea"
-import { QUESTION_CONFIRM_MESSAGES } from "@/lib/constants/assignment.constants"
+import {
+  ASSIGNMENT_VALIDATION,
+  QUESTION_CONFIRM_MESSAGES,
+} from "@/lib/constants/assignment.constants"
 import { QUESTION_TYPE } from "@/lib/constants/options.constants"
 import { useQuestionTypeForm } from "@/lib/hooks/assignment/useQuestionTypeForm"
 import { BaseQuizQuestion } from "@/lib/types/assignment.types"
@@ -16,11 +19,19 @@ import { useEffect, useMemo, useState } from "react"
 
 interface QuestionFormProps {
   question: BaseQuizQuestion
+  questionNumber: number
   onUpdate: (updates: Partial<BaseQuizQuestion>) => void
   onDelete: () => void
+  hideDelete?: boolean
 }
 
-export function QuestionForm({ question, onUpdate, onDelete }: QuestionFormProps) {
+export function QuestionForm({
+  question,
+  questionNumber,
+  onUpdate,
+  onDelete,
+  hideDelete,
+}: QuestionFormProps) {
   const currentType = question.content?.type || QUESTION_TYPE.SINGLE_CHOICE
   const [activeType, setActiveType] = useState<QuestionType>(currentType)
 
@@ -65,20 +76,25 @@ export function QuestionForm({ question, onUpdate, onDelete }: QuestionFormProps
   return (
     <div className="p-4 border rounded-[22px] bg-white space-y-4">
       <QuestionHeader
-        order={question.order || 1}
+        order={questionNumber}
         activeType={activeType}
         onTypeChange={handleTypeChange}
         onDelete={handleDeleteQuestion}
+        hideDelete={hideDelete}
       />
 
       <div>
-        <label className="block text-sm font-semibold text-gray-700 mb-2">Nội dung câu hỏi</label>
+        <label className="block text-sm font-semibold text-gray-700 mb-2">
+          Nội dung câu hỏi ({question.question?.length || 0}/
+          {ASSIGNMENT_VALIDATION.QUESTION_TEXT_MAX_LENGTH})
+        </label>
         <Textarea
           value={question.question}
           onChange={(e) => onUpdate({ question: e.target.value })}
           placeholder="Ví dụ: Thủ đô của Việt Nam là gì?"
           rows={3}
           className="text-sm resize-none focus:ring-2 focus:ring-blue-500"
+          maxLength={ASSIGNMENT_VALIDATION.QUESTION_TEXT_MAX_LENGTH}
         />
       </div>
 

@@ -1,36 +1,31 @@
-"use client"
-
-import { Button } from "@/components/ui/button"
-import { LESSON_TYPE_ICONS, LESSON_VIEWER_LABELS } from "@/lib/constants"
+import { useLessonViewerContext } from "@/app/(dashboard)/components/lesson-viewer/context/lesson-viewer.context"
+import { LessonViewer } from "@/app/(dashboard)/components/lesson-viewer/LessonViewer"
+import { LESSON_TYPE_ICONS } from "@/lib/constants"
 import { getEmbedUrl } from "@/lib/helpers/video-embed"
+import { useLessonContent } from "@/lib/hooks/lesson/useLessonContent"
 import { LessonDetail } from "@/lib/types/course.types"
-import { MessageSquare } from "lucide-react"
 
 interface VideoLessonContentProps {
   lesson: LessonDetail
-  lessonIndex: number
-  totalLessons: number
-  onComplete: () => void
-  isCompleting: boolean
-  onViewDiscussion: () => void
 }
 
-export function VideoLessonContent({
-  lesson,
-  lessonIndex,
-  totalLessons,
-  onComplete,
-  isCompleting,
-  onViewDiscussion,
-}: VideoLessonContentProps) {
-  const isCompleted = lesson.userProgress?.[0]?.isCompleted
+export function VideoLessonContent({ lesson }: VideoLessonContentProps) {
+  const { currentIndex, totalLessons, handleComplete, isCompleting, onViewDiscussion } =
+    useLessonViewerContext()
+
+  const { lessonTypeInfo, durationText, isStudent, isCompleted, lessonIndexLabel } =
+    useLessonContent({
+      lesson,
+      currentIndex,
+      totalLessons,
+    })
 
   const embedInfo = lesson.videoUrl ? getEmbedUrl(lesson.videoUrl) : null
 
   return (
-    <div className="w-full p-4 sm:p-12 space-y-10">
+    <div className="w-full sm:p-4 space-y-12">
       {/* Video Player Area */}
-      <div className="w-full aspect-video bg-foreground rounded-3xl shadow-2xl overflow-hidden relative border-4 border-card">
+      <LessonViewer.Display>
         {embedInfo ? (
           embedInfo.type === "iframe" ? (
             <iframe
@@ -47,48 +42,33 @@ export function VideoLessonContent({
           )
         ) : (
           <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-foreground to-foreground/90">
-            <div className="h-24 w-24 rounded-full bg-background/10 backdrop-blur-xl flex items-center justify-center border border-background/20">
-              <LESSON_TYPE_ICONS.VIDEO className="h-12 w-12 text-background" />
+            <div className="h-24 w-24 rounded-full bg-background/10 backdrop-blur-3xl flex items-center justify-center border border-background/20 animate-pulse">
+              <LESSON_TYPE_ICONS.VIDEO className="h-10 w-10 text-background/50" />
             </div>
-            <p className="mt-6 text-background/30 text-[10px] font-black uppercase tracking-widest">
-              Chưa có video
+            <p className="mt-8 text-background/40 text-[10px] font-black uppercase tracking-[0.3em]">
+              Lesson video
             </p>
           </div>
         )}
-      </div>
+      </LessonViewer.Display>
 
-      {/* Lesson Info */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-20 border-b border-border">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-black text-primary uppercase tracking-widest">
-              {LESSON_VIEWER_LABELS.CONTENT.LESSON_PREFIX} {lessonIndex}{" "}
-              {LESSON_VIEWER_LABELS.CONTENT.OF} {totalLessons}
-            </span>
-          </div>
-          <h1 className="text-3xl font-black text-foreground tracking-tight">{lesson.title}</h1>
-        </div>
+      {/* Lesson Info & Actions */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <LessonViewer.Info
+          indexLabel={lessonIndexLabel}
+          title={lesson.title}
+          typeLabel={lessonTypeInfo.label}
+          durationText={durationText}
+        />
 
-        {/* Actions */}
-        <div className="flex items-center gap-2 w-full sm:w-auto">
-          <Button
-            variant="secondary"
-            className="flex-1 sm:flex-none h-11 rounded-xl font-bold bg-card"
-            onClick={onViewDiscussion}
-          >
-            <MessageSquare className="h-4 w-4 mr-2" />
-            {LESSON_VIEWER_LABELS.ACTIONS.DISCUSSION}
-          </Button>
-          <Button
-            variant="default"
-            className="flex-1 sm:flex-none h-11 rounded-xl font-black px-8 bg-primary shadow-xs shadow-primary/20"
-            onClick={onComplete}
-            disabled={isCompleting || isCompleted}
-          >
-            <LESSON_TYPE_ICONS.CHECK_COMPLETE className="h-4 w-4 mr-2" />
-            {isCompleting ? "Đang xử lý..." : LESSON_VIEWER_LABELS.ACTIONS.COMPLETE_LESSON}
-          </Button>
-        </div>
+        <LessonViewer.Actions
+          isStudent={isStudent}
+          isAssignment={false}
+          isCompleted={isCompleted}
+          isCompleting={isCompleting}
+          onComplete={handleComplete}
+          onViewDiscussion={onViewDiscussion}
+        />
       </div>
     </div>
   )

@@ -1,6 +1,7 @@
 "use client"
 
 import { formatDate } from "@/lib/helpers/format-date"
+import { getScoreColor } from "@/lib/helpers/score-color.helper"
 import { SubmissionStatus } from "@prisma/client"
 
 interface Submission {
@@ -66,7 +67,11 @@ export function StudentAssignmentStatusCard({
           {submission.score !== null && (
             <div>
               <p className="text-xs text-gray-600 uppercase tracking-wider">Điểm số</p>
-              <p className="text-2xl font-bold text-primary-blue mt-1">
+              <p
+                className={`text-2xl font-bold mt-1 ${
+                  getScoreColor(submission.score, maxScore as 100).textColor
+                }`}
+              >
                 {submission.score} / {maxScore}
               </p>
             </div>

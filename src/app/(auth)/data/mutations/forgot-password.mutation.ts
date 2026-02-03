@@ -6,7 +6,7 @@ import {
 import { hash256 } from "@blitzjs/auth"
 import { resolver } from "@blitzjs/rpc"
 import db from "db"
-import { forgotPasswordMailer } from "mailers/forgotPasswordMailer"
+import { forgotPasswordMailer } from "mailers/forgot-password.mailer"
 import { z } from "zod"
 
 const ForgotPassword = z.object({

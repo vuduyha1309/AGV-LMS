@@ -1,5 +1,5 @@
-import resendVerificationMutation from "@/app/(dashboard)/data/mutations/resend-verification.mutation"
-import resetPasswordMutation from "@/app/(dashboard)/data/mutations/reset-studentpassword.mutation"
+import resendVerificationMutation from "@/app/(dashboard)/data/mutations/students/resend-verification.mutation"
+import resetPasswordMutation from "@/app/(dashboard)/data/mutations/students/reset-studentpassword.mutation"
 import type { StudentListResult } from "@/app/(dashboard)/data/schema/students.schemas"
 import { STUDENT_MESSAGES } from "@/lib/constants/student.constants"
 import { useMutation } from "@blitzjs/rpc"

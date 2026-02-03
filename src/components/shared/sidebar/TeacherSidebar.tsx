@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/sidebar"
 import { ROLE_ROUTES } from "@/lib/constants"
 import { TEACHER_SIDEBAR_ITEMS } from "@/lib/constants/sidebar.constants"
-import { useNotifications } from "@/lib/hooks/notification"
+import { useUnreadCount } from "@/lib/hooks/notification"
 import { ChevronRight } from "lucide-react"
 import { Route } from "next"
 import Link from "next/link"
@@ -27,8 +27,7 @@ import { usePathname } from "next/navigation"
 // eslint-disable-next-line max-lines-per-function
 export function TeacherSidebar() {
   const pathname = usePathname()
-  const { notifications } = useNotifications()
-  const unreadCount = notifications.filter((n) => !n.isRead).length
+  const { unreadCount } = useUnreadCount()
 
   const items = TEACHER_SIDEBAR_ITEMS
 
@@ -115,8 +114,8 @@ export function TeacherSidebar() {
                     <Link href={item.url as Route}>
                       <item.icon />
                       <span>{item.title}</span>
-                      {item.badgeKey === "notifications" && (
-                        <span className="ml-auto text-xs text-muted-foreground bg-white w-5 h-5 flex items-center justify-center rounded-full">
+                      {item.badgeKey === "notifications" && unreadCount > 0 && (
+                        <span className="ml-auto text-xs font-bold bg-primary/10 text-primary px-2 py-0.5 rounded-full shrink-0">
                           {unreadCount}
                         </span>
                       )}

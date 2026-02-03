@@ -6,6 +6,7 @@ export interface LessonProgressStat {
   completedAt: string
   isScheduledToday: boolean
   lateDays: number
+  earlyDays?: number
 }
 
 export interface AssignmentStat {
@@ -17,12 +18,14 @@ export interface AssignmentStat {
   teacherId: string
   submittedAt?: string
   gradedAt?: string
+  status: string
 }
 
 export interface AttendanceInput {
   userId: string
   classSession: {
     courseId: string
+    startTime: Date
     course: {
       id: string
       teacherId: string
@@ -48,6 +51,7 @@ export interface SubmissionInput {
       }
     }[]
   }
+  status: string
 }
 
 export interface CompletedProgressInput {

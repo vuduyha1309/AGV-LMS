@@ -1,10 +1,7 @@
 "use client"
 
-import { LogisticsSection } from "@/app/(dashboard)/components/course-form/settings/sections/LogisticsSection"
-import { ThumbnailSection } from "@/app/(dashboard)/components/course-form/settings/sections/ThumbnailSection"
+import { Settings } from "@/app/(dashboard)/components/course-form/settings/components/Settings"
 import { CreateCourseInput } from "@/app/(dashboard)/data/schema"
-import { DashboardCard } from "@/components/shared/component/DashboardCard"
-import { CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { UseFormReturn } from "react-hook-form"
 
 interface SettingsTabProps {
@@ -13,18 +10,9 @@ interface SettingsTabProps {
 
 export function SettingsTab({ form }: SettingsTabProps) {
   return (
-    <DashboardCard>
-      <CardHeader className="gap-2 rounded-t-xl bg-muted/30 border-b p-4 md:p-8">
-        <CardTitle className="font-medium text-xl">Cài Đặt Khóa Học</CardTitle>
-        <CardDescription className="text-sm text-muted-foreground">
-          Cấu hình thời lượng, số học viên và hình ảnh đại diện.
-        </CardDescription>
-      </CardHeader>
-
-      <CardContent className="p-4 md:p-8 space-y-8">
-        <LogisticsSection control={form.control} />
-        <ThumbnailSection control={form.control} />
-      </CardContent>
-    </DashboardCard>
+    <Settings.Root form={form}>
+      <Settings.Header />
+      <Settings.Content />
+    </Settings.Root>
   )
 }

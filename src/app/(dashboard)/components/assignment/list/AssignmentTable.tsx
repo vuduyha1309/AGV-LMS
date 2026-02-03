@@ -1,8 +1,15 @@
 "use client"
 
-import { ASSIGNMENT_STATUS, ASSIGNMENT_TABLE_ICONS, TEACHER_ROUTES } from "@/lib/constants"
+import { PaginationControls } from "@/app/(dashboard)/components/assignment/detail/PaginationControls"
+import {
+  ASSIGNMENT_PAGINATION,
+  ASSIGNMENT_STATUS,
+  ASSIGNMENT_TABLE_ICONS,
+  TEACHER_ROUTES,
+} from "@/lib/constants"
 import { formatAssignmentId } from "@/lib/helpers"
 import { formatDurationToHours } from "@/lib/helpers/format-times"
+import { usePagination } from "@/lib/hooks/usePagination"
 import { Route } from "next"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
@@ -27,9 +34,30 @@ const getStatusLabel = (status: string): string => {
   return statusMap[status] || status
 }
 
+const getStatusStyles = (status: string): string => {
+  const styleMap: Record<string, string> = {
+    [ASSIGNMENT_STATUS.DRAFT]: "bg-yellow-100 text-yellow-700",
+    [ASSIGNMENT_STATUS.PUBLISHED]: "bg-primary-blue text-white",
+  }
+  return styleMap[status] || "bg-gray-100 text-gray-700"
+}
+
 export function AssignmentTable({ assignments, loading }: AssignmentTableProps) {
   const router = useRouter()
   const [isLoading, setIsLoading] = useState(true)
+  const {
+    currentPage,
+    totalPages,
+    paginatedItems,
+    goToPage,
+    goToPreviousPage,
+    goToNextPage,
+    canGoToPreviousPage,
+    canGoToNextPage,
+  } = usePagination({
+    items: assignments,
+    itemsPerPage: ASSIGNMENT_PAGINATION.QUESTIONS_PER_PAGE,
+  })
 
   useEffect(() => {
     setIsLoading(loading)
@@ -55,11 +83,12 @@ export function AssignmentTable({ assignments, loading }: AssignmentTableProps) 
         <div className="col-span-2 text-sm font-medium text-gray-900 text-right">Thao tác</div>
       </div>
 
-      {assignments.map((assignment, index) => (
+      {paginatedItems.map((assignment, index) => (
         <div
           key={assignment.id}
-          className="grid grid-cols-12 px-3 py-3 border-b border-gray-100 transition-colors items-center group hover:bg-gray-50"
+          className="grid grid-cols-12 px-3 py-3 border-b border-gray-100 transition-colors items-center group hover:bg-gray-50 cursor-pointer"
           style={{ columnGap: "32px" }}
+          onClick={() => router.push(TEACHER_ROUTES.ASSIGNMENT.VIEW(assignment.id) as Route)}
         >
           <div className="col-span-4 flex items-center gap-3 pr-12">
             <div className="flex-shrink-0 p-2 flex items-center justify-center rounded-[14px] bg-blue-100 transition-all group-hover:bg-primary-blue">
@@ -79,21 +108,32 @@ export function AssignmentTable({ assignments, loading }: AssignmentTableProps) 
             {formatDurationToHours(assignment.duration)}
           </div>
           <div className="col-span-2 flex items-center pr-4">
-            <span className="inline-block px-3 py-1 bg-gray-100 text-gray-700 text-[11px] font-semibold rounded-full">
+            <span
+              className={`inline-block px-3 py-1 text-[11px] font-semibold rounded-full ${getStatusStyles(
+                assignment.assignmentStatus
+              )}`}
+            >
               {getStatusLabel(assignment.assignmentStatus)}
             </span>
           </div>
 
           <div className="col-span-2 flex justify-end">
-            <button
-              className="font-bold text-xs transition-colors hover:text-primary"
-              onClick={() => router.push(TEACHER_ROUTES.ASSIGNMENT.VIEW(assignment.id) as Route)}
-            >
-              XEM
-            </button>
+            <span className="font-bold text-xs text-primary-blue">XEM</span>
           </div>
         </div>
       ))}
+
+      {totalPages > 1 && (
+        <PaginationControls
+          currentPage={currentPage}
+          totalPages={totalPages}
+          canGoToPreviousPage={canGoToPreviousPage}
+          canGoToNextPage={canGoToNextPage}
+          onGoToPage={goToPage}
+          onPreviousPage={goToPreviousPage}
+          onNextPage={goToNextPage}
+        />
+      )}
     </div>
   )
 }

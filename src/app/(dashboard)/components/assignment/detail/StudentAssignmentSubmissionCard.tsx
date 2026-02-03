@@ -2,20 +2,60 @@
 
 import { useState } from "react"
 
+interface SubmittedAnswer {
+  questionId: string
+  answer: unknown
+}
+
+interface Question {
+  id: string
+  order?: number | null
+  title?: string
+}
+
 interface StudentAssignmentSubmissionCardProps {
   onSubmit?: (notes: string) => Promise<void>
   isLoading?: boolean
+  questions?: Question[]
+  submittedAnswers?: SubmittedAnswer[]
 }
 
 export function StudentAssignmentSubmissionCard({
   onSubmit,
   isLoading = false,
+  questions = [],
+  submittedAnswers = [],
 }: StudentAssignmentSubmissionCardProps) {
   const [notes, setNotes] = useState("")
   const [isSubmitting, setIsSubmitting] = useState(false)
 
+  const getUnansweredQuestionIndices = (): number[] => {
+    return questions
+      .map((question, index) => {
+        const submittedAnswer = submittedAnswers.find((a) => a.questionId === question.id)
+        const hasAnswer =
+          submittedAnswer?.answer &&
+          typeof submittedAnswer.answer === "string" &&
+          submittedAnswer.answer.trim() !== ""
+        return !hasAnswer ? index + 1 : -1
+      })
+      .filter((index) => index !== -1)
+  }
+
   const handleSubmit = async () => {
     if (isSubmitting || !onSubmit) return
+
+    const unansweredIndices = getUnansweredQuestionIndices()
+
+    if (unansweredIndices.length > 0) {
+      const questionNumbers = unansweredIndices.join(", ")
+
+      const confirmed = window.confirm(
+        `Còn câu ${questionNumbers} chưa làm, bạn có muốn tiếp tục nộp bài không?`
+      )
+
+      if (!confirmed) return
+    }
 
     setIsSubmitting(true)
     try {
@@ -28,19 +68,6 @@ export function StudentAssignmentSubmissionCard({
 
   return (
     <div className="bg-white border border-gray-200 rounded-xl p-6 space-y-6">
-      <div className="space-y-3">
-        <label className="block">
-          <span className="text-sm font-medium text-gray-900">Ghi chú thêm (Tùy chọn)</span>
-          <textarea
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            placeholder="Nhập ghi chú hoặc giải thích về bài tập của bạn..."
-            rows={4}
-            className="mt-2 w-full px-4 py-2 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:ring-2 focus:ring-primary-blue focus:border-transparent transition-all resize-none"
-          />
-        </label>
-      </div>
-
       <div className="flex justify-end gap-3">
         <button
           onClick={handleSubmit}

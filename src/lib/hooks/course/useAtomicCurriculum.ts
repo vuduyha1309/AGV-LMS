@@ -7,15 +7,17 @@ import deleteModuleMutation from "@/app/(dashboard)/data/mutations/module/delete
 import reorderModulesMutation from "@/app/(dashboard)/data/mutations/module/reorder-modules.mutation"
 import updateModuleMutation from "@/app/(dashboard)/data/mutations/module/update-module.mutation"
 import { CreateLessonInput, UpdateLessonInput } from "@/app/(dashboard)/data/schema"
+import { CURRICULUM_MESSAGES } from "@/lib/constants"
 import { ModuleWithLessons } from "@/lib/types/course.types"
 import { useMutation } from "@blitzjs/rpc"
 import { Lesson, LessonType } from "@prisma/client"
-import { useCallback, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { toast } from "sonner"
 
 interface UseAtomicCurriculumOptions {
   courseId: string | null
   initialModules?: ModuleWithLessons[]
+  onMutationSuccess?: () => Promise<void> | void
 }
 
 interface UseAtomicCurriculumReturn {
@@ -48,20 +50,15 @@ interface UseAtomicCurriculumReturn {
 export function useAtomicCurriculum({
   courseId,
   initialModules = [],
+  onMutationSuccess,
 }: UseAtomicCurriculumOptions): UseAtomicCurriculumReturn {
   const [modules, setModules] = useState<ModuleWithLessons[]>(initialModules)
   const [isLoading, setIsLoading] = useState(false)
 
-  // // Sync initial modules on course change
-  // const initialModulesKey =
-  //   initialModules.length > 0 ? `${initialModules.length}-${initialModules[0]?.id ?? ""}` : ""
-
-  // useEffect(() => {
-  //   if (initialModules.length > 0) {
-  //     setModules(initialModules)
-  //   }
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [initialModulesKey])
+  // Sync initial modules on course change
+  useEffect(() => {
+    setModules(initialModules)
+  }, [initialModules])
 
   // Mutations
   const [createModule] = useMutation(createModuleMutation)
@@ -96,27 +93,31 @@ export function useAtomicCurriculum({
       }
 
       setModules((prev) => [...prev, moduleWithLessons])
+      toast.success(CURRICULUM_MESSAGES.MODULE.CREATE_SUCCESS)
+      void onMutationSuccess?.()
       return moduleWithLessons
     } catch (error) {
       console.error("Failed to create module:", error)
-      toast.error("Không thể tạo module")
+      toast.error(CURRICULUM_MESSAGES.MODULE.CREATE_ERROR)
       return null
     } finally {
       setIsLoading(false)
     }
-  }, [courseId, modules.length, createModule])
+  }, [courseId, modules.length, createModule, onMutationSuccess])
 
   const updateModule = useCallback(
     async (moduleId: string, title: string): Promise<void> => {
       try {
         await updateModuleMut({ moduleId, title })
         setModules((prev) => prev.map((m) => (m.id === moduleId ? { ...m, title } : m)))
+        toast.success(CURRICULUM_MESSAGES.MODULE.UPDATE_SUCCESS)
+        void onMutationSuccess?.()
       } catch (error) {
         console.error("Failed to update module:", error)
-        toast.error("Không thể cập nhật module")
+        toast.error(CURRICULUM_MESSAGES.MODULE.UPDATE_ERROR)
       }
     },
-    [updateModuleMut]
+    [updateModuleMut, onMutationSuccess]
   )
 
   const deleteModule = useCallback(
@@ -124,13 +125,14 @@ export function useAtomicCurriculum({
       try {
         await deleteModuleMut({ moduleId })
         setModules((prev) => prev.filter((m) => m.id !== moduleId))
-        toast.success("Đã xóa module")
+        toast.success(CURRICULUM_MESSAGES.MODULE.DELETE_SUCCESS)
+        void onMutationSuccess?.()
       } catch (error) {
         console.error("Failed to delete module:", error)
-        toast.error("Không thể xóa module")
+        toast.error(CURRICULUM_MESSAGES.MODULE.DELETE_ERROR)
       }
     },
-    [deleteModuleMut]
+    [deleteModuleMut, onMutationSuccess]
   )
 
   const reorderModules = useCallback(
@@ -145,12 +147,14 @@ export function useAtomicCurriculum({
             .map((id) => moduleMap.get(id))
             .filter((m): m is ModuleWithLessons => m !== undefined)
         })
+        toast.success(CURRICULUM_MESSAGES.MODULE.REORDER_SUCCESS)
+        void onMutationSuccess?.()
       } catch (error) {
         console.error("Failed to reorder modules:", error)
-        toast.error("Không thể sắp xếp lại module")
+        toast.error(CURRICULUM_MESSAGES.MODULE.REORDER_ERROR)
       }
     },
-    [courseId, reorderModulesMut]
+    [courseId, reorderModulesMut, onMutationSuccess]
   )
 
   // ========== LESSON ACTIONS ==========
@@ -177,16 +181,18 @@ export function useAtomicCurriculum({
             m.id === moduleId ? { ...m, lessons: [...m.lessons, newLesson as Lesson] } : m
           )
         )
+        toast.success(CURRICULUM_MESSAGES.LESSON.CREATE_SUCCESS)
+        void onMutationSuccess?.()
         return newLesson as Lesson
       } catch (error) {
         console.error("Failed to create lesson:", error)
-        toast.error("Không thể tạo bài học")
+        toast.error(CURRICULUM_MESSAGES.LESSON.CREATE_ERROR)
         return null
       } finally {
         setIsLoading(false)
       }
     },
-    [modules, createLesson]
+    [modules, createLesson, onMutationSuccess]
   )
 
   const updateLesson = useCallback(
@@ -209,12 +215,14 @@ export function useAtomicCurriculum({
               : m
           )
         )
+        toast.success(CURRICULUM_MESSAGES.LESSON.UPDATE_SUCCESS)
+        void onMutationSuccess?.()
       } catch (error) {
         console.error("Failed to update lesson:", error)
-        toast.error("Không thể cập nhật bài học")
+        toast.error(CURRICULUM_MESSAGES.LESSON.UPDATE_ERROR)
       }
     },
-    [updateLessonMut]
+    [updateLessonMut, onMutationSuccess]
   )
 
   const deleteLesson = useCallback(
@@ -226,13 +234,14 @@ export function useAtomicCurriculum({
             m.id === moduleId ? { ...m, lessons: m.lessons.filter((l) => l.id !== lessonId) } : m
           )
         )
-        toast.success("Đã xóa bài học")
+        toast.success(CURRICULUM_MESSAGES.LESSON.DELETE_SUCCESS)
+        void onMutationSuccess?.()
       } catch (error) {
         console.error("Failed to delete lesson:", error)
-        toast.error("Không thể xóa bài học")
+        toast.error(CURRICULUM_MESSAGES.LESSON.DELETE_ERROR)
       }
     },
-    [deleteLessonMut]
+    [deleteLessonMut, onMutationSuccess]
   )
 
   const reorderLessons = useCallback(
@@ -251,12 +260,14 @@ export function useAtomicCurriculum({
             }
           })
         )
+        toast.success(CURRICULUM_MESSAGES.LESSON.REORDER_SUCCESS)
+        void onMutationSuccess?.()
       } catch (error) {
         console.error("Failed to reorder lessons:", error)
-        toast.error("Không thể sắp xếp lại bài học")
+        toast.error(CURRICULUM_MESSAGES.LESSON.REORDER_ERROR)
       }
     },
-    [reorderLessonsMut]
+    [reorderLessonsMut, onMutationSuccess]
   )
 
   // ========== UTILS ==========
