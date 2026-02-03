@@ -7,9 +7,11 @@ export interface ScoreColorResult {
 
 export const getScoreColor = (
   score: number,
-  maxScore = DEFAULT_VALUES.MAX_ASSIGNMENT_SCORE
+  maxScore: number = DEFAULT_VALUES.MAX_ASSIGNMENT_SCORE
 ): ScoreColorResult => {
-  const percentage = (score / maxScore) * 100
+  const safeMaxScore = maxScore === 0 ? 10 : maxScore
+
+  const percentage = (score / safeMaxScore) * 100
 
   if (percentage < 40) {
     return {

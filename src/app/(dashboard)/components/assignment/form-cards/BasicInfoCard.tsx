@@ -34,7 +34,7 @@ export function BasicInfoCard({ formData, onFormChange }: BasicInfoCardProps) {
     }
 
     const numValue = parseInt(value, 10)
-    if (!isNaN(numValue) && numValue >= 0 && numValue <= DEFAULT_VALUES.MAX_ASSIGNMENT_SCORE) {
+    if (!isNaN(numValue) && numValue >= 1 && numValue <= DEFAULT_VALUES.MAX_ASSIGNMENT_SCORE) {
       onFormChange("maxScore", numValue)
     }
   }
@@ -98,7 +98,7 @@ export function BasicInfoCard({ formData, onFormChange }: BasicInfoCardProps) {
         <AssignmentInput
           label="Điểm tối đa"
           type="number"
-          min="0"
+          min="1"
           max="100"
           value={String(formData.maxScore ?? "")}
           onChange={handleMaxScoreChange}

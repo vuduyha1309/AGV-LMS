@@ -1,4 +1,4 @@
-import updateAssignmentMutation from "@/app/(dashboard)/data/mutations/update-assignment.mutation"
+import updateAssignmentMutation from "@/app/(dashboard)/data/mutations/assignment/update-assignment.mutation"
 import { SAVE_STATUS } from "@/lib/constants"
 import { useDebounce } from "@/lib/hooks/assignment/useDebounce"
 import type { FormData } from "@/lib/types/assignment.types"

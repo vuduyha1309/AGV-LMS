@@ -1,4 +1,4 @@
-import { ActivityLogItem } from "@/lib/helpers/activity-helper"
+import { ActivityLogItem } from "@/lib/types/activity.types"
 import { LessonType, SubmissionStatus, SystemActivityLog, User } from "@prisma/client"
 
 export interface ActivityMetadata {

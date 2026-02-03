@@ -1,3 +1,4 @@
+import { ARRAY_LENGTH } from "@/lib/constants"
 import { useCourseDetail, useCourseStudents } from "@/lib/hooks/course"
 import { useEnrollStudents } from "@/lib/hooks/enrollment"
 
@@ -35,6 +36,16 @@ export function useCourseStudentsLogic({ courseId }: UseCourseStudentsLogicProps
     selectedCount,
   } = useEnrollStudents({ courseId, onSuccess: refetchStudents })
 
+  // Max Students Validation
+  const maxStudents = course?.maxStudents
+  const currentStudents = course?._count.enrollments ?? ARRAY_LENGTH.EMPTY
+  const isValuesFull = maxStudents ? currentStudents >= maxStudents : false
+  const remainingSlots = maxStudents
+    ? Math.max(ARRAY_LENGTH.EMPTY, maxStudents - currentStudents)
+    : Infinity
+
+  const isExceedLimit = selectedCount > remainingSlots
+
   return {
     // Data
     course,
@@ -43,6 +54,13 @@ export function useCourseStudentsLogic({ courseId }: UseCourseStudentsLogicProps
     stats,
     isEmpty,
     isNotFound,
+
+    // Limits
+    maxStudents,
+    currentStudents,
+    isFull: isValuesFull,
+    isExceedLimit,
+    remainingSlots,
 
     // Filters & Search
     searchTerm,

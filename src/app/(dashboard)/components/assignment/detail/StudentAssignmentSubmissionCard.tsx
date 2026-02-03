@@ -18,13 +18,14 @@ interface StudentAssignmentSubmissionCardProps {
   isLoading?: boolean
   questions?: Question[]
   submittedAnswers?: SubmittedAnswer[]
+  answers?: SubmittedAnswer[]
 }
 
 export function StudentAssignmentSubmissionCard({
   onSubmit,
   isLoading = false,
   questions = [],
-  submittedAnswers = [],
+  answers = [],
 }: StudentAssignmentSubmissionCardProps) {
   const [notes, setNotes] = useState("")
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -32,12 +33,28 @@ export function StudentAssignmentSubmissionCard({
   const getUnansweredQuestionIndices = (): number[] => {
     return questions
       .map((question, index) => {
-        const submittedAnswer = submittedAnswers.find((a) => a.questionId === question.id)
-        const hasAnswer =
-          submittedAnswer?.answer &&
-          typeof submittedAnswer.answer === "string" &&
-          submittedAnswer.answer.trim() !== ""
-        return !hasAnswer ? index + 1 : -1
+        const currentAnswer = answers.find((a) => a.questionId === question.id)
+
+        if (!currentAnswer) return index + 1
+
+        const { answer } = currentAnswer
+
+        if (typeof answer === "string") {
+          const isEmpty = answer.trim() === ""
+          return isEmpty ? index + 1 : -1
+        }
+
+        if (Array.isArray(answer)) {
+          const isEmpty = answer.length === 0
+          return isEmpty ? index + 1 : -1
+        }
+
+        if (answer !== null && typeof answer === "object") {
+          const isEmpty = Object.keys(answer).length === 0
+          return isEmpty ? index + 1 : -1
+        }
+
+        return -1
       })
       .filter((index) => index !== -1)
   }

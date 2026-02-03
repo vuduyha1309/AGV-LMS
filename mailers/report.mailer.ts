@@ -17,10 +17,24 @@ const transporter = nodemailer.createTransport({
   auth: authConfig,
 })
 
+// Cập nhật Interface: Thêm field link (optional)
 interface ReportStats {
-  completedLessons: Array<{ title: string; completedAt?: string; lateDays?: number }>
-  submittedAssignments: Array<{ title: string }>
-  gradedAssignments: Array<{ title: string; score: number; maxScore: number }>
+  completedLessons: Array<{
+    title: string
+    completedAt?: string
+    lateDays?: number
+    link?: string
+  }>
+  submittedAssignments: Array<{
+    title: string
+    link?: string
+  }>
+  gradedAssignments: Array<{
+    title: string
+    score: number
+    maxScore: number
+    link?: string
+  }>
 }
 
 interface ReportMailerProps {
@@ -57,9 +71,11 @@ export function reportMailer({
         })
 
         const info = await transporter.sendMail({
-          from: `"AGV LMS" <${process.env.EMAIL_FROM || "noreply@agvlms.com"}>`,
+          from: `"${process.env.EMAIL_FROM_NAME || "AGV LMS"}" <${
+            process.env.EMAIL_FROM || "noreply@agv.edu.vn"
+          }>`,
           to,
-          subject: `[Báo Cáo] ${studentName} - Ngày ${date}`,
+          subject: `[AGV] Báo cáo học tập ngày ${date} - ${studentName}`,
           html: htmlContent,
         })
 

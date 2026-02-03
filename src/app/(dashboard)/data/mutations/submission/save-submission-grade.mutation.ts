@@ -107,6 +107,7 @@ export default async function saveSubmissionGrade(input: SaveSubmissionGradeInpu
     entityType: EntityType.SUBMISSION,
     entityId: submissionId,
     metadata: {
+      description: `Đã chấm điểm: ${updatedSubmission.assignment.title} - SV: ${submission.student.name} (${score}/${submission.assignment.maxScore} điểm)`,
       score,
       feedback,
       studentId: submission.student.id,

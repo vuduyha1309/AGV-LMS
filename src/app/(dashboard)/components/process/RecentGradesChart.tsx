@@ -3,7 +3,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { ChartConfig, ChartContainer, ChartTooltip } from "@/components/ui/chart"
 import { STUDENT_PROGRESS_UI } from "@/lib/constants/student-progress.constants"
-import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
 
 interface GradeData {
   id: string
@@ -16,7 +16,7 @@ interface GradeData {
 const chartConfig = {
   score: {
     label: "Điểm số",
-    color: "hsl(var(--primary))",
+    color: "var(--primary)",
   },
 } satisfies ChartConfig
 
@@ -40,8 +40,13 @@ export const RecentGradesCard = ({ grades }: { grades: GradeData[] }) => {
         ) : (
           <div className="h-full w-full">
             <ChartContainer config={chartConfig} className="h-full w-full aspect-auto">
-              <BarChart accessibilityLayer data={grades} margin={{ top: 20, bottom: 0 }}>
+              <BarChart
+                accessibilityLayer
+                data={grades}
+                margin={{ top: 20, bottom: 0, left: -20, right: 10 }}
+              >
                 <CartesianGrid vertical={false} strokeDasharray="3 3" />
+
                 <XAxis
                   dataKey="title"
                   tickLine={false}
@@ -50,6 +55,18 @@ export const RecentGradesCard = ({ grades }: { grades: GradeData[] }) => {
                     return value.length > 8 ? `${value.slice(0, 8)}..` : value
                   }}
                   className="text-[10px]"
+                  dy={10}
+                />
+
+                <YAxis
+                  type="number"
+                  domain={[0, 100]}
+                  hide={false}
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
+                  unit="%"
+                  width={35}
                 />
 
                 <ChartTooltip
@@ -59,13 +76,19 @@ export const RecentGradesCard = ({ grades }: { grades: GradeData[] }) => {
                       const data = payload[0].payload as GradeData
                       return (
                         <div className="rounded-lg border bg-background p-2 shadow-sm">
-                          <div className="grid grid-cols-2 gap-2">
+                          <div className="grid grid-cols-2 gap-2 text-xs">
                             <span className="font-medium text-muted-foreground">Bài tập:</span>
-                            <span className="font-bold text-foreground">{data.title}</span>
+                            <span className="font-bold text-foreground col-span-1">
+                              {data.title}
+                            </span>
+
                             <span className="font-medium text-muted-foreground">Điểm:</span>
                             <span className="font-bold text-primary">
                               {data.score} / {data.maxScore}
                             </span>
+
+                            <span className="font-medium text-muted-foreground">Tỷ lệ:</span>
+                            <span className="font-bold text-foreground">{data.percentage}%</span>
                           </div>
                         </div>
                       )
@@ -75,11 +98,10 @@ export const RecentGradesCard = ({ grades }: { grades: GradeData[] }) => {
                 />
 
                 <Bar
-                  dataKey="score"
-                  fill="hsl(var(--primary))"
+                  dataKey="percentage"
+                  fill="var(--primary)"
                   radius={[4, 4, 0, 0]}
                   barSize={40}
-                  style={{ fill: "hsl(var(--primary))" }}
                 />
               </BarChart>
             </ChartContainer>

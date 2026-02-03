@@ -1,4 +1,4 @@
-import getAssignmentByIdQuery from "@/app/(dashboard)/data/queries/get-assignment-by-id.query"
+import getAssignmentByIdQuery from "@/app/(dashboard)/data/queries/assigment/get-assignment-by-id.query"
 import { QUESTION_TYPE } from "@/lib/constants"
 import { ASSIGNMENT_DEFAULTS } from "@/lib/constants/assignment.constants"
 import type { AssignmentFileInput, FormData, RubricItem } from "@/lib/types/assignment.types"

@@ -69,10 +69,15 @@ export function StudentAssignmentRow({ assignment, onView }: Props) {
 
       <div className="col-span-2 flex justify-end">
         <button
-          className="font-bold text-xs transition-colors hover:text-primary-blue text-primary-blue"
+          disabled={assignment.submissionStatus === SubmissionStatus.NOT_ASSIGNED}
+          className={`font-bold text-xs transition-colors ${
+            assignment.submissionStatus === SubmissionStatus.NOT_ASSIGNED
+              ? "text-gray-400 cursor-not-allowed"
+              : "hover:text-primary-blue text-primary-blue"
+          }`}
           onClick={() => onView(assignment.id, assignment.submissionStatus, assignment.lessonId)}
         >
-          XEM
+          Xem chi tiết
         </button>
       </div>
     </div>

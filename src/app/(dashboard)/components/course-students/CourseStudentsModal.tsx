@@ -29,7 +29,9 @@ export function CourseStudentsModal() {
     isLoadingAvailable,
     isEnrolling,
     handleEnroll,
+    remainingSlots,
     selectedCount,
+    isExceedLimit,
   } = useCourseStudentsContext()
 
   return (
@@ -39,6 +41,11 @@ export function CourseStudentsModal() {
           <DialogTitle className="flex items-center gap-2">
             <COURSE_STUDENTS_ICONS.ADD_STUDENT className="h-5 w-5" />
             {ADD_STUDENT_MODAL.TITLE}
+            <span className="ml-auto text-sm font-normal text-muted-foreground">
+              {ADD_STUDENT_MODAL.REMAINING_SLOTS(
+                remainingSlots === Infinity ? ADD_STUDENT_MODAL.UNLIMITED : remainingSlots
+              )}
+            </span>
           </DialogTitle>
         </DialogHeader>
 
@@ -110,6 +117,13 @@ export function CourseStudentsModal() {
         </div>
 
         <DialogFooter className="p-6 pt-2 flex items-center justify-end gap-2 border-t mt-auto">
+          <div className="mr-auto text-sm">
+            {isExceedLimit && (
+              <span className="text-destructive font-medium">
+                {ADD_STUDENT_MODAL.EXCEED_LIMIT(selectedCount - remainingSlots)}
+              </span>
+            )}
+          </div>
           <Button
             variant="outline"
             className="rounded-full"
@@ -120,7 +134,7 @@ export function CourseStudentsModal() {
           </Button>
           <Button
             onClick={handleEnroll}
-            disabled={selectedCount === 0 || isEnrolling}
+            disabled={selectedCount === ARRAY_LENGTH.EMPTY || isEnrolling || isExceedLimit}
             className="rounded-full min-w-[100px]"
           >
             <COURSE_STUDENTS_ICONS.ADD_STUDENT className="h-4 w-4 mr-2" />

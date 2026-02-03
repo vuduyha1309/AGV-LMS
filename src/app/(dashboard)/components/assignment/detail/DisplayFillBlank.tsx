@@ -3,7 +3,8 @@
 import { AnswerInput } from "@/app/(dashboard)/components/assignment/detail/AnswerInput"
 import { FileListDisplay } from "@/app/(dashboard)/components/assignment/detail/FileListDisplay"
 import { FileUploadArea } from "@/app/(dashboard)/components/assignment/detail/FileUploadArea"
-import { MAX_FILE_SIZE } from "@/lib/constants/document-upload"
+import { extractAnswerValue } from "@/lib/helpers/extract-answer-value"
+import { validateFiles } from "@/lib/helpers/file-validation"
 import { useEffect, useState } from "react"
 
 export interface DisplayFillBlankProps {
@@ -30,20 +31,9 @@ export function DisplayFillBlank({
   const [files, setFiles] = useState<File[]>([])
   const [answerValue, setAnswerValue] = useState("")
   const [fileError, setFileError] = useState<string>("")
-  const correctAnswerValue =
-    typeof correctAnswer === "object" && correctAnswer !== null && "text" in correctAnswer
-      ? (correctAnswer as { text: string }).text
-      : typeof correctAnswer === "object" && correctAnswer !== null && "value" in correctAnswer
-      ? (correctAnswer as { value: string }).value
-      : correctAnswer
-  const submittedAnswerValue =
-    typeof submittedAnswer === "object" && submittedAnswer !== null && "text" in submittedAnswer
-      ? (submittedAnswer as { text: string }).text
-      : typeof submittedAnswer === "object" &&
-        submittedAnswer !== null &&
-        "value" in submittedAnswer
-      ? (submittedAnswer as { value: string }).value
-      : submittedAnswer
+
+  const correctAnswerValue = extractAnswerValue(correctAnswer)
+  const submittedAnswerValue = extractAnswerValue(submittedAnswer)
 
   useEffect(() => {
     if (isTeacherView && submittedAnswerValue && typeof submittedAnswerValue === "string") {
@@ -57,11 +47,9 @@ export function DisplayFillBlank({
     if (e.target.files) {
       const newFiles = Array.from(e.target.files)
 
-      const oversizeFiles = newFiles.filter((file) => file.size > MAX_FILE_SIZE)
-      if (oversizeFiles.length > 0) {
-        setFileError(
-          `Tệp quá lớn: ${oversizeFiles.map((f) => f.name).join(", ")}. Tối đa 10MB cho mỗi tệp.`
-        )
+      const validation = validateFiles(newFiles)
+      if (validation.hasError) {
+        setFileError(validation.message)
         return
       }
 

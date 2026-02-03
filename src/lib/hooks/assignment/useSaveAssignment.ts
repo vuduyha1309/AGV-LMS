@@ -1,4 +1,4 @@
-import updateAssignmentMutation from "@/app/(dashboard)/data/mutations/update-assignment.mutation"
+import updateAssignmentMutation from "@/app/(dashboard)/data/mutations/assignment/update-assignment.mutation"
 import { ASSIGNMENT_STATUS, TEACHER_ROUTES } from "@/lib/constants"
 import { ASSIGNMENT_VALIDATION_ERRORS } from "@/lib/constants/assignment-validation"
 import {

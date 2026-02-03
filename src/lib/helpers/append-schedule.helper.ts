@@ -4,7 +4,7 @@ import db from "db"
 
 const CONFIG = {
   START_HOUR: 8,
-  END_HOUR: 22,
+  END_HOUR: 17,
   TIME_STEP: 30,
 }
 
@@ -42,6 +42,7 @@ const findNextAvailableSlot = (
     }
 
     const currentHour = checkDate.getHours()
+
     if (currentHour < CONFIG.START_HOUR) {
       checkDate = setHours(setMinutes(checkDate, 0), CONFIG.START_HOUR)
     } else if (currentHour >= CONFIG.END_HOUR) {
@@ -78,9 +79,7 @@ export const appendScheduleForNewLesson = async (
   try {
     const lesson = await db.lesson.findUnique({
       where: { id: lessonId },
-      select: {
-        type: true,
-      },
+      select: { type: true },
     })
 
     const moduleInfo = await db.module.findUnique({
@@ -94,9 +93,7 @@ export const appendScheduleForNewLesson = async (
     const { teacherId } = moduleInfo.course
 
     const lastSession = await db.classSession.findFirst({
-      where: {
-        courseId: courseId,
-      },
+      where: { courseId: courseId },
       orderBy: { endTime: "desc" },
     })
 
@@ -106,6 +103,11 @@ export const appendScheduleForNewLesson = async (
       startFromDate = addMinutes(new Date(lastSession.endTime), 10)
     } else {
       startFromDate = addMinutes(new Date(), 60)
+    }
+
+    if (startFromDate.getHours() >= 16) {
+      startFromDate = addDays(startFromDate, 1)
+      startFromDate = setHours(setMinutes(startFromDate, 0), CONFIG.START_HOUR)
     }
 
     const teacherBusySessions = await db.classSession.findMany({
@@ -125,7 +127,6 @@ export const appendScheduleForNewLesson = async (
     const nextEndTime = addMinutes(nextStartTime, durationMinutes)
 
     let sessionType: ClassType = ClassType.LECTURE
-
     if (lesson?.type === LessonType.ASSIGNMENT) {
       sessionType = ClassType.PRACTICE
     }

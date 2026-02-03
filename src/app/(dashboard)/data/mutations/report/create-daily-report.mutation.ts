@@ -1,10 +1,10 @@
-import getDailyStats from "@/app/(dashboard)/data/queries/schedule/get-daily-stats.query"
-import { AssignmentStat, LessonProgressStat } from "@/lib/types/report.types"
-import { resolver } from "@blitzjs/rpc"
+"use server"
 
-import { Prisma } from "@prisma/client"
+import getDailyStats from "@/app/(dashboard)/data/queries/schedule/get-daily-stats.query"
+import { prepareReportSnapshots } from "@/lib/helpers/report.helper"
+import { ReportNotificationService } from "@/lib/hooks/services/report-notification.service"
+import { resolver } from "@blitzjs/rpc"
 import db from "db"
-import { reportMailer } from "mailers/report.mailer"
 import { z } from "zod"
 
 const CreateDailyReportSchema = z.object({
@@ -25,102 +25,48 @@ export default resolver.pipe(
     const endOfDay = new Date(date)
     endOfDay.setHours(23, 59, 59, 999)
 
-    const scheduledSessions = await db.attendance.findMany({
+    const scheduledCount = await db.attendance.count({
       where: {
         userId,
         classSession: { startTime: { gte: startOfDay, lte: endOfDay } },
       },
-      include: {
-        classSession: { include: { course: true } },
-      },
     })
 
-    const progressSummaryJson = JSON.stringify({
-      items: stats.completedLessons,
-      scheduled: stats.scheduledCount,
-    })
+    const { progressSummaryJson, assignmentDataJson } = prepareReportSnapshots(
+      stats,
+      scheduledCount
+    )
 
-    const assignmentDataObject = {
-      submitted: stats.submittedAssignments,
-      graded: stats.gradedAssignments,
-    }
+    const assignmentJson = assignmentDataJson ? JSON.parse(assignmentDataJson) : {}
 
     const report = await db.dailyReport.upsert({
-      where: { studentId_date: { studentId: userId, date: startOfDay } },
-      update: {
-        progressSummary: progressSummaryJson,
-        assignmentData: assignmentDataObject as unknown as Prisma.InputJsonValue,
-        attendanceRate: `${stats.completedLessons.length}/${stats.scheduledCount}`,
-        note: note || "",
-        checklist: {},
+      where: {
+        studentId_date: {
+          studentId: userId,
+          date: startOfDay,
+        },
       },
       create: {
         studentId: userId,
         date: startOfDay,
+        note: note,
         progressSummary: progressSummaryJson,
-        assignmentData: assignmentDataObject as unknown as Prisma.InputJsonValue,
-        attendanceRate: `${stats.completedLessons.length}/${stats.scheduledCount}`,
-        note: note || "",
         checklist: {},
+        assignmentData: assignmentJson,
+      },
+      update: {
+        note: note,
+        progressSummary: progressSummaryJson,
+        assignmentData: assignmentJson,
       },
     })
 
-    const teacherIdSet = new Set([
-      ...scheduledSessions.map((s) => s.classSession?.course.teacherId),
-      ...stats.completedLessons.map((i) => i.teacherId),
-      ...stats.submittedAssignments.map((i) => i.teacherId),
-      ...stats.gradedAssignments.map((i) => i.teacherId),
-    ])
-
-    const student = await db.user.findUnique({ where: { id: userId } })
-    const uniqueTeacherIds = Array.from(teacherIdSet)
-
-    for (const teacherId of uniqueTeacherIds) {
-      if (!teacherId) continue
-
-      const teacher = await db.user.findUnique({ where: { id: teacherId } })
-
-      if (teacher && teacher.email) {
-        const teacherSpecificStats = {
-          completedLessons: stats.completedLessons
-            .filter((i: LessonProgressStat) => i.teacherId === teacherId)
-            .map((i) => ({
-              title: i.title,
-              completedAt: i.completedAt,
-              lateDays: i.lateDays,
-            })),
-
-          submittedAssignments: stats.submittedAssignments
-            .filter((i: AssignmentStat) => i.teacherId === teacherId)
-            .map((i) => ({ title: i.title })),
-
-          gradedAssignments: stats.gradedAssignments
-            .filter((i: AssignmentStat) => i.teacherId === teacherId)
-            .map((i) => ({ title: i.title, score: i.score || 0, maxScore: i.maxScore })),
-        }
-
-        const appUrl =
-          process.env.BLITZ_PUBLIC_APP_URL ||
-          process.env.BLITZ_DEV_SERVER_ORIGIN ||
-          "http://localhost:3000"
-
-        const reportLink = `${appUrl}/teacher/schedule?date=${
-          date.toISOString().split("T")[0]
-        }&studentId=${userId}`
-
-        try {
-          await reportMailer({
-            to: teacher.email,
-            teacherName: teacher.name || "Giáo viên",
-            studentName: student?.name || "Học viên",
-            date: date.toLocaleDateString("vi-VN"),
-            reportLink: reportLink,
-            stats: teacherSpecificStats,
-            note: note || "",
-          }).send()
-        } catch (error) {}
-      }
-    }
+    await ReportNotificationService.sendTeacherNotifications({
+      studentId: userId,
+      date,
+      note,
+      stats,
+    })
 
     return report
   }

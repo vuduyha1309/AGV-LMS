@@ -1,6 +1,7 @@
-import enrollStudents from "@/app/(dashboard)/data/mutations/course/enroll-students.mutation"
+import enrollStudents from "@/app/(dashboard)/data/queries/assigment/course/enroll-students.mutation"
 import getAvailableStudents from "@/app/(dashboard)/data/queries/course/get-available-students.query"
-import { ADD_STUDENT_MODAL, ARRAY_LENGTH } from "@/lib/constants"
+import { ADD_STUDENT_MODAL, ARRAY_LENGTH, AUTOSAVE_CONFIG } from "@/lib/constants"
+import { useDebounce } from "@/lib/hooks/common/useDebounce"
 import { useMutation, useQuery } from "@blitzjs/rpc"
 import { useCallback, useMemo, useState } from "react"
 import { toast } from "sonner"
@@ -15,9 +16,11 @@ export function useEnrollStudents({ courseId, onSuccess }: UseEnrollStudentsProp
   const [searchTerm, setSearchTerm] = useState("")
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set())
 
+  const debouncedSearchTerm = useDebounce(searchTerm, AUTOSAVE_CONFIG.DEBOUNCE_MS)
+
   const [availableStudents, { isLoading }] = useQuery(
     getAvailableStudents,
-    { courseId, search: searchTerm || undefined },
+    { courseId, search: debouncedSearchTerm || undefined },
     { suspense: false, enabled: isOpen }
   )
 

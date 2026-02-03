@@ -80,7 +80,7 @@ export function AnswerInput({
         )}
         {isTeacherView && correctAnswer && (
           <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
-            <p className="text-xs font-medium text-blue-700 mb-1">Đáp án đúng:</p>
+            <p className="text-xs font-medium text-blue-700 mb-1">Gợi ý chấm bài:</p>
             <p className="text-sm text-gray-900 font-semibold">{correctAnswer}</p>
           </div>
         )}
