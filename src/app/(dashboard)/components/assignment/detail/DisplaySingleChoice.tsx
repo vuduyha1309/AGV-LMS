@@ -110,7 +110,7 @@ export function DisplaySingleChoice({
               <div className="flex items-center gap-1 flex-shrink-0">
                 {isSubmitted && (
                   <span className="text-xs font-semibold text-blue-700 bg-blue-100 px-2 py-0.5 rounded whitespace-nowrap">
-                    Chọn
+                    Sinh viên chọn
                   </span>
                 )}
                 {isCorrect && (
