@@ -1,4 +1,4 @@
-import enrollStudents from "@/app/(dashboard)/data/queries/assigment/course/enroll-students.mutation"
+import enrollStudents from "@/app/(dashboard)/data/mutations/course/enroll-students.mutation"
 import getAvailableStudents from "@/app/(dashboard)/data/queries/course/get-available-students.query"
 import { ADD_STUDENT_MODAL, ARRAY_LENGTH, AUTOSAVE_CONFIG } from "@/lib/constants"
 import { useDebounce } from "@/lib/hooks/common/useDebounce"
