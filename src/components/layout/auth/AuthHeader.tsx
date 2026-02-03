@@ -1,15 +1,15 @@
-import { BookOpen } from "lucide-react"
+import Image from "next/image"
 
 export const AuthHeader = () => {
   return (
-    <div className="text-center">
-      <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary text-primary-foreground mb-4 shadow-lg shadow-primary/30">
-        <BookOpen size={32} strokeWidth={2.5} />
+    <div className="text-center flex flex-row items-center gap-4">
+      <div>
+        <Image src="/image.webp" alt="AGV Academy Logo" width={180} height={60} />
       </div>
-
-      <h1 className="text-3xl font-bold text-header-title mb-2 tracking-tight">AGV Academy</h1>
-
-      <p className="text-header-subtitle text-base font-normal">Hệ thống quản lý học tập</p>
+      <div className="flex flex-col items-start">
+        <h1 className="text-2xl text-gray-600 font-bold  tracking-tight">Academy</h1>
+        <p className="text-gray-800 text-base font-normal">Hệ thống quản lý học tập</p>
+      </div>
     </div>
   )
 }

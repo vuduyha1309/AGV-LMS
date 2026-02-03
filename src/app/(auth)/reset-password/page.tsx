@@ -15,7 +15,7 @@ export default function ResetPasswordPage() {
         <AuthHeader />
       </div>
 
-      <div className="w-full max-w-[448px] bg-card rounded-2xl shadow-xl border border-border/50 p-8 md:p-10">
+      <div className="w-full max-w-[448px] bg-card rounded-2xl shadow-xs border border-border/50 p-8 md:p-10">
         <div className="mb-6 text-center">
           <h1 className="text-2xl font-bold text-foreground">Đặt lại mật khẩu</h1>
           <p className="text-sm text-muted-foreground mt-2">

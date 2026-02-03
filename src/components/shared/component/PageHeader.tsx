@@ -78,7 +78,7 @@ export function PageHeader({
           )}
           {primaryAction && (
             <Button
-              className="gap-1 h-10 rounded-3xl px-6 bg-primary shadow-xl shadow-primary/20 font-bold text-primary-foreground hover:bg-primary/90"
+              className="gap-1 h-10 rounded-3xl px-6 bg-primary shadow-xs shadow-primary/20 font-bold text-primary-foreground hover:bg-primary/90"
               onClick={primaryAction.onClick}
               disabled={primaryAction.disabled}
               type={primaryAction.type ?? "button"}

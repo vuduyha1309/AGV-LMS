@@ -1,5 +1,5 @@
-import { LessonViewer } from "@/app/(dashboard)/components/lesson-viewer/LessonViewer"
 import { useLessonViewerContext } from "@/app/(dashboard)/components/lesson-viewer/context/lesson-viewer.context"
+import { LessonViewer } from "@/app/(dashboard)/components/lesson-viewer/LessonViewer"
 import { MarkdownRenderer } from "@/components/shared/markdown/MarkdownRenderer"
 import { Badge } from "@/components/ui/badge"
 import { useLessonContent } from "@/lib/hooks/lesson/useLessonContent"

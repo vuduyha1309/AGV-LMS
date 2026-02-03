@@ -18,7 +18,7 @@ export function DiscussionMainPost({ discussion, onLike }: DiscussionMainPostPro
   const { timeAgo } = useDiscussionMainPost({ discussion })
 
   return (
-    <Card className="flex flex-col py-6 gap-6 border-primary/10 shadow-xl shadow-primary/5 rounded-3xl overflow-hidden">
+    <Card className="flex flex-col py-6 gap-6 border-primary/10 shadow-xs shadow-primary/5 rounded-3xl overflow-hidden">
       <CardHeader className="flex flex-row gap-2 rounded-t-xl px-6 items-start justify-between pb-6 border-b bg-muted/30">
         <div className="flex items-center gap-4">
           <Avatar className="h-12 w-12">

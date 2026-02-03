@@ -76,7 +76,7 @@ export function AssignmentUpdateCard({
       <div className="flex justify-end mt-4">
         <Button
           onClick={onSave}
-          className="gap-2 h-9 px-4 rounded-3xl bg-primary shadow-xl shadow-primary/20 text-primary-foreground hover:bg-primary/90 font-bold"
+          className="gap-2 h-9 px-4 rounded-3xl bg-primary shadow-xs shadow-primary/20 text-primary-foreground hover:bg-primary/90 font-bold"
         >
           <ASSIGNMENT_PAGE_ICONS.SAVE className="h-4 w-4" />
           Save Assignment

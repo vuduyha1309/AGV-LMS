@@ -12,7 +12,7 @@ export function DashboardCard({ className, children, ...props }: DashboardCardPr
       className={cn(
         "ring-foreground/10 bg-card text-card-foreground",
         "gap-6 py-6 text-sm flex flex-col",
-        "border-border shadow-xl shadow-primary/20",
+        "border-border shadow-xs shadow-primary/20",
         "rounded-3xl overflow-hidden",
         className
       )}

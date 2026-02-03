@@ -36,7 +36,7 @@ export function DashboardLoading({
             className={cn(
               "inline-flex items-center justify-center rounded-full",
               "bg-primary text-primary-foreground",
-              "shadow-xl shadow-primary/30",
+              "shadow-xs shadow-primary/30",
               LOADING_CONFIG.LOGO_SIZE_CLASS,
               LOADING_CONFIG.LOGO_ANIMATION_CLASS
             )}
