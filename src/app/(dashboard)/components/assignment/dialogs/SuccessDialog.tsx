@@ -16,7 +16,7 @@ interface SuccessDialogProps {
 export function SuccessDialog({ open, onOpenChange, message }: SuccessDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="bg-white border-blue-200 ">
+      <DialogContent className="bg-white border-primary/20 ">
         <DialogHeader>
           <DialogTitle className="text-xl font-semibold text-black">Thành công</DialogTitle>
           <DialogDescription className="text-base text-black">{message}</DialogDescription>
@@ -24,7 +24,7 @@ export function SuccessDialog({ open, onOpenChange, message }: SuccessDialogProp
         <DialogFooter>
           <button
             onClick={() => onOpenChange(false)}
-            className="px-4 py-2 bg-blue-600 text-white rounded-3xl hover:bg-blue-700 transition-colors"
+            className="px-4 py-2 bg-primary text-white rounded-3xl hover:bg-primary/90 transition-colors"
           >
             Đóng
           </button>

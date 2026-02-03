@@ -58,7 +58,7 @@ export function TagsInput({
 
       <div className="relative">
         <div
-          className={`flex items-center gap-2 px-3 py-2 bg-input-bg border border-input-border/30 rounded-lg focus-within:ring-2 focus-within:ring-blue-500 hover:border-input-border transition-colors overflow-hidden ${
+          className={`flex items-center gap-2 px-3 py-2 bg-input-bg border border-input-border/30 rounded-lg focus-within:ring-2 focus-within:ring-primary hover:border-input-border transition-colors overflow-hidden ${
             error ? "border-red-500" : ""
           }`}
         >

@@ -1,7 +1,7 @@
 "use client"
 
 import type { AssignmentDetail } from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
-import { SUBMISSION_STATUS_COLOR, SUBMISSION_STATUS_LABEL } from "@/lib/constants"
+import { LINK_COLORS, SUBMISSION_STATUS_COLOR, SUBMISSION_STATUS_LABEL } from "@/lib/constants"
 import { formatDateWithTime } from "@/lib/helpers"
 import { SubmissionStatus } from "@prisma/client"
 
@@ -42,7 +42,7 @@ export function StudentSubmissionRow({ submission, onGradeClick }: StudentSubmis
         {submission.status === SubmissionStatus.SUBMITTED ? (
           <button
             onClick={() => onGradeClick(submission.id)}
-            className="text-xs font-black text-blue-600 hover:text-blue-700 no-underline cursor-pointer"
+            className={`text-xs font-black ${LINK_COLORS.PRIMARY} no-underline cursor-pointer`}
           >
             Chấm điểm
           </button>

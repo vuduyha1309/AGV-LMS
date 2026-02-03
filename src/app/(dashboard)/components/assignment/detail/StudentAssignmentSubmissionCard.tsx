@@ -89,7 +89,7 @@ export function StudentAssignmentSubmissionCard({
         <button
           onClick={handleSubmit}
           disabled={isSubmitting || isLoading}
-          className="px-6 py-2 bg-primary-blue text-white font-medium rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="px-6 py-2 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isSubmitting || isLoading ? "Đang nộp..." : "Nộp bài"}
         </button>

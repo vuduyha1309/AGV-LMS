@@ -29,7 +29,7 @@ export const AssignmentInput = forwardRef<HTMLInputElement, AssignmentInputProps
           ref={ref}
           value={value}
           maxLength={maxLength}
-          className={`w-full px-3 py-2 text-sm bg-input-bg border border-input-border/30 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 hover:border-input-border transition-colors placeholder:text-gray-600 placeholder:font-medium ${
+          className={`w-full px-3 py-2 text-sm bg-input-bg border border-input-border/30 rounded-full focus:outline-none focus:ring-2 focus:ring-primary hover:border-input-border transition-colors placeholder:text-gray-600 placeholder:font-medium ${
             error ? "border-red-500" : ""
           } ${className || ""}`}
           {...props}

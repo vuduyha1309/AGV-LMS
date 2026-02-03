@@ -1,5 +1,6 @@
 "use client"
 
+import { LINK_COLORS } from "@/lib/constants"
 import { useExpandableText } from "@/lib/hooks/useExpandableText"
 
 interface AssignmentInstructionsViewProps {
@@ -24,18 +25,12 @@ export function AssignmentInstructionsView({ instructions }: AssignmentInstructi
       </p>
       <div className="flex items-center gap-2 mt-2">
         {hasMore && (
-          <button
-            onClick={loadMore}
-            className="text-xs font-semibold text-blue-600 hover:text-blue-700"
-          >
+          <button onClick={loadMore} className={`text-xs font-semibold ${LINK_COLORS.PRIMARY}`}>
             Xem thêm
           </button>
         )}
         {displayedLines > 10 && (
-          <button
-            onClick={collapse}
-            className="text-xs font-semibold text-blue-600 hover:text-blue-700"
-          >
+          <button onClick={collapse} className={`text-xs font-semibold ${LINK_COLORS.PRIMARY}`}>
             Thu gọn
           </button>
         )}

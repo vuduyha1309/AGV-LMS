@@ -55,7 +55,7 @@ export function AssignmentDetailsCard({
             {hasMoreInstructions && (
               <button
                 onClick={loadMoreInstructions}
-                className="text-xs font-semibold text-blue-600 hover:text-blue-700"
+                className="text-xs font-semibold text-primary hover:text-primary/80"
               >
                 Xem thêm
               </button>
@@ -63,7 +63,7 @@ export function AssignmentDetailsCard({
             {displayedLinesInstructions > 10 && (
               <button
                 onClick={collapseInstructions}
-                className="text-xs font-semibold text-blue-600 hover:text-blue-700"
+                className="text-xs font-semibold text-primary hover:text-primary/80"
               >
                 Thu gọn
               </button>

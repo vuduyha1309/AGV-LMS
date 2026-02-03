@@ -3,7 +3,7 @@
 import { PaginationControls } from "@/app/(dashboard)/components/assignment/detail/PaginationControls"
 import { QuestionItem } from "@/app/(dashboard)/components/assignment/detail/QuestionItem"
 import { StudentSubmissionAnswer } from "@/app/(dashboard)/data/queries/assigment/get-student-assignment-detail.query"
-import { ASSIGNMENT_PAGINATION } from "@/lib/constants/assignment.constants"
+import { ANSWER_DISPLAY_COLORS, ASSIGNMENT_PAGINATION } from "@/lib/constants"
 import { usePagination } from "@/lib/hooks/assignment/usePagination"
 
 interface Question {
@@ -42,7 +42,9 @@ export function StudentAssignmentReviewCard({
     <>
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-semibold text-gray-900">Bài làm của bạn</h2>
-        <span className="inline-block px-3 py-1 text-sm font-medium text-blue-700 bg-blue-50 rounded-full">
+        <span
+          className={`inline-block px-3 py-1 text-sm font-medium ${ANSWER_DISPLAY_COLORS.SUBMITTED_ANSWER.text} ${ANSWER_DISPLAY_COLORS.SUBMITTED_ANSWER.bg} rounded-full`}
+        >
           {questions.length} câu hỏi
         </span>
       </div>

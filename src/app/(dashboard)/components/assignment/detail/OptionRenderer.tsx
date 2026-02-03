@@ -1,5 +1,6 @@
 "use client"
 
+import { ANSWER_DISPLAY_COLORS } from "@/lib/constants"
 import { indexToLetter } from "@/lib/helpers/upload-assignment-files"
 
 interface OptionRendererProps {
@@ -23,13 +24,17 @@ export function OptionRenderer({ options, submittedAnswer }: OptionRendererProps
           <div
             key={idx}
             className={`flex items-center gap-2 p-2 rounded-lg border transition-all ${
-              isSelected ? "bg-green-50 border-green-300" : "border-gray-200"
+              isSelected
+                ? `${ANSWER_DISPLAY_COLORS.CORRECT_ANSWER.bg} ${ANSWER_DISPLAY_COLORS.CORRECT_ANSWER.border}`
+                : "border-gray-200"
             }`}
           >
             <span className="text-sm font-medium text-gray-600 flex-shrink-0">{letter}:</span>
             <span className="text-gray-900 text-sm flex-1">{optionStr}</span>
             {isSelected && (
-              <span className="text-xs font-semibold text-green-700 bg-green-100 px-2 py-0.5 rounded whitespace-nowrap flex-shrink-0">
+              <span
+                className={`text-xs font-semibold ${ANSWER_DISPLAY_COLORS.CORRECT_ANSWER.text} bg-green-100 px-2 py-0.5 rounded whitespace-nowrap flex-shrink-0`}
+              >
                 Chọn
               </span>
             )}

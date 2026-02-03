@@ -1,6 +1,6 @@
 "use client"
 
-import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
+import { ANSWER_DISPLAY_COLORS, ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
 
 const Upload = ASSIGNMENT_PAGE_ICONS.UPLOAD
 
@@ -24,15 +24,17 @@ export function FileUploadArea({
   return (
     <div>
       <div className="space-y-2 mb-3">
-        <p className="text-sm text-blue-700 flex items-center gap-1">
-          <span className="inline-block w-2 h-2 bg-blue-500 rounded-full"></span>
+        <p
+          className={`text-sm ${ANSWER_DISPLAY_COLORS.SUBMITTED_ANSWER.text} flex items-center gap-1`}
+        >
+          <span className={`inline-block w-2 h-2 rounded-full bg-primary`}></span>
           Yêu cầu tải file
         </p>
       </div>
-      <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:border-primary-blue transition-colors cursor-pointer group">
+      <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:border-primary transition-colors cursor-pointer group">
         <label className="cursor-pointer flex flex-col items-center gap-2">
-          <Upload className="w-6 h-6 text-gray-400 group-hover:text-primary-blue transition-colors" />
-          <span className="text-sm font-medium text-gray-600 group-hover:text-primary-blue transition-colors">
+          <Upload className="w-6 h-6 text-gray-400 group-hover:text-primary transition-colors" />
+          <span className="text-sm font-medium text-gray-600 group-hover:text-primary transition-colors">
             Chọn file hoặc kéo thả file vào đây
           </span>
           <span className="text-xs text-gray-500">PDF, DOC, DOCX, TXT, ZIP (Tối đa 10MB)</span>
@@ -40,8 +42,10 @@ export function FileUploadArea({
         </label>
       </div>
       {error && (
-        <div className="mt-2 p-3 bg-red-50 border border-red-200 rounded-lg">
-          <p className="text-sm text-red-800">{error}</p>
+        <div
+          className={`mt-2 p-3 ${ANSWER_DISPLAY_COLORS.WRONG_ANSWER.bg} border ${ANSWER_DISPLAY_COLORS.WRONG_ANSWER.border} rounded-lg`}
+        >
+          <p className={`text-sm ${ANSWER_DISPLAY_COLORS.WRONG_ANSWER.text}`}>{error}</p>
         </div>
       )}
     </div>

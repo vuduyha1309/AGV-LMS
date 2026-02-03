@@ -32,7 +32,7 @@ export function RubricSection({ rubric }: RubricSectionProps) {
       <h3 className="text-sm font-bold text-gray-900 mb-4">Tiêu chí đánh giá</h3>
       <div className="space-y-3">
         {rubricItems.map((item) => (
-          <div key={item.id} className="border-l-4 border-blue-500 pl-4 py-2 space-y-2">
+          <div key={item.id} className="border-l-4 border-primary pl-4 py-2 space-y-2">
             <div className="flex items-start justify-between gap-4">
               <div className="flex-1">
                 <div>
@@ -43,7 +43,7 @@ export function RubricSection({ rubric }: RubricSectionProps) {
                 </div>
               </div>
               <div className="text-right whitespace-nowrap">
-                <span className="inline-block bg-blue-100 text-blue-700 px-3 py-1 rounded text-sm font-semibold">
+                <span className="inline-block bg-primary/10 text-primary px-3 py-1 rounded text-sm font-semibold">
                   {item.points} điểm
                 </span>
               </div>

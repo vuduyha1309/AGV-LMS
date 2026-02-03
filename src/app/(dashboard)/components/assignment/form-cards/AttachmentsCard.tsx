@@ -72,7 +72,7 @@ export function AttachmentsCard({
                         })
                       }
                       disabled={downloadingFileId === file.objectKey}
-                      className="p-1 text-gray-600 hover:text-blue-600 disabled:opacity-50 transition-colors"
+                      className="p-1 text-gray-600 hover:text-primary disabled:opacity-50 transition-colors"
                       title="Tải xuống"
                     >
                       <Download className="h-4 w-4" />

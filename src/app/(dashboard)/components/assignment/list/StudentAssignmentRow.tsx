@@ -35,9 +35,9 @@ export function StudentAssignmentRow({ assignment, onView }: Props) {
       style={{ columnGap: "16px" }}
     >
       <div className="col-span-3 flex items-center gap-3">
-        <div className="flex-shrink-0 p-2 flex items-center justify-center rounded-[14px] bg-blue-100 transition-all group-hover:bg-primary-blue">
+        <div className="flex-shrink-0 p-2 flex items-center justify-center rounded-[14px] bg-primary/10 transition-all group-hover:bg-primary">
           <ASSIGNMENT_TABLE_ICONS.FILE_TEXT
-            className="w-5 h-5 text-primary-blue transition-all group-hover:text-white"
+            className="w-5 h-5 text-primary transition-all group-hover:text-white"
             strokeWidth={1.5}
           />
         </div>
@@ -73,7 +73,7 @@ export function StudentAssignmentRow({ assignment, onView }: Props) {
           className={`font-bold text-xs transition-colors ${
             assignment.submissionStatus === SubmissionStatus.NOT_ASSIGNED
               ? "text-gray-400 cursor-not-allowed"
-              : "hover:text-primary-blue text-primary-blue"
+              : "hover:text-primary text-primary"
           }`}
           onClick={() => onView(assignment.id, assignment.submissionStatus, assignment.lessonId)}
         >

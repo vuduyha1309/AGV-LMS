@@ -91,7 +91,7 @@ export function SingleChoiceForm({ question, onUpdate }: SingleChoiceFormProps) 
               })
             }
             variant="outline"
-            className="text-sm text-blue-800 border-dashed border-blue-600 rounded-3xl w-1/4"
+            className="text-sm text-primary border-dashed border-primary rounded-3xl w-1/4"
           >
             + Thêm lựa chọn
           </Button>

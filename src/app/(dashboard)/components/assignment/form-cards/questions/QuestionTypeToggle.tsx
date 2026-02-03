@@ -15,7 +15,7 @@ export function QuestionTypeToggle({ activeType, onTypeChange }: QuestionTypeTog
         onClick={() => onTypeChange(QUESTION_TYPE.SINGLE_CHOICE)}
         className={`px-3 py-1.5 text-sm font-medium transition-all rounded-l-[24px] ${
           activeType === QUESTION_TYPE.SINGLE_CHOICE
-            ? "text-white bg-blue-600"
+            ? "text-white bg-primary"
             : "text-gray-600 hover:text-gray-900"
         }`}
       >
@@ -25,7 +25,7 @@ export function QuestionTypeToggle({ activeType, onTypeChange }: QuestionTypeTog
         onClick={() => onTypeChange(QUESTION_TYPE.FILL_BLANK)}
         className={`px-3 py-1.5 text-sm font-medium transition-all rounded-r-[24px] ${
           activeType === QUESTION_TYPE.FILL_BLANK
-            ? "text-white bg-blue-600"
+            ? "text-white bg-primary"
             : "text-gray-600 hover:text-gray-900"
         }`}
       >
