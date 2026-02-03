@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge"
 import { SCHEDULE_CONFIG, type ScheduleType } from "@/lib/constants/schedule.constants"
-import { Clock, MapPin, User } from "lucide-react"
+import { MapPin, User } from "lucide-react"
 import Link from "next/link"
 import React from "react"
 
@@ -16,8 +16,6 @@ interface ScheduleItemProps {
 }
 
 export const ScheduleItem: React.FC<ScheduleItemProps> = ({
-  startTime,
-  endTime,
   title,
   subTitle,
   location,
@@ -30,15 +28,8 @@ export const ScheduleItem: React.FC<ScheduleItemProps> = ({
   return (
     <div className="flex flex-col md:flex-row items-start md:items-center justify-between p-3 mb-3 border-[0.8px] border-border/60 rounded-[14px] hover:border-primary/50 transition-all bg-card/50">
       <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-8 flex-1">
-        {/* Time Box */}
-        <div className="flex items-center text-sm text-foreground/80 font-medium min-w-[120px]">
-          <Clock size={16} className="mr-2 text-muted-foreground" />
-          {startTime} - {endTime}
-        </div>
-
-        {/* Details Box */}
-        <div className="flex-1 space-y-1">
-          <div className="flex flex-wrap items-baseline gap-2">
+        <div className="flex flex-col gap-1.5 flex-1 min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
             {courseId ? (
               <Link
                 href={`/student/courses/${courseId}`}
@@ -74,11 +65,10 @@ export const ScheduleItem: React.FC<ScheduleItemProps> = ({
         </div>
       </div>
 
-      {/* Right Content: Badge */}
       <div className="mt-3 md:mt-0 pl-0 md:pl-4 flex items-center">
         <Badge
           variant={config.variant}
-          className={`rounded-[30px] px-3 py-1 font-normal ${config.className}`}
+          className={`rounded-[30px] px-3 py-1 font-normal border ${config.className}`}
         >
           {config.label}
         </Badge>

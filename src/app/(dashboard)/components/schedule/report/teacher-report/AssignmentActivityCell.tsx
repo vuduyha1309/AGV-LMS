@@ -1,58 +1,104 @@
 import { TableCell } from "@/components/ui/table"
-import { ASSIGNMENT_SCORE_UI, ASSIGNMENT_STATUS_UI } from "@/lib/constants/report.constants"
+import { ASSIGNMENT_STATUS_UI } from "@/lib/constants/report.constants"
+import { getScoreColor } from "@/lib/helpers/score-color.helper"
 import { AssignmentActivityCellProps } from "@/lib/types/report.types"
 import { cn } from "@/lib/utils"
+import { Route } from "next"
+import Link from "next/link"
 
 export const AssignmentActivityCell = ({ submitted, graded }: AssignmentActivityCellProps) => {
+  const allItems = [
+    ...submitted.map((i) => ({ ...i, type: "submitted" })),
+    ...graded.map((i) => ({ ...i, type: "graded" })),
+  ]
+
+  const displayItems = allItems.slice(0, 3)
+  const remainingCount = allItems.length - 3
+
   return (
     <TableCell className="align-top py-4">
       <div className="flex flex-col gap-1.5">
-        {submitted.map((asg, idx) => {
-          const config = ASSIGNMENT_STATUS_UI[asg.status] || ASSIGNMENT_STATUS_UI.SUBMITTED
+        {displayItems.map((asg, idx) => {
+          const teacherLink = `/teacher/assignments/${asg.id}` as Route
 
-          return (
-            <div
-              key={`sub-${idx}`}
-              className={cn(
-                "inline-flex items-center gap-2 border rounded-md px-2 py-1 max-w-fit transition-colors",
-                config.bg,
-                config.border
-              )}
-            >
-              <span
-                className={cn("text-[10px] font-bold px-1 rounded bg-background/60", config.text)}
+          if (asg.type === "submitted") {
+            const config = ASSIGNMENT_STATUS_UI[asg.status] || ASSIGNMENT_STATUS_UI.SUBMITTED
+            return (
+              <Link
+                key={`sub-${idx}`}
+                href={teacherLink}
+                className="hover:opacity-80 transition-opacity"
               >
-                {config.label}
-              </span>
+                <div
+                  className={cn(
+                    "inline-flex items-center gap-2 border rounded-md px-2 py-1 max-w-fit transition-colors",
+                    config.bg,
+                    config.border
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "text-[10px] font-bold px-1 rounded bg-background/60",
+                      config.text
+                    )}
+                  >
+                    {config.label}
+                  </span>
+                  <span
+                    className="text-xs text-foreground/80 truncate max-w-[150px]"
+                    title={asg.title}
+                  >
+                    {asg.title}
+                  </span>
+                </div>
+              </Link>
+            )
+          } else {
+            const score = asg.score || 0
+            const maxScore = asg.maxScore || 10
+            const colors = getScoreColor(score, maxScore)
 
-              <span className="text-xs text-foreground/80 truncate max-w-[150px]" title={asg.title}>
-                {asg.title}
-              </span>
-            </div>
-          )
+            return (
+              <Link
+                key={`grade-${idx}`}
+                href={teacherLink}
+                className="hover:opacity-80 transition-opacity"
+              >
+                <div
+                  className={cn(
+                    "inline-flex items-center gap-2 border rounded-md px-2 py-1 max-w-fit",
+                    colors.backgroundColor,
+                    "border-opacity-50"
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "text-[10px] font-bold px-1 rounded bg-white/60",
+                      colors.textColor
+                    )}
+                  >
+                    {score}/{maxScore}
+                  </span>
+                  <span
+                    className="text-xs text-foreground/80 truncate max-w-[150px]"
+                    title={asg.title}
+                  >
+                    {asg.title}
+                  </span>
+                </div>
+              </Link>
+            )
+          }
         })}
 
-        {graded.map((asg, idx) => (
-          <div
-            key={`grade-${idx}`}
-            className={cn(
-              "inline-flex items-center gap-2 border rounded-md px-2 py-1 max-w-fit",
-              ASSIGNMENT_SCORE_UI.container
-            )}
-          >
-            <span className={cn("text-[10px] font-bold px-1 rounded", ASSIGNMENT_SCORE_UI.badge)}>
-              {asg.score}/{asg.maxScore}
-            </span>
-            <span className="text-xs text-foreground/80 truncate max-w-[150px]" title={asg.title}>
-              {asg.title}
-            </span>
-          </div>
-        ))}
-
-        {submitted.length === 0 && graded.length === 0 && (
-          <span className="text-[10px] italic text-muted-foreground/50 mt-1">
-            Không có hoạt động bài tập
+        {remainingCount > 0 && (
+          <span className="text-[10px] text-muted-foreground font-medium pl-1">
+            +{remainingCount} bài tập khác...
           </span>
+        )}
+
+        {allItems.length === 0 && (
+          <span className="text-[10px] italic text-muted-foreground/50">Không có hoạt động</span>
         )}
       </div>
     </TableCell>

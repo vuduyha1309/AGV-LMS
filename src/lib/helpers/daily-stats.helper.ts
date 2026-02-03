@@ -1,10 +1,10 @@
 import {
   AssignmentStat,
   AttendanceInput,
+  ChecklistState,
   LessonProgressStat,
   SubmissionInput,
-} from "@/lib/types/daily-stats.types"
-import { ChecklistState } from "@/lib/types/report.types"
+} from "@/lib/types/report.types"
 import { differenceInCalendarDays } from "date-fns"
 import db from "db"
 
@@ -39,68 +39,90 @@ export const calculateLateDays = (completedDate: Date, scheduledDate: Date | und
   return diff > 0 ? diff : 0
 }
 
-export const checkIsScheduledToday = (
-  courseId: string,
-  todaysSessions: AttendanceInput[]
-): boolean => {
-  return todaysSessions.some((s) => s.classSession?.courseId === courseId)
+export const calculateEarlyDays = (
+  completedDate: Date,
+  scheduledDate: Date | undefined
+): number => {
+  if (!scheduledDate) return 0
+  const diff = differenceInCalendarDays(scheduledDate, completedDate)
+  return diff > 0 ? diff : 0
 }
 
-// --- 3. DATA PROCESSORS ---
-
+// --- 3. PROCESSORS ---
 export const processCompletedLessons = async (
   userId: string,
-  range: { start: Date; end: Date },
+  dateRange: { start: Date; end: Date },
   scheduledSessions: AttendanceInput[]
 ): Promise<LessonProgressStat[]> => {
   const completedProgress = await db.userProgress.findMany({
     where: {
       studentId: userId,
       isCompleted: true,
-      completedAt: { gte: range.start, lte: range.end },
+      completedAt: { gte: dateRange.start, lte: dateRange.end },
     },
     include: {
       lesson: {
         select: {
+          id: true,
           title: true,
-          module: {
-            select: {
-              courseId: true,
-              course: { select: { teacherId: true } },
-            },
-          },
+          moduleId: true,
+          module: { select: { courseId: true, course: { select: { teacherId: true } } } },
         },
       },
     },
   })
 
+  const moduleIds = completedProgress
+    .map((p) => p.lesson.moduleId)
+    .filter((id): id is string => !!id)
+
+  const originalSchedules = await db.classSession.findMany({
+    where: { moduleId: { in: moduleIds } },
+    select: { moduleId: true, startTime: true },
+  })
+
   return completedProgress.map((p) => {
-    const courseId = p.lesson.module.courseId
+    const originalSession = originalSchedules.find((s) => s.moduleId === p.lesson.moduleId)
+    const matchedTodaySession = scheduledSessions.find(
+      (s) => s.classSession?.courseId === p.lesson.module.courseId
+    )
 
-    const matchedSession = scheduledSessions.find((s) => s.classSession?.courseId === courseId)
+    const completedAt = p.completedAt as Date
+    const deadlineDate = originalSession?.startTime
 
-    const scheduledDate = matchedSession?.classSession?.startTime
-    const completedDate = p.completedAt || new Date()
+    const lateDays = calculateLateDays(completedAt, deadlineDate)
+    const earlyDays = calculateEarlyDays(completedAt, deadlineDate)
 
-    const diff = calculateScheduleDiff(completedDate, scheduledDate)
-
-    const lateDays = diff > 0 ? diff : 0
-    const earlyDays = diff < 0 ? Math.abs(diff) : 0
+    const link = `/student/courses/${p.lesson.module.courseId}/lessons/${p.lessonId}`
 
     return {
       id: p.lessonId,
       title: p.lesson.title,
-      courseId: courseId,
+      courseId: p.lesson.module.courseId,
       teacherId: p.lesson.module.course.teacherId,
-      completedAt: completedDate.toISOString(),
-      isScheduledToday: !!matchedSession,
-      lateDays: lateDays,
-      earlyDays: earlyDays,
+      completedAt: completedAt.toISOString(),
+      isScheduledToday: !!matchedTodaySession,
+      lateDays,
+      earlyDays,
+      link,
     }
   })
 }
 
-// --- 4. FORMATTERS ---
+const generateAssignmentLink = (
+  submission: SubmissionInput,
+  role: "student" | "teacher" = "student"
+): string | undefined => {
+  const assignmentId = submission.assignmentId
+
+  if (assignmentId) {
+    if (role === "teacher") {
+      return `/teacher/assignments/${assignmentId}`
+    }
+    return `/student/assignments/${assignmentId}`
+  }
+  return undefined
+}
 
 export const formatSubmittedAssignment = (submission: SubmissionInput): AssignmentStat => {
   const linkedLesson = submission.assignment.lessons[0]
@@ -112,9 +134,11 @@ export const formatSubmittedAssignment = (submission: SubmissionInput): Assignme
     score: submission.score,
     maxScore: submission.assignment.maxScore,
     courseId: course?.id || "",
+    lessonId: linkedLesson?.id || "",
     teacherId: course?.teacherId || submission.assignment.createdBy,
     submittedAt: submission.submittedAt.toISOString(),
     status: submission.status,
+    link: generateAssignmentLink(submission, "student"),
   }
 }
 
@@ -128,9 +152,12 @@ export const formatGradedAssignment = (submission: SubmissionInput): AssignmentS
     score: submission.score,
     maxScore: submission.assignment.maxScore,
     courseId: course?.id || "",
+    lessonId: linkedLesson?.id || "",
     teacherId: course?.teacherId || submission.assignment.createdBy,
     gradedAt: submission.gradedAt?.toISOString(),
+    submittedAt: submission.submittedAt.toISOString(),
     status: submission.status,
+    link: generateAssignmentLink(submission, "student"),
   }
 }
 

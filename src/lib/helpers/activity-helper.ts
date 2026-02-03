@@ -1,109 +1,79 @@
-import { EntityType, LogAction } from "@prisma/client"
-import {
-  Activity,
-  ArrowUpRight,
-  CheckCircle2,
-  Edit3,
-  FileText,
-  LogIn,
-  LucideIcon,
-  PlusCircle,
-  Trash2,
-} from "lucide-react"
-
-export interface ActivityMetadata {
-  description?: string
-  title?: string
-  targetEmail?: string
-  [key: string]: unknown
-}
-
-export interface ActivityLogItem {
-  id: string
-  action: LogAction
-  entityType: EntityType
-  createdAt: Date
-  metadata: unknown
-}
-
-export interface FormattedActivity {
-  id: string
-  icon: LucideIcon
-  color: string
-  label: string
-  timeString: string
-  detailText: string
-}
-
-function getActivityConfig(action: LogAction, entityType: EntityType) {
-  const entityName =
-    {
-      COURSE: "Khóa học",
-      LESSON: "Bài học",
-      EXAM: "Bài kiểm tra",
-      SUBMISSION: "Bài nộp",
-      USER: "Tài khoản",
-      SYSTEM: "Hệ thống",
-    }[entityType] || "Mục"
-
-  switch (action) {
-    case "CREATE":
-      return {
-        icon: PlusCircle,
-        color: "border-green-200 text-green-600 bg-green-50",
-        label: `Đã tạo mới ${entityName}`,
-      }
-    case "UPDATE":
-      return {
-        icon: Edit3,
-        color: "border-blue-200 text-blue-600 bg-blue-50",
-        label: `Cập nhật ${entityName}`,
-      }
-    case "DELETE":
-      return {
-        icon: Trash2,
-        color: "border-red-200 text-red-600 bg-red-50",
-        label: `Đã xóa ${entityName}`,
-      }
-    case "LOGIN":
-      return {
-        icon: LogIn,
-        color: "border-purple-200 text-purple-600 bg-purple-50",
-        label: "Đăng nhập hệ thống",
-      }
-    case "SUBMIT":
-      return {
-        icon: FileText,
-        color: "border-orange-200 text-orange-600 bg-orange-50",
-        label: "Nộp bài tập",
-      }
-    case "GRADE":
-      return {
-        icon: CheckCircle2,
-        color: "border-indigo-200 text-indigo-600 bg-indigo-50",
-        label: "Đã chấm điểm",
-      }
-    case "ENROLL":
-      return {
-        icon: ArrowUpRight,
-        color: "border-cyan-200 text-cyan-600 bg-cyan-50",
-        label: "Ghi danh học viên",
-      }
-    default:
-      return {
-        icon: Activity,
-        color: "border-gray-200 text-gray-600 bg-gray-50",
-        label: "Hoạt động khác",
-      }
-  }
-}
+import { ACTION_CONFIG, ENTITY_NAMES } from "@/lib/constants/activity.constants"
+import { ActivityLogItem, ActivityMetadata, FormattedActivity } from "@/lib/types/activity.types"
 
 export const formatActivityItem = (item: ActivityLogItem): FormattedActivity => {
-  const { icon, color, label } = getActivityConfig(item.action, item.entityType)
-
   const meta = (item.metadata as ActivityMetadata) || {}
 
-  const detailText = meta.description || meta.title || meta.targetEmail || "Không có chi tiết"
+  const config = ACTION_CONFIG[item.action] || ACTION_CONFIG.DEFAULT
+
+  let entityName = ENTITY_NAMES[item.entityType]
+
+  if (!entityName && item.entityType === "EXAM") {
+    entityName = "bài tập"
+  }
+
+  if (!entityName) {
+    entityName = "đối tượng"
+  }
+
+  let label = config.labelTemplate.replace("{entity}", entityName)
+
+  if (item.entityType === "SUBMISSION") {
+    if (item.action === "CREATE") label = "Nộp bài tập"
+    else if (item.action === "UPDATE" && meta.score !== undefined) label = "Đã chấm điểm"
+  } else if (item.entityType === "EXAM") {
+    if (item.action === "PUBLISH") label = "Xuất bản bài tập"
+    if (item.action === "ARCHIVE") label = "Lưu nháp bài tập"
+  } else if (item.entityType === "LESSON") {
+    if ((item.action === "UPDATE" || item.action === "COMPLETE") && meta.isCompleted) {
+      label = "Hoàn thành bài học"
+    }
+  } else if (item.action === "LOGIN") label = "Đăng nhập"
+  else if (item.action === "LOGOUT") label = "Đăng xuất"
+
+  let detailText = "Không có chi tiết"
+
+  if (meta.description) {
+    detailText = String(meta.description)
+  } else {
+    switch (item.action) {
+      case "LOGIN":
+        detailText = "Đăng nhập vào hệ thống"
+        break
+      case "LOGOUT":
+        detailText = "Đăng xuất khỏi hệ thống"
+        break
+      case "CREATE":
+        if (item.entityType === "USER") {
+          detailText = `Tài khoản: ${meta.targetEmail || meta.title || "Mới"}`
+        } else {
+          detailText = meta.title ? `Đã tạo: ${String(meta.title)}` : `Tạo mới ${entityName}`
+        }
+        break
+      case "UPDATE":
+        detailText = meta.title ? `Cập nhật: ${String(meta.title)}` : "Cập nhật thông tin"
+        break
+      case "DELETE":
+        detailText = meta.title ? `Đã xóa: ${String(meta.title)}` : `Xóa ${entityName}`
+        break
+      case "PUBLISH":
+        detailText = meta.title ? `Đã xuất bản: ${String(meta.title)}` : "Đã xuất bản"
+        break
+      case "ARCHIVE":
+        detailText = meta.title ? `Đã ẩn: ${String(meta.title)}` : "Đã chuyển về nháp"
+        break
+      case "SUBMIT":
+        detailText = meta.assignmentTitle
+          ? `Bài tập: ${String(meta.assignmentTitle)}`
+          : "Đã nộp bài tập"
+        break
+      default:
+        if (meta.title) detailText = String(meta.title)
+        else if (meta.assignmentTitle) detailText = String(meta.assignmentTitle)
+        else if (meta.lessonTitle) detailText = String(meta.lessonTitle)
+        break
+    }
+  }
 
   const timeString = new Date(item.createdAt).toLocaleString("vi-VN", {
     hour: "2-digit",
@@ -115,8 +85,8 @@ export const formatActivityItem = (item: ActivityLogItem): FormattedActivity => 
 
   return {
     id: item.id,
-    icon,
-    color,
+    icon: config.icon,
+    color: config.color,
     label,
     timeString,
     detailText,

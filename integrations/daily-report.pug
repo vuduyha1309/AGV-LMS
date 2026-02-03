@@ -13,56 +13,43 @@ html(lang="vi")
       .section { margin-bottom: 24px; border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; width: 100%; }
       .section-header { background-color: #f9fafb; padding: 12px 16px; font-weight: 600; font-size: 14px; border-bottom: 1px solid #e5e7eb; }
       
-      .list-item { 
-        padding: 12px 16px; 
-        border-bottom: 1px solid #f3f4f6; 
-        display: flex; 
-        justify-content: space-between; 
-        align-items: center;
-        flex-wrap: wrap; 
-        gap: 8px;
-      }
+      .list-item { padding: 12px 16px; border-bottom: 1px solid #f3f4f6; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+      .list-item:last-child { border-bottom: none; }
       
-      .note-content { 
-        padding: 16px; 
-        font-size: 14px; 
-        line-height: 1.6; 
-        color: #4b5563;
-        white-space: pre-wrap; 
-        word-wrap: break-word;
-        background-color: #fff;
-      }
+      .badge { display: inline-block; padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 600; text-transform: uppercase; white-space: nowrap; margin-left: 8px; }
+      .badge.late { background-color: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+      .badge.early { background-color: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
+      .badge.ontime { background-color: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+      .badge.submitted { background-color: #f3f4f6; color: #4b5563; border: 1px solid #e5e7eb; }
+      .badge.graded { background-color: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
 
-      .badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+      .empty-text { padding: 20px; text-align: center; color: #6b7280; font-size: 13px; font-style: italic; }
+      .note-content { padding: 16px; background-color: #fffbeb; color: #92400e; font-size: 14px; line-height: 1.5; }
+      .btn { display: inline-block; background-color: #2563eb; color: #fff; text-decoration: none; padding: 12px 24px; border-radius: 99px; font-weight: 600; font-size: 14px; transition: background-color 0.2s; }
+      .btn:hover { background-color: #1d4ed8; }
       
-      /* --- MÀU SẮC TRẠNG THÁI --- */
-      .badge.late { background-color: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; } /* Đỏ - Trễ */
-      .badge.early { background-color: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; } /* 👈 Xanh dương - Sớm */
-      .badge.ontime { background-color: #dcfce7; color: #166534; border: 1px solid #bbf7d0; } /* Xanh lá - Đúng */
-      
-      .badge.submitted { background-color: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
-      .badge.graded { background-color: #fef9c3; color: #854d0e; border: 1px solid #fef08a; }
-
-      .footer { background-color: #f9fafb; padding: 24px; text-align: center; font-size: 12px; color: #6b7280; border-top: 1px solid #e5e7eb; }
-      .btn { display: inline-block; padding: 10px 20px; background-color: #2563eb; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 600; margin-top: 10px; }
-      .empty-text { padding: 16px; color: #9ca3af; font-style: italic; font-size: 13px; text-align: center; }
+      /* Link style in email */
+      .lesson-link { text-decoration: none; color: #2563eb; font-weight: 500; transition: color 0.2s; }
+      .lesson-link:hover { text-decoration: underline; color: #1d4ed8; }
+      .item-title { word-break: break-word; max-width: 65%; display: block; }
 
   body
     div.container
       div.header
-        h1 BÁO CÁO HỌC TẬP HẰNG NGÀY
-        div(style="margin-top: 8px; opacity: 0.9; font-size: 14px") Ngày: #{date}
-
+        h1 Báo Cáo Học Tập: #{date}
+        div(style="margin-top: 8px; opacity: 0.9; font-size: 14px;") Học viên: #{studentName}
+      
       div.content
-        p(style="margin-bottom: 24px;") Xin chào <strong>#{teacherName}</strong>,
-        p(style="margin-bottom: 24px;") Dưới đây là tổng hợp tiến độ học tập của học viên <strong>#{studentName}</strong>:
-
         div.section
-          div.section-header Bài học đã hoàn thành
+          div.section-header Tiến độ bài học hôm nay
           if stats.completedLessons.length > 0
             each item in stats.completedLessons
               div.list-item
-                span(style="word-break: break-word; max-width: 65%")= item.title
+                if item.link
+                   a.lesson-link.item-title(href=item.link)= item.title
+                else
+                   span.item-title= item.title
+                
                 div
                   if item.lateDays > 0
                     span.badge.late Trễ #{item.lateDays} ngày
@@ -78,11 +65,17 @@ html(lang="vi")
           if stats.submittedAssignments.length > 0 || stats.gradedAssignments.length > 0
             each item in stats.submittedAssignments
               div.list-item
-                span(style="word-break: break-word; max-width: 75%")= item.title
+                if item.link
+                   a.lesson-link(href=item.link style="max-width: 75%; display:block")= item.title
+                else
+                   span(style="word-break: break-word; max-width: 75%")= item.title
                 span.badge.submitted Đã nộp
             each item in stats.gradedAssignments
               div.list-item
-                span(style="word-break: break-word; max-width: 75%")= item.title
+                if item.link
+                   a.lesson-link(href=item.link style="max-width: 75%; display:block")= item.title
+                else
+                   span(style="word-break: break-word; max-width: 75%")= item.title
                 span.badge.graded #{item.score}/#{item.maxScore}
           else
             div.empty-text Không có hoạt động bài tập.
@@ -93,8 +86,4 @@ html(lang="vi")
             div.note-content #{note}
         
         div(style="text-align: center; margin-top: 32px;")
-          a.btn(href=reportLink) Xem Chi Tiết Trên Hệ Thống
-
-      div.footer
-        p Email này được gửi tự động từ hệ thống AGV LMS.
-        p © 2026 AGV Academy. All rights reserved.
+          a.btn(href=reportLink) Xem Chi Tiết Báo Cáo

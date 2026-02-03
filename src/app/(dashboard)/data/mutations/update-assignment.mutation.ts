@@ -66,7 +66,7 @@ export default resolver.pipe(
       data: {
         actorId: userId,
         action: LogAction.UPDATE,
-        entityType: EntityType.SYSTEM,
+        entityType: EntityType.EXAM,
         entityId: updatedAssignment.id,
         metadata: {
           title: updatedAssignment.title,
