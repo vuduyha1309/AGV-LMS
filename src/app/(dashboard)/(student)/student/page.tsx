@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/shared/component/PageHeader"
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { useStudentDashboard } from "@/lib/hooks/dashboard/useStudentDashboard"
 import { Calendar } from "lucide-react"
-import { useRouter } from "next/navigation" // 1. Import useRouter
+import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 
 import { EnrollmentChart } from "@/app/(dashboard)/components/dashboard/EnrollmentChart"
