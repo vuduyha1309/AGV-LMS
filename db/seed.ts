@@ -38,7 +38,7 @@ const seed = async () => {
   await prisma.module.deleteMany().catch(() => null)
   await prisma.classSession.deleteMany().catch(() => null)
   await prisma.examSession.deleteMany().catch(() => null)
-  await prisma.attachment.deleteMany().catch(() => null)
+  // await prisma.attachment.deleteMany().catch(() => null)
   await prisma.course.deleteMany().catch(() => null)
   await prisma.session.deleteMany().catch(() => null)
   await prisma.token.deleteMany().catch(() => null)
