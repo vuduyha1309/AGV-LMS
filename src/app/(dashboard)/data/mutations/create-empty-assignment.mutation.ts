@@ -2,8 +2,9 @@
 
 import { ASSIGNMENT_DEFAULTS } from "@/lib/constants/assignment.constants"
 import { QUESTION_TYPE } from "@/lib/constants/options.constants"
+import { logActivity } from "@/lib/helpers/activity-log"
 import { resolver } from "@blitzjs/rpc"
-import { AssignmentStatus } from "@prisma/client"
+import { AssignmentStatus, EntityType, LogAction } from "@prisma/client"
 import db from "db"
 
 export default resolver.pipe(
@@ -22,7 +23,6 @@ export default resolver.pipe(
       },
     })
 
-    // Generate title with sequential number
     const titleWithNumber = `${ASSIGNMENT_DEFAULTS.TITLE} ${assignmentCount + 1}`
 
     const assignment = await db.assignment.create({
@@ -34,7 +34,6 @@ export default resolver.pipe(
         maxScore: ASSIGNMENT_DEFAULTS.MAX_SCORE,
         assignmentStatus: AssignmentStatus.DRAFT,
         tags: [],
-        // Auto-create initial empty rubric as JSON
         rubric: [
           {
             id: Math.random().toString(36).substr(2, 9),
@@ -59,6 +58,17 @@ export default resolver.pipe(
       },
       include: {
         AssignmentQuestion: true,
+      },
+    })
+
+    await logActivity({
+      actorId: userId,
+      action: LogAction.CREATE,
+      entityType: EntityType.EXAM,
+      entityId: assignment.id,
+      metadata: {
+        description: `Đã tạo bài tập mới: ${assignment.title}`,
+        title: assignment.title,
       },
     })
 

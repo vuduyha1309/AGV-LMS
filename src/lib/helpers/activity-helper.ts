@@ -5,9 +5,63 @@ export const formatActivityItem = (item: ActivityLogItem): FormattedActivity => 
   const meta = (item.metadata as ActivityMetadata) || {}
 
   const config = ACTION_CONFIG[item.action] || ACTION_CONFIG.DEFAULT
+  const entityName = ENTITY_NAMES[item.entityType] || "đối tượng"
 
-  const entityName = ENTITY_NAMES[item.entityType] || "mục"
-  const label = config.labelTemplate.replace("{entity}", entityName)
+  let label = config.labelTemplate.replace("{entity}", entityName)
+
+  if (item.entityType === "SUBMISSION") {
+    if (item.action === "CREATE") {
+      label = "Nộp bài tập"
+    } else if (item.action === "UPDATE" && meta.score !== undefined) {
+      label = "Đã chấm điểm"
+    }
+  } else if (item.entityType === "LESSON") {
+    if ((item.action === "UPDATE" || item.action === "COMPLETE") && meta.isCompleted) {
+      label = "Hoàn thành bài học"
+    }
+  } else if (item.action === "LOGIN") {
+    label = "Đăng nhập"
+  } else if (item.action === "LOGOUT") {
+    label = "Đăng xuất"
+  }
+
+  let detailText = "Không có chi tiết"
+
+  if (meta.description) {
+    detailText = meta.description as string
+  } else {
+    switch (item.action) {
+      case "LOGIN":
+        detailText = "Đăng nhập vào hệ thống"
+        break
+      case "LOGOUT":
+        detailText = "Đăng xuất khỏi hệ thống"
+        break
+      case "CREATE":
+        if (item.entityType === "USER") {
+          detailText = `Tài khoản: ${meta.targetEmail || meta.title || "Mới"}`
+        } else {
+          detailText = meta.title ? `Đã tạo: ${String(meta.title)}` : `Tạo mới ${entityName}`
+        }
+        break
+      case "UPDATE":
+        detailText = meta.title ? `Cập nhật: ${String(meta.title)}` : "Cập nhật thông tin"
+        break
+      case "DELETE":
+        detailText = meta.title ? `Đã xóa: ${String(meta.title)}` : `Xóa ${entityName}`
+        break
+      case "SUBMIT":
+        detailText = meta.assignmentTitle
+          ? `Bài tập: ${String(meta.assignmentTitle)}`
+          : "Đã nộp bài tập"
+        break
+      default:
+        if (meta.title) detailText = meta.title as string
+        else if (meta.assignmentTitle) detailText = meta.assignmentTitle as string
+        else if (meta.lessonTitle) detailText = meta.lessonTitle as string
+        break
+    }
+  }
 
   const timeString = new Date(item.createdAt).toLocaleString("vi-VN", {
     hour: "2-digit",
@@ -16,50 +70,6 @@ export const formatActivityItem = (item: ActivityLogItem): FormattedActivity => 
     month: "2-digit",
     year: "numeric",
   })
-
-  let detailText = meta.title || meta.description || "Không có chi tiết"
-
-  switch (item.action) {
-    case "LOGIN":
-      detailText = "Đăng nhập thành công"
-      break
-    case "LOGOUT":
-      detailText = "Đăng xuất khỏi hệ thống"
-      break
-    case "CREATE":
-      if (item.entityType === "USER") detailText = `Tài khoản: ${meta.targetEmail || meta.title}`
-      break
-    case "UPDATE":
-      detailText = meta.title ? `Đã lưu thay đổi: ${meta.title}` : "Cập nhật thông tin"
-      break
-    case "SUBMIT":
-      detailText =
-        meta.title || meta.assignmentTitle
-          ? `Đã nộp bài: ${meta.title || meta.assignmentTitle}`
-          : "Đã nộp bài tập"
-      break
-    case "GRADE":
-      if (meta.studentName && meta.score !== undefined) {
-        detailText = `${meta.studentName} - ${meta.assignmentTitle || "Bài tập"} (${meta.score}/${
-          meta.maxScore
-        })`
-      } else {
-        detailText = "Đã cập nhật điểm số"
-      }
-      break
-    case "COMPLETE":
-      detailText = `Đã học xong: ${meta.title}`
-      break
-    case "ENROLL":
-      detailText = `Tham gia khóa: ${meta.title}`
-      break
-    case "PUBLISH":
-      detailText = `Đã công khai: ${meta.title}`
-      break
-    case "ARCHIVE":
-      detailText = `Đã ẩn: ${meta.title}`
-      break
-  }
 
   return {
     id: item.id,

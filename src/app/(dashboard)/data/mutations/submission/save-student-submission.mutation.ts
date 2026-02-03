@@ -107,6 +107,7 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
       entityType: EntityType.SUBMISSION,
       entityId: result.id,
       metadata: {
+        description: `Đã nộp bài tập: ${assignment.title}`,
         assignmentId: input.assignmentId,
         assignmentTitle: assignment.title,
         studentName: student.name,
