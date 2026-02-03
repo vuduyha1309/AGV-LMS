@@ -29,7 +29,7 @@ export function ProfileHeader({
     <div className="flex flex-row items-center gap-4 border-b pb-6 px-6">
       {/* Avatar with camera button */}
       <div className="relative group">
-        <Avatar className="h-24 w-24 ring-4 ring-background shadow-xl">
+        <Avatar className="h-24 w-24 ring-4 ring-background shadow-xs">
           <AvatarImage src={avatarPreview ?? user?.image ?? undefined} />
           <AvatarFallback className="text-2xl font-bold">
             {getInitials(user?.name ?? null)}

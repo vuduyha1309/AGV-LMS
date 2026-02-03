@@ -130,7 +130,7 @@ export function AddStudentModal({ onSuccess }: AddStudentModalProps) {
         </Button>
       </DialogTrigger>
 
-      <DialogContent className="sm:max-w-[500px] p-6 rounded-2xl border-none shadow-xl bg-background transition-all">
+      <DialogContent className="sm:max-w-[500px] p-6 rounded-2xl border-none shadow-xs bg-background transition-all">
         <DialogHeader className="mb-4 space-y-3">
           <DialogTitle className="text-xl font-bold text-foreground tracking-tight">
             {ADD_STUDENT_UI.TITLE}

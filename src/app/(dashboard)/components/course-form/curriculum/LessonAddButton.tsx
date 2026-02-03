@@ -23,7 +23,7 @@ export function AddLessonButton({ onSelectType }: AddLessonButtonProps) {
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="start"
-        className="w-56 rounded-2xl p-1.5 shadow-xl border-border bg-foreground"
+        className="w-56 rounded-2xl p-1.5 shadow-xs border-border bg-foreground"
       >
         {Object.entries(LESSON_TYPE_OPTIONS).map(([key, option]) => (
           <DropdownMenuItem

@@ -1,8 +1,8 @@
 "use client"
 
-import { Button } from "@/components/layout/auth/Button"
 import { InputField } from "@/components/layout/auth/InputField"
 import { RoleSwitcher } from "@/components/layout/auth/RoleSwitcher"
+import { Button } from "@/components/ui/button"
 import { LOGIN_UI } from "@/lib/constants/auth.constants"
 import { useLoginLogic } from "@/lib/hooks/auth/useLogin"
 import { LoginClientSchema } from "@/lib/utils/validations"
@@ -90,7 +90,7 @@ export const LoginForm = () => {
         />
 
         <div className="pt-2">
-          <Button type="submit" fullWidth disabled={isLoading}>
+          <Button type="submit" disabled={isLoading}>
             {isLoading
               ? LOGIN_UI.FORM.BTN_LOADING
               : LOGIN_UI.FORM.BTN_LOGIN(

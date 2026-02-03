@@ -90,7 +90,7 @@ export function TeacherSidebar() {
                         {item.icon && <item.icon />}
                         <span>{item.title}</span>
                         {item.badge && (
-                          <span className="ml-auto text-xs text-muted-foreground">
+                          <span className="ml-auto text-xs  bg-primary text-gray-50 w-5 h-5 flex items-center justify-center rounded-full">
                             {item.badge}
                           </span>
                         )}
