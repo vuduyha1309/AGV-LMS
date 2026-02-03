@@ -12,7 +12,7 @@ export function CurriculumBody() {
   const hasModules = modules.length > ARRAY_LENGTH.EMPTY
 
   return (
-    <CardContent className="p-6 md:p-8">
+    <CardContent className="p-3 md:p-6">
       {hasModules ? (
         <div className="grid gap-10 animate-in fade-in zoom-in-95 duration-500">
           {modules.map((module, index) => (
