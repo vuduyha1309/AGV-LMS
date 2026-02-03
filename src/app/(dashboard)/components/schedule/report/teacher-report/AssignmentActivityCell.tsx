@@ -16,8 +16,8 @@ export const AssignmentActivityCell = ({ submitted, graded }: AssignmentActivity
   const remainingCount = allItems.length - 3
 
   return (
-    <TableCell className="align-top py-4">
-      <div className="flex flex-col gap-1.5">
+    <TableCell className="align-middle py-4">
+      <div className="flex flex-col items-center justify-center w-full gap-1.5">
         {displayItems.map((asg, idx) => {
           const teacherLink = `/teacher/assignments/${asg.id}` as Route
 
@@ -27,11 +27,11 @@ export const AssignmentActivityCell = ({ submitted, graded }: AssignmentActivity
               <Link
                 key={`sub-${idx}`}
                 href={teacherLink}
-                className="hover:opacity-80 transition-opacity"
+                className="hover:opacity-80 transition-opacity max-w-full flex justify-center"
               >
                 <div
                   className={cn(
-                    "inline-flex items-center gap-2 border rounded-md px-2 py-1 max-w-fit transition-colors",
+                    "inline-flex items-center gap-2 border rounded-md px-2 py-1 transition-colors",
                     config.bg,
                     config.border
                   )}
@@ -45,7 +45,7 @@ export const AssignmentActivityCell = ({ submitted, graded }: AssignmentActivity
                     {config.label}
                   </span>
                   <span
-                    className="text-xs text-foreground/80 truncate max-w-[150px]"
+                    className="text-xs text-foreground/80 truncate max-w-[100px]"
                     title={asg.title}
                   >
                     {asg.title}
@@ -62,25 +62,25 @@ export const AssignmentActivityCell = ({ submitted, graded }: AssignmentActivity
               <Link
                 key={`grade-${idx}`}
                 href={teacherLink}
-                className="hover:opacity-80 transition-opacity"
+                className="hover:opacity-80 transition-opacity max-w-full flex justify-center"
               >
                 <div
                   className={cn(
-                    "inline-flex items-center gap-2 border rounded-md px-2 py-1 max-w-fit",
+                    "inline-flex items-center gap-2 border rounded-md px-2 py-1",
                     colors.backgroundColor,
                     "border-opacity-50"
                   )}
                 >
                   <span
                     className={cn(
-                      "text-[10px] font-bold px-1 rounded bg-white/60",
+                      "text-[10px] font-bold px-1 rounded bg-white/60 min-w-[35px] text-center",
                       colors.textColor
                     )}
                   >
                     {score}/{maxScore}
                   </span>
                   <span
-                    className="text-xs text-foreground/80 truncate max-w-[150px]"
+                    className="text-xs text-foreground/80 truncate max-w-[100px]"
                     title={asg.title}
                   >
                     {asg.title}
@@ -92,13 +92,13 @@ export const AssignmentActivityCell = ({ submitted, graded }: AssignmentActivity
         })}
 
         {remainingCount > 0 && (
-          <span className="text-[10px] text-muted-foreground font-medium pl-1">
-            +{remainingCount} bài tập khác...
+          <span className="text-[10px] text-muted-foreground font-medium">
+            +{remainingCount} khác
           </span>
         )}
 
         {allItems.length === 0 && (
-          <span className="text-[10px] italic text-muted-foreground/50">Không có hoạt động</span>
+          <span className="text-[10px] italic text-muted-foreground/50">--</span>
         )}
       </div>
     </TableCell>

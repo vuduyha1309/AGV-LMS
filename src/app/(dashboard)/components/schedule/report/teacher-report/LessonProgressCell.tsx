@@ -1,3 +1,4 @@
+import { Badge } from "@/components/ui/badge"
 import { TableCell } from "@/components/ui/table"
 import { LessonProgressCellProps } from "@/lib/types/report.types"
 
@@ -6,33 +7,40 @@ export const LessonProgressCell = ({ lessons }: LessonProgressCellProps) => {
   const remainingCount = lessons.length - 3
 
   return (
-    <TableCell className="align-top py-4">
-      <div className="flex flex-col gap-2">
-        <div className="flex items-baseline gap-1 mb-1">
-          <span className="text-2xl font-bold text-primary">{lessons.length}</span>
-          <span className="text-xs text-muted-foreground">bài</span>
+    <TableCell className="align-middle py-4">
+      <div className="flex items-center gap-2 w-full overflow-hidden">
+        <div className="flex items-baseline gap-1 whitespace-nowrap shrink-0">
+          <span className="text-sm font-bold text-primary">{lessons.length} bài</span>
+          <span className="text-sm font-bold text-muted-foreground">:</span>
         </div>
-        <div className="flex flex-wrap gap-1">
+
+        <div className="flex items-center gap-1.5 overflow-hidden">
           {displayLessons.length > 0 ? (
             <>
               {displayLessons.map((l, idx) => (
-                <span
+                <Badge
                   key={idx}
-                  className="inline-block max-w-full truncate text-[11px] bg-muted/50 px-2 py-0.5 rounded border border-border/50 text-foreground/80"
+                  variant="secondary"
+                  className="px-2 py-0.5 text-[11px] font-normal border-border bg-background hover:bg-muted text-foreground/80 truncate max-w-[80px] shrink-0"
                   title={l.title}
                 >
                   {l.title}
-                </span>
+                </Badge>
               ))}
 
               {remainingCount > 0 && (
-                <span className="inline-block text-[10px] bg-primary/10 px-2 py-0.5 rounded border border-primary/20 text-primary font-medium">
-                  +{remainingCount} khác...
-                </span>
+                <Badge
+                  variant="outline"
+                  className="px-1.5 py-0.5 text-[10px] text-muted-foreground shrink-0 whitespace-nowrap"
+                >
+                  +{remainingCount}
+                </Badge>
               )}
             </>
           ) : (
-            <span className="text-[10px] italic text-muted-foreground/50">Không có</span>
+            <span className="text-[11px] italic text-muted-foreground/50 whitespace-nowrap">
+              --
+            </span>
           )}
         </div>
       </div>

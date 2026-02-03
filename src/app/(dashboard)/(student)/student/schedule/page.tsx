@@ -6,7 +6,6 @@ import getMySchedule from "@/app/(dashboard)/data/queries/schedule/get-my-schedu
 import { PageHeader } from "@/components/shared/component/PageHeader"
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { DatePicker } from "@/components/ui/date-picker"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { STUDENT_SCHEDULE_UI } from "@/lib/constants/schedule.constants"
 import { filterSchedulesByWeek, groupSchedulesByDate } from "@/lib/helpers/schedule.helper"
 import { type ScheduleItem } from "@/lib/types/scheduler.types"
@@ -31,58 +30,43 @@ const ScheduleContent = ({ viewDate }: ScheduleContentProps) => {
     return filterSchedulesByWeek(groupedSchedules, viewDate)
   }, [groupedSchedules, viewDate])
 
-  const weekRangeText = `${format(
-    startOfWeek(viewDate, { weekStartsOn: 1 }),
-    STUDENT_SCHEDULE_UI.DATE_FORMAT.WEEK_START,
-    { locale: vi }
-  )} - ${format(
-    endOfWeek(viewDate, { weekStartsOn: 1 }),
-    STUDENT_SCHEDULE_UI.DATE_FORMAT.WEEK_END,
-    { locale: vi }
-  )}`
-
   return (
-    <Tabs defaultValue="schedule" className="w-full">
-      <div className="flex flex-col sm:flex-row justify-between gap-4 mb-4">
-        <TabsList className="bg-muted/60 p-1 rounded-[var(--radius)]">
-          <TabsTrigger value="schedule" className="rounded-[8px] px-4 py-1.5 font-medium">
-            {STUDENT_SCHEDULE_UI.TABS.SCHEDULE}
-          </TabsTrigger>
-        </TabsList>
-      </div>
-
-      <div className="mb-4 px-1">
-        <span className="text-sm font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
-          {STUDENT_SCHEDULE_UI.FILTER.WEEK_PREFIX} {weekRangeText}
-        </span>
-      </div>
-
-      <TabsContent value="schedule" className="space-y-6 mt-0">
-        {weeklySchedules.length > 0 ? (
-          weeklySchedules.map((daySchedule, index) => (
-            <DayScheduleCard
-              key={index}
-              dayName={daySchedule.dayName}
-              date={daySchedule.date}
-              sessions={
-                daySchedule.sessions as React.ComponentProps<typeof DayScheduleCard>["sessions"]
-              }
-            />
-          ))
-        ) : (
-          <div className="text-center py-12 border border-dashed border-border rounded-[var(--radius)] text-muted-foreground bg-muted/5">
-            <p className="mb-2">{STUDENT_SCHEDULE_UI.EMPTY.TITLE}</p>
-            <p className="text-xs opacity-70">{STUDENT_SCHEDULE_UI.EMPTY.DESC}</p>
-          </div>
-        )}
-      </TabsContent>
-    </Tabs>
+    <div className="space-y-6">
+      {weeklySchedules.length > 0 ? (
+        weeklySchedules.map((daySchedule, index) => (
+          <DayScheduleCard
+            key={index}
+            dayName={daySchedule.dayName}
+            date={daySchedule.date}
+            sessions={
+              daySchedule.sessions as React.ComponentProps<typeof DayScheduleCard>["sessions"]
+            }
+          />
+        ))
+      ) : (
+        <div className="text-center py-12 border border-dashed border-border rounded-[var(--radius)] text-muted-foreground bg-muted/5">
+          <p className="mb-2">{STUDENT_SCHEDULE_UI.EMPTY.TITLE}</p>
+          <p className="text-xs opacity-70">{STUDENT_SCHEDULE_UI.EMPTY.DESC}</p>
+        </div>
+      )}
+    </div>
   )
 }
 
 export default function StudentSchedulePage() {
   const [viewDate, setViewDate] = useState<Date | undefined>(new Date())
   const today = new Date()
+
+  const weekRangeText = useMemo(() => {
+    const date = viewDate || new Date()
+    return `${format(
+      startOfWeek(date, { weekStartsOn: 1 }),
+      STUDENT_SCHEDULE_UI.DATE_FORMAT.WEEK_START,
+      { locale: vi }
+    )} - ${format(endOfWeek(date, { weekStartsOn: 1 }), STUDENT_SCHEDULE_UI.DATE_FORMAT.WEEK_END, {
+      locale: vi,
+    })}`
+  }, [viewDate])
 
   return (
     <div className="space-y-6 px-4 lg:px-6">
@@ -93,20 +77,19 @@ export default function StudentSchedulePage() {
       />
 
       {/* FILTER BAR */}
-      <div className="flex items-center justify-between gap-4 bg-muted/20 p-2 rounded-xl border border-border/40">
-        <div className="flex items-center gap-3">
-          <span className="text-sm font-medium text-muted-foreground pl-2">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-muted/20 p-2 rounded-xl border border-border/40">
+        <div className="flex items-center gap-3 w-full sm:w-auto">
+          <span className="text-sm font-medium text-muted-foreground pl-2 whitespace-nowrap">
             {STUDENT_SCHEDULE_UI.FILTER.LABEL}
           </span>
           <DatePicker date={viewDate} setDate={setViewDate} />
         </div>
 
-        <button
-          onClick={() => setViewDate(new Date())}
-          className="text-xs text-primary hover:underline font-medium pr-2"
-        >
-          {STUDENT_SCHEDULE_UI.FILTER.RESET_BTN}
-        </button>
+        <div className="px-2 w-full sm:w-auto text-right sm:text-left">
+          <span className="text-sm font-semibold text-primary bg-primary/10 px-3 py-1.5 rounded-full inline-block border border-primary/20">
+            {STUDENT_SCHEDULE_UI.FILTER.WEEK_PREFIX} {weekRangeText}
+          </span>
+        </div>
       </div>
 
       {/* CONTENT & LOADING */}

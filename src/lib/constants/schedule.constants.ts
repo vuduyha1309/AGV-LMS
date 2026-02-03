@@ -61,8 +61,8 @@ export const SCHEDULE_DEFAULTS = {
 
 export const TEACHER_SCHEDULE_UI = {
   PAGE: {
-    TITLE: "Lịch giảng dạy",
-    DESC: "Quản lý lịch dạy và lịch thi của bạn",
+    TITLE: "Báo cáo",
+    DESC: "Theo dõi báo cáo của sinh viên",
   },
   TABS: {
     SCHEDULE: "Lịch giảng dạy",
@@ -101,7 +101,7 @@ export const TEACHER_SCHEDULE_UI = {
 export const STUDENT_SCHEDULE_UI = {
   PAGE: {
     TITLE: "Lịch trình học tập",
-    DESC: "Thời khóa biểu tự động và lịch thi",
+    DESC: "Thời khóa biểu ",
     LOADING: "Đang tải dữ liệu...",
     EMPTY_SCHEDULE: "Bạn chưa có lịch học nào.",
   },
