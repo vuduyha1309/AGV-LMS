@@ -65,6 +65,7 @@ export function CreateAssignmentPageContent({
         showBackButtonText={true}
         backButtonIcon={FORM_HEADER_ICONS.ARROW_LEFT}
         onBack={() => router.back()}
+        searchComponent={<AutoSaveIndicator status={saveStatus} lastSavedAt={lastSavedAt} />}
         actions={[
           {
             icon: ASSIGNMENT_PAGE_ICONS.SAVE,
@@ -81,9 +82,6 @@ export function CreateAssignmentPageContent({
           },
         ]}
       />
-      <div className="border-t px-4 lg:px-6 py-4 flex justify-end">
-        <AutoSaveIndicator status={saveStatus} lastSavedAt={lastSavedAt} />
-      </div>
       <div className="border-t px-4 lg:px-6 py-8">
         <div className="space-y-6">
           <AssignmentForm

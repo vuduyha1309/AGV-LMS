@@ -69,7 +69,7 @@ interface StudentAssignmentDetailReturn {
   rubric?: unknown
   questions: AssignmentQuestion[]
   submission: StudentSubmission | null
-  canAccess: boolean // True if prerequisites met, false if NOT_ASSIGNED
+  canAccess: boolean
   attachments?: Array<{
     id: string
     fileName: string

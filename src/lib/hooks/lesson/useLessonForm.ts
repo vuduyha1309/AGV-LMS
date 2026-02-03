@@ -4,7 +4,7 @@ import { LessonType } from "@prisma/client"
 import { useCallback, useMemo, useState } from "react"
 import { useForm } from "react-hook-form"
 
-import getAssignments from "@/app/(dashboard)/data/queries/get-assignments.query"
+import getAssignments from "@/app/(dashboard)/data/queries/assigment/get-assignments.query"
 import { LessonInput, LessonInputSchema } from "@/app/(dashboard)/data/schema/create-course.schema"
 import { VIDEO_INPUT_MODE, VideoInputMode } from "@/lib/constants"
 

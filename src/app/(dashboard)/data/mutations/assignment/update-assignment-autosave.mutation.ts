@@ -58,13 +58,6 @@ export default resolver.pipe(
       }
     }
 
-    // Filter out empty rubrics (rubrics without title)
-    if ("rubric" in dataToUpdate && Array.isArray(dataToUpdate.rubric)) {
-      dataToUpdate.rubric = dataToUpdate.rubric.filter(
-        (r: { title?: string }) => r.title && r.title.trim()
-      )
-    }
-
     const updated = await db.assignment.update({
       where: { id },
       data: dataToUpdate,

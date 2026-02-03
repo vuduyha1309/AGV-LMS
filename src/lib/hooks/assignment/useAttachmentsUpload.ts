@@ -1,5 +1,5 @@
-import deleteAssignmentFileMutation from "@/app/(dashboard)/data/mutations/delete-assignment-file.mutation"
-import uploadAssignmentFileMutation from "@/app/(dashboard)/data/mutations/upload-assignment-file.mutation"
+import deleteAssignmentFileMutation from "@/app/(dashboard)/data/mutations/assignment/delete-assignment-file.mutation"
+import uploadAssignmentFileMutation from "@/app/(dashboard)/data/mutations/assignment/upload-assignment-file.mutation"
 import { uploadAssignmentFiles } from "@/lib/helpers/upload-assignment-files"
 import type { AssignmentFileInput, FormData } from "@/lib/types/assignment.types"
 import { useMutation } from "@blitzjs/rpc"

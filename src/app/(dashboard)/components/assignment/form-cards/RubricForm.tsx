@@ -4,7 +4,7 @@ import { RubricFormFields } from "@/app/(dashboard)/components/assignment/form-c
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants/icons.constants"
 import { useDebouncedCallback } from "@/lib/hooks/assignment/useDebounce"
 import { RubricItem } from "@/lib/types/assignment.types"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 
 interface RubricFormProps {
   rubric: RubricItem
@@ -25,10 +25,6 @@ export function RubricForm({
 }: RubricFormProps) {
   const [localData, setLocalData] = useState(rubric)
 
-  useEffect(() => {
-    setLocalData(rubric)
-  }, [rubric])
-
   const validateAndUpdate = (points: number) => {
     if (!points || points <= 0 || (!maxScore && maxScore !== 0)) return
     const newTotal = (totalRubricPoints || 0) - (rubric.points || 0) + points
@@ -38,13 +34,13 @@ export function RubricForm({
 
   const debouncedTitleUpdate = useDebouncedCallback((value: string) => {
     onUpdate({ title: value })
-  }, 2000)
+  }, 500)
 
   const debouncedDescriptionUpdate = useDebouncedCallback((value: string) => {
     onUpdate({ description: value })
-  }, 2000)
+  }, 500)
 
-  const debouncedPointsUpdate = useDebouncedCallback(validateAndUpdate, 2000)
+  const debouncedPointsUpdate = useDebouncedCallback(validateAndUpdate, 500)
 
   const getPointsError = () => {
     if (!maxScore && maxScore !== 0) {

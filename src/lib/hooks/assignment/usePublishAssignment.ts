@@ -1,4 +1,4 @@
-import publishAssignmentMutation from "@/app/(dashboard)/data/mutations/publish-assignment.mutation"
+import publishAssignmentMutation from "@/app/(dashboard)/data/mutations/assignment/publish-assignment.mutation"
 import { TEACHER_ROUTES } from "@/lib/constants"
 import { ASSIGNMENT_MESSAGES } from "@/lib/constants/assignment.constants"
 import { validateAssignmentForPublish } from "@/lib/helpers/validate-assignment"

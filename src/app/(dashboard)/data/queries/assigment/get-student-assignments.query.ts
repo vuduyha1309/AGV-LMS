@@ -17,6 +17,9 @@ interface StudentAssignmentResult {
   submissionStatus: SubmissionStatus | null
   submittedAt: Date | null
   score: number | null
+  coursePosition: number
+  modulePosition: number
+  lessonPosition: number
 }
 
 interface GetStudentAssignmentsParams {
@@ -26,6 +29,48 @@ interface GetStudentAssignmentsParams {
 interface StudentAssignmentsReturn {
   assignments: StudentAssignmentResult[]
 }
+
+async function fetchStudentEnrollments(userId: string, courseId?: string) {
+  return db.enrollment.findMany({
+    where: {
+      studentId: userId,
+      ...(courseId && { courseId }),
+    },
+    include: {
+      course: {
+        include: {
+          modules: {
+            include: {
+              lessons: {
+                include: {
+                  assignment: {
+                    where: {
+                      assignmentStatus: AssignmentStatus.PUBLISHED,
+                    },
+                    include: {
+                      submissions: {
+                        where: {
+                          studentId: userId,
+                        },
+                      },
+                    },
+                  },
+                  userProgress: {
+                    where: {
+                      studentId: userId,
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  })
+}
+
+type Enrollment = Awaited<ReturnType<typeof fetchStudentEnrollments>>[0]
 
 export default async function getStudentAssignments(
   params: GetStudentAssignmentsParams | undefined,
@@ -39,67 +84,38 @@ export default async function getStudentAssignments(
     const userId = ctx.session.userId
     const courseId = (params as GetStudentAssignmentsParams)?.courseId
 
-    const enrollments = await db.enrollment.findMany({
-      where: {
-        studentId: userId,
-        ...(courseId && { courseId }),
-      },
-      include: {
-        course: {
-          include: {
-            modules: {
-              include: {
-                lessons: {
-                  include: {
-                    assignment: {
-                      where: {
-                        assignmentStatus: AssignmentStatus.PUBLISHED,
-                      },
-                      include: {
-                        submissions: {
-                          where: {
-                            studentId: userId,
-                          },
-                        },
-                      },
-                    },
-                    userProgress: {
-                      where: {
-                        studentId: userId,
-                      },
-                    },
-                  },
-                },
-              },
-            },
-          },
-        },
-      },
-    })
+    const enrollments = await fetchStudentEnrollments(userId, courseId)
 
-    const assignmentsList: StudentAssignmentResult[] = []
+    const assignmentsList = buildAssignmentsList(enrollments)
+    assignmentsList.sort(sortAssignments)
 
-    enrollments.forEach((enrollment) => {
-      const courseName = enrollment.course.title
-      const modules = enrollment.course.modules
+    return {
+      assignments: assignmentsList,
+    }
+  } catch (error) {
+    console.error(error)
+    throw error
+  }
+}
 
-      modules.forEach((module, moduleIndex) => {
-        // Get all lessons in this module (sorted by position)
-        const allLessonsInModule = module.lessons.sort((a, b) => a.position - b.position)
+function buildAssignmentsList(enrollments: Enrollment[]): StudentAssignmentResult[] {
+  const assignmentsList: StudentAssignmentResult[] = []
 
-        const lessonsWithAssignments = allLessonsInModule
-          .filter((l) => l.assignment && l.assignmentId)
-          .sort((a, b) => a.position - b.position)
+  enrollments.forEach((enrollment, enrollmentIndex) => {
+    const courseName = enrollment.course.title
+    const coursePosition = enrollmentIndex
+    const modules = enrollment.course.modules.sort((a, b) => (a.position || 0) - (b.position || 0))
 
-        lessonsWithAssignments.forEach((lesson) => {
+    modules.forEach((module) => {
+      const allLessonsInModule = module.lessons.sort((a, b) => a.position - b.position)
+      const modulePosition = module.position || 0
+
+      allLessonsInModule
+        .filter((l) => l.assignment && l.assignmentId)
+        .forEach((lesson) => {
           if (lesson.assignment && lesson.assignmentId) {
             const submission = lesson.assignment.submissions.find((s) => s.lessonId === lesson.id)
-            const isCompleted = canAccessAssignment(
-              lesson,
-              allLessonsInModule,
-              moduleIndex,
-              modules
-            )
+            const isCompleted = canAccessAssignment(lesson, allLessonsInModule, modules)
 
             assignmentsList.push({
               id: lesson.assignment.id,
@@ -113,25 +129,26 @@ export default async function getStudentAssignments(
               submissionStatus: calculateSubmissionStatus(submission, isCompleted),
               submittedAt: submission?.submittedAt || null,
               score: submission?.score || null,
+              coursePosition,
+              modulePosition,
+              lessonPosition: lesson.position,
             })
           }
         })
-      })
     })
+  })
 
-    assignmentsList.sort((a, b) => {
-      const titleA = a.title || ""
-      const titleB = b.title || ""
-      return titleA.localeCompare(titleB)
-    })
+  return assignmentsList
+}
 
-    return {
-      assignments: assignmentsList,
-    }
-  } catch (error) {
-    console.error(error)
-    throw error
+function sortAssignments(a: StudentAssignmentResult, b: StudentAssignmentResult): number {
+  if (a.coursePosition !== b.coursePosition) {
+    return a.coursePosition - b.coursePosition
   }
+  if (a.modulePosition !== b.modulePosition) {
+    return a.modulePosition - b.modulePosition
+  }
+  return a.lessonPosition - b.lessonPosition
 }
 
 function calculateSubmissionStatus(
@@ -170,7 +187,6 @@ interface ModuleWithLessons {
 function canAccessAssignment(
   lesson: LessonWithProgress,
   allLessonsInModule: LessonWithProgress[],
-  moduleIndex: number,
   modules: ModuleWithLessons[]
 ): boolean {
   // Find current lesson index in ALL lessons
@@ -184,9 +200,10 @@ function canAccessAssignment(
       .every((prev) => prev.userProgress.some((p) => p.isCompleted))
 
   // Check if all modules before current module are fully completed
+  const currentModuleIndex = modules.findIndex((m) => m.lessons.some((l) => l.id === lesson.id))
   const isModuleAccessible =
-    moduleIndex === 0 ||
-    modules.slice(0, moduleIndex).every((prevModule) => {
+    currentModuleIndex === 0 ||
+    modules.slice(0, currentModuleIndex).every((prevModule) => {
       const prevModuleLessons = prevModule.lessons
       return (
         prevModuleLessons.length === 0 ||

@@ -75,6 +75,7 @@ export default function EditAssignmentPage({ params }: EditAssignmentPageProps) 
         showBackButtonText={true}
         backButtonIcon={FORM_HEADER_ICONS.ARROW_LEFT}
         onBack={handleBack}
+        searchComponent={<AutoSaveIndicator status={saveStatus} lastSavedAt={lastSavedAt} />}
         actions={[
           {
             icon: ASSIGNMENT_PAGE_ICONS.SAVE,
@@ -87,9 +88,6 @@ export default function EditAssignmentPage({ params }: EditAssignmentPageProps) 
           },
         ]}
       />
-      <div className="border-t px-4 lg:px-6 py-4 flex justify-end">
-        <AutoSaveIndicator status={saveStatus} lastSavedAt={lastSavedAt} />
-      </div>
       <div className="border-t px-4 lg:px-6 py-8">
         <div className="space-y-6">
           <AssignmentForm

@@ -77,7 +77,7 @@ export function StudentAssignmentRow({ assignment, onView }: Props) {
           }`}
           onClick={() => onView(assignment.id, assignment.submissionStatus, assignment.lessonId)}
         >
-          XEM
+          Xem chi tiết
         </button>
       </div>
     </div>

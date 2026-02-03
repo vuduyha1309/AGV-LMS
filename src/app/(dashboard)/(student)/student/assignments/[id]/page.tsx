@@ -94,6 +94,7 @@ export default function StudentAssignmentDetailPage({
             isLoading={isLoading}
             questions={assignmentData.questions}
             submittedAnswers={assignmentData.submission?.answers}
+            answers={answers}
           />
         )}
       </div>

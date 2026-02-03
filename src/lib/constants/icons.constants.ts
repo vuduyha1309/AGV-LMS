@@ -2,6 +2,7 @@ import { TripleCircleIcon } from "@/components/ui/triple-circle-icon"
 import {
   ArrowLeft,
   Calendar,
+  Check,
   ChevronDown,
   ChevronLeft,
   ChevronUp,
@@ -68,6 +69,7 @@ export const ASSIGNMENT_PAGE_ICONS = {
   X: X,
   STAR: Star,
   DOWNLOAD: Download,
+  CHECK: Check,
 }
 
 export const FILE_UPLOAD_ICONS = {

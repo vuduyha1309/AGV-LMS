@@ -1,8 +1,9 @@
 "use client"
 
 import type { AssignmentDetail } from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
-import { SUBMISSION_STATUS, SUBMISSION_STATUS_COLORS } from "@/lib/constants"
+import { SUBMISSION_STATUS_COLOR, SUBMISSION_STATUS_LABEL } from "@/lib/constants"
 import { formatDateWithTime } from "@/lib/helpers"
+import { SubmissionStatus } from "@prisma/client"
 
 type StudentSubmissionRowProps = {
   submission: AssignmentDetail["submissions"][0]
@@ -28,17 +29,17 @@ export function StudentSubmissionRow({ submission, onGradeClick }: StudentSubmis
       <div className="col-span-2">
         <span
           className={`inline-block px-2 py-1 text-[0.625rem] font-bold rounded-full ${
-            SUBMISSION_STATUS_COLORS[submission.status]
+            SUBMISSION_STATUS_COLOR[submission.status]
           }`}
         >
-          {SUBMISSION_STATUS[submission.status] || submission.status}
+          {SUBMISSION_STATUS_LABEL[submission.status] || submission.status}
         </span>
       </div>
       <div className="col-span-2 text-sm font-black ">
-        {submission.grade !== null ? `${submission.grade}/100` : "-"}
+        {submission.grade !== null ? `${submission.grade}/100` : "Chưa chấm"}
       </div>
       <div className="col-span-2 text-right">
-        {submission.status === SUBMISSION_STATUS.SUBMITTED ? (
+        {submission.status === SubmissionStatus.SUBMITTED ? (
           <button
             onClick={() => onGradeClick(submission.id)}
             className="text-xs font-black text-blue-600 hover:text-blue-700 no-underline cursor-pointer"
