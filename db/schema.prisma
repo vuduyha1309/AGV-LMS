@@ -251,7 +251,6 @@ model Course {
   teacher   User   @relation("CourseTeacher", fields: [teacherId], references: [id])
 
   modules       Module[]
-  attachments   Attachment[]
   enrollments   Enrollment[]
   classSessions ClassSession[]
   examSessions  ExamSession[]
@@ -264,17 +263,6 @@ model Course {
   updatedAt DateTime @updatedAt
 
   @@map("courses")
-}
-
-model Attachment {
-  id       String @id @default(uuid())
-  name     String
-  url      String
-  courseId String
-  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
-
-  @@index([courseId])
-  @@map("attachments")
 }
 
 model Module {

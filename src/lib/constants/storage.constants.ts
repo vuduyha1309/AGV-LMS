@@ -19,6 +19,7 @@ export const STORAGE_PATHS = {
   USER_AVATARS: "users/avatars",
   LESSON_VIDEOS: "lessons/videos",
   ASSIGNMENTS: "assignments",
+  SUBMISSIONS: "submissions",
 } as const
 
 // Upload Messages
