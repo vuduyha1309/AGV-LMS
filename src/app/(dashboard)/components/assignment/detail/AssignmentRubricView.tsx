@@ -1,5 +1,7 @@
 "use client"
 
+import { ANSWER_DISPLAY_COLORS } from "@/lib/constants"
+
 interface RubricItem {
   id: string
   title: string
@@ -38,7 +40,13 @@ export function AssignmentRubricView({ rubric }: AssignmentRubricViewProps) {
       <label className="block text-sm font-bold text-gray-900">Tiêu chí đánh giá</label>
       <div className="space-y-3">
         {rubricItems.map((item) => (
-          <div key={item.id} className="border-l-4 border-blue-500 pl-4 py-3 space-y-2">
+          <div
+            key={item.id}
+            className={`border-l-4 ${ANSWER_DISPLAY_COLORS.SUBMITTED_ANSWER.border.replace(
+              "border-",
+              "border-l-"
+            )} pl-4 py-3 space-y-2`}
+          >
             <div className="flex items-start justify-between gap-4">
               <div className="flex-1">
                 <div>
@@ -47,7 +55,9 @@ export function AssignmentRubricView({ rubric }: AssignmentRubricViewProps) {
                 </div>
               </div>
               <div className="text-right whitespace-nowrap">
-                <span className="inline-block bg-blue-100 text-blue-700 px-3 py-1 rounded text-sm font-semibold">
+                <span
+                  className={`inline-block ${ANSWER_DISPLAY_COLORS.SUBMITTED_ANSWER.badge} px-3 py-1 rounded text-sm font-semibold`}
+                >
                   {item.points} điểm
                 </span>
               </div>

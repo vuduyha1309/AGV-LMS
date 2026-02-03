@@ -28,8 +28,8 @@ export const AssignmentSelect = forwardRef<HTMLSelectElement, AssignmentSelectPr
   ) => {
     const selectClassName =
       variant === "compact"
-        ? "w-full px-3 py-1 text-sm bg-white border border-input-border/30 rounded-[12px] focus:outline-none focus:ring-2 focus:ring-blue-500 hover:border-input-border transition-colors flex items-center shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-gray-100"
-        : "w-full px-3 py-2 text-sm bg-input-bg border border-input-border/30 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 hover:border-input-border transition-colors disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-gray-100"
+        ? "w-full px-3 py-1 text-sm bg-white border border-input-border/30 rounded-[12px] focus:outline-none focus:ring-2 focus:ring-primary hover:border-input-border transition-colors flex items-center shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-gray-100"
+        : "w-full px-3 py-2 text-sm bg-input-bg border border-input-border/30 rounded-full focus:outline-none focus:ring-2 focus:ring-primary hover:border-input-border transition-colors disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-gray-100"
 
     return (
       <div className="w-full">

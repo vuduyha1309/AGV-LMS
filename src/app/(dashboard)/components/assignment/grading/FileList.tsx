@@ -36,7 +36,7 @@ export function FileList({ files }: FileListProps) {
             <button
               onClick={() => handleDownloadFile(file)}
               disabled={downloadingFileId === file.id}
-              className="ml-2 flex-shrink-0 p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="ml-2 flex-shrink-0 p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               title="Tải xuống"
             >
               <Download size={18} />

@@ -29,7 +29,7 @@ export function ConfirmGradingModal({
           <button
             onClick={onConfirm}
             disabled={isLoading}
-            className="flex-1 px-3 py-2 bg-primary-blue text-white rounded-lg hover:bg-blue-700 transition-colors font-medium text-sm disabled:bg-gray-400 disabled:cursor-not-allowed"
+            className="flex-1 px-3 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors font-medium text-sm disabled:bg-gray-400 disabled:cursor-not-allowed"
           >
             {isLoading ? "Lưu..." : "Xác nhận"}
           </button>

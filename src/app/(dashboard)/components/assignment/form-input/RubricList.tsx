@@ -87,7 +87,7 @@ export function RubricList({ items = [], totalPoints = 0, onAdd, onRemove }: Rub
         <div>
           <button
             onClick={handleAdd}
-            className="h-8 w-10 flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white rounded-[18px] transition-colors"
+            className="h-8 w-10 flex items-center justify-center bg-primary hover:bg-primary/90 text-white rounded-[18px] transition-colors"
           >
             <ASSIGNMENT_PAGE_ICONS.PLUS className="h-5 w-5" />
           </button>

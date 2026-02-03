@@ -2,7 +2,7 @@
 
 import { PaginationControls } from "@/app/(dashboard)/components/assignment/detail/PaginationControls"
 import { QuestionCard } from "@/app/(dashboard)/components/assignment/detail/QuestionCard"
-import { ASSIGNMENT_PAGINATION } from "@/lib/constants/assignment.constants"
+import { ANSWER_DISPLAY_COLORS, ASSIGNMENT_PAGINATION } from "@/lib/constants"
 import { usePagination } from "@/lib/hooks/assignment/usePagination"
 
 interface Question {
@@ -41,7 +41,9 @@ export function TeacherAssignmentQuestionsCard({ questions }: TeacherAssignmentQ
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-semibold text-gray-900">Câu hỏi</h2>
-        <span className="inline-block px-3 py-1 text-sm font-medium text-blue-700 bg-blue-50 rounded-full">
+        <span
+          className={`inline-block px-3 py-1 text-sm font-medium ${ANSWER_DISPLAY_COLORS.SUBMITTED_ANSWER.text} ${ANSWER_DISPLAY_COLORS.SUBMITTED_ANSWER.bg} rounded-full`}
+        >
           {questions.length} câu hỏi
         </span>
       </div>

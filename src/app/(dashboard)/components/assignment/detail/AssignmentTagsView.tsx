@@ -16,7 +16,7 @@ export function AssignmentTagsView({ tags }: AssignmentTagsViewProps) {
           key={index}
           href="#"
           onClick={(e) => e.preventDefault()}
-          className="inline-block text-gray-600 hover:text-blue-800 hover:underline text-sm font-medium transition-colors"
+          className="inline-block text-gray-600 hover:text-primary hover:underline text-sm font-medium transition-colors"
         >
           #{tag}
         </a>

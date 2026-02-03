@@ -43,7 +43,7 @@ export function GradingForm({ submissionId, assignmentMaxScore, onSuccess }: Gra
               className={`flex-1 px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 disabled:bg-gray-100 disabled:cursor-not-allowed ${
                 scoreError
                   ? "border-red-500 focus:ring-red-500"
-                  : "border-gray-300 focus:ring-primary-blue"
+                  : "border-gray-300 focus:ring-primary"
               }`}
             />
             <span className="text-sm font-medium text-gray-500">/{assignmentMaxScore ?? 100}</span>
@@ -59,14 +59,14 @@ export function GradingForm({ submissionId, assignmentMaxScore, onSuccess }: Gra
             onChange={(e) => setFeedback(e.target.value)}
             disabled={isLoading}
             placeholder="Nhập nhận xét..."
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-blue disabled:bg-gray-100 disabled:cursor-not-allowed"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary disabled:bg-gray-100 disabled:cursor-not-allowed"
           />
         </div>
 
         <button
           type="submit"
           disabled={isLoading || !score}
-          className="w-full bg-primary-blue text-white font-medium py-2 rounded-lg hover:bg-blue-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
+          className="w-full bg-primary text-white font-medium py-2 rounded-lg hover:bg-primary/90 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
         >
           {isLoading ? "Đang lưu..." : isConfirming ? "Xác nhận lưu" : "Lưu kết quả"}
         </button>

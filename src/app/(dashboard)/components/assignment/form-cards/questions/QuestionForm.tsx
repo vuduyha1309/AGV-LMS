@@ -93,7 +93,7 @@ export function QuestionForm({
           onChange={(e) => onUpdate({ question: e.target.value })}
           placeholder="Ví dụ: Thủ đô của Việt Nam là gì?"
           rows={3}
-          className="text-sm resize-none focus:ring-2 focus:ring-blue-500"
+          className="text-sm resize-none focus:ring-2 focus:ring-primary"
           maxLength={ASSIGNMENT_VALIDATION.QUESTION_TEXT_MAX_LENGTH}
         />
       </div>

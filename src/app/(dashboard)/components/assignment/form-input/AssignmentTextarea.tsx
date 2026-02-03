@@ -26,8 +26,8 @@ export const AssignmentTextarea = forwardRef<HTMLTextAreaElement, AssignmentText
   ) => {
     const textareaClassName =
       variant === "compact"
-        ? "w-full px-3 py-2 text-sm bg-white border border-input-border/30 rounded-[12px] focus:outline-none focus:ring-2 focus:ring-blue-500 hover:border-input-border transition-colors resize-none placeholder:text-gray-600 placeholder:font-medium shadow-sm hover:shadow-md"
-        : "w-full px-3 py-3 text-sm bg-input-bg border border-input-border/30 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 hover:border-input-border transition-colors resize-none placeholder:text-gray-600 placeholder:font-medium"
+        ? "w-full px-3 py-2 text-sm bg-white border border-input-border/30 rounded-[12px] focus:outline-none focus:ring-2 focus:ring-primary hover:border-input-border transition-colors resize-none placeholder:text-gray-600 placeholder:font-medium shadow-sm hover:shadow-md"
+        : "w-full px-3 py-3 text-sm bg-input-bg border border-input-border/30 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary hover:border-input-border transition-colors resize-none placeholder:text-gray-600 placeholder:font-medium"
 
     const charCount = typeof value === "string" ? value.length : 0
 

@@ -52,7 +52,7 @@ export default function GradingPage({ params }: GradingPageProps) {
           <p className="text-gray-600 mb-4">Có lỗi khi tải dữ liệu</p>
           <button
             onClick={handleGoBack}
-            className="px-4 py-2 bg-primary-blue text-white rounded-lg hover:bg-blue-700"
+            className="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90"
           >
             Quay lại
           </button>

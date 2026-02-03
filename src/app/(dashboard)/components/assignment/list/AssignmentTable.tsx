@@ -37,7 +37,7 @@ const getStatusLabel = (status: string): string => {
 const getStatusStyles = (status: string): string => {
   const styleMap: Record<string, string> = {
     [ASSIGNMENT_STATUS.DRAFT]: "bg-yellow-100 text-yellow-700",
-    [ASSIGNMENT_STATUS.PUBLISHED]: "bg-primary-blue text-white",
+    [ASSIGNMENT_STATUS.PUBLISHED]: "bg-primary text-white",
   }
   return styleMap[status] || "bg-gray-100 text-gray-700"
 }
@@ -91,9 +91,9 @@ export function AssignmentTable({ assignments, loading }: AssignmentTableProps) 
           onClick={() => router.push(TEACHER_ROUTES.ASSIGNMENT.VIEW(assignment.id) as Route)}
         >
           <div className="col-span-4 flex items-center gap-3 pr-12">
-            <div className="flex-shrink-0 p-2 flex items-center justify-center rounded-[14px] bg-blue-100 transition-all group-hover:bg-primary-blue">
+            <div className="flex-shrink-0 p-2 flex items-center justify-center rounded-[14px] bg-primary/10 transition-all group-hover:bg-primary">
               <ASSIGNMENT_TABLE_ICONS.FILE_TEXT
-                className="w-5 h-5 text-primary-blue transition-all group-hover:text-white"
+                className="w-5 h-5 text-primary transition-all group-hover:text-white"
                 strokeWidth={1.5}
               />
             </div>
@@ -118,7 +118,7 @@ export function AssignmentTable({ assignments, loading }: AssignmentTableProps) 
           </div>
 
           <div className="col-span-2 flex justify-end">
-            <span className="font-bold text-xs text-primary-blue">XEM</span>
+            <span className="font-bold text-xs text-primary">XEM</span>
           </div>
         </div>
       ))}

@@ -1,5 +1,6 @@
 "use client"
 
+import { ANSWER_DISPLAY_COLORS } from "@/lib/constants"
 import { FILE_UPLOAD_ICONS } from "@/lib/constants/icons.constants"
 import { formatFileSize } from "@/lib/helpers/upload-assignment-files"
 
@@ -39,7 +40,7 @@ export function FileListDisplay({
             </div>
             <button
               onClick={() => onRemoveFile(index)}
-              className="ml-2 flex items-center gap-1 text-xs text-red-600 hover:text-red-700 font-medium hover:bg-red-50 px-2 py-1 rounded transition-colors"
+              className={`ml-2 flex items-center gap-1 text-xs ${ANSWER_DISPLAY_COLORS.WRONG_ANSWER.text} font-medium px-2 py-1 rounded transition-colors hover:opacity-80`}
               title="Xóa"
             >
               <TrashIcon size={14} />

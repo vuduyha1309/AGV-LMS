@@ -140,3 +140,33 @@ export const QUESTION_ALERT_MESSAGES = {
   DUPLICATE_ASSIGNMENT_IN_COURSE:
     "Bài tập này đã tồn tại trong khóa học. Mỗi bài tập chỉ có thể được thêm một lần vào một khóa học.",
 } as const
+
+export const ANSWER_DISPLAY_COLORS = {
+  SUBMITTED_ANSWER: {
+    bg: "bg-blue-50",
+    border: "border-blue-200",
+    text: "text-blue-900",
+    badge: "text-blue-700 bg-blue-100",
+  },
+  CORRECT_ANSWER: {
+    bg: "bg-green-50",
+    border: "border-green-300",
+    text: "text-green-700",
+    icon: "text-green-700",
+  },
+  WRONG_ANSWER: {
+    bg: "bg-red-50",
+    border: "border-red-300",
+    text: "text-red-700",
+    badge: "text-red-700 bg-red-100",
+  },
+  HOVER_STATE: {
+    bg: "hover:bg-blue-50",
+    border: "hover:border-blue-300",
+  },
+} as const
+
+export const LINK_COLORS = {
+  PRIMARY: "text-blue-600 hover:text-blue-700",
+  PRIMARY_BUTTON: "text-blue-600 hover:text-blue-700 hover:bg-blue-50",
+} as const

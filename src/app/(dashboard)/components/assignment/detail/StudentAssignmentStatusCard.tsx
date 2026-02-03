@@ -1,5 +1,6 @@
 "use client"
 
+import { ANSWER_DISPLAY_COLORS } from "@/lib/constants"
 import { formatDate } from "@/lib/helpers/format-date"
 import { getScoreColor } from "@/lib/helpers/score-color.helper"
 import { SubmissionStatus } from "@prisma/client"
@@ -59,8 +60,10 @@ export function StudentAssignmentStatusCard({
     <div className="bg-background rounded-[22px] p-6 border border-border space-y-4">
       <h3 className="font-semibold text-gray-900">{title}</h3>
 
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-        <p className="text-sm text-blue-900">{message}</p>
+      <div
+        className={`${ANSWER_DISPLAY_COLORS.SUBMITTED_ANSWER.bg} border ${ANSWER_DISPLAY_COLORS.SUBMITTED_ANSWER.border} rounded-lg p-4`}
+      >
+        <p className={`text-sm ${ANSWER_DISPLAY_COLORS.SUBMITTED_ANSWER.text}`}>{message}</p>
       </div>
       {submission && (
         <div className="space-y-3 pt-4 border-t border-border">

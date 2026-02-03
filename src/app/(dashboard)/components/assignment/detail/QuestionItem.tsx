@@ -2,7 +2,7 @@
 
 import { AnswerDisplay, OptionRenderer } from "@/app/(dashboard)/components/assignment/detail/"
 import { useDownloadFile } from "@/app/(dashboard)/hooks/useDownloadFile"
-import { FILE_UPLOAD_ICONS, QUESTION_TYPE } from "@/lib/constants"
+import { FILE_UPLOAD_ICONS, LINK_COLORS, QUESTION_TYPE } from "@/lib/constants"
 
 interface QuestionItemProps {
   index: number
@@ -109,7 +109,7 @@ export function QuestionItem({
                               })
                             }
                             disabled={downloadingFileId === fileId}
-                            className="flex items-center gap-1 text-xs text-blue-600 hover:text-blue-700 font-medium hover:bg-blue-50 px-2 py-1 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+                            className={`flex items-center gap-1 text-xs ${LINK_COLORS.PRIMARY_BUTTON} font-medium px-2 py-1 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap`}
                           >
                             {(() => {
                               const DownloadIcon = FILE_UPLOAD_ICONS.DOWNLOAD
