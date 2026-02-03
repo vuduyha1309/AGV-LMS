@@ -34,13 +34,13 @@ export function RubricForm({
 
   const debouncedTitleUpdate = useDebouncedCallback((value: string) => {
     onUpdate({ title: value })
-  }, 500)
+  }, 200)
 
   const debouncedDescriptionUpdate = useDebouncedCallback((value: string) => {
     onUpdate({ description: value })
-  }, 500)
+  }, 200)
 
-  const debouncedPointsUpdate = useDebouncedCallback(validateAndUpdate, 500)
+  const debouncedPointsUpdate = useDebouncedCallback(validateAndUpdate, 200)
 
   const getPointsError = () => {
     if (!maxScore && maxScore !== 0) {
