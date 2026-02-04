@@ -1,7 +1,7 @@
 "use server"
 
 import { STORAGE_PATHS, UPLOAD_CONFIG, UPLOAD_MESSAGES } from "@/lib/constants"
-import { getPresignedUrl, uploadToPrivateBucket } from "@/lib/hooks/services/minio"
+import { getPublicUrl, uploadToPublicBucket } from "@/lib/hooks/services/minio"
 import { NextRequest, NextResponse } from "next/server"
 import { v4 as uuidv4 } from "uuid"
 
@@ -35,14 +35,19 @@ export async function POST(request: NextRequest) {
     const buffer = Buffer.from(arrayBuffer)
 
     // Upload to MinIO private bucket
-    const objectName = await uploadToPrivateBucket(uniqueFileName, buffer, file.type, path)
+    // const objectName = await uploadToPrivateBucket(uniqueFileName, buffer, file.type, path)
+
+    // Upload to MinIO public bucket (permanent access, no expiry)
+    const objectName = await uploadToPublicBucket(uniqueFileName, buffer, file.type, path)
 
     // Get presigned URL (expires in 1 hour by default, can be refreshed)
-    const presignedUrl = await getPresignedUrl(objectName, 3600)
+    // const presignedUrl = await getPresignedUrl(objectName, 3600)
+    // Get public URL (permanent, no expiry)
+    const publicUrl = getPublicUrl(objectName)
 
     return NextResponse.json({
       success: true,
-      url: presignedUrl,
+      url: publicUrl,
       objectName,
       message: UPLOAD_MESSAGES.UPLOAD_SUCCESS,
     })

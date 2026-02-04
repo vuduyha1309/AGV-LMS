@@ -6,7 +6,7 @@ import { LESSON_VIEWER_LABELS } from "@/lib/constants"
 import { List, X } from "lucide-react"
 
 export function LessonViewerHeader() {
-  const { course, isSidebarOpen, toggleSidebar, onClose } = useLessonViewerContext()
+  const { course, isSidebarOpen, toggleSidebar, onClose, isStudent } = useLessonViewerContext()
   const courseTitle = course?.title ?? ""
 
   return (
@@ -34,23 +34,25 @@ export function LessonViewerHeader() {
 
       {/* Right Section */}
       <div className="flex items-center gap-6">
-        {/* Progress */}
-        <div className="hidden md:flex flex-col items-end gap-1.5">
-          <div className="flex items-center gap-2">
-            <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
-              {LESSON_VIEWER_LABELS.HEADER.COMPLETION}
-            </span>
-            <span className="text-[11px] font-black text-primary">
-              {course?.enrollment?.progress}%
-            </span>
+        {/* Progress (Student Only) */}
+        {isStudent && (
+          <div className="hidden md:flex flex-col items-end gap-1.5">
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
+                {LESSON_VIEWER_LABELS.HEADER.COMPLETION}
+              </span>
+              <span className="text-[11px] font-black text-primary">
+                {course?.enrollment?.progress}%
+              </span>
+            </div>
+            <div className="h-1 w-32 bg-background/10 rounded-full overflow-hidden">
+              <div
+                className="h-full bg-primary transition-[width] duration-700"
+                style={{ width: `${course?.enrollment?.progress}%` }}
+              />
+            </div>
           </div>
-          <div className="h-1 w-32 bg-background/10 rounded-full overflow-hidden">
-            <div
-              className="h-full bg-primary transition-[width] duration-700"
-              style={{ width: `${course?.enrollment?.progress}%` }}
-            />
-          </div>
-        </div>
+        )}
 
         {/* Toggle Sidebar */}
         <Button

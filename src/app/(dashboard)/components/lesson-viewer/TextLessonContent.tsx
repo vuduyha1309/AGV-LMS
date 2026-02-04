@@ -10,37 +10,40 @@ interface TextLessonContentProps {
 }
 
 export function TextLessonContent({ lesson }: TextLessonContentProps) {
-  const { currentIndex, totalLessons, handleComplete, isCompleting, onViewDiscussion } =
-    useLessonViewerContext()
+  const { currentIndex, totalLessons } = useLessonViewerContext()
 
-  const { lessonTypeInfo, durationText, isStudent, isCompleted, lessonIndexLabel } =
-    useLessonContent({
-      lesson,
-      currentIndex,
-      totalLessons,
-    })
+  const { lessonTypeInfo, durationText, lessonIndexLabel } = useLessonContent({
+    lesson,
+    currentIndex,
+    totalLessons,
+  })
 
   return (
     <div className="w-full sm:p-4 space-y-12">
       {/* Text Content Area */}
       <LessonViewer.Display>
-        <div className="absolute inset-0 bg-card p-6 sm:p-12 overflow-y-auto no-scrollbar selection:bg-primary/20">
+        <div className="absolute inset-0 bg-card p-6 sm:p-8 overflow-y-auto no-scrollbar selection:bg-primary/20">
           <div className="prose prose-slate dark:prose-invert max-w-none">
-            <Badge
-              variant="default"
-              className="mb-8 bg-primary/10 text-primary border-primary/20 font-black tracking-widest rounded-full"
-            >
-              TEXT
-            </Badge>
-            <h1 className="text-4xl font-black text-foreground mb-10 tracking-tight leading-tight">
-              {lesson.title}
-            </h1>
-            {lesson.description && (
-              <p className="text-xl text-muted-foreground leading-relaxed font-medium mb-12 border-l-4 border-primary/30 pl-6 italic">
-                {lesson.description}
-              </p>
-            )}
-            <div className="h-px bg-gradient-to-r from-border/0 via-border to-border/0 my-12" />
+            {/* Lesson Info Header */}
+            <div className="not-prose space-y-2">
+              <span className="text-[10px] font-black text-primary uppercase tracking-[0.2em] opacity-80">
+                {lessonIndexLabel.toUpperCase()}
+              </span>
+              <h1 className="text-4xl font-black text-foreground tracking-tight leading-tight">
+                {lesson.title}
+              </h1>
+              {(lessonTypeInfo.label || durationText) && (
+                <Badge
+                  variant="secondary"
+                  className="mt-2 bg-secondary/50 backdrop-blur-md border-secondary-foreground/10 text-[10px] font-bold tracking-wider rounded-full px-3 py-1"
+                >
+                  {lessonTypeInfo.label?.toUpperCase()}{" "}
+                  {lessonTypeInfo.label && durationText && "•"} {durationText}
+                </Badge>
+              )}
+            </div>
+
+            <div className="h-px bg-gradient-to-r from-border/0 via-border to-border/0 my-4" />
             <div className="space-y-8 text-foreground/90 leading-relaxed text-lg">
               {lesson.content ? (
                 <MarkdownRenderer content={lesson.content} />
@@ -53,25 +56,6 @@ export function TextLessonContent({ lesson }: TextLessonContentProps) {
           </div>
         </div>
       </LessonViewer.Display>
-
-      {/* Lesson Info & Actions */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-        <LessonViewer.Info
-          indexLabel={lessonIndexLabel}
-          title={lesson.title}
-          typeLabel={lessonTypeInfo.label}
-          durationText={durationText}
-        />
-
-        <LessonViewer.Actions
-          isStudent={isStudent}
-          isAssignment={false}
-          isCompleted={isCompleted}
-          isCompleting={isCompleting}
-          onComplete={handleComplete}
-          onViewDiscussion={onViewDiscussion}
-        />
-      </div>
     </div>
   )
 }

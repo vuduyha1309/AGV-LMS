@@ -7,7 +7,7 @@ export const VALIDATION_LIMITS = {
     MAX_STUDENTS_MAX: 9999999,
   },
   MODULE: {
-    TITLE_MIN: 5,
+    TITLE_MIN: 2,
     TITLE_MAX: 100,
   },
   LESSON: {

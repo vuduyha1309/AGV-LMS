@@ -10,15 +10,13 @@ interface VideoLessonContentProps {
 }
 
 export function VideoLessonContent({ lesson }: VideoLessonContentProps) {
-  const { currentIndex, totalLessons, handleComplete, isCompleting, onViewDiscussion } =
-    useLessonViewerContext()
+  const { currentIndex, totalLessons, onViewDiscussion } = useLessonViewerContext()
 
-  const { lessonTypeInfo, durationText, isStudent, isCompleted, lessonIndexLabel } =
-    useLessonContent({
-      lesson,
-      currentIndex,
-      totalLessons,
-    })
+  const { lessonTypeInfo, durationText, isStudent, lessonIndexLabel } = useLessonContent({
+    lesson,
+    currentIndex,
+    totalLessons,
+  })
 
   const embedInfo = lesson.videoUrl ? getEmbedUrl(lesson.videoUrl) : null
 
@@ -64,9 +62,6 @@ export function VideoLessonContent({ lesson }: VideoLessonContentProps) {
         <LessonViewer.Actions
           isStudent={isStudent}
           isAssignment={false}
-          isCompleted={isCompleted}
-          isCompleting={isCompleting}
-          onComplete={handleComplete}
           onViewDiscussion={onViewDiscussion}
         />
       </div>
