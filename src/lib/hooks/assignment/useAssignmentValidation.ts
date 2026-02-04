@@ -10,7 +10,7 @@ export function validateAssignment(formData: FormData, rubricItems: RubricItem[]
     if (!formData.instructions?.trim()) return ASSIGNMENT_VALIDATION_ERRORS.instructionsRequired
     if (!formData.duration || formData.duration <= DEFAULT_VALUES.MIN_DURATION)
       return ASSIGNMENT_VALIDATION_ERRORS.durationRequired
-    if (!formData.maxScore || formData.maxScore <= DEFAULT_VALUES.MIN_SCORE)
+    if (!formData.maxScore || formData.maxScore <= DEFAULT_VALUES.MIN_ASSIGNMENT_SCORE)
       return ASSIGNMENT_VALIDATION_ERRORS.maxScoreRequired
     if (!formData.assignmentType) return ASSIGNMENT_VALIDATION_ERRORS.assignmentTypeRequired
     if (!formData.tags || formData.tags.length === 0)

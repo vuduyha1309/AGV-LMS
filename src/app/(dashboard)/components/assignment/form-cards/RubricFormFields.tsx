@@ -59,7 +59,7 @@ export function RubricFormFields({
               const points = parseInt(value)
               if (
                 !isNaN(points) &&
-                points >= DEFAULT_VALUES.MIN_SCORE &&
+                points >= DEFAULT_VALUES.MIN_ASSIGNMENT_SCORE &&
                 points <= DEFAULT_VALUES.MAX_ASSIGNMENT_SCORE
               ) {
                 setLocalData({ ...localData, points })

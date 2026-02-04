@@ -56,7 +56,7 @@ export const CreateAssignmentSchema = z
           data.duration &&
           data.duration > DEFAULT_VALUES.MIN_DURATION &&
           data.maxScore &&
-          data.maxScore > DEFAULT_VALUES.MIN_SCORE &&
+          data.maxScore > DEFAULT_VALUES.MIN_ASSIGNMENT_SCORE &&
           data.tags?.length &&
           data.rubric?.length &&
           data.questions?.length
