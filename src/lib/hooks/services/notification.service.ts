@@ -1,4 +1,9 @@
-import { NOTIFICATION_MESSAGES, STUDENT_ROUTES, TEACHER_ROUTES } from "@/lib/constants"
+import {
+  ARRAY_LENGTH,
+  NOTIFICATION_MESSAGES,
+  STUDENT_ROUTES,
+  TEACHER_ROUTES,
+} from "@/lib/constants"
 import db, { NotificationType, UserRole } from "db"
 
 export const NotificationService = {
@@ -16,7 +21,7 @@ export const NotificationService = {
       select: { studentId: true },
     })
 
-    if (enrollments.length === 0) return
+    if (enrollments.length === ARRAY_LENGTH.EMPTY) return
 
     await db.notification.createMany({
       data: enrollments.map((e) => ({

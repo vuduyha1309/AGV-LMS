@@ -12,6 +12,9 @@ export const LESSON_VIEWER_LABELS = {
   FOOTER: {
     PREVIOUS: "Bài trước",
     NEXT: "Bài tiếp theo",
+    COMPLETE_AND_NEXT: "Hoàn thành & tiếp tục",
+    COMPLETING: "Đang xử lý...",
+    COMPLETED_NEXT: "Đã hoàn thành",
     COLLAPSE: "Thu gọn",
     EXPAND: "Mở rộng",
   },

@@ -7,19 +7,24 @@ import { useCallback, useMemo } from "react"
 interface UseTeacherLessonViewActionsProps {
   courseId: string
   course: Omit<CourseDetailData, "enrollment"> | null
+  onNavigate?: (lessonId: string) => void
 }
 
 export function useTeacherLessonViewActions({
   courseId,
   course,
+  onNavigate,
 }: UseTeacherLessonViewActionsProps) {
   const router = useRouter()
 
   const handleNavigateToLesson = useCallback(
     (targetLessonId: string) => {
-      router.push(TEACHER_ROUTES.LESSONS.VIEW(courseId, targetLessonId) as Route)
+      // Update local state if callback provided
+      onNavigate?.(targetLessonId)
+      const url = TEACHER_ROUTES.LESSONS.VIEW(courseId, targetLessonId)
+      window.history.replaceState({ ...window.history.state, as: url, url }, "", url)
     },
-    [router, courseId]
+    [courseId, onNavigate]
   )
 
   const handleStartAssignment = useCallback(

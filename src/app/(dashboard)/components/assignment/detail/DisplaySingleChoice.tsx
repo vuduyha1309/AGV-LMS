@@ -1,7 +1,7 @@
 "use client"
 
 import { ExpandableText } from "@/app/(dashboard)/components/assignment/form-input/ExpandableText"
-import { ASSIGNMENT_PAGE_ICONS, ASSIGNMENT_PATTERNS } from "@/lib/constants"
+import { ANSWER_DISPLAY_COLORS, ASSIGNMENT_PAGE_ICONS, ASSIGNMENT_PATTERNS } from "@/lib/constants"
 import { extractAnswerValue, extractOptions } from "@/lib/helpers/assignment.helpers"
 import { indexToLetter, letterToIndex } from "@/lib/helpers/upload-assignment-files"
 
@@ -81,7 +81,7 @@ export function DisplaySingleChoice({
               className={`flex items-center gap-2 p-2 rounded-lg ${
                 isTeacherView
                   ? "border border-gray-200"
-                  : "border border-gray-200 hover:bg-blue-50 hover:border-blue-300 cursor-pointer transition-all"
+                  : `border border-gray-200 ${ANSWER_DISPLAY_COLORS.HOVER_STATE.bg} ${ANSWER_DISPLAY_COLORS.HOVER_STATE.border} cursor-pointer transition-all`
               }`}
             >
               {!isTeacherView && (
@@ -101,7 +101,9 @@ export function DisplaySingleChoice({
               <span className="text-gray-900 text-sm flex-1">{option}</span>
               <div className="flex items-center gap-1 flex-shrink-0">
                 {isSubmitted && (
-                  <span className="text-xs font-semibold text-blue-700 bg-blue-100 px-2 py-0.5 rounded whitespace-nowrap">
+                  <span
+                    className={`text-xs font-semibold ${ANSWER_DISPLAY_COLORS.SUBMITTED_ANSWER.badge} px-2 py-0.5 rounded whitespace-nowrap`}
+                  >
                     Sinh viên chọn
                   </span>
                 )}
@@ -113,11 +115,15 @@ export function DisplaySingleChoice({
 
       {/* Show correct answer for teacher view */}
       {isTeacherView && correctAnswerIndex !== null && (
-        <div className="pl-4 border-l-2 border-green-300">
+        <div className={`pl-4 border-l-2 ${ANSWER_DISPLAY_COLORS.CORRECT_ANSWER.border}`}>
           <p className="text-sm text-gray-700">
-            <span className="font-semibold flex items-center gap-1">
-              <ASSIGNMENT_PAGE_ICONS.CHECK className="w-4 h-4 text-green-700" /> Đáp án đúng:{" "}
-              {indexToLetter(correctAnswerIndex)}: {options[correctAnswerIndex]}
+            <span
+              className={`font-semibold flex items-center gap-1 ${ANSWER_DISPLAY_COLORS.CORRECT_ANSWER.text}`}
+            >
+              <ASSIGNMENT_PAGE_ICONS.CHECK
+                className={`w-4 h-4 ${ANSWER_DISPLAY_COLORS.CORRECT_ANSWER.icon}`}
+              />{" "}
+              Đáp án đúng: {indexToLetter(correctAnswerIndex)}: {options[correctAnswerIndex]}
             </span>
           </p>
         </div>

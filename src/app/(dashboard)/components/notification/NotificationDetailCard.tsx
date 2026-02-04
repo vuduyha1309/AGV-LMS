@@ -13,7 +13,6 @@ import Link from "next/link"
 interface NotificationDetailCardProps {
   notification: NotificationDetailData | null
   isLoading: boolean
-  backLink: string
 }
 
 interface DetailRowProps {
@@ -30,11 +29,7 @@ function DetailRow({ label, value }: DetailRowProps) {
   )
 }
 
-export function NotificationDetailCard({
-  notification,
-  isLoading,
-  backLink,
-}: NotificationDetailCardProps) {
+export function NotificationDetailCard({ notification, isLoading }: NotificationDetailCardProps) {
   const { timeAgo, config, formattedFullTime } = useNotification({ notification })
 
   if (isLoading) {
@@ -53,13 +48,6 @@ export function NotificationDetailCard({
 
   return (
     <div className="space-y-6">
-      <Link
-        href={backLink as Route}
-        className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-      >
-        {NOTIFICATION_PAGE_LABELS.BACK}
-      </Link>
-
       <Card className="flex flex-col rounded-xl border py-6 gap-6">
         {/* Header */}
         <CardHeader className="border-b px-6 ">

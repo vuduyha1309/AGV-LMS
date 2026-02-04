@@ -1,5 +1,7 @@
 "use client"
 
+import { useBreadcrumbLabel } from "@/lib/hooks/common"
+import { useParams } from "next/navigation"
 import { Suspense } from "react"
 
 import { AssignmentResultsCard } from "@/app/(dashboard)/components/learning-process/AssignmentResultsCard"
@@ -21,6 +23,9 @@ const StudentDetailView = () => {
     setSelectedCourseId,
     uiState: { isLoading, isNotFound, isEmpty, isMounted },
   } = useStudentDetailLogic()
+  const { studentId } = useParams()
+
+  useBreadcrumbLabel(studentId as string, student?.name)
 
   if (!isMounted || isLoading)
     return <div className="p-10 text-center text-muted-foreground">Đang tải dữ liệu hồ sơ...</div>

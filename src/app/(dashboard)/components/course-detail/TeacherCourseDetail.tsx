@@ -11,6 +11,7 @@ import { CourseCurriculum } from "@/app/(dashboard)/components/course-detail/cur
 import { CourseDiscussion } from "@/app/(dashboard)/components/course-detail/discussion/CourseDiscussion"
 import { CourseOverview } from "@/app/(dashboard)/components/course-detail/overview/CourseOverview"
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
+import { useBreadcrumbLabel } from "@/lib/hooks/common"
 import { useTeacherCourseDetailActions } from "@/lib/hooks/course"
 import { ReactNode } from "react"
 
@@ -41,7 +42,7 @@ function ContentTab() {
       </div>
 
       {/* Sidebar - 1/3 */}
-      <div className="space-y-6 px-6">
+      <div className="space-y-6">
         <CourseCurriculum
           modules={course?.modules || []}
           selectedLesson={selectedLesson}
@@ -76,7 +77,9 @@ function InfoTab() {
 // --- Main Layout ---
 
 function Main({ children }: { children: ReactNode }) {
-  const { isLoading, error, course } = useCourseDetailContext()
+  const { isLoading, error, course, courseId } = useCourseDetailContext()
+
+  useBreadcrumbLabel(courseId, course?.title)
 
   if (error) throw error
   if (isLoading || !course) return <DashboardLoading />

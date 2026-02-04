@@ -41,7 +41,7 @@ export function PaginationControls({
               onClick={() => onGoToPage(page)}
               className={`w-8 h-8 flex items-center justify-center rounded-lg text-sm font-medium transition-colors ${
                 currentPage === page
-                  ? "bg-primary-blue text-white"
+                  ? "bg-primary text-white"
                   : "border border-gray-300 text-gray-700 hover:bg-gray-50"
               }`}
             >

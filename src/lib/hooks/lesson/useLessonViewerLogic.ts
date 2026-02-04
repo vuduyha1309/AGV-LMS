@@ -1,6 +1,7 @@
 import { useLessonViewer } from "@/lib/hooks/lesson/useLessonViewer"
 import { CourseDetailData, LessonDetail } from "@/lib/types/course.types"
 import { SubmissionStatus } from "@prisma/client"
+import { useCallback, useMemo } from "react"
 
 interface UseLessonViewerLogicProps {
   course: CourseDetailData | null
@@ -35,21 +36,23 @@ export function useLessonViewerLogic({
     onMarkComplete,
   })
 
-  const handleStartAssignment = () => {
+  const handleStartAssignment = useCallback(() => {
     if (onStartAssignment && viewerLogic.currentLesson?.assignmentId) {
       const assignmentId = viewerLogic.currentLesson.assignmentId
       const lessonIdParam = viewerLogic.currentLesson.id
-      // Note: submissionStatus will be fetched/determined by the assignment viewer page
       onStartAssignment(assignmentId, null, lessonIdParam)
     }
-  }
+  }, [onStartAssignment, viewerLogic.currentLesson])
 
-  return {
-    ...viewerLogic,
-    course,
-    lessonId,
-    onClose,
-    onViewDiscussion,
-    onStartAssignment: handleStartAssignment,
-  }
+  return useMemo(
+    () => ({
+      ...viewerLogic,
+      course,
+      lessonId,
+      onClose,
+      onViewDiscussion,
+      onStartAssignment: handleStartAssignment,
+    }),
+    [viewerLogic, course, lessonId, onClose, onViewDiscussion, handleStartAssignment]
+  )
 }

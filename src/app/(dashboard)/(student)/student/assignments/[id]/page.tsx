@@ -9,6 +9,7 @@ import { ErrorDialog } from "@/app/(dashboard)/components/assignment/dialogs"
 import { SuccessDialog } from "@/app/(dashboard)/components/assignment/dialogs/SuccessDialog"
 import { FormHeaderBase } from "@/components/shared/header/FormHeaderBase"
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
+import { useBreadcrumbLabel } from "@/lib/hooks/common"
 import { useStudentAssignment } from "@/lib/hooks/student/useStudentAssignment"
 import { use } from "react"
 
@@ -43,6 +44,8 @@ export default function StudentAssignmentDetailPage({
     setShowSuccessDialog,
     successMessage,
   } = useStudentAssignment(assignmentId, lessonId)
+
+  useBreadcrumbLabel(assignmentId, assignmentData?.title)
 
   if (isLoading || !assignmentData) {
     return <DashboardLoading />

@@ -23,7 +23,7 @@ export function ExpandableText({ text, maxChars = 500, className = "" }: Expanda
         {!isExpanded && text.length > maxChars && (
           <button
             onClick={() => setIsExpanded(true)}
-            className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors duration-200"
+            className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:text-primary/80 transition-colors duration-200"
           >
             <ASSIGNMENT_PAGE_ICONS.CHEVRON_DOWN className="h-4 w-4" />
             Xem thêm
@@ -32,7 +32,7 @@ export function ExpandableText({ text, maxChars = 500, className = "" }: Expanda
         {isExpanded && (
           <button
             onClick={() => setIsExpanded(false)}
-            className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors duration-200"
+            className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:text-primary/80 transition-colors duration-200"
           >
             <ASSIGNMENT_PAGE_ICONS.CHEVRON_UP className="h-4 w-4" />
             Thu gọn

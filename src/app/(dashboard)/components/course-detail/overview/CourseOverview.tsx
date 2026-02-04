@@ -28,7 +28,7 @@ export function CourseOverview({ course }: CourseOverviewProps) {
   const enrolledCount = course._count?.enrollments ?? 0
 
   return (
-    <div className="px-4 lg:px-6 space-y-8">
+    <div className="space-y-8">
       <Card className="flex flex-col gap-6 py-6">
         <CardHeader className="gap-2 rounded-t-xl px-6">
           <CardTitle className="text-base font-medium">

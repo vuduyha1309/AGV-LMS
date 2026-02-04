@@ -13,6 +13,7 @@ import { StudentCourseTabs as TabsComponent } from "@/app/(dashboard)/components
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { STUDENT_ROUTES } from "@/lib/constants"
 import { useStudentAssignmentActions } from "@/lib/hooks/assignment/useStudentAssignmentActions"
+import { useBreadcrumbLabel } from "@/lib/hooks/common"
 import { Route } from "next"
 import { useRouter } from "next/navigation"
 import { ReactNode, useCallback } from "react"
@@ -46,7 +47,7 @@ function ContentTab() {
       </div>
 
       {/* Sidebar - 1 col */}
-      <div className="space-y-6 px-6">
+      <div className="space-y-6">
         <CourseCurriculum
           modules={course?.modules || []}
           selectedLesson={selectedLesson}
@@ -82,7 +83,9 @@ function InfoTab() {
 // --- Main Layout ---
 
 function Main({ children }: { children: ReactNode }) {
-  const { isLoading, error, course } = useStudentCourseDetailContext()
+  const { isLoading, error, course, courseId } = useStudentCourseDetailContext()
+
+  useBreadcrumbLabel(courseId, course?.title)
 
   if (error) throw error
   if (isLoading || !course) return <DashboardLoading />

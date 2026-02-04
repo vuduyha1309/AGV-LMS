@@ -30,7 +30,11 @@ export function StudentCourseDetailHeader({
         <h2 className="text-2xl font-bold tracking-tight">{title}</h2>
       </div>
       <div className="flex items-center gap-2">
-        <Button size="sm" className="shadow-lg shadow-primary/20" onClick={onFocusModeClick}>
+        <Button
+          size="sm"
+          className="rounded-full shadow-lg shadow-primary/20"
+          onClick={onFocusModeClick}
+        >
           <Maximize2 className="h-4 w-4 mr-2" />
           {STUDENT_COURSE_DETAIL_LABELS.FOCUS_MODE_BUTTON}
         </Button>

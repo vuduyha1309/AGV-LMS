@@ -1,16 +1,13 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { LESSON_TYPE_ICONS, LESSON_VIEWER_LABELS } from "@/lib/constants"
+import { LESSON_VIEWER_LABELS } from "@/lib/constants"
 import { MessageSquare, PlayCircle } from "lucide-react"
 
 interface LessonActionsProps {
   onViewDiscussion: () => void
   isStudent: boolean
   isAssignment: boolean
-  isCompleted?: boolean
-  isCompleting?: boolean
-  onComplete?: () => void
   onStartAssignment?: () => void
 }
 
@@ -18,9 +15,6 @@ export function LessonActions({
   onViewDiscussion,
   isStudent,
   isAssignment,
-  isCompleted,
-  isCompleting,
-  onComplete,
   onStartAssignment,
 }: LessonActionsProps) {
   return (
@@ -36,7 +30,7 @@ export function LessonActions({
 
       {isStudent ? (
         <>
-          {isAssignment ? (
+          {isAssignment && (
             <Button
               variant="default"
               className="flex-1 sm:flex-none h-12 rounded-2xl font-black px-8 bg-primary text-primary-foreground shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-0.5 transition-all duration-300 active:translate-y-0"
@@ -44,20 +38,6 @@ export function LessonActions({
             >
               <PlayCircle className="h-5 w-5 mr-2" />
               {LESSON_VIEWER_LABELS.ACTIONS.START_ASSIGNMENT}
-            </Button>
-          ) : (
-            <Button
-              variant="default"
-              className="flex-1 sm:flex-none h-12 rounded-2xl font-black px-8 bg-primary text-primary-foreground shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-0.5 transition-all duration-300 active:translate-y-0 disabled:opacity-50 disabled:grayscale disabled:hover:translate-y-0"
-              onClick={onComplete}
-              disabled={isCompleting || isCompleted}
-            >
-              <LESSON_TYPE_ICONS.CHECK_COMPLETE className="h-5 w-5 mr-2" />
-              {isCompleting
-                ? "Đang xử lý..."
-                : isCompleted
-                ? "Đã hoàn thành"
-                : LESSON_VIEWER_LABELS.ACTIONS.COMPLETE_LESSON}
             </Button>
           )}
         </>

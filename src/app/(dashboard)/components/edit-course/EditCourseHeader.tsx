@@ -4,10 +4,15 @@ import { AutoSaveIndicator } from "@/app/(dashboard)/components/course-form/Auto
 import { useEditCourseData } from "@/app/(dashboard)/components/edit-course/context/edit-course.context"
 import { PageHeader } from "@/components/shared/component/PageHeader"
 import { COURSE_EDIT_LABELS } from "@/lib/constants"
+import { useBreadcrumbLabel } from "@/lib/hooks/common"
 import { Save } from "lucide-react"
+import { useParams } from "next/navigation"
 
 export function EditCourseHeader() {
   const { isSubmitting, courseName, saveStatus, lastSavedAt } = useEditCourseData()
+  const { courseId } = useParams()
+
+  useBreadcrumbLabel(courseId as string, courseName)
 
   return (
     <PageHeader
