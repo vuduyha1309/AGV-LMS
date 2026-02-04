@@ -9,6 +9,7 @@ import { useAssignmentStats } from "@/lib/hooks"
 
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { TEACHER_ROUTES } from "@/lib/constants"
+import { useBreadcrumbLabel } from "@/lib/hooks/common"
 import { useQuery } from "@blitzjs/rpc"
 import { Route } from "next"
 import { useRouter } from "next/navigation"
@@ -25,6 +26,9 @@ export default function AssignmentDetailPage({ params }: AssignmentDetailPagePro
   const [assignmentData, { isLoading }] = useQuery(getAssignmentDetail, assignmentId)
   const { submittedCount, averageGrade } = useAssignmentStats(assignmentData?.submissions || [])
   const router = useRouter()
+
+  useBreadcrumbLabel(assignmentId, assignmentData?.assignmentName)
+
   if (isLoading || !assignmentData) {
     return <DashboardLoading />
   }
