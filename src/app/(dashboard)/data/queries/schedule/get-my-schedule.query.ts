@@ -63,5 +63,17 @@ export default resolver.pipe(resolver.authorize(), async (_, ctx) => {
     ]
   })
 
+  schedules.sort((a, b) => {
+    const dateA = new Date(a.startTime).setHours(0, 0, 0, 0)
+    const dateB = new Date(b.startTime).setHours(0, 0, 0, 0)
+    if (dateA !== dateB) {
+      return dateA - dateB
+    }
+
+    if (a.courseId !== b.courseId) {
+      return a.subTitle.localeCompare(b.subTitle)
+    }
+    return new Date(a.startTime).getTime() - new Date(b.startTime).getTime()
+  })
   return { schedules, exams }
 })
