@@ -34,6 +34,7 @@ export function FillBlankForm({ question, onUpdate }: FillBlankFormProps) {
     <div>
       <label className="block text-sm font-medium mb-2">
         Đáp án ({answerLength}/{ASSIGNMENT_VALIDATION.FILL_BLANK_ANSWER_MAX_LENGTH})
+        <span className="text-red-500 ml-1">*</span>
       </label>
       <Input
         value={currentAnswer}

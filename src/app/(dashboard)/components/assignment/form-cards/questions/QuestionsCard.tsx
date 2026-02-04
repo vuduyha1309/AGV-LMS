@@ -3,6 +3,7 @@
 import { ErrorDialog } from "@/app/(dashboard)/components/assignment/dialogs"
 import { QuestionForm } from "@/app/(dashboard)/components/assignment/form-cards/questions/QuestionForm"
 import { Button } from "@/components/ui/button"
+import { ASSIGNMENT_STATUS } from "@/lib/constants"
 import { useQuestionsAutosave, useQuestionsManagement } from "@/lib/hooks/assignment"
 import type { BaseQuizQuestion, FormData } from "@/lib/types/assignment.types"
 import { useCallback, useMemo, useState } from "react"
@@ -15,6 +16,7 @@ interface QuestionsCardProps {
 
 export function QuestionsCard({ formData, assignmentId, onFormChange }: QuestionsCardProps) {
   const questions = useMemo(() => formData.questions || [], [formData.questions])
+  const isPublished = formData.assignmentStatus === ASSIGNMENT_STATUS.PUBLISHED
   const {
     questions: localQuestions,
     addQuestion,
@@ -93,6 +95,11 @@ export function QuestionsCard({ formData, assignmentId, onFormChange }: Question
       />
 
       <div className="space-y-2">
+        <div className="mb-2">
+          <h3 className="text-lg font-semibold text-gray-900">
+            Câu hỏi{isPublished && <span className="text-red-500 ml-1">*</span>}
+          </h3>
+        </div>
         {localQuestions.length > 0 &&
           localQuestions
             .filter((q) => q.id)

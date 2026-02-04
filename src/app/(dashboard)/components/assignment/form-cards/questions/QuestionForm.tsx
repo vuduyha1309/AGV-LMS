@@ -87,6 +87,7 @@ export function QuestionForm({
         <label className="block text-sm font-semibold text-gray-700 mb-2">
           Nội dung câu hỏi ({question.question?.length || 0}/
           {ASSIGNMENT_VALIDATION.QUESTION_TEXT_MAX_LENGTH})
+          <span className="text-red-500 ml-1">*</span>
         </label>
         <Textarea
           value={question.question}

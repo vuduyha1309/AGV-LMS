@@ -35,11 +35,14 @@ export function RubricFormFields({
             onTitleChange(e.target.value)
           }}
           maxLength={ASSIGNMENT_VALIDATION.RUBRIC_TITLE_MAX_LENGTH}
+          required={true}
         />
       </div>
       <div className="flex-1">
         {pointsError && <span className="text-[11px] text-red-500 block mb-1">{pointsError}</span>}
-        <label className="block text-xs font-semibold text-gray-600 mb-1">Số điểm</label>
+        <label className="block text-xs font-semibold text-gray-600 mb-1">
+          Số điểm<span className="text-red-500 ml-1">*</span>
+        </label>
         <div className="min-h-[40px]">
           <AssignmentInput
             placeholder="Nhập số điểm"
@@ -76,6 +79,7 @@ export function RubricFormFields({
             onDescriptionChange(e.target.value)
           }}
           maxLength={ASSIGNMENT_VALIDATION.RUBRIC_DESCRIPTION_MAX_LENGTH}
+          required={true}
         />
       </div>
     </>

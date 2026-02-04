@@ -2,7 +2,7 @@ import {
   AssignmentFormCard,
   AssignmentTextarea,
 } from "@/app/(dashboard)/components/assignment/form-input"
-import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
+import { ASSIGNMENT_PAGE_ICONS, ASSIGNMENT_STATUS } from "@/lib/constants"
 import { ASSIGNMENT_VALIDATION } from "@/lib/constants/assignment.constants"
 import type { FormData } from "@/lib/types/assignment.types"
 
@@ -12,6 +12,8 @@ interface InstructionsCardProps {
 }
 
 export function InstructionsCard({ formData, onFormChange }: InstructionsCardProps) {
+  const isPublished = formData.assignmentStatus === ASSIGNMENT_STATUS.PUBLISHED
+
   return (
     <AssignmentFormCard icon={ASSIGNMENT_PAGE_ICONS.TRIPLE_CIRCLE} title="Hướng dẫn chi tiết">
       <AssignmentTextarea
@@ -21,6 +23,7 @@ export function InstructionsCard({ formData, onFormChange }: InstructionsCardPro
         value={formData.instructions}
         onChange={(e) => onFormChange("instructions", e.target.value)}
         maxLength={ASSIGNMENT_VALIDATION.INSTRUCTIONS_MAX_LENGTH}
+        required={isPublished}
       />
     </AssignmentFormCard>
   )
