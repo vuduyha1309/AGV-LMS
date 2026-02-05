@@ -3,7 +3,7 @@
 import { RubricForm } from "@/app/(dashboard)/components/assignment/form-cards/RubricForm"
 import { AssignmentFormCard } from "@/app/(dashboard)/components/assignment/form-input"
 import { Button } from "@/components/ui/button"
-import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
+import { ASSIGNMENT_PAGE_ICONS, ASSIGNMENT_STATUS } from "@/lib/constants"
 import type { FormData, RubricItem } from "@/lib/types/assignment.types"
 import { useCallback, useMemo, useState } from "react"
 import { v4 as uuidv4 } from "uuid"
@@ -17,6 +17,7 @@ interface RubricCardProps {
 export function RubricCard({ formData, assignmentId, onFormChange }: RubricCardProps) {
   const rubrics = useMemo(() => formData.rubric || [], [formData.rubric])
   const [isAdding, setIsAdding] = useState(false)
+  const isPublished = formData.assignmentStatus === ASSIGNMENT_STATUS.PUBLISHED
 
   const totalRubricPoints = useMemo(() => {
     return rubrics.reduce((sum, r) => sum + (r.points || 0), 0)
@@ -57,7 +58,10 @@ export function RubricCard({ formData, assignmentId, onFormChange }: RubricCardP
   )
 
   return (
-    <AssignmentFormCard icon={ASSIGNMENT_PAGE_ICONS.TRIPLE_CIRCLE} title="Bảng đánh giá (Rubric)">
+    <AssignmentFormCard
+      icon={ASSIGNMENT_PAGE_ICONS.TRIPLE_CIRCLE}
+      title={`Bảng đánh giá (Rubric)${isPublished ? " *" : ""}`}
+    >
       <div className="space-y-4">
         {rubrics.length > 0 && (
           <div className="space-y-3">

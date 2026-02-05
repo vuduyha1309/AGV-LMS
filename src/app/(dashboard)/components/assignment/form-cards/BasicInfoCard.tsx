@@ -22,14 +22,14 @@ export function BasicInfoCard({ formData, onFormChange }: BasicInfoCardProps) {
   // Validation logic for maxScore
   const isPublished = formData.assignmentStatus === ASSIGNMENT_STATUS.PUBLISHED
   const maxScoreError =
-    isPublished && formData.maxScore && formData.maxScore !== 100
+    isPublished && formData.maxScore && (formData.maxScore < 1 || formData.maxScore > 100)
       ? ASSIGNMENT_VALIDATION_ERRORS.maxScoreInvalid
       : undefined
 
   const handleMaxScoreChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value
     if (value === "") {
-      onFormChange("maxScore", DEFAULT_VALUES.MIN_SCORE)
+      onFormChange("maxScore", DEFAULT_VALUES.MIN_ASSIGNMENT_SCORE)
       return
     }
 
@@ -49,6 +49,7 @@ export function BasicInfoCard({ formData, onFormChange }: BasicInfoCardProps) {
             value={formData.title ?? ""}
             onChange={(e) => onFormChange("title", e.target.value)}
             maxLength={ASSIGNMENT_VALIDATION.TITLE_MAX_LENGTH}
+            required={isPublished}
           />
         </div>
         <div className="md:col-span-2">
@@ -83,6 +84,7 @@ export function BasicInfoCard({ formData, onFormChange }: BasicInfoCardProps) {
           value={formData.description ?? ""}
           onChange={(e) => onFormChange("description", e.target.value)}
           maxLength={ASSIGNMENT_VALIDATION.DESCRIPTION_MAX_LENGTH}
+          required={isPublished}
         />
       </div>
 
@@ -94,6 +96,7 @@ export function BasicInfoCard({ formData, onFormChange }: BasicInfoCardProps) {
           onChange={(e) =>
             onFormChange("duration", e.target.value ? parseInt(e.target.value, 10) : 0)
           }
+          required={isPublished}
         />
         <AssignmentInput
           label="Điểm tối đa"
@@ -103,6 +106,7 @@ export function BasicInfoCard({ formData, onFormChange }: BasicInfoCardProps) {
           value={String(formData.maxScore ?? "")}
           onChange={handleMaxScoreChange}
           error={maxScoreError}
+          required={isPublished}
         />
       </div>
     </AssignmentFormCard>

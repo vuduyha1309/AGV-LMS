@@ -67,7 +67,9 @@ export function SingleChoiceForm({ question, onUpdate }: SingleChoiceFormProps) 
 
   return (
     <div className="space-y-3">
-      <label className="block text-sm font-semibold text-gray-700">Lựa chọn</label>
+      <label className="block text-sm font-semibold text-gray-700">
+        Lựa chọn<span className="text-red-500 ml-1">*</span>
+      </label>
       <div className="space-y-2">
         <div className="grid grid-cols-2 gap-2">
           {opts.map((opt, idx) => (

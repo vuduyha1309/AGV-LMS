@@ -1,6 +1,6 @@
 "use server"
 
-import { QUESTION_TYPE } from "@/lib/constants"
+import { DEFAULT_VALUES, QUESTION_TYPE } from "@/lib/constants"
 import { ASSIGNMENT_DEFAULTS, ASSIGNMENT_MESSAGES } from "@/lib/constants/assignment.constants"
 import { resolver } from "@blitzjs/rpc"
 import { AssignmentStatus } from "@prisma/client"
@@ -59,7 +59,11 @@ export default resolver.pipe(
         return { error: ASSIGNMENT_MESSAGES.INVALID_DURATION, success: false }
       }
 
-      if (!assignment.maxScore || assignment.maxScore !== 100) {
+      if (
+        !assignment.maxScore ||
+        assignment.maxScore < DEFAULT_VALUES.MIN_ASSIGNMENT_SCORE ||
+        assignment.maxScore > DEFAULT_VALUES.MAX_ASSIGNMENT_SCORE
+      ) {
         return { error: ASSIGNMENT_MESSAGES.INVALID_MAX_SCORE, success: false }
       }
 
