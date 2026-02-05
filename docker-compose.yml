@@ -142,8 +142,8 @@ volumes:
     driver: local
   minio_data:
     driver: local
-  mailpit_data:
-    driver: local
+  # mailpit_data:
+  #   driver: local
 
 networks:
   agvlms_network:
