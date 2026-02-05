@@ -1,4 +1,4 @@
-import getCurrentUser from "@/app/users/queries/getCurrentUser"
+import getCurrentUser from "@/app/(dashboard)/data/queries/users/queries/getCurrentUser"
 import { useQuery } from "@blitzjs/rpc"
 
 export const useCurrentUser = () => {

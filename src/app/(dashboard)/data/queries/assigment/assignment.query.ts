@@ -1,6 +1,6 @@
 "use server"
 
-import getCurrentUser from "@/app/users/queries/getCurrentUser"
+import getCurrentUser from "@/app/(dashboard)/data/queries/users/queries/getCurrentUser"
 import { AUTH_ERRORS } from "@/lib/constants"
 import { AssignmentStatusType } from "@/types"
 import { AssignmentStatus, UserRole } from "@prisma/client"
