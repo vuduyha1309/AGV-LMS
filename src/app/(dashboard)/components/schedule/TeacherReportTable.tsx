@@ -1,6 +1,7 @@
 "use client"
 
 import { TeacherReportRow } from "@/app/(dashboard)/components/schedule/report/teacher-report/TeacherReportRow"
+import { EmptyState } from "@/components/shared/empty-state"
 import {
   Table,
   TableBody,
@@ -10,7 +11,6 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { TeacherReportItem } from "@/lib/types/report.types"
-import Image from "next/image"
 
 interface Props {
   reports: TeacherReportItem[]
@@ -48,16 +48,12 @@ export const TeacherReportTable = ({ reports }: Props) => {
 
 const ReportEmptyState = () => (
   <TableRow>
-    <TableCell colSpan={5} className="h-64 text-center">
-      <div className="flex flex-col items-center justify-center p-6">
-        <div className="relative w-24 h-24 mb-4 opacity-60">
-          <Image src="/Group 62489.svg" alt="No Reports" fill className="object-contain" />
-        </div>
-        <p className="text-sm font-medium text-foreground">Không có báo cáo nào</p>
-        <p className="text-xs text-muted-foreground mt-1">
-          Chưa có báo cáo nào được gửi trong khoảng thời gian này.
-        </p>
-      </div>
+    <TableCell colSpan={5}>
+      <EmptyState
+        variant="list"
+        title="Chưa có báo cáo nào trong khoảng thời gian này."
+        size="sm"
+      />
     </TableCell>
   </TableRow>
 )
