@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { STUDENT_PROGRESS_UI } from "@/lib/constants/student-progress.constants"
+import Image from "next/image"
 
 interface CourseData {
   id: string
@@ -27,7 +28,12 @@ export const CourseProgressList = ({ courses }: { courses: CourseData[] }) => {
         <ScrollArea className="h-[280px] w-full px-6 pb-6">
           <div className="space-y-6 pt-2">
             {courses.length === 0 ? (
-              <div className="text-center text-sm text-muted-foreground py-10">{COURSES.EMPTY}</div>
+              <div className="flex flex-col items-center justify-center py-10 text-center">
+                <div className="relative w-20 h-20 mb-3 opacity-80">
+                  <Image src="/Group 62475.svg" alt="No Courses" fill className="object-contain" />
+                </div>
+                <p className="text-sm text-muted-foreground">{COURSES.EMPTY}</p>
+              </div>
             ) : (
               courses.map((course) => (
                 <div key={course.id} className="space-y-2">

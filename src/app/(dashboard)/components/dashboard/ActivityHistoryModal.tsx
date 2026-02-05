@@ -12,6 +12,7 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import { useActivityHistory } from "@/lib/hooks/dashboard/useActivityHistory"
 import { FormattedActivity } from "@/lib/types/activity.types"
 import { ChevronLeft, ChevronRight, History, Loader2 } from "lucide-react"
+import Image from "next/image"
 import { useState } from "react"
 
 const ActivityRow = ({ item, isLast }: { item: FormattedActivity; isLast: boolean }) => {
@@ -64,13 +65,27 @@ export const ActivityHistoryModal = () => {
         </DialogHeader>
 
         <ScrollArea className="flex-1 pr-4 -mr-4">
-          <div className="space-y-6 pr-2 py-4">
+          <div className="space-y-6 pr-2 py-4 h-full">
             {isLoading && activities.length === 0 ? (
-              <div className="flex justify-center py-20 text-muted-foreground">
-                <Loader2 className="w-8 h-8 animate-spin mr-2" /> Đang tải dữ liệu...
+              <div className="flex flex-col justify-center items-center py-20 text-muted-foreground">
+                <Loader2 className="w-8 h-8 animate-spin mb-2 text-primary" />
+                <span className="text-sm">Đang tải dữ liệu...</span>
               </div>
             ) : activities.length === 0 ? (
-              <p className="text-center text-muted-foreground py-10">Chưa có dữ liệu lịch sử.</p>
+              <div className="flex flex-col items-center justify-center py-20 text-center h-full">
+                <div className="relative w-24 h-24 mb-4 opacity-60">
+                  <Image
+                    src="/Group 62480-1.svg"
+                    alt="No History"
+                    fill
+                    className="object-contain"
+                  />
+                </div>
+                <h3 className="text-base font-semibold">Chưa có dữ liệu</h3>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Chưa ghi nhận hoạt động nào gần đây.
+                </p>
+              </div>
             ) : (
               activities.map((item, index) => (
                 <ActivityRow key={item.id} item={item} isLast={index === activities.length - 1} />

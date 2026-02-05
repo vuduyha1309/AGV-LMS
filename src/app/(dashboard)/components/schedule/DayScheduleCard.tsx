@@ -1,6 +1,7 @@
 import { ScheduleItem } from "@/app/(dashboard)/components/schedule/ScheduleItem"
 import { SCHEDULE_UI } from "@/lib/constants/schedule.constants"
 import { Calendar } from "lucide-react"
+import Image from "next/image"
 import React from "react"
 
 type SessionData = React.ComponentProps<typeof ScheduleItem> & { id: string }
@@ -28,7 +29,10 @@ export const DayScheduleCard: React.FC<DayScheduleCardProps> = ({ dayName, date,
         {sessions.length > 0 ? (
           sessions.map((session) => <ScheduleItem key={session.id} {...session} />)
         ) : (
-          <div className="py-6 text-center border-[0.8px] border-dashed border-border/60 rounded-[14px] bg-muted/5">
+          <div className="py-8 flex flex-col items-center justify-center text-center border-[0.8px] border-dashed border-border/60 rounded-[14px] bg-muted/5">
+            <div className="relative w-16 h-16 mb-2 opacity-50">
+              <Image src="/Group 62469.svg" alt="No Schedule" fill className="object-contain" />
+            </div>
             <p className="text-sm text-muted-foreground">{SCHEDULE_UI.CARD.NO_DATA}</p>
           </div>
         )}

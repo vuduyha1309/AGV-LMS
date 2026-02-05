@@ -2,7 +2,8 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { formatDate } from "@/lib/helpers/format-date"
-import { BookOpen, Trophy, Calendar } from "lucide-react"
+import { BookOpen, Calendar, Trophy } from "lucide-react"
+import Image from "next/image"
 
 export interface ActivityItem {
   id: string
@@ -20,7 +21,12 @@ export const RecentActivityCard = ({ activities }: { activities: ActivityItem[] 
       </CardHeader>
       <CardContent className="p-6 space-y-6">
         {activities.length === 0 && (
-          <p className="text-sm text-muted-foreground py-2">Chưa có hoạt động nào.</p>
+          <div className="flex flex-col items-center justify-center py-6 text-center">
+            <div className="relative w-16 h-16 mb-2 opacity-70">
+              <Image src="/Group 62477.svg" alt="No Activity" fill className="object-contain" />
+            </div>
+            <p className="text-sm text-muted-foreground">Chưa có hoạt động nào.</p>
+          </div>
         )}
 
         {activities.map((item) => (
