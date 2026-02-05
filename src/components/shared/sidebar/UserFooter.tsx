@@ -1,5 +1,4 @@
 import logout from "@/app/(auth)/data/mutations/logout.mutation"
-import { useCurrentUser } from "@/app/(dashboard)/data/queries/users/hooks/useCurrentUser"
 import {
   SidebarFooter,
   SidebarMenu,
@@ -7,6 +6,7 @@ import {
   SidebarMenuUser,
 } from "@/components/ui/sidebar"
 import { AUTH_ROUTES } from "@/lib/constants/routes.constants"
+import { useCurrentUser } from "@/lib/hooks/users"
 
 import { useMutation } from "@blitzjs/rpc"
 import { useRouter } from "next/navigation"

@@ -1,5 +1,5 @@
 import updateProfile from "@/app/(dashboard)/data/mutations/setting/update-profile.mutation"
-import getCurrentUser from "@/app/(dashboard)/data/queries/users/queries/getCurrentUser"
+import getCurrentUser from "@/app/(dashboard)/data/queries/users/get-current-user.query"
 import {
   UpdateProfileInput,
   UpdateProfileSchema,

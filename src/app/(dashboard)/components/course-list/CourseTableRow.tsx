@@ -13,7 +13,7 @@ interface CourseTableRowProps {
 }
 
 export function CourseTableRow({ course, onEdit, onView }: CourseTableRowProps) {
-  const imageUrl = course.imageUrl || "https://picsum.photos/400/225?random=1"
+  const imageUrl = course.imageUrl || "/images/placeholder-course.svg"
 
   return (
     <TableRow className="group">
