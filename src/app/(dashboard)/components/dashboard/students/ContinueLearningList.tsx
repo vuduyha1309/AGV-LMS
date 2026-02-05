@@ -29,7 +29,7 @@ export const ContinueLearningList = ({ courses }: { courses: Course[] }) => {
           >
             <div className="relative aspect-video w-full overflow-hidden">
               <Image
-                src={course.imageUrl || "https://picsum.photos/seed/course/800/400"}
+                src={course.imageUrl || "/images/placeholder-course.svg"}
                 alt={course.title}
                 fill
                 className="object-cover transition-transform duration-300 group-hover:scale-105"

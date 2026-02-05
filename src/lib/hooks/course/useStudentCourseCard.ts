@@ -5,7 +5,7 @@ import { Route } from "next"
 import { useRouter } from "next/navigation"
 import { useCallback, useMemo } from "react"
 
-const DEFAULT_IMAGE = "https://picsum.photos/400/225?random=1"
+const DEFAULT_IMAGE = "/images/placeholder-course.svg"
 
 export function useStudentCourseCard(course: EnrolledCourse) {
   const router = useRouter()
