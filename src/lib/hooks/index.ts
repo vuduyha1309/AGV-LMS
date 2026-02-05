@@ -6,5 +6,6 @@ export * from "./gradebook"
 export * from "./lesson"
 export * from "./module"
 export * from "./student"
+export * from "./users"
 // Standalone hooks
 export { useIsMobile } from "./useMobile"

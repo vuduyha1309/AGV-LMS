@@ -89,7 +89,7 @@ const seed = async () => {
     data: {
       title: "Fullstack Next.js 14 Ultimate",
       description: "Khóa học xây dựng hệ thống LMS thực chiến từ A-Z.",
-      imageUrl: "https://picsum.photos/seed/nextjs/800/600",
+      imageUrl: "/images/placeholder-course.svg",
       status: CourseStatus.PUBLISHED,
       categoryType: CategoryType.PROGRAMMING,
       level: CourseLevel.INTERMEDIATE,
@@ -159,8 +159,7 @@ const seed = async () => {
     data: {
       title: "React Development Advanced",
       description: "Khóa học chuyên sâu về React, Hooks và Performance.",
-      imageUrl:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/1200px-React-icon.svg.png",
+      imageUrl: "/images/placeholder-course.svg",
       status: CourseStatus.PUBLISHED,
       categoryType: CategoryType.PROGRAMMING,
       level: CourseLevel.ADVANCED,
