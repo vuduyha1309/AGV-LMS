@@ -83,7 +83,7 @@ services:
       # Uncomment if using MinIO
       SESSION_SECRET_KEY: ${SESSION_SECRET_KEY:-8b7b526b1bb19051106a99cd1cbdcb35}
     ports:
-      - "${APP_PORT:-3000}:3000"
+      - "${APP_PORT:-4001}:4001"
     depends_on:
       postgres:
         condition: service_healthy
@@ -104,7 +104,7 @@ services:
           "CMD",
           "node",
           "-e",
-          "require('http').get('http://localhost:3000/api/health', (res) => { process.exit(res.statusCode === 200 ? 0 : 1) }).on('error', () => process.exit(1))",
+          "require('http').get('http://localhost:4001/api/health', (res) => { process.exit(res.statusCode === 200 ? 0 : 1) }).on('error', () => process.exit(1))",
         ]
       interval: 30s
       timeout: 10s

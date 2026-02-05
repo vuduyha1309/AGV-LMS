@@ -12,7 +12,7 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   return (
-    <Button
+    <button
       className={`
         ${fullWidth ? "w-full" : ""}
         flex justify-center items-center gap-[6px]
@@ -33,6 +33,6 @@ export const Button: React.FC<ButtonProps> = ({
       {...props}
     >
       {children}
-    </Button>
+    </button>
   )
 }
