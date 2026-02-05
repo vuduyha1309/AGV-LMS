@@ -1,5 +1,6 @@
 "use client"
 
+import { EmptyState } from "@/components/shared/empty-state"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -27,7 +28,7 @@ export const CourseProgressList = ({ courses }: { courses: CourseData[] }) => {
         <ScrollArea className="h-[280px] w-full px-6 pb-6">
           <div className="space-y-6 pt-2">
             {courses.length === 0 ? (
-              <div className="text-center text-sm text-muted-foreground py-10">{COURSES.EMPTY}</div>
+              <EmptyState variant="course" title={COURSES.EMPTY} size="sm" />
             ) : (
               courses.map((course) => (
                 <div key={course.id} className="space-y-2">

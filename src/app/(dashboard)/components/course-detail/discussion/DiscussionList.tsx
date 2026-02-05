@@ -1,9 +1,9 @@
 "use client"
 
 import { DiscussionItem } from "@/app/(dashboard)/components/course-detail/discussion/DiscussionItem"
+import { EmptyState } from "@/components/shared/empty-state"
 import { ARRAY_LENGTH, DISCUSSION_LABELS } from "@/lib/constants"
 import { DiscussionSummary, DiscussionTopicWithAuthor } from "@/lib/types/discussion.types"
-import { MessageCircle } from "lucide-react"
 
 interface DiscussionListProps {
   discussions: DiscussionTopicWithAuthor[]
@@ -27,11 +27,11 @@ export function DiscussionList({ discussions, onLike, onJoin }: DiscussionListPr
 
   if (mappedDiscussions.length === ARRAY_LENGTH.EMPTY) {
     return (
-      <div className="discussion-empty-state">
-        <MessageCircle className="discussion-empty-icon" />
-        <h3 className="font-bold text-foreground mb-2">{DISCUSSION_LABELS.NO_DISCUSSIONS}</h3>
-        <p className="text-sm text-muted-foreground">{DISCUSSION_LABELS.NO_DISCUSSIONS_DESC}</p>
-      </div>
+      <EmptyState
+        variant="discussion"
+        title={DISCUSSION_LABELS.NO_DISCUSSIONS}
+        description={DISCUSSION_LABELS.NO_DISCUSSIONS_DESC}
+      />
     )
   }
 

@@ -1,6 +1,7 @@
 "use client"
 
 import { TeacherReportRow } from "@/app/(dashboard)/components/schedule/report/teacher-report/TeacherReportRow"
+import { EmptyState } from "@/components/shared/empty-state"
 import {
   Table,
   TableBody,
@@ -40,7 +41,7 @@ export const TeacherReportTable = ({ reports }: Props) => {
             {reports.length > 0 ? (
               reports.map((report) => <TeacherReportRow key={report.id} report={report} />)
             ) : (
-              <EmptyState />
+              <ReportEmptyState />
             )}
           </TableBody>
         </Table>
@@ -49,10 +50,14 @@ export const TeacherReportTable = ({ reports }: Props) => {
   )
 }
 
-const EmptyState = () => (
+const ReportEmptyState = () => (
   <TableRow>
-    <TableCell colSpan={5} className="h-32 text-center text-muted-foreground">
-      Chưa có báo cáo nào trong khoảng thời gian này.
+    <TableCell colSpan={5}>
+      <EmptyState
+        variant="list"
+        title="Chưa có báo cáo nào trong khoảng thời gian này."
+        size="sm"
+      />
     </TableCell>
   </TableRow>
 )

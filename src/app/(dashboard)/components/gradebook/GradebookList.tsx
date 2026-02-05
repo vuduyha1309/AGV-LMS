@@ -2,6 +2,7 @@
 
 import { GradebookRow } from "@/app/(dashboard)/components/gradebook/GradebookRow"
 import { useGradebookContext } from "@/app/(dashboard)/components/gradebook/context/gradebook.context"
+import { EmptyState } from "@/components/shared/empty-state"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -56,16 +57,19 @@ export function GradebookList() {
           <TableBody>
             {isEmpty && (
               <tr>
-                <td colSpan={6} className="p-10 text-center text-muted-foreground">
-                  {GRADEBOOK_LABELS.EMPTY_MESSAGE}
+                <td colSpan={6}>
+                  <EmptyState variant="assignment" title={GRADEBOOK_LABELS.EMPTY_MESSAGE} />
                 </td>
               </tr>
             )}
 
             {!isEmpty && isNotFound && (
               <tr>
-                <td colSpan={6} className="p-10 text-center text-muted-foreground">
-                  {GRADEBOOK_LABELS.NOT_FOUND_MESSAGE(searchTerm)}
+                <td colSpan={6}>
+                  <EmptyState
+                    variant="search"
+                    title={GRADEBOOK_LABELS.NOT_FOUND_MESSAGE(searchTerm)}
+                  />
                 </td>
               </tr>
             )}

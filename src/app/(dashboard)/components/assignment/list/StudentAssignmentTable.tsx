@@ -1,5 +1,6 @@
 "use client"
 
+import { EmptyState } from "@/components/shared/empty-state"
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { useStudentAssignmentActions } from "@/lib/hooks/assignment/useStudentAssignmentActions"
 import { SubmissionStatus } from "@prisma/client"
@@ -39,7 +40,7 @@ export function StudentAssignmentTable({ assignments, loading }: StudentAssignme
   }
 
   if (assignments.length === 0) {
-    return <p className="p-4 text-center text-gray-500">Bạn chưa có bài tập nào</p>
+    return <EmptyState variant="assignment" title="Bạn chưa có bài tập nào" />
   }
 
   // Sort assignments by courseName so same course assignments are grouped together

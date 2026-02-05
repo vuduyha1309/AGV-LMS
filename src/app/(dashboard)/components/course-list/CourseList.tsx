@@ -1,5 +1,6 @@
 "use client"
 
+import { EmptyState } from "@/components/shared/empty-state"
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
@@ -130,14 +131,7 @@ function CourseListGrid<TCourse extends { id: string | number }>({
   if (isLoading) return <DashboardLoading />
 
   if (courses.length === ARRAY_LENGTH.EMPTY) {
-    return (
-      <div className="flex flex-col items-center justify-center py-16 text-muted-foreground animate-in fade-in duration-500">
-        <div className="bg-muted/50 p-4 rounded-full mb-4">
-          <Search className="h-8 w-8 opacity-50" />
-        </div>
-        <h3 className="text-lg font-semibold mb-1">{COURSE_LIST_LABELS.NO_COURSES_MESSAGE}</h3>
-      </div>
-    )
+    return <EmptyState variant="course" title={COURSE_LIST_LABELS.NO_COURSES_MESSAGE} />
   }
 
   return (
