@@ -1,6 +1,7 @@
 "use client"
 
 import { TeacherReportRow } from "@/app/(dashboard)/components/schedule/report/teacher-report/TeacherReportRow"
+import { EmptyState } from "@/components/shared/empty-state"
 import {
   Table,
   TableBody,
@@ -23,15 +24,11 @@ export const TeacherReportTable = ({ reports }: Props) => {
           <TableHeader>
             <TableRow className="bg-muted/30 hover:bg-muted/30 text-xs uppercase">
               <TableHead className="w-[23%] whitespace-nowrap pl-6">Sinh viên</TableHead>
-
               <TableHead className="w-[25%] whitespace-nowrap">Bài học hoàn thành</TableHead>
-
               <TableHead className="w-[17%] whitespace-nowrap text-center px-0">
                 Hoạt động bài tập
               </TableHead>
-
               <TableHead className="w-[25%] whitespace-nowrap">Ghi chú</TableHead>
-
               <TableHead className="w-[10%] text-right whitespace-nowrap pr-6">Thời gian</TableHead>
             </TableRow>
           </TableHeader>
@@ -40,7 +37,7 @@ export const TeacherReportTable = ({ reports }: Props) => {
             {reports.length > 0 ? (
               reports.map((report) => <TeacherReportRow key={report.id} report={report} />)
             ) : (
-              <EmptyState />
+              <ReportEmptyState />
             )}
           </TableBody>
         </Table>
@@ -49,10 +46,14 @@ export const TeacherReportTable = ({ reports }: Props) => {
   )
 }
 
-const EmptyState = () => (
+const ReportEmptyState = () => (
   <TableRow>
-    <TableCell colSpan={5} className="h-32 text-center text-muted-foreground">
-      Chưa có báo cáo nào trong khoảng thời gian này.
+    <TableCell colSpan={5}>
+      <EmptyState
+        variant="list"
+        title="Chưa có báo cáo nào trong khoảng thời gian này."
+        size="sm"
+      />
     </TableCell>
   </TableRow>
 )

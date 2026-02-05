@@ -1,9 +1,9 @@
 import updateProfile from "@/app/(dashboard)/data/mutations/setting/update-profile.mutation"
+import getCurrentUser from "@/app/(dashboard)/data/queries/users/get-current-user.query"
 import {
   UpdateProfileInput,
   UpdateProfileSchema,
 } from "@/app/(dashboard)/data/schema/settings.schema"
-import getCurrentUser from "@/app/users/queries/getCurrentUser"
 import { SETTINGS_LABELS, UPLOAD_CONFIG } from "@/lib/constants"
 import { useUploadImage } from "@/lib/hooks/upload"
 import { useMutation, useQuery } from "@blitzjs/rpc"

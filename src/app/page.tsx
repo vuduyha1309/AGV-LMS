@@ -1,5 +1,5 @@
+import getCurrentUser from "@/app/(dashboard)/data/queries/users/get-current-user.query"
 import { invoke } from "@/app/blitz-server"
-import getCurrentUser from "@/app/users/queries/getCurrentUser"
 import { CLIENT_AUTH } from "@/lib/constants"
 import { UserRole } from "@prisma/client"
 import { redirect } from "next/navigation"

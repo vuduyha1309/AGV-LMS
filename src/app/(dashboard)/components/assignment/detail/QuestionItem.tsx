@@ -2,7 +2,7 @@
 
 import { AnswerDisplay, OptionRenderer } from "@/app/(dashboard)/components/assignment/detail/"
 import { FILE_UPLOAD_ICONS, LINK_COLORS, QUESTION_TYPE } from "@/lib/constants"
-import { useDownloadFile } from "@/lib/hooks/assignment/useDownloadFile"
+import { useDownloadFile } from "@/lib/hooks/common"
 
 interface QuestionItemProps {
   index: number

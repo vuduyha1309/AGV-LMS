@@ -1,6 +1,6 @@
 "use client"
 
-import { useDownloadFile } from "@/lib/hooks/assignment/useDownloadFile"
+import { useDownloadFile } from "@/lib/hooks/common"
 import { Download, FileText } from "lucide-react"
 
 interface AssignmentFile {

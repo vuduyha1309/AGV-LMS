@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { formatDate } from "@/lib/helpers/format-date"
 import { getScoreColor } from "@/lib/helpers/score-color.helper"
 import { cn } from "@/lib/utils"
+import Image from "next/image"
 
 interface AssignmentData {
   id: string
@@ -26,7 +27,12 @@ export const AssignmentResultsCard = ({ assignments }: { assignments: Assignment
 
       <CardContent className="p-6 space-y-4">
         {assignments.length === 0 && (
-          <p className="text-muted-foreground text-sm text-center py-4">Chưa có bài tập nào.</p>
+          <div className="flex flex-col items-center justify-center py-8 text-center">
+            <div className="relative w-20 h-20 mb-3 opacity-80">
+              <Image src="/Group 62469.svg" alt="No Assignments" fill className="object-contain" />
+            </div>
+            <p className="text-muted-foreground text-sm">Chưa có bài tập nào.</p>
+          </div>
         )}
 
         {assignments.map((assign) => {
@@ -37,7 +43,6 @@ export const AssignmentResultsCard = ({ assignments }: { assignments: Assignment
               key={assign.id}
               className="border border-border rounded-[14px] p-5 hover:border-primary/20 transition-colors"
             >
-              {/* Header: Title & Score/Status */}
               <div className="flex justify-between items-start mb-3">
                 <div>
                   <h4 className="font-semibold text-foreground text-[15px]">{assign.title}</h4>
@@ -83,7 +88,6 @@ export const AssignmentResultsCard = ({ assignments }: { assignments: Assignment
                 </div>
               </div>
 
-              {/* Feedback Section */}
               {assign.feedback && (
                 <div className="mt-3 p-4 bg-muted rounded-lg">
                   <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase tracking-wide">

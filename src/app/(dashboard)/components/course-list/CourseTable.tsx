@@ -2,7 +2,9 @@
 import { CourseTableRow } from "@/app/(dashboard)/components/course-list/CourseTableRow"
 import { CourseWithCounts } from "@/app/(dashboard)/data/schema"
 import { DashboardCard } from "@/components/shared/component/DashboardCard"
+import { EmptyState } from "@/components/shared/empty-state"
 import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { ARRAY_LENGTH } from "@/lib/constants"
 import { COURSE_LIST_LABELS } from "@/lib/constants/course-list.constants"
 
 import { useCourseListContext } from "@/app/(dashboard)/components/course-list/CourseList"
@@ -16,6 +18,10 @@ export function CourseTable({ onEdit, onView }: CourseTableProps) {
   const {
     state: { courses },
   } = useCourseListContext<unknown, CourseWithCounts>()
+
+  if (courses.length === ARRAY_LENGTH.EMPTY) {
+    return <EmptyState variant="course" title={COURSE_LIST_LABELS.NO_COURSES_MESSAGE} />
+  }
 
   return (
     <DashboardCard className="w-full p-0">

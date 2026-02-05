@@ -2,6 +2,7 @@
 
 import { StudentRow } from "@/app/(dashboard)/components/students/StudentRow"
 import type { StudentListResult } from "@/app/(dashboard)/data/schema/students.schemas"
+import { EmptyState } from "@/components/shared/empty-state"
 import { Button } from "@/components/ui/button"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
@@ -57,15 +58,19 @@ export const StudentTable = ({
             <tbody className="divide-y divide-border">
               {isEmpty && !isNotFound && (
                 <tr>
-                  <td colSpan={5} className="h-32 text-center text-muted-foreground">
-                    Chưa có sinh viên nào.
+                  <td colSpan={5}>
+                    <EmptyState variant="enrollment" title="Chưa có sinh viên nào." size="sm" />
                   </td>
                 </tr>
               )}
               {!isEmpty && isNotFound && (
                 <tr>
-                  <td colSpan={5} className="h-32 text-center text-muted-foreground">
-                    Không tìm thấy kết quả cho &quot;{searchTerm}&quot;.
+                  <td colSpan={5}>
+                    <EmptyState
+                      variant="search"
+                      title={`Không tìm thấy kết quả cho "${searchTerm}".`}
+                      size="sm"
+                    />
                   </td>
                 </tr>
               )}

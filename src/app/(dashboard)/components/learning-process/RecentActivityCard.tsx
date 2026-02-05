@@ -1,9 +1,9 @@
 "use client"
 
+import { EmptyState } from "@/components/shared/empty-state"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { formatDate } from "@/lib/helpers/format-date"
-import { BookOpen, Trophy, Calendar } from "lucide-react"
-
+import { BookOpen, Calendar, Trophy } from "lucide-react"
 export interface ActivityItem {
   id: string
   type: "LESSON" | "ASSIGNMENT" | "ENROLLMENT"
@@ -20,7 +20,7 @@ export const RecentActivityCard = ({ activities }: { activities: ActivityItem[] 
       </CardHeader>
       <CardContent className="p-6 space-y-6">
         {activities.length === 0 && (
-          <p className="text-sm text-muted-foreground py-2">Chưa có hoạt động nào.</p>
+          <EmptyState variant="list" title="Chưa có hoạt động nào." size="sm" />
         )}
 
         {activities.map((item) => (

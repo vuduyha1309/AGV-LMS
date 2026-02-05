@@ -1,5 +1,6 @@
 "use client"
 
+import { EmptyState } from "@/components/shared/empty-state"
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
@@ -37,11 +38,7 @@ export function NotificationDetailCard({ notification, isLoading }: Notification
   }
 
   if (!notification || !config) {
-    return (
-      <div className="text-center py-12 text-muted-foreground">
-        {NOTIFICATION_PAGE_LABELS.EMPTY}
-      </div>
-    )
+    return <EmptyState variant="notification" title={NOTIFICATION_PAGE_LABELS.EMPTY} />
   }
 
   const { IconComponent, colorClass } = config

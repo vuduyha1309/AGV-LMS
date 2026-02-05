@@ -1,6 +1,6 @@
 "use server"
 
-import getCurrentUser from "@/app/users/queries/getCurrentUser"
+import getCurrentUser from "@/app/(dashboard)/data/queries/users/get-current-user.query"
 import { AUTH_ERRORS } from "@/lib/constants/authorization.constants"
 import { assertOwnership, assertResourceExists } from "@/lib/helpers/authorization.helper"
 import { resolver } from "@blitzjs/rpc"
