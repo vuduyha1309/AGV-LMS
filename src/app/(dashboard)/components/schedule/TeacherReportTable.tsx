@@ -37,7 +37,7 @@ export const TeacherReportTable = ({ reports }: Props) => {
             {reports.length > 0 ? (
               reports.map((report) => <TeacherReportRow key={report.id} report={report} />)
             ) : (
-              <EmptyState />
+              <ReportEmptyState />
             )}
           </TableBody>
         </Table>
@@ -46,7 +46,7 @@ export const TeacherReportTable = ({ reports }: Props) => {
   )
 }
 
-const EmptyState = () => (
+const ReportEmptyState = () => (
   <TableRow>
     <TableCell colSpan={5} className="h-64 text-center">
       <div className="flex flex-col items-center justify-center p-6">

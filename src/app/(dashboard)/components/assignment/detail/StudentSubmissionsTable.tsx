@@ -3,6 +3,7 @@
 import { PaginationControls } from "@/app/(dashboard)/components/assignment/detail//PaginationControls"
 import { StudentSubmissionRow } from "@/app/(dashboard)/components/assignment/detail/StudentSubmissionRow"
 import type { AssignmentDetail } from "@/app/(dashboard)/data/queries/assigment/get-assignment-detail.query"
+import { EmptyState } from "@/components/shared/empty-state"
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { ASSIGNMENT_PAGINATION, TEACHER_ROUTES } from "@/lib/constants"
 import { usePagination } from "@/lib/hooks/usePagination"
@@ -44,7 +45,7 @@ export function StudentSubmissionsTable({
   }
 
   if (submissions.length === 0) {
-    return <div className="text-center py-8 text-muted-foreground">Chưa có bài nộp</div>
+    return <EmptyState variant="assignment" title="Chưa có bài nộp" size="sm" />
   }
 
   return (

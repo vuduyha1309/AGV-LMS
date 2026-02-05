@@ -1,6 +1,7 @@
 "use client"
 
 import getStudentGrades from "@/app/(dashboard)/data/queries/learning_process/get-student-grades.query"
+import { EmptyState } from "@/components/shared/empty-state"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -54,8 +55,12 @@ const GradesTableContent = () => {
           <TableBody>
             {data.items.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={4} className="h-32 text-center text-muted-foreground">
-                  Chưa có bài tập nào được chấm điểm.
+                <TableCell colSpan={4}>
+                  <EmptyState
+                    variant="assignment"
+                    title="Chưa có bài tập nào được chấm điểm."
+                    size="sm"
+                  />
                 </TableCell>
               </TableRow>
             ) : (
