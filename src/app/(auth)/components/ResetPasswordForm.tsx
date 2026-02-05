@@ -1,7 +1,7 @@
 "use client"
 
-import { Button } from "@/components/layout/auth/Button"
-import { InputField } from "@/components/layout/auth/InputField"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import { RESET_PASSWORD_UI, VERIFY_EMAIL_UI } from "@/lib/constants/auth.constants"
 import { useResetPasswordLogic } from "@/lib/hooks/auth/useResetPassword"
 import { ResetPasswordClientSchema } from "@/lib/utils/validations"
@@ -17,7 +17,7 @@ const SuccessView = () => (
     <h3 className="text-lg font-bold text-foreground mb-2">{RESET_PASSWORD_UI.SUCCESS.TITLE}</h3>
     <p className="text-muted-foreground text-sm mb-6">{RESET_PASSWORD_UI.SUCCESS.DESC}</p>
     <Link href={VERIFY_EMAIL_UI.ROUTES.LOGIN}>
-      <Button fullWidth>{RESET_PASSWORD_UI.SUCCESS.BUTTON}</Button>
+      <Button className="w-full">{RESET_PASSWORD_UI.SUCCESS.BUTTON}</Button>
     </Link>
   </div>
 )
@@ -26,10 +26,7 @@ const InvalidTokenView = () => (
   <div className="text-center">
     <p className="mb-4 text-destructive font-medium">{RESET_PASSWORD_UI.ERRORS.NO_TOKEN}</p>
     <Link href="/forgot-password">
-      <Button
-        fullWidth
-        className="bg-transparent border border-input text-foreground hover:bg-accent hover:text-accent-foreground"
-      >
+      <Button variant="outline" className="w-full">
         {RESET_PASSWORD_UI.FORM.BTN_RETRY}
       </Button>
     </Link>
@@ -77,41 +74,63 @@ export const ResetPasswordForm = () => {
 
   return (
     <form onSubmit={onFormSubmit} className="space-y-5" noValidate>
-      <div className="relative">
-        <InputField
-          name="password"
-          label={RESET_PASSWORD_UI.FORM.LABEL_PASS}
+      <div className="space-y-2">
+        <label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+          {RESET_PASSWORD_UI.FORM.LABEL_PASS}
+        </label>
+        <div className="relative">
+          <Input
+            name="password"
+            type={showPassword ? "text" : "password"}
+            placeholder={RESET_PASSWORD_UI.FORM.PLACEHOLDER}
+            onChange={() => {
+              setLocalError(null)
+              clearError ? clearError() : null
+            }}
+            className={
+              displayError && !displayError.includes("khớp")
+                ? "border-destructive ring-destructive/20"
+                : ""
+            }
+          />
+          <button
+            type="button"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+            onClick={togglePassword}
+          >
+            {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+          </button>
+        </div>
+        {displayError && !displayError.includes("khớp") && (
+          <p className="text-xs text-destructive font-medium">{displayError}</p>
+        )}
+      </div>
+
+      <div className="space-y-2">
+        <label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+          {RESET_PASSWORD_UI.FORM.LABEL_CONFIRM}
+        </label>
+        <Input
+          name="passwordConfirmation"
           type={showPassword ? "text" : "password"}
           placeholder={RESET_PASSWORD_UI.FORM.PLACEHOLDER}
-          error={displayError && !displayError.includes("khớp") ? displayError : undefined}
           onChange={() => {
             setLocalError(null)
             clearError ? clearError() : null
           }}
+          className={
+            displayError && displayError.includes("khớp")
+              ? "border-destructive ring-destructive/20"
+              : ""
+          }
         />
-        <button
-          type="button"
-          className="absolute right-3 top-[30px] text-muted-foreground hover:text-foreground transition-colors"
-          onClick={togglePassword}
-        >
-          {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-        </button>
+        {displayError && displayError.includes("khớp") && (
+          <p className="text-xs text-destructive font-medium">{displayError}</p>
+        )}
       </div>
 
-      <InputField
-        name="passwordConfirmation"
-        label={RESET_PASSWORD_UI.FORM.LABEL_CONFIRM}
-        type={showPassword ? "text" : "password"}
-        placeholder={RESET_PASSWORD_UI.FORM.PLACEHOLDER}
-        error={displayError && displayError.includes("khớp") ? displayError : undefined}
-        onChange={() => {
-          setLocalError(null)
-          clearError ? clearError() : null
-        }}
-      />
-
       <div className="pt-2">
-        <Button type="submit" fullWidth disabled={isLoading}>
+        <Button type="submit" className="w-full" disabled={isLoading} size="lg">
           {isLoading ? RESET_PASSWORD_UI.FORM.BTN_LOADING : RESET_PASSWORD_UI.FORM.BTN_SUBMIT}
         </Button>
       </div>

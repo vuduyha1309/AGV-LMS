@@ -4,7 +4,6 @@ import { EmptyState } from "@/components/shared/empty-state"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { formatDate } from "@/lib/helpers/format-date"
 import { BookOpen, Calendar, Trophy } from "lucide-react"
-
 export interface ActivityItem {
   id: string
   type: "LESSON" | "ASSIGNMENT" | "ENROLLMENT"

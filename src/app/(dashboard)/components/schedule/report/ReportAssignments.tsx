@@ -2,6 +2,7 @@ import { getScoreColor } from "@/lib/helpers/score-color.helper"
 import { AssignmentStat } from "@/lib/types/report.types"
 import { CircleCheck, Clock, FileText } from "lucide-react"
 import { Route } from "next"
+import Image from "next/image"
 import Link from "next/link"
 
 export const ReportAssignments = ({ assignments }: { assignments: AssignmentStat[] }) => (
@@ -56,7 +57,15 @@ export const ReportAssignments = ({ assignments }: { assignments: AssignmentStat
           )
         })
       ) : (
-        <div className="py-6 text-center">
+        <div className="py-6 flex flex-col items-center justify-center text-center">
+          <div className="relative w-16 h-16 mb-2 opacity-60">
+            <Image
+              src="/Group 62469.svg"
+              alt="No Graded Assignments"
+              fill
+              className="object-contain"
+            />
+          </div>
           <p className="text-xs text-muted-foreground italic">
             Chưa có bài tập nào được chấm điểm.
           </p>

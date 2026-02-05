@@ -1,6 +1,6 @@
 import React from "react"
 
-import { ROLE_STUDENT, ROLE_TEACHER } from "@/app/constants"
+import { ROLE_STUDENT, ROLE_TEACHER } from "@/lib/constants/constants"
 
 type Role = typeof ROLE_STUDENT | typeof ROLE_TEACHER
 

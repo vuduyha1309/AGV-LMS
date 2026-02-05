@@ -65,10 +65,11 @@ export const ActivityHistoryModal = () => {
         </DialogHeader>
 
         <ScrollArea className="flex-1 pr-4 -mr-4">
-          <div className="space-y-6 pr-2 py-4">
+          <div className="space-y-6 pr-2 py-4 h-full">
             {isLoading && activities.length === 0 ? (
-              <div className="flex justify-center py-20 text-muted-foreground">
-                <Loader2 className="w-8 h-8 animate-spin mr-2" /> Đang tải dữ liệu...
+              <div className="flex flex-col justify-center items-center py-20 text-muted-foreground">
+                <Loader2 className="w-8 h-8 animate-spin mb-2 text-primary" />
+                <span className="text-sm">Đang tải dữ liệu...</span>
               </div>
             ) : activities.length === 0 ? (
               <EmptyState variant="list" title="Chưa có dữ liệu lịch sử." size="sm" />
