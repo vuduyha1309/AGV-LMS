@@ -1,6 +1,7 @@
 "use client"
 
 import { AssignmentCountdownTimer } from "@/app/(dashboard)/components/assignment/detail/AssignmentCountdownTimer"
+import { FormHeaderBase } from "@/components/shared/header/FormHeaderBase"
 import { Button } from "@/components/ui/button"
 import { FORM_HEADER_ICONS } from "@/lib/constants"
 import { useRouter } from "next/navigation"
@@ -8,6 +9,7 @@ import { useRouter } from "next/navigation"
 interface AssignmentDetailHeaderProps {
   canDoAssignment: boolean
   title?: string
+  courseName?: string
   duration?: number
   submissionStartTime?: Date
   onTimeUp?: () => void
@@ -16,6 +18,7 @@ interface AssignmentDetailHeaderProps {
 export function AssignmentDetailHeader({
   canDoAssignment,
   title,
+  courseName,
   duration,
   submissionStartTime,
   onTimeUp,
@@ -65,17 +68,13 @@ export function AssignmentDetailHeader({
   }
 
   return (
-    <div className="px-6 py-4">
-      <div className="mx-auto max-w-7xl">
-        <Button
-          variant="ghost"
-          onClick={() => router.back()}
-          className="px-3 py-1 text-sm whitespace-nowrap"
-        >
-          <ArrowIcon className="h-4 w-4 mr-2" />
-          Quay lại danh sách
-        </Button>
-      </div>
-    </div>
+    <FormHeaderBase
+      title={title || "Chi tiết bài tập"}
+      description={courseName}
+      showBackButton={false}
+      showBackButtonText={true}
+      backButtonIcon={FORM_HEADER_ICONS.ARROW_LEFT}
+      onBack={() => router.back()}
+    />
   )
 }

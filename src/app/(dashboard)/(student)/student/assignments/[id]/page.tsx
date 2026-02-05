@@ -8,6 +8,7 @@ import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { useBackgroundSubmitTimer } from "@/lib/hooks/assignment/useBackgroundSubmitTimer"
 import { useBreadcrumbLabel } from "@/lib/hooks/common"
 import { useStudentAssignment } from "@/lib/hooks/student/useStudentAssignment"
+import { SubmissionStatus } from "@prisma/client"
 import { use } from "react"
 
 interface StudentAssignmentDetailPageProps {
@@ -48,9 +49,12 @@ export default function StudentAssignmentDetailPage({
     submissionId: assignmentData?.submission?.id || "",
     duration: assignmentData?.duration || 0,
     startTime: assignmentData?.submission?.submittedAt,
-    onTimeUp: async () => {
-      await onSubmit("", true)
-    },
+    onTimeUp:
+      assignmentData?.submission?.status === SubmissionStatus.NOT_SUBMITTED
+        ? async () => {
+            await onSubmit("", true)
+          }
+        : undefined,
   })
 
   if (isLoading || !assignmentData) {
@@ -68,6 +72,7 @@ export default function StudentAssignmentDetailPage({
       <AssignmentDetailHeader
         canDoAssignment={canDoAssignment}
         title={assignmentData.title || "Chi tiết bài tập"}
+        courseName={assignmentData.courseName}
         duration={assignmentData.duration || 0}
         submissionStartTime={assignmentData.submission?.submittedAt}
         onTimeUp={() => onSubmit("", true)}
