@@ -3,7 +3,7 @@
 import { AssignmentTagsView } from "@/app/(dashboard)/components/assignment/detail/AssignmentTagsView"
 import { Switch } from "@/components/ui/switch"
 import { ASSIGNMENT_STATUS_UI, LINK_COLORS } from "@/lib/constants"
-import { useExpandableText } from "@/lib/hooks/useExpandableText"
+import { useExpandableText } from "@/lib/hooks/assignment/useExpandableText"
 import { AssignmentStatus } from "@prisma/client"
 import { Edit2 } from "lucide-react"
 

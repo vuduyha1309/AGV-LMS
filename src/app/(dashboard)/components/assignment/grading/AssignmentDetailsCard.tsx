@@ -1,7 +1,7 @@
 "use client"
 
 import { RubricSection } from "@/app/(dashboard)/components/assignment/grading/RubricSection"
-import { useExpandableText } from "@/lib/hooks/useExpandableText"
+import { useExpandableText } from "@/lib/hooks/assignment/useExpandableText"
 
 interface AssignmentDetailsCardProps {
   assignmentName: string

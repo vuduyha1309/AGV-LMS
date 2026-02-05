@@ -24,7 +24,8 @@ export const useSubmitAssignment = () => {
     assignmentId: string,
     answers: { questionId: string; answer: unknown }[],
     notes: string,
-    lessonId?: string
+    lessonId?: string,
+    isAutoSubmit = false
   ) => {
     try {
       const filesData = getFilesFromWindow()
@@ -68,6 +69,7 @@ export const useSubmitAssignment = () => {
         files: submissionFiles,
         notes,
         lessonId,
+        isAutoSubmit,
       })
 
       if (!result.success) {

@@ -39,6 +39,19 @@ export function BasicInfoCard({ formData, onFormChange }: BasicInfoCardProps) {
     }
   }
 
+  const handleDurationChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value
+    if (value === "") {
+      onFormChange("duration", 0)
+      return
+    }
+
+    const numValue = parseInt(value, 10)
+    if (!isNaN(numValue) && numValue >= 0 && numValue <= 180) {
+      onFormChange("duration", numValue)
+    }
+  }
+
   return (
     <AssignmentFormCard icon={ASSIGNMENT_PAGE_ICONS.FILE_TEXT} title="Thông tin cơ bản">
       <div className="grid grid-cols-1 md:grid-cols-6 gap-4 mb-4">
@@ -90,16 +103,16 @@ export function BasicInfoCard({ formData, onFormChange }: BasicInfoCardProps) {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <AssignmentInput
-          label="Thời lượng (phút)"
+          label="Thời lượng (phút) - tối đa 180 phút"
           type="number"
+          min="0"
+          max="180"
           value={String(formData.duration ?? "")}
-          onChange={(e) =>
-            onFormChange("duration", e.target.value ? parseInt(e.target.value, 10) : 0)
-          }
+          onChange={handleDurationChange}
           required={isPublished}
         />
         <AssignmentInput
-          label="Điểm tối đa"
+          label="Điểm tối đa (0-100)"
           type="number"
           min="1"
           max="100"

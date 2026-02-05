@@ -1,3 +1,5 @@
+import { NotificationType } from "db"
+
 export const ASSIGNMENT_DEFAULTS = {
   TITLE: "Bài tập không có tên",
   DESCRIPTION: null,
@@ -42,6 +44,11 @@ export const ASSIGNMENT_LABELS = {
 } as const
 
 export const ASSIGNMENT_MESSAGES = {
+  SUBMISSION_AUTO_SUBMITTED: {
+    type: NotificationType.ASSIGNMENT_SUBMITTED,
+    title: "Bài tập đã được tự động nộp",
+    message: "Bài tập đã được tự động nộp do hết thời gian làm bài.",
+  } as unknown as NotificationType,
   MIN_OPTIONS_REQUIRED: "Phải có ít nhất 2 lựa chọn",
   ASSIGNMENT_NOT_FOUND: "Không tìm thấy bài tập",
   ASSIGNMENT_ID_MISSING: "Assignment ID không tồn tại",

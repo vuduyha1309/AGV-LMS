@@ -1,0 +1,142 @@
+import { AUTH_ERRORS } from "@/lib/constants"
+import { NotificationService } from "@/lib/hooks/services/notification.service"
+import { SubmissionStatus } from "@prisma/client"
+import db from "db"
+import { NextRequest, NextResponse } from "next/server"
+
+async function getExpiredSubmissions() {
+  const submissions = await db.submission.findMany({
+    where: {
+      status: SubmissionStatus.NOT_SUBMITTED,
+    },
+    select: {
+      id: true,
+      submittedAt: true,
+      assignmentId: true,
+      studentId: true,
+      assignment: {
+        select: {
+          id: true,
+          duration: true,
+          title: true,
+          lessons: {
+            select: {
+              module: {
+                select: {
+                  course: {
+                    select: {
+                      id: true,
+                      teacherId: true,
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+      student: {
+        select: {
+          id: true,
+          name: true,
+        },
+      },
+    },
+  })
+
+  const expiredSubmissions: Array<{
+    id: string
+    assignmentId: string
+    studentId: string
+    studentName: string | null
+    assignmentTitle: string | null
+    teacherId: string
+  }> = []
+
+  const now = new Date()
+  for (const submission of submissions) {
+    const submittedAt = new Date(submission.submittedAt)
+    const durationMs = (submission.assignment.duration || 0) * 60 * 1000
+    const deadline = new Date(submittedAt.getTime() + durationMs)
+
+    if (now >= deadline) {
+      const lesson = submission.assignment.lessons[0]
+      const courseTeacherId = lesson?.module?.course?.teacherId
+
+      if (courseTeacherId) {
+        expiredSubmissions.push({
+          id: submission.id,
+          assignmentId: submission.assignmentId,
+          studentId: submission.studentId,
+          studentName: submission.student.name,
+          assignmentTitle: submission.assignment.title,
+          teacherId: courseTeacherId,
+        })
+      }
+    }
+  }
+
+  return expiredSubmissions
+}
+
+export async function GET(request: NextRequest) {
+  try {
+    const apiKey = request.headers.get("x-api-key")
+    const expectedKey = process.env.CRON_API_KEY
+
+    if (!expectedKey) {
+      throw new Error("CRON_API_KEY is not configured in environment")
+    }
+
+    if (apiKey !== expectedKey) {
+      return NextResponse.json({ error: AUTH_ERRORS.NOT_AUTHORIZED }, { status: 401 })
+    }
+
+    const expiredSubmissions = await getExpiredSubmissions()
+
+    if (expiredSubmissions.length === 0) {
+      return NextResponse.json({
+        success: true,
+        autoSubmittedCount: 0,
+        processedSubmissions: [],
+        message: "No expired submissions found",
+      })
+    }
+    const updateResult = await db.submission.updateMany({
+      where: {
+        id: {
+          in: expiredSubmissions.map((s) => s.id),
+        },
+        status: SubmissionStatus.NOT_SUBMITTED,
+      },
+      data: {
+        status: SubmissionStatus.SUBMITTED,
+      },
+    })
+
+    await NotificationService.notifyAutoSubmittedAssignments(
+      expiredSubmissions.map((s) => ({
+        teacherId: s.teacherId,
+        studentName: s.studentName,
+        assignmentId: s.assignmentId,
+        assignmentTitle: s.assignmentTitle,
+      }))
+    )
+
+    return NextResponse.json({
+      success: true,
+      autoSubmittedCount: updateResult.count,
+      processedSubmissions: expiredSubmissions.map((s) => s.id),
+      message: `Auto-submitted ${updateResult.count} expired submissions`,
+    })
+  } catch (error) {
+    console.error("Error in auto-submit API:", error)
+    return NextResponse.json(
+      {
+        success: false,
+        error: error instanceof Error ? error.message : "Unknown error",
+      },
+      { status: 500 }
+    )
+  }
+}
