@@ -11,7 +11,7 @@ import {
   usePublishAssignment,
 } from "@/lib/hooks/assignment"
 
-import getCurrentUserQuery from "@/app/users/queries/getCurrentUser"
+import getCurrentUserQuery from "@/app/(dashboard)/data/queries/users/queries/getCurrentUser"
 import { CLIENT_AUTH } from "@/lib/constants/authorization.constants"
 import { useQuery } from "@blitzjs/rpc"
 import { UserRole } from "@prisma/client"

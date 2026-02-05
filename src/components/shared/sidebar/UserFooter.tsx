@@ -1,5 +1,5 @@
 import logout from "@/app/(auth)/data/mutations/logout.mutation"
-import { useCurrentUser } from "@/app/users/hooks/useCurrentUser"
+import { useCurrentUser } from "@/app/(dashboard)/data/queries/users/hooks/useCurrentUser"
 import {
   SidebarFooter,
   SidebarMenu,
