@@ -53,22 +53,23 @@ export function TagsInput({
         <label className="block text-sm font-semibold text-gray-900 mb-2">
           {label}
           {required && <span className="text-red-500 ml-1">*</span>}
+          <span className="text-gray-500 font-normal ml-1">({value.length}/4)</span>
         </label>
       )}
 
       <div className="relative">
         <div
-          className={`flex items-center gap-2 px-3 py-2 bg-input-bg border border-input-border/30 rounded-lg focus-within:ring-2 focus-within:ring-primary hover:border-input-border transition-colors overflow-hidden ${
+          className={`flex items-center gap-2 px-3 py-2 h-10 bg-input-bg border border-input-border/30 rounded-full focus-within:ring-2 focus-within:ring-primary hover:border-input-border transition-colors overflow-hidden ${
             error ? "border-red-500" : ""
           }`}
         >
           {value.map((tag) => (
             <div
               key={tag}
-              className="inline-flex items-center gap-1 px-2 py-1 bg-gray-200 text-gray-700 rounded text-sm font-medium whitespace-nowrap flex-shrink-0"
+              className="inline-flex items-center gap-1 px-2 py-0.5 bg-gray-200 text-gray-700 rounded text-sm font-medium whitespace-nowrap flex-shrink-0"
             >
               <span className="max-w-[80px] truncate" title={tag}>
-                {tag.length > 8 ? `${tag.slice(0, 4)}..` : tag}
+                {tag.length > 6 ? `${tag.slice(0, 4)}..` : tag}
               </span>
               <button
                 type="button"
@@ -90,7 +91,7 @@ export function TagsInput({
               onKeyDown={handleKeyDown}
               placeholder={value.length === 0 ? placeholder : ""}
               maxLength={15}
-              className="flex-1 min-w-[120px] text-base bg-transparent focus:outline-none placeholder:text-gray-600 placeholder:font-medium"
+              className="flex-1 min-w-[120px] text-sm bg-transparent focus:outline-none placeholder:text-gray-600 placeholder:font-medium"
             />
           )}
         </div>

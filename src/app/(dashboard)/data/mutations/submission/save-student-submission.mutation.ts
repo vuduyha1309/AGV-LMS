@@ -22,6 +22,7 @@ interface SaveStudentSubmissionInput {
   }[]
   lessonId?: string
   notes?: string
+  isAutoSubmit?: boolean
 }
 
 export default async function saveStudentSubmission(input: SaveStudentSubmissionInput, ctx: Ctx) {
@@ -45,15 +46,16 @@ export default async function saveStudentSubmission(input: SaveStudentSubmission
       db.user.findUniqueOrThrow({ where: { id: studentId } }),
     ])
 
-    // Validate required files
-    const questionsRequiringFile = assignment.AssignmentQuestion.filter(
-      (q) => q.shouldRequireFileUpload
-    )
-    for (const question of questionsRequiringFile) {
-      if (!input.files.some((f) => f.questionId === question.id && f.objectKey)) {
-        return {
-          success: false,
-          error: SUBMISSION_VALIDATION_MESSAGES.REQUIRED_FILE_MISSING,
+    if (!input.isAutoSubmit) {
+      const questionsRequiringFile = assignment.AssignmentQuestion.filter(
+        (q) => q.shouldRequireFileUpload
+      )
+      for (const question of questionsRequiringFile) {
+        if (!input.files.some((f) => f.questionId === question.id && f.objectKey)) {
+          return {
+            success: false,
+            error: SUBMISSION_VALIDATION_MESSAGES.REQUIRED_FILE_MISSING,
+          }
         }
       }
     }

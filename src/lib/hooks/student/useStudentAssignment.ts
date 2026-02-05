@@ -33,6 +33,7 @@ export function useStudentAssignment(assignmentId: string, lessonId?: string) {
 
   const questionsCardRef = useRef<HTMLDivElement>(null)
   const [answers, setAnswers] = useState<AnswerType[]>([])
+  const [isSubmitted, setIsSubmitted] = useState(false)
 
   useSubmissionAutosave({
     submissionId: assignmentData?.submission?.id || "",
@@ -61,10 +62,11 @@ export function useStudentAssignment(assignmentId: string, lessonId?: string) {
   }, [assignmentData?.submission?.id])
 
   const canDoAssignment =
+    !isSubmitted &&
     !!assignmentData?.canAccess &&
     assignmentData?.submission?.status === SubmissionStatus.NOT_SUBMITTED
 
-  const onSubmit = async (notes: string) => {
+  const onSubmit = async (notes: string, isAutoSubmit = false) => {
     const windowObj = window as Window & {
       getAnswers?: () => AnswerType[]
       getFiles?: () => { questionId: string; files: File[] }[]
@@ -72,7 +74,12 @@ export function useStudentAssignment(assignmentId: string, lessonId?: string) {
 
     const answersFromWindow: AnswerType[] = windowObj.getAnswers?.() || []
 
-    await handleSubmit(assignmentId, answersFromWindow, notes, lessonId)
+    // Update UI immediately for auto-submit to show status change right away
+    if (isAutoSubmit) {
+      setIsSubmitted(true)
+    }
+
+    await handleSubmit(assignmentId, answersFromWindow, notes, lessonId, isAutoSubmit)
   }
 
   return {

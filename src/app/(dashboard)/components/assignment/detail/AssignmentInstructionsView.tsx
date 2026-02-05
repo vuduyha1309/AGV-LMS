@@ -1,7 +1,7 @@
 "use client"
 
 import { LINK_COLORS } from "@/lib/constants"
-import { useExpandableText } from "@/lib/hooks/useExpandableText"
+import { useExpandableText } from "@/lib/hooks/assignment/useExpandableText"
 
 interface AssignmentInstructionsViewProps {
   instructions?: string | null

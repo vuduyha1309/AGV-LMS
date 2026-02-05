@@ -3,9 +3,9 @@ import {
   AssignmentFormCard,
   DocumentUpload,
 } from "@/app/(dashboard)/components/assignment/form-input"
-import { useDownloadFile } from "@/app/(dashboard)/hooks/useDownloadFile"
 import { ASSIGNMENT_PAGE_ICONS } from "@/lib/constants"
 import { useAttachmentsUpload } from "@/lib/hooks/assignment/useAttachmentsUpload"
+import { useDownloadFile } from "@/lib/hooks/assignment/useDownloadFile"
 import type { AssignmentFileInput, FormData } from "@/lib/types/assignment.types"
 import { Download, FileText, Trash2 } from "lucide-react"
 

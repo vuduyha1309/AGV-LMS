@@ -1,7 +1,12 @@
 import { BlitzProvider } from "@/app/blitz-client"
 import "@/app/globals.css"
 import { Toaster } from "@/components/ui/sonner"
+import { initializeServer } from "@/lib/helpers/auto-submit-expired-assignments"
 import { Nunito_Sans } from "next/font/google"
+
+if (typeof window === "undefined") {
+  initializeServer()
+}
 
 const nunitoSans = Nunito_Sans({
   subsets: ["latin", "vietnamese"],

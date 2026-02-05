@@ -1,8 +1,8 @@
 "use client"
 
 import { AnswerDisplay, OptionRenderer } from "@/app/(dashboard)/components/assignment/detail/"
-import { useDownloadFile } from "@/app/(dashboard)/hooks/useDownloadFile"
 import { FILE_UPLOAD_ICONS, LINK_COLORS, QUESTION_TYPE } from "@/lib/constants"
+import { useDownloadFile } from "@/lib/hooks/assignment/useDownloadFile"
 
 interface QuestionItemProps {
   index: number

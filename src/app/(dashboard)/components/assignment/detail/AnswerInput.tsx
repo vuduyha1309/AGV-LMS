@@ -2,7 +2,7 @@
 
 import { ExpandableText } from "@/app/(dashboard)/components/assignment/form-input/ExpandableText"
 import { ANSWER_DISPLAY_COLORS, ASSIGNMENT_PAGE_ICONS, LINK_COLORS } from "@/lib/constants"
-import { useExpandableAnswer } from "@/lib/hooks/useExpandableAnswer"
+import { useExpandableAnswer } from "@/lib/hooks/assignment/useExpandableAnswer"
 
 interface AnswerInputProps {
   value: string

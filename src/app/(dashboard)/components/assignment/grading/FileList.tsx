@@ -1,5 +1,5 @@
-import { useDownloadFile } from "@/app/(dashboard)/hooks/useDownloadFile"
 import { formatFileSize } from "@/lib/helpers/upload-assignment-files"
+import { useDownloadFile } from "@/lib/hooks/assignment/useDownloadFile"
 import { Download } from "lucide-react"
 
 interface FileListProps {
