@@ -1,3 +1,4 @@
+import { SUBMISSION_ERROR_MESSAGES } from "@/lib/constants/submission.constants"
 import cron from "node-cron"
 
 export function initializeServer() {
@@ -12,7 +13,7 @@ export function startAutoSubmitJob() {
 
     const apiKey = process.env.CRON_API_KEY
     if (!apiKey) {
-      console.warn(`[Auto-submit Job] CRON_API_KEY not configured`)
+      console.warn(SUBMISSION_ERROR_MESSAGES.CRON_API_KEY_NOT_CONFIGURED)
       return
     }
 
