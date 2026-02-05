@@ -1,6 +1,7 @@
 "use client"
 
 import { useCourseStudentsContext } from "@/app/(dashboard)/components/course-students/context/course-students.context"
+import { EmptyState } from "@/components/shared/empty-state"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -68,11 +69,15 @@ export function CourseStudentsModal() {
                 <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary mx-auto" />
               </div>
             ) : availableStudents.length === ARRAY_LENGTH.EMPTY ? (
-              <div className="p-8 text-center text-muted-foreground">
-                {modalSearchTerm
-                  ? ADD_STUDENT_MODAL.EMPTY_MESSAGE
-                  : ADD_STUDENT_MODAL.ALL_ENROLLED_MESSAGE}
-              </div>
+              <EmptyState
+                variant="enrollment"
+                title={
+                  modalSearchTerm
+                    ? ADD_STUDENT_MODAL.EMPTY_MESSAGE
+                    : ADD_STUDENT_MODAL.ALL_ENROLLED_MESSAGE
+                }
+                size="sm"
+              />
             ) : (
               <div className="divide-y">
                 {availableStudents.map((student) => {

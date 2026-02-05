@@ -1,5 +1,6 @@
 "use client"
 
+import { EmptyState } from "@/components/shared/empty-state"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -70,7 +71,7 @@ export const ActivityHistoryModal = () => {
                 <Loader2 className="w-8 h-8 animate-spin mr-2" /> Đang tải dữ liệu...
               </div>
             ) : activities.length === 0 ? (
-              <p className="text-center text-muted-foreground py-10">Chưa có dữ liệu lịch sử.</p>
+              <EmptyState variant="list" title="Chưa có dữ liệu lịch sử." size="sm" />
             ) : (
               activities.map((item, index) => (
                 <ActivityRow key={item.id} item={item} isLast={index === activities.length - 1} />

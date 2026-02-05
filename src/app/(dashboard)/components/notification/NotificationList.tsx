@@ -1,6 +1,7 @@
 "use client"
 
 import { NotificationCard } from "@/app/(dashboard)/components/notification/NotificationCard"
+import { EmptyState } from "@/components/shared/empty-state"
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { Pagination } from "@/components/ui/pagination"
 import { ARRAY_LENGTH } from "@/lib/constants"
@@ -33,11 +34,7 @@ export function NotificationList({
   }
 
   if (notifications.length === ARRAY_LENGTH.EMPTY) {
-    return (
-      <div className="text-center py-12 text-muted-foreground">
-        {NOTIFICATION_PAGE_LABELS.EMPTY}
-      </div>
-    )
+    return <EmptyState variant="notification" title={NOTIFICATION_PAGE_LABELS.EMPTY} />
   }
 
   return (

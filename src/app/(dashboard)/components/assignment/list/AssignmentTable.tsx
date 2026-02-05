@@ -1,6 +1,7 @@
 "use client"
 
 import { PaginationControls } from "@/app/(dashboard)/components/assignment/detail/PaginationControls"
+import { EmptyState } from "@/components/shared/empty-state"
 import {
   ASSIGNMENT_PAGINATION,
   ASSIGNMENT_STATUS,
@@ -64,11 +65,11 @@ export function AssignmentTable({ assignments, loading }: AssignmentTableProps) 
   }, [loading])
 
   if (isLoading) {
-    return <p className="p-4 text-center text-gray-500">Đang tải...</p>
+    return <EmptyState variant="assignment" title="Đang tải..." size="sm" />
   }
 
   if (assignments.length === 0) {
-    return <p className="p-4 text-center text-gray-500">Không có bài tập nào</p>
+    return <EmptyState variant="assignment" title="Không có bài tập nào" />
   }
 
   return (

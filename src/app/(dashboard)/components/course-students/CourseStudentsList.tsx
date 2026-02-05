@@ -2,6 +2,7 @@
 
 import { CourseStudentRow } from "@/app/(dashboard)/components/course-students/CourseStudentRow"
 import { useCourseStudentsContext } from "@/app/(dashboard)/components/course-students/context/course-students.context"
+import { EmptyState } from "@/components/shared/empty-state"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { COURSE_STUDENTS_LABELS, COURSE_STUDENTS_TABLE_HEADERS } from "@/lib/constants"
@@ -28,16 +29,24 @@ export function CourseStudentsList({ toolbar }: { toolbar?: ReactNode }) {
           <TableBody>
             {isEmpty && (
               <tr>
-                <td colSpan={5} className="p-10 text-center text-muted-foreground">
-                  {COURSE_STUDENTS_LABELS.EMPTY_MESSAGE}
+                <td colSpan={5}>
+                  <EmptyState
+                    variant="enrollment"
+                    title={COURSE_STUDENTS_LABELS.EMPTY_MESSAGE}
+                    size="sm"
+                  />
                 </td>
               </tr>
             )}
 
             {!isEmpty && isNotFound && (
               <tr>
-                <td colSpan={5} className="p-10 text-center text-muted-foreground">
-                  {COURSE_STUDENTS_LABELS.NOT_FOUND_MESSAGE}
+                <td colSpan={5}>
+                  <EmptyState
+                    variant="search"
+                    title={COURSE_STUDENTS_LABELS.NOT_FOUND_MESSAGE}
+                    size="sm"
+                  />
                 </td>
               </tr>
             )}
