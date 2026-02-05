@@ -5,6 +5,7 @@ import { AUTH_ERRORS } from "@/lib/constants"
 import { assertResourceExists } from "@/lib/helpers/authorization.helper"
 import { EnrollmentService } from "@/lib/hooks/services/enrollment.service"
 import { resolver } from "@blitzjs/rpc"
+import { ClassType } from "@prisma/client"
 import { AuthorizationError } from "blitz"
 import db, { UserRole } from "db"
 
@@ -33,11 +34,26 @@ export default resolver.pipe(
         id: true,
         moduleId: true,
         position: true,
+        title: true,
+        type: true,
         module: { select: { courseId: true } },
       },
     })
 
     assertResourceExists(existingLesson, AUTH_ERRORS.LESSON_NOT_FOUND)
+
+    let sessionType: ClassType = "LECTURE"
+    if (existingLesson.type === "ASSIGNMENT") {
+      sessionType = "PRACTICE"
+    }
+
+    await db.classSession.deleteMany({
+      where: {
+        moduleId: existingLesson.moduleId,
+        title: existingLesson.title,
+        type: sessionType,
+      },
+    })
 
     // Delete lesson
     await db.lesson.delete({

@@ -1,10 +1,11 @@
-import { AttendanceStatus, ClassType, LessonType } from "@prisma/client"
-import { addDays, addMinutes, getDay, isAfter, setHours, setMinutes } from "date-fns"
+import { ClassType, LessonType } from "@prisma/client"
+import { addDays, addMinutes, getDay, getHours, setHours, setMinutes } from "date-fns"
 import db from "db"
 
 const CONFIG = {
   START_HOUR: 8,
   END_HOUR: 17,
+  CUTOFF_HOUR: 16,
   TIME_STEP: 30,
 }
 
@@ -34,27 +35,22 @@ const findNextAvailableSlot = (
 
   for (let i = 0; i < 365 * 24 * 2; i++) {
     const day = getDay(checkDate)
+    const hour = getHours(checkDate)
 
-    if (day === 0) {
-      checkDate = addDays(checkDate, 1)
+    if (day === 0 || day === 6) {
+      const daysToAdd = day === 6 ? 2 : 1
+
+      checkDate = addDays(checkDate, daysToAdd)
       checkDate = setHours(setMinutes(checkDate, 0), CONFIG.START_HOUR)
       continue
     }
 
-    const currentHour = checkDate.getHours()
-
-    if (currentHour < CONFIG.START_HOUR) {
-      checkDate = setHours(setMinutes(checkDate, 0), CONFIG.START_HOUR)
-    } else if (currentHour >= CONFIG.END_HOUR) {
-      checkDate = addDays(checkDate, 1)
+    if (hour < CONFIG.START_HOUR) {
       checkDate = setHours(setMinutes(checkDate, 0), CONFIG.START_HOUR)
       continue
     }
 
-    const expectedEndTime = addMinutes(checkDate, duration)
-    const limitTime = setHours(setMinutes(checkDate, 0), CONFIG.END_HOUR)
-
-    if (isAfter(expectedEndTime, limitTime)) {
+    if (hour >= CONFIG.CUTOFF_HOUR) {
       checkDate = addDays(checkDate, 1)
       checkDate = setHours(setMinutes(checkDate, 0), CONFIG.START_HOUR)
       continue
@@ -67,67 +63,110 @@ const findNextAvailableSlot = (
     checkDate = addMinutes(checkDate, CONFIG.TIME_STEP)
   }
 
-  return addDays(new Date(), 1)
+  return checkDate
 }
 
-export const appendScheduleForNewLesson = async (
-  lessonId: string,
-  moduleId: string,
-  title: string,
-  durationMinutes = 45
+const shiftFutureSessions = async (
+  studentId: string,
+  fromDate: Date,
+  minutesToShift: number,
+  busySlots: { start: Date; end: Date }[]
 ) => {
-  try {
-    const lesson = await db.lesson.findUnique({
-      where: { id: lessonId },
-      select: { type: true },
+  const futureSessions = await db.classSession.findMany({
+    where: {
+      attendances: { some: { userId: studentId } },
+      startTime: { gte: fromDate },
+    },
+    orderBy: { startTime: "asc" },
+  })
+
+  for (const session of futureSessions) {
+    const duration = (session.endTime.getTime() - session.startTime.getTime()) / (1000 * 60)
+
+    const tentativeStart = addMinutes(session.startTime, minutesToShift)
+    const newStartTime = findNextAvailableSlot(tentativeStart, duration, busySlots)
+    const newEndTime = addMinutes(newStartTime, duration)
+
+    await db.classSession.update({
+      where: { id: session.id },
+      data: {
+        startTime: newStartTime,
+        endTime: newEndTime,
+      },
     })
+  }
+}
 
-    const moduleInfo = await db.module.findUnique({
-      where: { id: moduleId },
-      select: { courseId: true, course: { select: { teacherId: true } } },
-    })
+interface LessonItem {
+  id: string
+  title: string
+  duration?: number
+  moduleId: string
+  type: LessonType
+}
 
-    if (!moduleInfo || !moduleInfo.course) return
+export const appendSchedule = async (
+  studentId: string,
+  courseId: string,
+  lessons: LessonItem[],
+  mode: "APPEND" | "INSERT" = "APPEND"
+) => {
+  const course = await db.course.findUnique({
+    where: { id: courseId },
+    select: { teacherId: true },
+  })
+  if (!course) return
 
-    const { courseId } = moduleInfo
-    const { teacherId } = moduleInfo.course
+  const teacherId = course.teacherId
 
+  let pointer = new Date()
+
+  if (mode === "APPEND") {
     const lastSession = await db.classSession.findFirst({
-      where: { courseId: courseId },
+      where: {
+        courseId: courseId,
+        attendances: { some: { userId: studentId } },
+      },
       orderBy: { endTime: "desc" },
     })
 
-    let startFromDate: Date
-
     if (lastSession) {
-      startFromDate = addMinutes(new Date(lastSession.endTime), 10)
-    } else {
-      startFromDate = addMinutes(new Date(), 60)
+      const now = new Date()
+      if (lastSession.endTime > now) {
+        pointer = lastSession.endTime
+      } else {
+        pointer = now
+      }
     }
+  }
 
-    if (startFromDate.getHours() >= 16) {
-      startFromDate = addDays(startFromDate, 1)
-      startFromDate = setHours(setMinutes(startFromDate, 0), CONFIG.START_HOUR)
-    }
+  const teacherBusySessions = await db.classSession.findMany({
+    where: {
+      instructorId: teacherId,
+      startTime: { gte: pointer },
+    },
+    select: { startTime: true, endTime: true },
+  })
 
-    const teacherBusySessions = await db.classSession.findMany({
-      where: {
-        instructorId: teacherId,
-        startTime: { gte: startFromDate },
-      },
-      select: { startTime: true, endTime: true },
-    })
+  const teacherBusySlots = teacherBusySessions.map((s) => ({
+    start: s.startTime,
+    end: s.endTime,
+  }))
 
-    const busySlots = teacherBusySessions.map((s) => ({
-      start: s.startTime,
-      end: s.endTime,
-    }))
+  if (mode === "INSERT") {
+    const totalDurationToInsert = lessons.reduce((acc, l) => acc + (l.duration || 45), 0)
+    await shiftFutureSessions(studentId, pointer, totalDurationToInsert, teacherBusySlots)
+  }
 
-    const nextStartTime = findNextAvailableSlot(startFromDate, durationMinutes, busySlots)
+  for (const lesson of lessons) {
+    const durationMinutes = lesson.duration || 45
+    const title = lesson.title
+
+    const nextStartTime = findNextAvailableSlot(pointer, durationMinutes, teacherBusySlots)
     const nextEndTime = addMinutes(nextStartTime, durationMinutes)
 
     let sessionType: ClassType = ClassType.LECTURE
-    if (lesson?.type === LessonType.ASSIGNMENT) {
+    if (lesson.type === LessonType.ASSIGNMENT) {
       sessionType = ClassType.PRACTICE
     }
 
@@ -137,28 +176,65 @@ export const appendScheduleForNewLesson = async (
         startTime: nextStartTime,
         endTime: nextEndTime,
         courseId: courseId,
-        moduleId: moduleId,
+        moduleId: lesson.moduleId,
         instructorId: teacherId,
         type: sessionType,
         location: "Online",
       },
     })
 
-    const enrollments = await db.enrollment.findMany({
-      where: { courseId: courseId },
-      select: { studentId: true },
+    await db.attendance.create({
+      data: {
+        userId: studentId,
+        classSessionId: newSession.id,
+        status: "PRESENT",
+      },
     })
 
-    if (enrollments.length > 0) {
-      await db.attendance.createMany({
-        data: enrollments.map((e) => ({
-          userId: e.studentId,
-          classSessionId: newSession.id,
-          status: AttendanceStatus.ABSENT,
-        })),
-      })
-    }
-  } catch (error) {
-    console.error("[Auto-Schedule Error]:", error)
+    pointer = nextEndTime
+  }
+}
+
+export const appendScheduleForNewLesson = async (
+  lessonId: string,
+  moduleId: string,
+  title: string,
+  duration: number
+) => {
+  const lesson = await db.lesson.findUnique({
+    where: { id: lessonId },
+    select: {
+      type: true,
+      module: {
+        select: { courseId: true },
+      },
+    },
+  })
+
+  if (!lesson || !lesson.module) return
+
+  const courseId = lesson.module.courseId
+  const type = lesson.type
+
+  const enrollments = await db.enrollment.findMany({
+    where: { courseId: courseId },
+    select: { studentId: true },
+  })
+
+  for (const enrollment of enrollments) {
+    await appendSchedule(
+      enrollment.studentId,
+      courseId,
+      [
+        {
+          id: lessonId,
+          title: title,
+          duration: duration,
+          moduleId: moduleId,
+          type: type,
+        },
+      ],
+      "APPEND"
+    )
   }
 }

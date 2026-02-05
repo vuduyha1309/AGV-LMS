@@ -38,7 +38,7 @@ export const ReportDialog = ({ date }: ReportDialogProps) => {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button className="gap-2 shadow-sm rounded-full px-6 bg-[var(--chart-4)] hover:bg-[var(--chart-4)]/90 text-white border-none">
+        <Button className="gap-2 shadow-sm rounded-full px-6 bg-primary hover:bg-primary/90 text-white border-none">
           <ClipboardList size={18} />
           <span className="hidden sm:inline">Báo cáo ngày</span>
         </Button>

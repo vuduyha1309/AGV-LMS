@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge"
 import { SCHEDULE_CONFIG, type ScheduleType } from "@/lib/constants/schedule.constants"
-import { MapPin, User } from "lucide-react"
+import { User } from "lucide-react"
 import Link from "next/link"
 import React from "react"
 
@@ -18,7 +18,6 @@ interface ScheduleItemProps {
 export const ScheduleItem: React.FC<ScheduleItemProps> = ({
   title,
   subTitle,
-  location,
   instructor,
   type,
   courseId,
@@ -30,33 +29,30 @@ export const ScheduleItem: React.FC<ScheduleItemProps> = ({
       <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-8 flex-1">
         <div className="flex flex-col gap-1.5 flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
+            {subTitle && (
+              <>
+                <span className="text-[13px] text-muted-foreground font-semibold truncate max-w-[150px] md:max-w-[250px]">
+                  {subTitle}
+                </span>
+                <span className="text-muted-foreground/40 font-light">|</span>
+              </>
+            )}
+
             {courseId ? (
               <Link
                 href={`/student/courses/${courseId}`}
-                className="text-[14px] font-semibold text-foreground leading-tight hover:text-primary hover:underline transition-colors"
+                className="text-[14px] font-bold text-foreground leading-tight hover:text-primary hover:underline transition-colors truncate"
               >
                 {title}
               </Link>
             ) : (
-              <h4 className="text-[14px] font-semibold text-foreground leading-tight">{title}</h4>
-            )}
-
-            {subTitle && (
-              <>
-                <span className="hidden md:inline text-muted-foreground/40 font-light">|</span>
-                <span className="text-[13px] text-muted-foreground font-medium truncate max-w-[200px] md:max-w-none">
-                  {subTitle}
-                </span>
-              </>
+              <span className="text-[14px] font-bold text-foreground leading-tight truncate">
+                {title}
+              </span>
             )}
           </div>
 
           <div className="flex items-center gap-3 text-[13px] text-muted-foreground">
-            <div className="flex items-center">
-              <MapPin size={12} className="mr-1" />
-              {location}
-            </div>
-            <div className="hidden md:block w-[1px] h-3 bg-border"></div>
             <div className="flex items-center">
               <User size={12} className="mr-1" />
               {instructor}
@@ -65,6 +61,7 @@ export const ScheduleItem: React.FC<ScheduleItemProps> = ({
         </div>
       </div>
 
+      {/* BADGE SECTION */}
       <div className="mt-3 md:mt-0 pl-0 md:pl-4 flex items-center">
         <Badge
           variant={config.variant}

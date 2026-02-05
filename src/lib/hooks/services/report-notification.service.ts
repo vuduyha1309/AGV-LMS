@@ -25,6 +25,7 @@ export const ReportNotificationService = {
 
     if (!student) return
 
+    // 2. Setup config
     const appUrl =
       process.env.BLITZ_PUBLIC_APP_URL ||
       process.env.BLITZ_DEV_SERVER_ORIGIN ||
@@ -42,7 +43,25 @@ export const ReportNotificationService = {
     }
 
     const emailPromises = Array.from(uniqueTeachers.values()).map(async (teacher) => {
-      const { hasData, stats: teacherStats } = filterStatsForTeacher(stats, teacher.id, appUrl)
+      const { hasData, stats: rawStats } = filterStatsForTeacher(stats, teacher.id, appUrl)
+
+      const finalStats = {
+        completedLessons: rawStats.completedLessons,
+
+        submittedAssignments: rawStats.submittedAssignments.map((item) => ({
+          title: item.title,
+          link: item.link,
+          status: "SUBMITTED" as const,
+        })),
+
+        gradedAssignments: rawStats.gradedAssignments.map((item) => ({
+          title: item.title,
+          score: item.score,
+          maxScore: item.maxScore,
+          link: item.link,
+          status: "GRADED" as const,
+        })),
+      }
 
       if (hasData || note) {
         const reportLink = `${appUrl}/teacher/schedule?date=${dateQuery}&studentId=${studentId}`
@@ -52,13 +71,16 @@ export const ReportNotificationService = {
             to: teacher.email,
             teacherName: teacher.name || "Giáo viên",
             studentName: student.name || "Học viên",
+
+            studentEmail: student.email,
+
             date: formattedDate,
             reportLink: reportLink,
-            stats: teacherStats,
+            stats: finalStats,
             note: note,
           }).send()
         } catch (error) {
-          throw new Error(`Gửi mail thất bại đến giáo viên: ${teacher.name}`)
+          console.error(`Gửi mail thất bại đến giáo viên: ${teacher.name}`, error)
         }
       }
     })

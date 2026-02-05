@@ -3,87 +3,141 @@ html(lang="vi")
   head
     meta(charset="UTF-8")
     meta(name="viewport", content="width=device-width, initial-scale=1.0")
-    title Báo Cáo Học Tập
+    title Báo Cáo Ngày
     style.
-      body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f4f6f8; color: #333; }
-      .container { max-width: 600px; margin: 20px auto; background-color: #fff; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow: hidden; }
-      .header { background-color: #2563eb; color: #fff; padding: 24px; text-align: center; }
-      .header h1 { margin: 0; font-size: 20px; }
-      .content { padding: 32px 24px; }
-      .section { margin-bottom: 24px; border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; width: 100%; }
-      .section-header { background-color: #f9fafb; padding: 12px 16px; font-weight: 600; font-size: 14px; border-bottom: 1px solid #e5e7eb; }
-      
-      .list-item { padding: 12px 16px; border-bottom: 1px solid #f3f4f6; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
-      .list-item:last-child { border-bottom: none; }
-      
-      .badge { display: inline-block; padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 600; text-transform: uppercase; white-space: nowrap; margin-left: 8px; }
-      .badge.late { background-color: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
-      .badge.early { background-color: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
-      .badge.ontime { background-color: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
-      .badge.submitted { background-color: #f3f4f6; color: #4b5563; border: 1px solid #e5e7eb; }
-      .badge.graded { background-color: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
+      @import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap');
 
-      .empty-text { padding: 20px; text-align: center; color: #6b7280; font-size: 13px; font-style: italic; }
-      .note-content { padding: 16px; background-color: #fffbeb; color: #92400e; font-size: 14px; line-height: 1.5; }
-      .btn { display: inline-block; background-color: #2563eb; color: #fff; text-decoration: none; padding: 12px 24px; border-radius: 99px; font-weight: 600; font-size: 14px; transition: background-color 0.2s; }
-      .btn:hover { background-color: #1d4ed8; }
+      body { 
+        margin: 0; 
+        padding: 0; 
+        font-family: 'Nunito Sans', Arial, sans-serif; 
+        background-color: #ffffff; 
+        color: #333333; 
+        font-size: 14px; 
+        line-height: 1.5; 
+      }
       
-      /* Link style in email */
-      .lesson-link { text-decoration: none; color: #2563eb; font-weight: 500; transition: color 0.2s; }
-      .lesson-link:hover { text-decoration: underline; color: #1d4ed8; }
-      .item-title { word-break: break-word; max-width: 65%; display: block; }
+      .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+      
+      /* HEADER: Avatar & Info */
+      .header-table { width: 100%; margin-bottom: 20px; border-collapse: collapse; border: none; }
+      .avatar-cell { width: 50px; vertical-align: top; padding-right: 12px; }
+      .avatar-img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 1px solid #e5e7eb; }
+      .info-cell { vertical-align: top; }
+      .student-name { font-size: 16px; font-weight: 700; color: #111827; margin: 0; line-height: 1.2; }
+      .student-email { font-size: 12px; color: #6b7280; margin-bottom: 4px; }
+      .meta-row { font-size: 11px; color: #9ca3af; line-height: 1.4; }
+      
+      /* TITLE */
+      .report-title { 
+        font-size: 18px; 
+        font-weight: 700; 
+        color: #000; 
+        text-transform: uppercase; 
+        margin-bottom: 25px; 
+        border-bottom: 2px solid #000; 
+        padding-bottom: 10px; 
+      }
+      
+      /* SECTION TITLES*/
+      .section-title { 
+        font-size: 13px; 
+        font-weight: 700; 
+        text-decoration: underline; 
+        margin-bottom: 8px; 
+        color: #000; 
+        text-transform: uppercase; 
+        margin-top: 20px;
+      }
+      
+      .data-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 13px; }
+      
+      /* TABLE HEADER */
+      .data-table th { 
+        background-color: #0099cc; 
+        color: #ffffff; 
+        padding: 8px 12px; 
+        text-align: left; 
+        font-weight: 600; 
+        border: 1px solid #0077a3; 
+      }
+      .data-table td { padding: 8px 12px; border: 1px solid #000000; vertical-align: middle; color: #000; }
+      
+      /* Status Colors */
+      .status-late { color: #dc2626; font-weight: 700; }
+      .status-ontime { color: #16a34a; font-weight: 700; }
+      .score-text { font-weight: 700; color: #0099cc; }
+      
+      /* NOTE */
+      .note-content { font-style: italic; color: #4b5563; margin-bottom: 24px; padding-left: 5px;}
+      
+      /* FOOTER */
+      .footer { margin-top: 40px; font-size: 14px; color: #000; }
+      .footer-sign { font-weight: 700; margin-top: 5px; }
 
   body
     div.container
-      div.header
-        h1 Báo Cáo Học Tập: #{date}
-        div(style="margin-top: 8px; opacity: 0.9; font-size: 14px;") Học viên: #{studentName}
-      
-      div.content
-        div.section
-          div.section-header Tiến độ bài học hôm nay
-          if stats.completedLessons.length > 0
-            each item in stats.completedLessons
-              div.list-item
-                if item.link
-                   a.lesson-link.item-title(href=item.link)= item.title
-                else
-                   span.item-title= item.title
-                
-                div
-                  if item.lateDays > 0
-                    span.badge.late Trễ #{item.lateDays} ngày
-                  else if item.earlyDays > 0
-                    span.badge.early Sớm #{item.earlyDays} ngày
-                  else
-                    span.badge.ontime Đúng tiến độ
-          else
-            div.empty-text Chưa hoàn thành bài nào.
+      //--- 1. HEADER INFO ---
+      table.header-table
+        tr
+          td.avatar-cell
+            img.avatar-img(src=studentAvatar alt="Avatar")
+          td.info-cell
+            div.student-name #{studentName}
+            div.student-email &lt;#{studentEmail}&gt;
+            div.meta-row Sent: #{sentTime}
+            div.meta-row To: #{recipients}
 
-        div.section
-          div.section-header Hoạt động bài tập
-          if stats.submittedAssignments.length > 0 || stats.gradedAssignments.length > 0
+      //--- 2. REPORT TITLE ---
+      div.report-title [#{studentName}] - DAILY STATUS REPORT – #{date}
+
+      //--- 3. TABLE 1: SUBMITTED ---
+      div.section-title 1. BÀI TẬP ĐÃ NỘP (SUBMITTED EXERCISES)
+      table.data-table
+        thead
+          tr
+            th(style="width: 75%") Tên bài tập
+            th(style="width: 25%") Trạng thái
+        tbody
+          if stats.submittedAssignments.length > 0
             each item in stats.submittedAssignments
-              div.list-item
-                if item.link
-                   a.lesson-link(href=item.link style="max-width: 75%; display:block")= item.title
-                else
-                   span(style="word-break: break-word; max-width: 75%")= item.title
-                span.badge.submitted Đã nộp
-            each item in stats.gradedAssignments
-              div.list-item
-                if item.link
-                   a.lesson-link(href=item.link style="max-width: 75%; display:block")= item.title
-                else
-                   span(style="word-break: break-word; max-width: 75%")= item.title
-                span.badge.graded #{item.score}/#{item.maxScore}
+              tr
+                td #{item.title}
+                td
+                  if item.status === 'LATE'
+                    span.status-late Trễ hạn
+                  else
+                    span.status-ontime Đúng hạn
           else
-            div.empty-text Không có hoạt động bài tập.
+            tr
+              td(colspan="2" style="text-align: center; color: #6b7280; font-style: italic; padding: 15px;") Không có bài tập nào nộp hôm nay.
 
+      //--- 4. TABLE 2: GRADED ---
+      div.section-title 2. KẾT QUẢ BÀI TẬP (GRADED EXERCISES)
+      table.data-table
+        thead
+          tr
+            th(style="width: 75%") Tên bài tập
+            th(style="width: 25%") Điểm số
+        tbody
+          if stats.gradedAssignments.length > 0
+            each item in stats.gradedAssignments
+              tr
+                td #{item.title}
+                td.score-text #{item.score}/#{item.maxScore}
+          else
+            tr
+              td(colspan="2" style="text-align: center; color: #6b7280; font-style: italic; padding: 15px;") Không có bài tập nào được chấm hôm nay.
+
+      //--- 5. NOTE ---
+      div.section-title 3. GHI CHÚ (NOTE / ISSUES)
+      div.note-content
         if note && note.length > 0
-          div.section
-            div.section-header Ghi chú từ sinh viên
-            div.note-content #{note}
-        
-        div(style="text-align: center; margin-top: 32px;")
-          a.btn(href=reportLink) Xem Chi Tiết Báo Cáo
+          | #{note}
+        else
+          span(style="opacity: 0.6") None
+
+      //--- 6. FOOTER ---
+      div.footer
+        div Best regards,
+        div.footer-sign #{studentName}
