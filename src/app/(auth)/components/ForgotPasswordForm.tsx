@@ -6,8 +6,8 @@ import Link from "next/link"
 import React, { useRef, useState } from "react"
 
 import forgotPassword from "@/app/(auth)/data/mutations/forgot-password.mutation"
-import { Button } from "@/components/layout/auth/Button"
-import { InputField } from "@/components/layout/auth/InputField"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import { ForgotPasswordClientSchema } from "@/lib/utils/validations"
 
 export const ForgotPasswordForm = () => {
@@ -67,7 +67,7 @@ export const ForgotPasswordForm = () => {
           Vui lòng kiểm tra hộp thư đến để lấy liên kết khôi phục mật khẩu.
         </p>
         <Link href="/login">
-          <Button fullWidth>Quay lại đăng nhập</Button>
+          <Button className="w-full">Quay lại đăng nhập</Button>
         </Link>
       </div>
     )
@@ -75,22 +75,28 @@ export const ForgotPasswordForm = () => {
 
   return (
     <>
-      {/* ✅ Thêm noValidate để tắt popup lỗi mặc định của trình duyệt */}
       <form ref={formRef} onSubmit={handleSubmit} className="space-y-5" noValidate>
-        <InputField
-          name="email"
-          label="Địa chỉ Email"
-          type="email"
-          placeholder="name@example.com"
-          autoFocus
-          error={errorMsg || undefined}
-          onChange={() => setErrorMsg(null)}
-        />
+        <div className="space-y-2">
+          <label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+            Địa chỉ Email
+          </label>
+          <Input
+            name="email"
+            type="email"
+            placeholder="name@example.com"
+            autoFocus
+            onChange={() => setErrorMsg(null)}
+            className={errorMsg ? "border-destructive ring-destructive/20" : ""}
+          />
+          {errorMsg && <p className="text-xs text-destructive font-medium">{errorMsg}</p>}
+        </div>
+
         <div className="pt-2">
-          <Button type="submit" fullWidth disabled={isLoading}>
+          <Button type="submit" className="w-full" disabled={isLoading} size="lg">
             {isLoading ? "Đang gửi..." : "Gửi liên kết khôi phục"}
           </Button>
         </div>
+
         <div className="text-center pt-2">
           <Link
             href="/login"

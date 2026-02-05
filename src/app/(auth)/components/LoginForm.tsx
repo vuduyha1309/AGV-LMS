@@ -1,8 +1,9 @@
 "use client"
 
-import { InputField } from "@/components/layout/auth/InputField"
 import { RoleSwitcher } from "@/components/layout/auth/RoleSwitcher"
+// Thay đổi import sang component chuẩn
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import { LOGIN_UI } from "@/lib/constants/auth.constants"
 import { useLoginLogic } from "@/lib/hooks/auth/useLogin"
 import { LoginClientSchema } from "@/lib/utils/validations"
@@ -46,29 +47,39 @@ export const LoginForm = () => {
       />
 
       <form onSubmit={onFormSubmit} className="space-y-5" noValidate>
-        <InputField
-          name="email"
-          label={LOGIN_UI.FORM.EMAIL_LABEL}
-          type="email"
-          placeholder={LOGIN_UI.FORM.EMAIL_PLACEHOLDER}
-          error={
-            displayError &&
-            (displayError.toLowerCase().includes("email") || displayError.includes("tài khoản"))
-              ? displayError
-              : undefined
-          }
-          onChange={() => {
-            setLocalError(null)
-            handleInputChange()
-          }}
-        />
+        {/* Field Email */}
+        <div className="space-y-2">
+          <label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+            {LOGIN_UI.FORM.EMAIL_LABEL}
+          </label>
+          <Input
+            name="email"
+            type="email"
+            placeholder={LOGIN_UI.FORM.EMAIL_PLACEHOLDER}
+            onChange={() => {
+              setLocalError(null)
+              handleInputChange()
+            }}
+            className={
+              displayError &&
+              (displayError.toLowerCase().includes("email") || displayError.includes("tài khoản"))
+                ? "border-destructive ring-destructive/20"
+                : ""
+            }
+          />
+          {displayError &&
+            (displayError.toLowerCase().includes("email") ||
+              displayError.includes("tài khoản")) && (
+              <p className="text-xs text-destructive font-medium">{displayError}</p>
+            )}
+        </div>
 
-        <InputField
-          name="password"
-          label={LOGIN_UI.FORM.PASSWORD_LABEL}
-          type="password"
-          placeholder={LOGIN_UI.FORM.PASSWORD_PLACEHOLDER}
-          rightLabel={
+        {/* Field Password */}
+        <div className="space-y-2">
+          <div className="flex justify-between items-center">
+            <label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+              {LOGIN_UI.FORM.PASSWORD_LABEL}
+            </label>
             <Link
               href={LOGIN_UI.ROUTES.FORGOT_PASSWORD}
               tabIndex={-1}
@@ -76,26 +87,31 @@ export const LoginForm = () => {
             >
               {LOGIN_UI.FORM.FORGOT_PASSWORD}
             </Link>
-          }
-          error={
-            displayError &&
-            !(displayError.toLowerCase().includes("email") || displayError.includes("tài khoản"))
-              ? displayError
-              : undefined
-          }
-          onChange={() => {
-            setLocalError(null)
-            handleInputChange()
-          }}
-        />
+          </div>
+          <Input
+            name="password"
+            type="password"
+            placeholder={LOGIN_UI.FORM.PASSWORD_PLACEHOLDER}
+            onChange={() => {
+              setLocalError(null)
+              handleInputChange()
+            }}
+            className={
+              displayError &&
+              !(displayError.toLowerCase().includes("email") || displayError.includes("tài khoản"))
+                ? "border-destructive ring-destructive/20"
+                : ""
+            }
+          />
+          {displayError &&
+            !(
+              displayError.toLowerCase().includes("email") || displayError.includes("tài khoản")
+            ) && <p className="text-xs text-destructive font-medium">{displayError}</p>}
+        </div>
 
         <div className="pt-2">
-          <Button type="submit" disabled={isLoading}>
-            {isLoading
-              ? LOGIN_UI.FORM.BTN_LOADING
-              : LOGIN_UI.FORM.BTN_LOGIN(
-                  role === UserRole.STUDENT ? LOGIN_UI.ROLES.STUDENT : LOGIN_UI.ROLES.TEACHER
-                )}
+          <Button type="submit" disabled={isLoading} className="w-full" size="lg">
+            {isLoading ? LOGIN_UI.FORM.BTN_LOADING : "Đăng nhập"}
           </Button>
         </div>
       </form>
