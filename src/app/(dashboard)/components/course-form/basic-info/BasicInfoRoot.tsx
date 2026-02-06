@@ -34,7 +34,7 @@ export function BasicInfoRoot({
 
   return (
     <BasicInfoContext.Provider value={value}>
-      <DashboardCard className="overflow-hidden border-none shadow-lg animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <DashboardCard className="overflow-hidden border border-border shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500">
         {children}
       </DashboardCard>
     </BasicInfoContext.Provider>

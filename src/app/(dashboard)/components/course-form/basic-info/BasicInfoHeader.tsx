@@ -10,7 +10,7 @@ export function BasicInfoHeader() {
   const isEditMode = mode === FORM_MODE.EDIT
 
   return (
-    <CardHeader className="gap-2 bg-muted/30 border-b p-6 md:p-8 backdrop-blur-md">
+    <CardHeader className="gap-1.5 bg-muted/30 border-b p-0 px-4 md:px-6 py-2 backdrop-blur-md">
       <CardTitle className="font-bold text-xl md:text-2xl tracking-tight bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
         {BASIC_INFO_LABELS.CARD.TITLE}
       </CardTitle>
