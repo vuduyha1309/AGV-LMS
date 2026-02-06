@@ -20,7 +20,7 @@ export type AnswerType = {
 }
 
 export function useStudentAssignment(assignmentId: string, lessonId?: string) {
-  const [assignmentData, { isLoading }] = useQuery(
+  const [assignmentData, { isLoading, refetch }] = useQuery(
     getStudentAssignmentDetail,
     {
       assignmentId,
@@ -62,6 +62,8 @@ export function useStudentAssignment(assignmentId: string, lessonId?: string) {
             lessonId,
           })
           setSubmissionId(submission.id)
+          // Refetch the query to get submission data (including submittedAt for timer)
+          await refetch()
         }
       } catch (error) {
         console.error("Error initializing submission:", error)
@@ -71,7 +73,7 @@ export function useStudentAssignment(assignmentId: string, lessonId?: string) {
     if (assignmentData) {
       ensureSubmissionExists()
     }
-  }, [assignmentData, assignmentId, lessonId, initSubmission])
+  }, [assignmentData, assignmentId, lessonId, initSubmission, refetch])
 
   useSubmissionAutosave({
     submissionId: submissionId || assignmentData?.submission?.id || "",

@@ -1,15 +1,25 @@
 import { SUBMISSION_ERROR_MESSAGES } from "@/lib/constants/submission.constants"
 import cron from "node-cron"
 
+let isAutoSubmitJobStarted = false
+
 export function initializeServer() {
   if (typeof window !== "undefined") return
+
+  if (isAutoSubmitJobStarted) return
 
   startAutoSubmitJob()
 }
 
 export function startAutoSubmitJob() {
-  cron.schedule("* * * * *", async () => {
-    const baseUrl = process.env.NEXT_PUBLIC_APP_URL
+  if (isAutoSubmitJobStarted) return
+
+  isAutoSubmitJobStarted = true
+
+  // Run every 10 seconds to check for expired submissions
+  // Pattern: "*/10 * * * * *" = every 10 seconds, every minute, every hour, every day, every month, every day of week
+  cron.schedule("*/10 * * * * *", async () => {
+    const baseUrl = process.env.BLITZ_DEV_SERVER_ORIGIN || "http://localhost:3000"
 
     const apiKey = process.env.CRON_API_KEY
     if (!apiKey) {
@@ -26,8 +36,8 @@ export function startAutoSubmitJob() {
       if (!response.ok) {
         throw new Error(`Status ${response.status}: ${response.statusText}`)
       }
-    } catch (error) {
-      console.error(`[Auto-submit Job] Error:`, error instanceof Error ? error.message : error)
-    }
+
+      await response.text()
+    } catch (error) {}
   })
 }

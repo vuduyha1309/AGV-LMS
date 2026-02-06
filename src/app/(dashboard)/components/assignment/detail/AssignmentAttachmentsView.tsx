@@ -1,5 +1,6 @@
 "use client"
 
+import { EmptyState } from "@/components/shared/empty-state"
 import { useDownloadFile } from "@/lib/hooks/common"
 import { Download, FileText } from "lucide-react"
 
@@ -19,7 +20,7 @@ export function AssignmentAttachmentsView({ attachments }: AssignmentAttachments
   const { downloadingFileId, handleDownloadFile } = useDownloadFile()
 
   if (!attachments || attachments.length === 0) {
-    return <div className="text-center text-muted-foreground">Chưa có tệp đính kèm</div>
+    return <EmptyState variant="assignment" title="Chưa có tệp đính kèm" size="sm" />
   }
 
   return (
