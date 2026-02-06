@@ -3,6 +3,7 @@ import nodemailer from "nodemailer"
 import path from "path"
 import pug from "pug"
 
+// --- CONFIG ---
 const authConfig =
   process.env.SMTP_USER && process.env.SMTP_PASS
     ? {
@@ -18,6 +19,7 @@ const transporter = nodemailer.createTransport({
   auth: authConfig,
 })
 
+// --- INTERFACES ---
 interface MailerLessonStat {
   id?: string
   title: string
@@ -62,6 +64,38 @@ interface ReportMailerProps {
   note?: string
 }
 
+// --- HELPER: FORMAT DATA FOR ENGLISH TEMPLATE ---
+const formatStatsForTemplate = (stats: ReportStats) => {
+  return {
+    // 1. Learning Progress Logic
+    completedLessons: (stats.completedLessons || []).map((lesson) => {
+      const isLate = (lesson.lateDays || 0) > 0
+      return {
+        title: lesson.title,
+        // Logic hiển thị tiếng Anh
+        statusText: isLate ? `Late (${lesson.lateDays} days)` : "Completed",
+        statusClass: isLate ? "status-late" : "status-ontime",
+      }
+    }),
+
+    // 2. Submitted Assignments Logic
+    submittedAssignments: (stats.submittedAssignments || []).map((asm) => {
+      const isLate = asm.status === "LATE"
+      return {
+        title: asm.title,
+        statusText: isLate ? "Late" : "On time",
+        statusClass: isLate ? "status-late" : "status-ontime",
+      }
+    }),
+
+    // 3. Graded Assignments Logic
+    gradedAssignments: (stats.gradedAssignments || []).map((asm) => ({
+      title: asm.title,
+      scoreDisplay: `${asm.score ?? 0}/${asm.maxScore ?? 10}`,
+    })),
+  }
+}
+
 export function reportMailer({
   to,
   teacherName,
@@ -78,6 +112,9 @@ export function reportMailer({
       try {
         const templatePath = path.join(process.cwd(), "integrations", "daily-report.pug")
 
+        // --- BƯỚC 1: Format dữ liệu sang format hiển thị (Tiếng Anh) ---
+        const formattedStats = formatStatsForTemplate(stats)
+
         const rawCcList = REPORT_EMAIL_CONFIG.DEFAULT_RECIPIENTS || []
         const uniqueCcList = Array.from(new Set(rawCcList)).filter(
           (email) => email.trim().toLowerCase() !== to.trim().toLowerCase()
@@ -93,6 +130,7 @@ export function reportMailer({
 
         const recipientsDisplay = [to, ...uniqueCcList].join("; ")
 
+        // --- BƯỚC 2: Render Template ---
         const htmlContent = pug.renderFile(templatePath, {
           teacherName,
           studentName,
@@ -106,10 +144,11 @@ export function reportMailer({
           recipients: recipientsDisplay,
           date,
           reportLink,
-          stats,
+          stats: formattedStats, // Truyền dữ liệu đã format vào
           note,
         })
 
+        // --- BƯỚC 3: Gửi Mail ---
         const info = await transporter.sendMail({
           from: `"${studentName} (via AGV)" <${process.env.EMAIL_FROM || "noreply@agv.edu.vn"}>`,
           to: to,

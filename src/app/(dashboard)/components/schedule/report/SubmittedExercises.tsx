@@ -1,7 +1,7 @@
+import { EmptyState } from "@/components/shared/empty-state"
 import { AssignmentStat } from "@/lib/types/report.types"
 import { FileCheck } from "lucide-react"
 import { Route } from "next"
-import Image from "next/image"
 import Link from "next/link"
 
 interface SubmittedExercisesProps {
@@ -36,16 +36,13 @@ export const SubmittedExercises = ({ items }: SubmittedExercisesProps) => (
           )
         })
       ) : (
-        <div className="py-6 flex flex-col items-center justify-center text-center">
-          <div className="relative w-16 h-16 mb-2 opacity-60">
-            <Image
-              src="/Group 62489.svg"
-              alt="No Submitted Assignments"
-              fill
-              className="object-contain"
-            />
-          </div>
-          <p className="text-xs text-muted-foreground italic">Chưa có bài tập nào được nộp.</p>
+        <div className="py-6">
+          <EmptyState
+            variant="assignment"
+            title="Chưa nộp bài"
+            description="Chưa có bài tập nào được nộp."
+            size="sm"
+          />
         </div>
       )}
     </div>

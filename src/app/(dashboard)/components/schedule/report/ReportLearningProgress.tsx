@@ -1,8 +1,8 @@
+import { EmptyState } from "@/components/shared/empty-state"
 import { Progress } from "@/components/ui/progress"
 import { REPORT_CONFIG } from "@/lib/constants/report.constants"
 import { LessonProgressStat, ProgressSummaryJson } from "@/lib/types/report.types"
 import { BookOpen } from "lucide-react"
-import Image from "next/image"
 
 interface ReportLearningProgressProps {
   summary?: string
@@ -25,9 +25,7 @@ export const ReportLearningProgress = ({
         items = parsed.items
         scheduled = typeof parsed.scheduled === "number" ? parsed.scheduled : 0
       }
-    } catch (error) {
-      // Silent fail
-    }
+    } catch (error) {}
   }
 
   const rawPercent = scheduled > 0 ? (items.length / scheduled) * 100 : 0
@@ -81,11 +79,13 @@ export const ReportLearningProgress = ({
               )
             })
           ) : (
-            <div className="w-full py-4 flex flex-col items-center justify-center text-center">
-              <div className="relative w-14 h-14 mb-2 opacity-50">
-                <Image src="/Group 62475.svg" alt="No Progress" fill className="object-contain" />
-              </div>
-              <span className="text-xs text-muted-foreground italic">Chưa hoàn thành bài nào</span>
+            <div className="w-full py-4">
+              <EmptyState
+                variant="course"
+                title=""
+                description="Chưa hoàn thành bài nào."
+                size="sm"
+              />
             </div>
           )}
         </div>
