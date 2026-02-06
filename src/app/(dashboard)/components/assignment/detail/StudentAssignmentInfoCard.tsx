@@ -36,6 +36,8 @@ interface StudentAssignmentInfoCardProps {
   onFilesChange?: (files: { questionId: string; files: File[] }[]) => void
   submittedAnswers?: StudentSubmissionAnswer[]
   questionsCardRef?: React.Ref<HTMLDivElement>
+  submissionId?: string
+  assignmentId?: string
 }
 
 export function StudentAssignmentInfoCard({
@@ -56,6 +58,8 @@ export function StudentAssignmentInfoCard({
   onFilesChange,
   submittedAnswers,
   questionsCardRef,
+  submissionId,
+  assignmentId,
 }: StudentAssignmentInfoCardProps) {
   return (
     <AssignmentInfoCard
@@ -78,6 +82,8 @@ export function StudentAssignmentInfoCard({
       onFilesChange={onFilesChange}
       submittedAnswers={submittedAnswers}
       questionsCardRef={questionsCardRef}
+      submissionId={submissionId}
+      assignmentId={assignmentId}
     />
   )
 }

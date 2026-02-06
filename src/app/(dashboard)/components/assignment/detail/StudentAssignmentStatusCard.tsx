@@ -1,7 +1,7 @@
 "use client"
 
 import { ANSWER_DISPLAY_COLORS } from "@/lib/constants"
-import { formatDate } from "@/lib/helpers/format-date"
+import { formatDateWithTimeVN } from "@/lib/helpers/format-times"
 import { getScoreColor } from "@/lib/helpers/score-color.helper"
 import { SubmissionStatus } from "@prisma/client"
 
@@ -57,44 +57,52 @@ export function StudentAssignmentStatusCard({
   const { title, message } = getStatusMessage(status)
 
   return (
-    <div className="bg-background rounded-[22px] p-6 border border-border space-y-4">
-      <h3 className="font-semibold text-gray-900">{title}</h3>
-
-      <div
-        className={`${ANSWER_DISPLAY_COLORS.SUBMITTED_ANSWER.bg} border ${ANSWER_DISPLAY_COLORS.SUBMITTED_ANSWER.border} rounded-lg p-4`}
-      >
-        <p className={`text-sm ${ANSWER_DISPLAY_COLORS.SUBMITTED_ANSWER.text}`}>{message}</p>
-      </div>
-      {submission && (
-        <div className="space-y-3 pt-4 border-t border-border">
-          {submission.score !== null && (
-            <div>
-              <p className="text-xs text-gray-600 uppercase tracking-wider">Điểm số</p>
-              <p
-                className={`text-2xl font-bold mt-1 ${
-                  getScoreColor(submission.score, maxScore as 100).textColor
-                }`}
-              >
-                {submission.score} / {maxScore}
-              </p>
-            </div>
-          )}
-
-          {submission.feedback && (
-            <div>
-              <p className="text-xs text-gray-600 uppercase tracking-wider">Nhận xét</p>
-              <p className="text-sm text-gray-700 mt-2 whitespace-pre-wrap">
-                {submission.feedback}
-              </p>
-            </div>
-          )}
-
-          <div>
-            <p className="text-xs text-gray-600 uppercase tracking-wider">Thời gian nộp</p>
-            <p className="text-sm text-gray-900 mt-1">{formatDate(submission.submittedAt)}</p>
+    <div className="bg-background rounded-[22px] p-6 border border-border">
+      <div className="grid grid-cols-2 gap-6">
+        {/* Left Column: Status */}
+        <div className="space-y-4">
+          <h3 className="font-semibold text-gray-900">{title}</h3>
+          <div
+            className={`${ANSWER_DISPLAY_COLORS.SUBMITTED_ANSWER.bg} border ${ANSWER_DISPLAY_COLORS.SUBMITTED_ANSWER.border} rounded-lg p-4`}
+          >
+            <p className={`text-sm ${ANSWER_DISPLAY_COLORS.SUBMITTED_ANSWER.text}`}>{message}</p>
           </div>
+          {submission && (
+            <div>
+              <p className="text-xs text-gray-600 uppercase tracking-wider">Thời gian nộp</p>
+              <p className="text-sm text-gray-900 mt-1">
+                {formatDateWithTimeVN(submission.submittedAt)}
+              </p>
+            </div>
+          )}
         </div>
-      )}
+
+        {submission && (
+          <div className="space-y-4 border-l border-border pl-6 min-w-0">
+            {submission.score !== null && (
+              <div>
+                <p className="text-xs text-gray-600 uppercase tracking-wider">Điểm số</p>
+                <p
+                  className={`text-2xl font-bold mt-1 ${
+                    getScoreColor(submission.score, maxScore as 100).textColor
+                  }`}
+                >
+                  {submission.score} / {maxScore}
+                </p>
+              </div>
+            )}
+
+            {submission.feedback && (
+              <div>
+                <p className="text-xs text-gray-600 uppercase tracking-wider">Nhận xét</p>
+                <div className="text-sm text-gray-700 mt-2 whitespace-pre-wrap break-words">
+                  {submission.feedback}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   )
 }

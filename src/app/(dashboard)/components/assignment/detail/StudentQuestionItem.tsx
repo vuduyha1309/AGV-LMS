@@ -4,11 +4,9 @@ import {
   DisplayFillBlank,
   DisplaySingleChoice,
 } from "@/app/(dashboard)/components/assignment/detail"
-import { ErrorDialog } from "@/app/(dashboard)/components/assignment/dialogs"
 import { ExpandableText } from "@/app/(dashboard)/components/assignment/form-input/ExpandableText"
 import { QUESTION_TYPE } from "@/lib/constants/options.constants"
 import { Question } from "@/lib/types/question.types"
-import { useState } from "react"
 
 interface DisplayQuestionProps {
   content: {
@@ -24,7 +22,8 @@ interface StudentQuestionItemProps {
   onAnswerChange: (questionId: string, answer: unknown) => void
   onFileChange: (questionId: string, files: File[]) => void
   submittedAnswer?: unknown
-  onValidationError?: (message: string) => void
+  submissionId?: string
+  assignmentId?: string
 }
 
 export function StudentQuestionItem({
@@ -33,17 +32,9 @@ export function StudentQuestionItem({
   onAnswerChange,
   onFileChange,
   submittedAnswer,
-  onValidationError,
+  submissionId,
+  assignmentId,
 }: StudentQuestionItemProps) {
-  const [showErrorDialog, setShowErrorDialog] = useState(false)
-  const [errorMessage, setErrorMessage] = useState("")
-
-  const handleValidationError = (message: string) => {
-    setErrorMessage(message)
-    setShowErrorDialog(true)
-    onValidationError?.(message)
-  }
-
   const getQuestionType = (content: unknown): string | null => {
     if (typeof content === "object" && content !== null && "type" in content) {
       return (content as { type?: string }).type || null
@@ -67,7 +58,7 @@ export function StudentQuestionItem({
               question={question.question}
               questionId={question.id}
               onAnswerChange={(answer) => onAnswerChange(question.id, answer)}
-              correctAnswer={submittedAnswer}
+              submittedAnswer={submittedAnswer}
             />
           ) : questionType === QUESTION_TYPE.FILL_BLANK ? (
             <DisplayFillBlank
@@ -75,8 +66,10 @@ export function StudentQuestionItem({
               onAnswerChange={(answer) => onAnswerChange(question.id, answer)}
               onFileChange={(files) => onFileChange(question.id, files)}
               shouldRequireFileUpload={question.shouldRequireFileUpload}
-              correctAnswer={submittedAnswer}
-              onValidationError={handleValidationError}
+              submittedAnswer={submittedAnswer}
+              submissionId={submissionId}
+              assignmentId={assignmentId}
+              questionId={question.id}
             />
           ) : (
             <div>
@@ -87,11 +80,6 @@ export function StudentQuestionItem({
           )}
         </div>
       </div>
-      <ErrorDialog
-        open={showErrorDialog}
-        onOpenChange={setShowErrorDialog}
-        message={errorMessage}
-      />
     </div>
   )
 }

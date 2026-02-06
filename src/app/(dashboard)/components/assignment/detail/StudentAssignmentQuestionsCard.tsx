@@ -2,11 +2,11 @@
 
 import { PaginationControls } from "@/app/(dashboard)/components/assignment/detail/PaginationControls"
 import { StudentQuestionItem } from "@/app/(dashboard)/components/assignment/detail/StudentQuestionItem"
-import { ErrorDialog } from "@/app/(dashboard)/components/assignment/dialogs"
+import { StudentSubmissionAnswer } from "@/app/(dashboard)/data/queries/assigment/get-student-assignment-detail.query"
 import { ANSWER_DISPLAY_COLORS, ASSIGNMENT_PAGINATION } from "@/lib/constants"
 import { useHandleAnswerQuestions } from "@/lib/hooks/assignment/useHandleAnswerQuestions"
 import { usePagination } from "@/lib/hooks/assignment/usePagination"
-import { forwardRef, useState } from "react"
+import { forwardRef } from "react"
 
 interface Question {
   id: string
@@ -21,7 +21,9 @@ interface StudentAssignmentQuestionsCardProps {
   onAnswersChange?: (answers: { questionId: string; answer: unknown }[]) => void
   onFilesChange?: (files: { questionId: string; files: File[] }[]) => void
   initialAnswers?: { questionId: string; answer: unknown }[]
-  onValidationError?: (message: string) => void
+  submittedAnswers?: StudentSubmissionAnswer[]
+  submissionId?: string
+  assignmentId?: string
 }
 
 export const StudentAssignmentQuestionsCard = forwardRef<
@@ -33,19 +35,13 @@ export const StudentAssignmentQuestionsCard = forwardRef<
     onAnswersChange,
     onFilesChange,
     initialAnswers,
-    onValidationError,
+    submittedAnswers,
+
+    submissionId,
+    assignmentId,
   }: StudentAssignmentQuestionsCardProps,
   ref
 ) {
-  const [showErrorDialog, setShowErrorDialog] = useState(false)
-  const [errorMessage, setErrorMessage] = useState("")
-
-  const handleValidationError = (message: string) => {
-    setErrorMessage(message)
-    setShowErrorDialog(true)
-    onValidationError?.(message)
-  }
-
   const { handleAnswerChange, handleFileChange } = useHandleAnswerQuestions({
     initialAnswers,
     onAnswersChange,
@@ -80,11 +76,13 @@ export const StudentAssignmentQuestionsCard = forwardRef<
           {questions.length} câu hỏi
         </span>
       </div>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4">
         {paginatedQuestions.map((question, index) => {
-          const submittedAnswer = initialAnswers?.find(
-            (ans) => ans.questionId === question.id
-          )?.answer
+          const initialAnswer = initialAnswers?.find((ans) => ans.questionId === question.id)
+          // When editing (canDoAssignment), initialAnswer has the draft with files
+          // When reviewing (!canDoAssignment), use submittedAnswers for files
+          const answer =
+            initialAnswer || submittedAnswers?.find((ans) => ans.questionId === question.id)
           const questionNumber =
             (currentPage - 1) * ASSIGNMENT_PAGINATION.QUESTIONS_PER_PAGE + index + 1
           return (
@@ -94,8 +92,9 @@ export const StudentAssignmentQuestionsCard = forwardRef<
               index={questionNumber}
               onAnswerChange={handleAnswerChange}
               onFileChange={handleFileChange}
-              submittedAnswer={submittedAnswer}
-              onValidationError={handleValidationError}
+              submittedAnswer={answer}
+              submissionId={submissionId}
+              assignmentId={assignmentId}
             />
           )
         })}
@@ -108,11 +107,6 @@ export const StudentAssignmentQuestionsCard = forwardRef<
         onGoToPage={goToPage}
         onPreviousPage={goToPreviousPage}
         onNextPage={goToNextPage}
-      />
-      <ErrorDialog
-        open={showErrorDialog}
-        onOpenChange={setShowErrorDialog}
-        message={errorMessage}
       />
     </div>
   )

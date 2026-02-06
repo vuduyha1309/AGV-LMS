@@ -3,7 +3,6 @@
 import {
   StudentAssignmentInfoCard,
   StudentAssignmentStatusCard,
-  StudentAssignmentSubmissionCard,
 } from "@/app/(dashboard)/components/assignment/detail"
 import { StudentSubmissionAnswer } from "@/app/(dashboard)/data/queries/assigment/get-student-assignment-detail.query"
 import { ASSIGNMENT_DEFAULTS } from "@/lib/constants"
@@ -15,9 +14,9 @@ interface AssignmentContentLayoutProps {
   assignmentData: AssignmentSubmissionData
   answers: AnswerType[]
   onAnswersChange: (answers: AnswerType[]) => void
-  onSubmit: (notes: string) => Promise<void>
   isLoading: boolean
   questionsCardRef: React.Ref<HTMLDivElement>
+  submissionId?: string
 }
 
 function getAssignmentInfoCardProps(
@@ -26,6 +25,7 @@ function getAssignmentInfoCardProps(
   onAnswersChange: (answers: AnswerType[]) => void,
   canDoAssignment: boolean,
   questionsCardRef: React.Ref<HTMLDivElement>,
+  submissionId?: string,
   onFilesChange?: (files: { questionId: string; files: File[] }[]) => void
 ) {
   return {
@@ -54,6 +54,8 @@ function getAssignmentInfoCardProps(
     onFilesChange,
     submittedAnswers: (assignmentData.submission?.answers || []) as StudentSubmissionAnswer[],
     questionsCardRef,
+    submissionId: submissionId || assignmentData.submission?.id,
+    assignmentId: assignmentData.id,
   }
 }
 
@@ -62,9 +64,8 @@ export function AssignmentContentLayout({
   assignmentData,
   answers,
   onAnswersChange,
-  onSubmit,
-  isLoading,
   questionsCardRef,
+  submissionId,
 }: AssignmentContentLayoutProps) {
   if (canDoAssignment) {
     const infoCardProps = getAssignmentInfoCardProps(
@@ -72,7 +73,8 @@ export function AssignmentContentLayout({
       answers,
       onAnswersChange,
       canDoAssignment,
-      questionsCardRef
+      questionsCardRef,
+      submissionId
     )
 
     return (
@@ -80,20 +82,6 @@ export function AssignmentContentLayout({
         <div className="flex-1 overflow-auto">
           <div className="flex flex-col gap-6 p-6 mx-auto max-w-7xl pb-32">
             <StudentAssignmentInfoCard {...infoCardProps} />
-          </div>
-        </div>
-
-        <div className="sticky bottom-0 bg-background border-t border-border p-6">
-          <div className="mx-auto max-w-7xl">
-            <StudentAssignmentSubmissionCard
-              onSubmit={onSubmit}
-              isLoading={isLoading}
-              questions={assignmentData.questions}
-              submittedAnswers={
-                (assignmentData.submission?.answers || []) as StudentSubmissionAnswer[]
-              }
-              answers={answers}
-            />
           </div>
         </div>
       </>
@@ -105,7 +93,8 @@ export function AssignmentContentLayout({
     answers,
     onAnswersChange,
     canDoAssignment,
-    questionsCardRef
+    questionsCardRef,
+    submissionId
   )
 
   return (
