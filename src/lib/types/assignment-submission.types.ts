@@ -16,6 +16,7 @@ export type QuestionType = {
 }
 
 export interface AssignmentSubmissionData {
+  id?: string // assignment id
   title?: string | null
   description?: string | null
   instructions?: string | null

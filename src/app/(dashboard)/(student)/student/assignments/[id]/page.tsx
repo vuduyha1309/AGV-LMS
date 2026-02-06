@@ -8,7 +8,8 @@ import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
 import { useBackgroundSubmitTimer } from "@/lib/hooks/assignment/useBackgroundSubmitTimer"
 import { useBreadcrumbLabel } from "@/lib/hooks/common"
 import { useStudentAssignment } from "@/lib/hooks/student/useStudentAssignment"
-import { use } from "react"
+import { SubmissionStatus } from "@prisma/client"
+import { use, useState } from "react"
 
 interface StudentAssignmentDetailPageProps {
   params: Promise<{
@@ -26,6 +27,8 @@ export default function StudentAssignmentDetailPage({
   const { id: assignmentId } = use(params)
   const { lessonId } = use(searchParams || Promise.resolve({ lessonId: undefined }))
 
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
   const {
     assignmentData,
     isLoading,
@@ -40,18 +43,31 @@ export default function StudentAssignmentDetailPage({
     showSuccessDialog,
     setShowSuccessDialog,
     successMessage,
+    submissionId,
   } = useStudentAssignment(assignmentId, lessonId)
 
   useBreadcrumbLabel(assignmentId, assignmentData?.title)
 
   useBackgroundSubmitTimer({
-    submissionId: assignmentData?.submission?.id || "",
+    submissionId: submissionId || assignmentData?.submission?.id || "",
     duration: assignmentData?.duration || 0,
     startTime: assignmentData?.submission?.submittedAt,
-    onTimeUp: async () => {
-      await onSubmit("", true)
-    },
+    onTimeUp:
+      assignmentData?.submission?.status === SubmissionStatus.NOT_SUBMITTED
+        ? async () => {
+            await onSubmit("", true)
+          }
+        : undefined,
   })
+
+  const handleSubmit = async () => {
+    setIsSubmitting(true)
+    try {
+      await onSubmit("", false)
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
 
   if (isLoading || !assignmentData) {
     return <DashboardLoading />
@@ -68,9 +84,12 @@ export default function StudentAssignmentDetailPage({
       <AssignmentDetailHeader
         canDoAssignment={canDoAssignment}
         title={assignmentData.title || "Chi tiết bài tập"}
+        courseName={assignmentData.courseName}
         duration={assignmentData.duration || 0}
         submissionStartTime={assignmentData.submission?.submittedAt}
         onTimeUp={() => onSubmit("", true)}
+        onSubmit={canDoAssignment ? handleSubmit : undefined}
+        isSubmitting={isSubmitting}
       />
 
       <AssignmentContentLayout
@@ -78,9 +97,9 @@ export default function StudentAssignmentDetailPage({
         assignmentData={assignmentData}
         answers={answers}
         onAnswersChange={setAnswers}
-        onSubmit={onSubmit}
         isLoading={isLoading}
         questionsCardRef={questionsCardRef}
+        submissionId={submissionId}
       />
 
       <ErrorDialog

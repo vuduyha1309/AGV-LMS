@@ -1,3 +1,4 @@
+import initStudentSubmission from "@/app/(dashboard)/data/mutations/submission/init-student-submission.mutation"
 import saveStudentSubmission from "@/app/(dashboard)/data/mutations/submission/save-student-submission.mutation"
 import uploadSubmissionFile from "@/app/(dashboard)/data/mutations/submission/upload-submission-file.mutation"
 import { SUBMISSION_MESSAGES } from "@/lib/constants/submission.constants"
@@ -13,6 +14,7 @@ const getFilesFromWindow = () => {
 }
 
 export const useSubmitAssignment = () => {
+  const [initSubmission] = useMutation(initStudentSubmission)
   const [uploadFile] = useMutation(uploadSubmissionFile)
   const [saveSubmission] = useMutation(saveStudentSubmission)
   const [showErrorDialog, setShowErrorDialog] = useState(false)
@@ -28,6 +30,13 @@ export const useSubmitAssignment = () => {
     isAutoSubmit = false
   ) => {
     try {
+      // Initialize submission first to get submissionId
+      const submission = await initSubmission({
+        assignmentId,
+        lessonId,
+      })
+      const submissionId = submission.id
+
       const filesData = getFilesFromWindow()
 
       const submissionFiles: {
@@ -38,7 +47,7 @@ export const useSubmitAssignment = () => {
         fileType?: string
       }[] = []
 
-      // Upload files for each question
+      // Upload files for each question with submissionId
       for (const { questionId, files } of filesData) {
         for (const file of files) {
           const arrayBuffer = await file.arrayBuffer()
@@ -49,7 +58,7 @@ export const useSubmitAssignment = () => {
             fileBuffer: base64,
             contentType: file.type,
             filePath: `submissions/${assignmentId}/questions/${questionId}`,
-            submissionId: undefined, // Will be set when saving submission
+            submissionId, // Now passing actual submissionId
             questionId,
           })
 

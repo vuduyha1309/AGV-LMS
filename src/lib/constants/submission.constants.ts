@@ -10,6 +10,9 @@ export const SUBMISSION_ERROR_MESSAGES = {
   FAILED_TO_GENERATE_PRESIGNED_URL: "Failed to generate presigned URL",
   PRESIGNED_URL_KEY_REQUIRED: "objectKey is required",
   FAILED_TO_AUTOSAVE_ANSWERS: "Failed to autosave answers",
+  ERROR_IN_AUTO_SUBMIT: "Error in auto-submitting assignment",
+  NO_EXPIRED_SUBMISSIONS: "No expired submissions found",
+  CRON_API_KEY_NOT_CONFIGURED: "CRON_API_KEY is not configured in environment",
 } as const
 
 export const SUBMISSION_VALIDATION_MESSAGES = {

@@ -18,7 +18,7 @@ export function DiscussionReplyInput({
   isSubmitting,
 }: DiscussionReplyInputProps) {
   return (
-    <div className="sticky bottom-6 shadow-2xl shadow-primary/20 border border-primary/20 bg-card rounded-3xl overflow-hidden z-20">
+    <div className="sticky bottom-6 shadow-2xl border border border-primary/20 bg-card rounded-3xl overflow-hidden z-20">
       <div className="p-2 flex gap-2">
         <div className="flex-1 bg-muted rounded-2xl px-4 flex items-center">
           <textarea
@@ -30,7 +30,7 @@ export function DiscussionReplyInput({
           />
         </div>
         <Button
-          className="h-12 w-12 rounded-2xl p-0 shadow-lg shadow-primary/20 shrink-0"
+          className="h-12 w-12 rounded-2xl p-0 shadow-lg border shrink-0"
           disabled={!value.trim() || isSubmitting}
           onClick={onSubmit}
         >

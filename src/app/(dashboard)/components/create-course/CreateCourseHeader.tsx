@@ -11,7 +11,6 @@ export function CreateCourseHeader() {
     <PageHeader
       title={CREATE_COURSE_CONSTANTS.HEADER.TITLE}
       description={CREATE_COURSE_CONSTANTS.HEADER.DESCRIPTION}
-      showBackButton
       rightContent={<AutoSaveIndicator status={saveStatus} lastSavedAt={lastSavedAt} />}
       primaryAction={{
         label: isSubmitting

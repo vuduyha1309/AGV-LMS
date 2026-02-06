@@ -18,7 +18,7 @@ interface Props {
 
 export const TeacherReportTable = ({ reports }: Props) => {
   return (
-    <div className="rounded-[22px] border border-border/60 bg-card overflow-hidden shadow-sm">
+    <div className="rounded-[22px] border bg-card overflow-hidden ">
       <div className="w-full overflow-x-auto">
         <Table className="min-w-[1000px]">
           <TableHeader>

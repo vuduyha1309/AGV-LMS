@@ -40,7 +40,7 @@ export function CurriculumBody() {
             <Button
               type="button"
               variant="default"
-              className="rounded-full px-8 py-6 h-auto text-sm font-bold shadow-xl shadow-primary/20 hover:shadow-primary/40 transition-all duration-300 transform active:scale-95"
+              className="rounded-full px-8 py-6 h-auto text-sm font-bold shadow-xl border hover:shadow-primary/40 transition-all duration-300 transform active:scale-95"
               onClick={addModule}
               disabled={isLoading}
             >

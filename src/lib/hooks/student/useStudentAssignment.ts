@@ -1,16 +1,26 @@
+import initStudentSubmission from "@/app/(dashboard)/data/mutations/submission/init-student-submission.mutation"
 import getStudentAssignmentDetail, {
   type StudentSubmissionAnswer,
 } from "@/app/(dashboard)/data/queries/assigment/get-student-assignment-detail.query"
 import { useSubmissionAutosave } from "@/lib/hooks/assignment/useSubmissionAutosave"
 import { useSubmitAssignment } from "@/lib/hooks/assignment/useSubmitAssignment"
-import { useQuery } from "@blitzjs/rpc"
+import { useMutation, useQuery } from "@blitzjs/rpc"
 import { SubmissionStatus } from "@prisma/client"
 import { useEffect, useRef, useState } from "react"
 
-export type AnswerType = { questionId: string; answer: unknown }
+export type AnswerType = {
+  questionId: string
+  answer: unknown
+  files?: Array<{
+    fileName: string
+    objectKey: string
+    fileSize?: number | null
+    fileType?: string | null
+  }>
+}
 
 export function useStudentAssignment(assignmentId: string, lessonId?: string) {
-  const [assignmentData, { isLoading }] = useQuery(
+  const [assignmentData, { isLoading, refetch }] = useQuery(
     getStudentAssignmentDetail,
     {
       assignmentId,
@@ -20,6 +30,10 @@ export function useStudentAssignment(assignmentId: string, lessonId?: string) {
       refetchOnWindowFocus: false,
     }
   )
+
+  const [initSubmission] = useMutation(initStudentSubmission)
+  // Use undefined as the default for React optional props
+  const [submissionId, setSubmissionId] = useState<string | undefined>(undefined)
 
   const {
     handleSubmit,
@@ -35,8 +49,34 @@ export function useStudentAssignment(assignmentId: string, lessonId?: string) {
   const [answers, setAnswers] = useState<AnswerType[]>([])
   const [isSubmitted, setIsSubmitted] = useState(false)
 
+  // Initialize submission on page load if it doesn't exist
+  useEffect(() => {
+    const ensureSubmissionExists = async () => {
+      try {
+        if (assignmentData?.submission?.id) {
+          setSubmissionId(assignmentData.submission.id)
+        } else if (assignmentData && !assignmentData.submission) {
+          // Create a submission if one doesn't exist
+          const submission = await initSubmission({
+            assignmentId,
+            lessonId,
+          })
+          setSubmissionId(submission.id)
+          // Refetch the query to get submission data (including submittedAt for timer)
+          await refetch()
+        }
+      } catch (error) {
+        console.error("Error initializing submission:", error)
+      }
+    }
+
+    if (assignmentData) {
+      ensureSubmissionExists()
+    }
+  }, [assignmentData, assignmentId, lessonId, initSubmission, refetch])
+
   useSubmissionAutosave({
-    submissionId: assignmentData?.submission?.id || "",
+    submissionId: submissionId || assignmentData?.submission?.id || "",
     assignmentId,
     answers,
     onError: (error) => {
@@ -50,13 +90,15 @@ export function useStudentAssignment(assignmentId: string, lessonId?: string) {
 
   useEffect(() => {
     if (assignmentData?.submission?.answers && assignmentData.submission.answers.length > 0) {
-      const loadedAnswers = assignmentData.submission.answers.map(
-        (ans: StudentSubmissionAnswer) => ({
+      // Load full answers including files from API
+      setAnswers(
+        assignmentData.submission.answers.map((ans: StudentSubmissionAnswer) => ({
           questionId: ans.questionId,
           answer: ans.answer,
-        })
+          // Preserve files so they're available when reloading
+          ...(ans.files && { files: ans.files }),
+        }))
       )
-      setAnswers(loadedAnswers)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [assignmentData?.submission?.id])
@@ -96,5 +138,6 @@ export function useStudentAssignment(assignmentId: string, lessonId?: string) {
     showSuccessDialog,
     setShowSuccessDialog,
     successMessage,
+    submissionId,
   }
 }

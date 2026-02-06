@@ -11,7 +11,7 @@ export function CurriculumHeader() {
   const hasModules = modules.length > ARRAY_LENGTH.EMPTY
 
   return (
-    <CardHeader className="gap-4 bg-muted/30 border-b p-6 md:p-8 flex-row items-center justify-between space-y-0 backdrop-blur-md">
+    <CardHeader className="gap-4 bg-muted/30 border-b p-0 px-4 md:px-6 py-2 flex-row items-center justify-between space-y-0 backdrop-blur-md">
       <div>
         <CardTitle className="font-bold text-xl md:text-2xl tracking-tight bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
           {CURRICULUM_LABELS.TAB_TITLE}

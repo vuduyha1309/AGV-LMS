@@ -10,8 +10,16 @@ export const getQuestionType = (content: unknown): string | null => {
   return null
 }
 export const extractAnswerValue = (answer: unknown): string | null => {
-  if (typeof answer === "object" && answer !== null && "value" in answer) {
-    return (answer as AnswerValue).value
+  if (typeof answer === "object" && answer !== null) {
+    // Handle { value: "..." } format
+    if ("value" in answer) {
+      return (answer as AnswerValue).value
+    }
+    // Handle { answer: "..." } format (from initialAnswers)
+    if ("answer" in answer) {
+      const answerObj = answer as { answer: unknown }
+      return answerObj.answer as string | null
+    }
   }
   return answer as string | null
 }

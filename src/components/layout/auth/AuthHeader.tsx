@@ -8,7 +8,7 @@ export const AuthHeader = () => {
       </div>
       <div className="flex flex-col items-start">
         <h1 className="text-2xl text-gray-600 font-bold  tracking-tight">Academy</h1>
-        <p className="text-gray-800 text-base font-normal">Hệ thống quản lý học tập</p>
+        <p className="text-gray-400 text-sm font-normal">Hệ thống quản lý học tập</p>
       </div>
     </div>
   )
