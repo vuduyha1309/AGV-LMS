@@ -8,7 +8,7 @@ import { FormHeaderBase } from "@/components/shared/header/FormHeaderBase"
 import { useAssignmentStats } from "@/lib/hooks"
 
 import { DashboardLoading } from "@/components/shared/loading/DashboardLoading"
-import { TEACHER_ROUTES } from "@/lib/constants"
+import { FORM_HEADER_ICONS, TEACHER_ROUTES } from "@/lib/constants"
 import { useBreadcrumbLabel } from "@/lib/hooks/common"
 import { useQuery } from "@blitzjs/rpc"
 import { Route } from "next"
@@ -36,9 +36,10 @@ export default function AssignmentDetailPage({ params }: AssignmentDetailPagePro
   return (
     <div className="space-y-6">
       <FormHeaderBase
-        showBackButton={false}
-        showBackButtonText={true}
-        backButtonText="Back to list"
+        showBackButton={true}
+        title={"Chi tiết bài tập"}
+        backButtonIcon={FORM_HEADER_ICONS.ARROW_LEFT}
+        description={assignmentData.assignmentName || "Không có tiêu đề"}
       />
 
       <div className="grid grid-cols-12 gap-6 mx-6">
@@ -60,6 +61,10 @@ export default function AssignmentDetailPage({ params }: AssignmentDetailPagePro
               router.push(TEACHER_ROUTES.ASSIGNMENT.EDIT(assignmentId) as Route)
             }}
           />
+          <StudentSubmissionsTable
+            submissions={assignmentData.submissions}
+            assignmentId={assignmentId}
+          />
         </div>
 
         <div className="col-span-4">
@@ -71,13 +76,6 @@ export default function AssignmentDetailPage({ params }: AssignmentDetailPagePro
             />
           </div>
         </div>
-      </div>
-
-      <div className="mx-6 space-y-6">
-        <StudentSubmissionsTable
-          submissions={assignmentData.submissions}
-          assignmentId={assignmentId}
-        />
       </div>
     </div>
   )

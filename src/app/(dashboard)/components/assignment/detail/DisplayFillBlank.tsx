@@ -91,6 +91,7 @@ export function DisplayFillBlank({
         question={question}
         isTeacherView={isTeacherView}
         correctAnswer={extractAnswerValue(correctAnswer) || undefined}
+        submittedAnswer={submittedAnswer}
         onChange={handleAnswerChange}
       />
       <div className="mt-3">

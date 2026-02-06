@@ -1,5 +1,6 @@
 "use client"
 
+import { EmptyState } from "@/components/shared/empty-state"
 import { ANSWER_DISPLAY_COLORS } from "@/lib/constants"
 
 interface RubricItem {
@@ -15,7 +16,7 @@ interface AssignmentRubricViewProps {
 
 export function AssignmentRubricView({ rubric }: AssignmentRubricViewProps) {
   if (!rubric) {
-    return null
+    return <EmptyState variant="assignment" title="Chưa có tiêu chí đánh giá" size="sm" />
   }
 
   let rubricItems: RubricItem[] = []
