@@ -540,16 +540,6 @@ const seed = async () => {
     },
   })
 
-  await prisma.assignmentQuestion.create({
-    data: {
-      assignmentId: assignment3.id,
-      question: "Nộp file ERD và schema.prisma",
-      content: { type: "file_upload", allowedTypes: [".png", ".jpg", ".prisma", ".pdf"] },
-      shouldRequireFileUpload: true,
-      order: 1,
-    },
-  })
-
   // Assignment 4: Draft
   const assignment4 = await prisma.assignment.create({
     data: {
