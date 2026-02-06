@@ -64,10 +64,8 @@ export default function GradingPage({ params }: GradingPageProps) {
   return (
     <div className="space-y-6">
       <FormHeaderBase
-        showBackButton={false}
-        showBackButtonText={true}
+        showBackButton={true}
         backButtonIcon={FORM_HEADER_ICONS.ARROW_LEFT}
-        backButtonText="Quay lại"
         title="Chấm bài tập"
         description="Đánh giá bài làm của học sinh"
         onBack={handleGoBack}

@@ -71,8 +71,7 @@ export default function EditAssignmentPage({ params }: EditAssignmentPageProps) 
       <FormHeaderBase
         title="Chỉnh sửa bài tập"
         description="Chỉnh sửa thông tin bài tập"
-        showBackButton={false}
-        showBackButtonText={true}
+        showBackButton={true}
         backButtonIcon={FORM_HEADER_ICONS.ARROW_LEFT}
         onBack={handleBack}
         searchComponent={<AutoSaveIndicator status={saveStatus} lastSavedAt={lastSavedAt} />}

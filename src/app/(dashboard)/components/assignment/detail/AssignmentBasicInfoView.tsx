@@ -37,33 +37,32 @@ export function AssignmentBasicInfoView({
   )
   return (
     <div className="bg-background rounded-[22px] p-6 border border-border space-y-6">
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex-1">
-          <label className="block text-sm font-bold text-gray-900 mb-2">Tên bài tập</label>
-          <p className="text-foreground border border-gray-200 rounded-lg p-3">
-            {assignmentName || "-"}
-          </p>
+      <div>
+        <div className="flex items-center justify-between gap-4 mb-2 ">
+          <label className="text-sm font-bold text-gray-900">Tên bài tập</label>
+          <div className="flex items-center gap-3">
+            {assignmentStatus && ASSIGNMENT_STATUS_UI[assignmentStatus] && (
+              <span
+                className={`flex items-center px-3 py-2 text-xs font-semibold rounded-lg whitespace-nowrap ${ASSIGNMENT_STATUS_UI[assignmentStatus].className}`}
+              >
+                {ASSIGNMENT_STATUS_UI[assignmentStatus].label}
+              </span>
+            )}
+            {onEdit && (
+              <button
+                onClick={onEdit}
+                className="flex items-center gap-2 px-3 py-2 bg-primary hover:bg-primary/90 rounded-lg transition-colors text-white text-xs font-semibold"
+                title="Chỉnh sửa"
+              >
+                <Edit2 size={16} />
+                Chỉnh sửa
+              </button>
+            )}
+          </div>
         </div>
-
-        <div className="flex items-end gap-3">
-          {assignmentStatus && ASSIGNMENT_STATUS_UI[assignmentStatus] && (
-            <span
-              className={`flex items-center px-3 py-2 text-xs font-semibold rounded-lg whitespace-nowrap ${ASSIGNMENT_STATUS_UI[assignmentStatus].className}`}
-            >
-              {ASSIGNMENT_STATUS_UI[assignmentStatus].label}
-            </span>
-          )}
-          {onEdit && (
-            <button
-              onClick={onEdit}
-              className="flex items-center gap-2 px-3 py-2 bg-primary hover:bg-primary/90 rounded-lg transition-colors text-white text-xs font-semibold"
-              title="Chỉnh sửa"
-            >
-              <Edit2 size={16} />
-              Chỉnh sửa
-            </button>
-          )}
-        </div>
+        <p className="text-foreground border border-gray-200 rounded-lg p-3 w-1/2">
+          {assignmentName || "-"}
+        </p>
       </div>
 
       {description && (
