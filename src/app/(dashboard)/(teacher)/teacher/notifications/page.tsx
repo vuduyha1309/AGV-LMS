@@ -21,7 +21,7 @@ export default function TeacherNotificationsPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">
+          <h2 className="text-2xl font-bold tracking-tight">
             {NOTIFICATION_PAGE_LABELS.PAGE_TITLE}
           </h2>
           <p className="text-muted-foreground mt-1">{NOTIFICATION_PAGE_LABELS.PAGE_DESCRIPTION}</p>

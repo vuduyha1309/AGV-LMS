@@ -10,7 +10,7 @@ export function SidebarLogo() {
               <Image src="/image.webp" alt="AGV Academy Logo" width={140} height={60} />
             </div>
             <div>
-              <p className="text-md">Hệ thống quản lý học tập</p>
+              <p className="text-sm text-gray-600 font-normal">Hệ thống quản lý học tập</p>
             </div>
           </div>
         </SidebarMenuItem>

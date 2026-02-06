@@ -130,7 +130,7 @@ export const ResetPasswordForm = () => {
       </div>
 
       <div className="pt-2">
-        <Button type="submit" className="w-full" disabled={isLoading} size="lg">
+        <Button type="submit" className="w-full rounded-full" disabled={isLoading} size="lg">
           {isLoading ? RESET_PASSWORD_UI.FORM.BTN_LOADING : RESET_PASSWORD_UI.FORM.BTN_SUBMIT}
         </Button>
       </div>

@@ -4,7 +4,7 @@ export const AuthLayout: React.FC<{ children: React.ReactNode }> = ({ children }
   return (
     <div className="min-h-screen w-full bg-muted/40 flex flex-col items-center justify-center p-4">
       {/* Main Card */}
-      <div className="w-full max-w-[448px] bg-card rounded-2xl shadow-xs border border-border p-8 md:p-10">
+      <div className="w-full max-w-[385px] bg-card rounded-2xl shadow-xs border border-border p-8 md:p-10">
         {children}
       </div>
 

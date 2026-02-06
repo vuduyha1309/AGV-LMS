@@ -76,7 +76,12 @@ export const ForgotPasswordForm = () => {
   return (
     <>
       <form ref={formRef} onSubmit={handleSubmit} className="space-y-5" noValidate>
-        <div className="space-y-2">
+        <div className="space-y-1">
+          <p className="text-sm text-muted-foreground">
+            Nhập email của bạn để nhận liên kết khôi phục mật khẩu.
+          </p>
+        </div>
+        <div className="space-y-1">
           <label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
             Địa chỉ Email
           </label>
@@ -92,7 +97,7 @@ export const ForgotPasswordForm = () => {
         </div>
 
         <div className="pt-2">
-          <Button type="submit" className="w-full" disabled={isLoading} size="lg">
+          <Button type="submit" className="w-full rounded-full" disabled={isLoading} size="lg">
             {isLoading ? "Đang gửi..." : "Gửi liên kết khôi phục"}
           </Button>
         </div>

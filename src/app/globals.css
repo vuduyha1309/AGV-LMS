@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --radius: 0.875rem;
+  --radius: 1rem;
   --background: oklch(100% 0 0);
   --foreground: oklch(14.5% 0 0);
   --card: oklch(100% 0 0);

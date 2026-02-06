@@ -12,7 +12,7 @@ export default function StudentSettingsPage() {
     <div className="space-y-8 px-4 lg:px-6">
       {/* Page Header */}
       <div>
-        <h2 className="text-3xl font-bold tracking-tight">{SETTINGS_LABELS.PAGE_TITLE}</h2>
+        <h2 className="text-2xl font-bold tracking-tight">{SETTINGS_LABELS.PAGE_TITLE}</h2>
         <p className="text-muted-foreground mt-1">{SETTINGS_LABELS.PAGE_DESCRIPTION}</p>
       </div>
 

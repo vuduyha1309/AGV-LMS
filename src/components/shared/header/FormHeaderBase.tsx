@@ -34,7 +34,7 @@ interface FormHeaderBaseProps {
 
 export function FormHeaderBase({
   containerClassName,
-  titleClassName = "text-3xl font-bold tracking-tight",
+  titleClassName = "text-2xl font-bold tracking-tight",
   descriptionClassName = "text-base text-muted-foreground font-medium",
   title,
   description,
@@ -122,7 +122,7 @@ export function FormHeaderBase({
                   className={`gap-1 px-2 sm:px-4 py-1 sm:py-2 h-auto text-xs sm:text-sm rounded-2xl sm:rounded-3xl whitespace-nowrap ${
                     action.variant === "outline"
                       ? "font-bold"
-                      : "bg-primary shadow-xl shadow-primary/20 text-primary-foreground hover:bg-primary/90 font-bold"
+                      : "bg-primary shadow-xl border text-primary-foreground hover:bg-primary/90 font-bold"
                   }`}
                 >
                   {Icon && <Icon className="h-3 w-3 sm:h-4 sm:w-4" />}
