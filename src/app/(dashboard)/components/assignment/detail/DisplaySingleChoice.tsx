@@ -91,7 +91,7 @@ export function DisplaySingleChoice({
                   value={indexToLetter(idx)}
                   onChange={(e) => onAnswerChange?.(e.target.value)}
                   disabled={isTeacherView}
-                  checked={correctAnswerIndex === idx}
+                  checked={submittedAnswerIndex === idx}
                   className="flex-shrink-0 w-4 h-4 accent-blue-500 disabled:cursor-not-allowed"
                 />
               )}

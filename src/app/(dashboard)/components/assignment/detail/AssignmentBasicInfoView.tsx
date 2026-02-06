@@ -45,10 +45,10 @@ export function AssignmentBasicInfoView({
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-end gap-3">
           {assignmentStatus && ASSIGNMENT_STATUS_UI[assignmentStatus] && (
             <span
-              className={`inline-block px-3 py-1 text-xs font-semibold rounded-lg whitespace-nowrap ${ASSIGNMENT_STATUS_UI[assignmentStatus].className}`}
+              className={`flex items-center px-3 py-2 text-xs font-semibold rounded-lg whitespace-nowrap ${ASSIGNMENT_STATUS_UI[assignmentStatus].className}`}
             >
               {ASSIGNMENT_STATUS_UI[assignmentStatus].label}
             </span>
@@ -56,10 +56,10 @@ export function AssignmentBasicInfoView({
           {onEdit && (
             <button
               onClick={onEdit}
-              className="flex items-center gap-2 px-3 py-2 bg-primary hover:bg-primary/90 rounded-lg transition-colors text-white text-sm font-semibold"
+              className="flex items-center gap-2 px-3 py-2 bg-primary hover:bg-primary/90 rounded-lg transition-colors text-white text-xs font-semibold"
               title="Chỉnh sửa"
             >
-              <Edit2 size={18} />
+              <Edit2 size={16} />
               Chỉnh sửa
             </button>
           )}

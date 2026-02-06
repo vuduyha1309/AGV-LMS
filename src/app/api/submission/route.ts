@@ -1,4 +1,5 @@
 import { AUTH_ERRORS } from "@/lib/constants"
+import { SUBMISSION_ERROR_MESSAGES } from "@/lib/constants/submission.constants"
 import { NotificationService } from "@/lib/hooks/services/notification.service"
 import { SubmissionStatus } from "@prisma/client"
 import db from "db"
@@ -99,7 +100,7 @@ export async function GET(request: NextRequest) {
         success: true,
         autoSubmittedCount: 0,
         processedSubmissions: [],
-        message: "No expired submissions found",
+        message: SUBMISSION_ERROR_MESSAGES.NO_EXPIRED_SUBMISSIONS,
       })
     }
     const updateResult = await db.submission.updateMany({
@@ -130,7 +131,7 @@ export async function GET(request: NextRequest) {
       message: `Auto-submitted ${updateResult.count} expired submissions`,
     })
   } catch (error) {
-    console.error("Error in auto-submit API:", error)
+    console.error(SUBMISSION_ERROR_MESSAGES.ERROR_IN_AUTO_SUBMIT, error)
     return NextResponse.json(
       {
         success: false,

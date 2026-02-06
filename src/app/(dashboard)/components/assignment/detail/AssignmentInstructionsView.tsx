@@ -1,5 +1,6 @@
 "use client"
 
+import { EmptyState } from "@/components/shared/empty-state"
 import { LINK_COLORS } from "@/lib/constants"
 import { useExpandableText } from "@/lib/hooks/assignment/useExpandableText"
 
@@ -14,7 +15,7 @@ export function AssignmentInstructionsView({ instructions }: AssignmentInstructi
   )
 
   if (!instructions) {
-    return null
+    return <EmptyState variant="assignment" title="Chưa có hướng dẫn" size="sm" />
   }
 
   return (

@@ -43,6 +43,8 @@ type AssignmentInfoCardProps = Partial<
   onFilesChange?: (files: { questionId: string; files: File[] }[]) => void
   submittedAnswers?: StudentSubmissionAnswer[]
   questionsCardRef?: React.Ref<HTMLDivElement>
+  submissionId?: string
+  assignmentId?: string
 }
 
 export function AssignmentInfoCard({
@@ -67,6 +69,8 @@ export function AssignmentInfoCard({
   onFilesChange,
   submittedAnswers,
   questionsCardRef,
+  submissionId,
+  assignmentId,
 }: AssignmentInfoCardProps) {
   const [activeTab, setActiveTab] = useState(CREATE_ASSIGNMENT_TABS.QUESTION)
   const tabsArray = CREATE_ASSIGNMENT_TABS_ARRAY
@@ -100,8 +104,11 @@ export function AssignmentInfoCard({
                     ref={questionsCardRef}
                     questions={questions}
                     initialAnswers={answers}
+                    submittedAnswers={submittedAnswers}
                     onAnswersChange={onAnswersChange}
                     onFilesChange={onFilesChange}
+                    submissionId={submissionId}
+                    assignmentId={assignmentId}
                   />
                 ) : (
                   <StudentAssignmentReviewCard

@@ -2,6 +2,7 @@
 
 import { PaginationControls } from "@/app/(dashboard)/components/assignment/detail/PaginationControls"
 import { QuestionCard } from "@/app/(dashboard)/components/assignment/detail/QuestionCard"
+import { EmptyState } from "@/components/shared/empty-state"
 import { ANSWER_DISPLAY_COLORS, ASSIGNMENT_PAGINATION } from "@/lib/constants"
 import { usePagination } from "@/lib/hooks/assignment/usePagination"
 
@@ -32,7 +33,7 @@ export function TeacherAssignmentQuestionsCard({ questions }: TeacherAssignmentQ
     itemsPerPage: ASSIGNMENT_PAGINATION.QUESTIONS_PER_PAGE,
   })
   if (!questions || questions.length === 0) {
-    return null
+    return <EmptyState variant="assignment" title="Chưa có câu hỏi nào" size="sm" />
   }
   const getQuestionIndex = (idx: number) =>
     (currentPage - 1) * ASSIGNMENT_PAGINATION.QUESTIONS_PER_PAGE + idx + 1

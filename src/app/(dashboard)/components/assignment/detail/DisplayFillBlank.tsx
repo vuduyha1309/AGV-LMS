@@ -3,9 +3,12 @@
 import { AnswerInput } from "@/app/(dashboard)/components/assignment/detail/AnswerInput"
 import { FileListDisplay } from "@/app/(dashboard)/components/assignment/detail/FileListDisplay"
 import { FileUploadArea } from "@/app/(dashboard)/components/assignment/detail/FileUploadArea"
+import { PreviouslyUploadedFiles } from "@/app/(dashboard)/components/assignment/detail/PreviouslyUploadedFiles"
 import { extractAnswerValue } from "@/lib/helpers/extract-answer-value"
-import { validateFiles } from "@/lib/helpers/file-validation"
-import { useEffect, useState } from "react"
+import { useAutoUploadFiles } from "@/lib/hooks/student/useAutoUploadFiles"
+import { useDeleteSubmissionFile } from "@/lib/hooks/student/useDeleteSubmissionFile"
+import { useFileSelection } from "@/lib/hooks/student/useFileSelection"
+import { useSubmittedAnswer } from "@/lib/hooks/student/useSubmittedAnswer"
 
 export interface DisplayFillBlankProps {
   question: string | null
@@ -15,7 +18,9 @@ export interface DisplayFillBlankProps {
   correctAnswer?: unknown
   submittedAnswer?: unknown
   shouldRequireFileUpload?: boolean
-  onValidationError?: (message: string) => void
+  submissionId?: string
+  assignmentId?: string
+  questionId?: string
 }
 
 export function DisplayFillBlank({
@@ -26,54 +31,57 @@ export function DisplayFillBlank({
   correctAnswer,
   submittedAnswer,
   shouldRequireFileUpload,
-  onValidationError,
+  submissionId,
+  assignmentId,
+  questionId,
 }: DisplayFillBlankProps) {
-  const [files, setFiles] = useState<File[]>([])
-  const [answerValue, setAnswerValue] = useState("")
-  const [fileError, setFileError] = useState<string>("")
+  const { answerValue, setAnswerValue, previouslyUploadedFiles, setPreviouslyUploadedFiles } =
+    useSubmittedAnswer({
+      correctAnswer,
+      submittedAnswer,
+      isTeacherView,
+    })
 
-  const correctAnswerValue = extractAnswerValue(correctAnswer)
-  const submittedAnswerValue = extractAnswerValue(submittedAnswer)
+  const { files, fileError, handleFileChange, removeFile } = useFileSelection({
+    maxTotalFiles: 10,
+    existingFiles: previouslyUploadedFiles,
+    onFileChange,
+  })
 
-  useEffect(() => {
-    if (isTeacherView && submittedAnswerValue && typeof submittedAnswerValue === "string") {
-      setAnswerValue(submittedAnswerValue)
-    } else if (!isTeacherView && correctAnswerValue && typeof correctAnswerValue === "string") {
-      setAnswerValue(correctAnswerValue)
-    }
-  }, [correctAnswerValue, submittedAnswerValue, isTeacherView])
+  const { uploadedFiles } = useAutoUploadFiles({
+    files,
+    submissionId,
+    assignmentId,
+    questionId,
+    isTeacherView,
+  })
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files) {
-      const newFiles = Array.from(e.target.files)
+  const { handleDeleteFile } = useDeleteSubmissionFile({
+    submissionId,
+  })
 
-      const validation = validateFiles(newFiles)
-      if (validation.hasError) {
-        setFileError(validation.message)
-        return
+  const handleRemoveFile = async (index: number) => {
+    if (index < 0 || index >= files.length) return
+
+    const fileToRemove = files[index]
+
+    // Check if this file was already uploaded
+    const uploadedFile = uploadedFiles.find((f) => f.fileName === fileToRemove.name)
+    if (uploadedFile) {
+      try {
+        await handleDeleteFile(uploadedFile.fileId)
+      } catch (error) {
+        console.error("Failed to delete file from DB:", error)
       }
-
-      if (shouldRequireFileUpload && newFiles.length === 0) {
-        onValidationError?.("Vui lòng chọn tệp để tải lên")
-        setFileError("Vui lòng chọn tệp để tải lên")
-        return
-      }
-
-      setFileError("")
-      setFiles(newFiles)
-      onFileChange?.(newFiles)
     }
+
+    // Remove from selected files
+    removeFile(index)
   }
 
   const handleAnswerChange = (value: string) => {
     setAnswerValue(value)
     onAnswerChange?.(value)
-  }
-
-  const removeFile = (index: number) => {
-    const newFiles = files.filter((_, i) => i !== index)
-    setFiles(newFiles)
-    onFileChange?.(newFiles)
   }
 
   return (
@@ -82,7 +90,8 @@ export function DisplayFillBlank({
         value={answerValue}
         question={question}
         isTeacherView={isTeacherView}
-        correctAnswer={typeof correctAnswerValue === "string" ? correctAnswerValue : undefined}
+        correctAnswer={extractAnswerValue(correctAnswer) || undefined}
+        submittedAnswer={submittedAnswer}
         onChange={handleAnswerChange}
       />
       <div className="mt-3">
@@ -98,9 +107,18 @@ export function DisplayFillBlank({
           files={files}
           isTeacherView={isTeacherView}
           shouldRequireFileUpload={shouldRequireFileUpload}
-          onRemoveFile={removeFile}
+          onRemoveFile={handleRemoveFile}
         />
       </div>
+      {!isTeacherView && (
+        <PreviouslyUploadedFiles
+          files={previouslyUploadedFiles}
+          submissionId={submissionId}
+          onDeleteSuccess={(fileId) => {
+            setPreviouslyUploadedFiles(previouslyUploadedFiles.filter((f) => f.id !== fileId))
+          }}
+        />
+      )}
     </div>
   )
 }
