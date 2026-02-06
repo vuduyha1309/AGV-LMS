@@ -3,10 +3,10 @@
 import { ReportAssignments } from "@/app/(dashboard)/components/schedule/report/ReportAssignments"
 import { ReportLearningProgress } from "@/app/(dashboard)/components/schedule/report/ReportLearningProgress"
 import { SubmittedExercises } from "@/app/(dashboard)/components/schedule/report/SubmittedExercises"
+import { EmptyState } from "@/components/shared/empty-state"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { TeacherReportItem } from "@/lib/types/report.types"
 import { MessageSquare } from "lucide-react"
-import Image from "next/image"
 
 interface ReportDetailDialogProps {
   report: TeacherReportItem
@@ -48,9 +48,7 @@ export const ReportDetailDialog = ({ report, open, onOpenChange }: ReportDetailD
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="space-y-6">
             <ReportLearningProgress items={completedLessons} scheduled={scheduledCount} />
-
             <SubmittedExercises items={submittedAssignments} />
-
             <ReportAssignments assignments={gradedAssignments} />
           </div>
 
@@ -66,14 +64,13 @@ export const ReportDetailDialog = ({ report, open, onOpenChange }: ReportDetailD
                     {note}
                   </p>
                 ) : (
-                  <div className="h-full flex flex-col items-center justify-center text-center py-8">
-                    <div className="relative w-20 h-20 mb-3 opacity-60">
-                      <Image src="/Union.svg" alt="No Note" fill className="object-contain" />
-                    </div>
-                    <p className="text-sm font-medium text-foreground">Không có ghi chú</p>
-                    <p className="text-xs text-muted-foreground mt-1">
-                      Sinh viên không để lại lời nhắn nào trong báo cáo này.
-                    </p>
+                  <div className="h-full flex items-center justify-center py-8">
+                    <EmptyState
+                      variant="discussion"
+                      title="Không có ghi chú"
+                      description="Sinh viên không để lại lời nhắn nào trong báo cáo này."
+                      size="sm"
+                    />
                   </div>
                 )}
               </div>

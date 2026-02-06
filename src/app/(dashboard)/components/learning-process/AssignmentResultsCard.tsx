@@ -1,11 +1,11 @@
 "use client"
 
+import { EmptyState } from "@/components/shared/empty-state"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { formatDate } from "@/lib/helpers/format-date"
 import { getScoreColor } from "@/lib/helpers/score-color.helper"
 import { cn } from "@/lib/utils"
-import Image from "next/image"
 
 interface AssignmentData {
   id: string
@@ -27,11 +27,13 @@ export const AssignmentResultsCard = ({ assignments }: { assignments: Assignment
 
       <CardContent className="p-6 space-y-4">
         {assignments.length === 0 && (
-          <div className="flex flex-col items-center justify-center py-8 text-center">
-            <div className="relative w-20 h-20 mb-3 opacity-80">
-              <Image src="/Group 62469.svg" alt="No Assignments" fill className="object-contain" />
-            </div>
-            <p className="text-muted-foreground text-sm">Chưa có bài tập nào.</p>
+          <div className="py-8">
+            <EmptyState
+              variant="assignment"
+              title="Chưa có bài tập nào"
+              description="Bạn chưa có bài tập nào trong danh sách."
+              size="sm"
+            />
           </div>
         )}
 

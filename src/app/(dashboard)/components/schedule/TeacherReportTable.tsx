@@ -48,11 +48,11 @@ export const TeacherReportTable = ({ reports }: Props) => {
 
 const ReportEmptyState = () => (
   <TableRow>
-    <TableCell colSpan={5}>
+    <TableCell colSpan={5} className="h-64">
       <EmptyState
         variant="list"
-        title="Chưa có báo cáo nào trong khoảng thời gian này."
-        size="sm"
+        title="Không có báo cáo nào"
+        description="Chưa có báo cáo nào được gửi trong khoảng thời gian này."
       />
     </TableCell>
   </TableRow>

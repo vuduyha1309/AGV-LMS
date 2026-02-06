@@ -1,9 +1,9 @@
 doctype html
-html(lang="vi")
+html(lang="en")
   head
     meta(charset="UTF-8")
     meta(name="viewport", content="width=device-width, initial-scale=1.0")
-    title Báo Cáo Ngày
+    title Daily Report
     style.
       @import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap');
 
@@ -19,6 +19,14 @@ html(lang="vi")
       
       .container { max-width: 800px; margin: 0 auto; padding: 20px; }
       
+      /* INTRO TEXT */
+      .intro-text {
+        font-size: 14px;
+        color: #000;
+        margin-bottom: 20px;
+        line-height: 1.6;
+      }
+
       /* HEADER: Avatar & Info */
       .header-table { width: 100%; margin-bottom: 20px; border-collapse: collapse; border: none; }
       .avatar-cell { width: 50px; vertical-align: top; padding-right: 12px; }
@@ -47,10 +55,10 @@ html(lang="vi")
         margin-bottom: 8px; 
         color: #000; 
         text-transform: uppercase; 
-        margin-top: 20px;
+        margin-top: 25px; 
       }
       
-      .data-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 13px; }
+      .data-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 13px; }
       
       /* TABLE HEADER */
       .data-table th { 
@@ -69,7 +77,7 @@ html(lang="vi")
       .score-text { font-weight: 700; color: #0099cc; }
       
       /* NOTE */
-      .note-content { font-style: italic; color: #4b5563; margin-bottom: 24px; padding-left: 5px;}
+      .note-content { font-style: italic; color: #4b5563; margin-bottom: 24px; padding-left: 5px; white-space: pre-wrap; }
       
       /* FOOTER */
       .footer { margin-top: 40px; font-size: 14px; color: #000; }
@@ -88,56 +96,75 @@ html(lang="vi")
             div.meta-row Sent: #{sentTime}
             div.meta-row To: #{recipients}
 
+      div.intro-text
+        div Hi all,
+        div Please find the status report for today as below.
+
       //--- 2. REPORT TITLE ---
       div.report-title [#{studentName}] - DAILY STATUS REPORT – #{date}
 
-      //--- 3. TABLE 1: SUBMITTED ---
-      div.section-title 1. BÀI TẬP ĐÃ NỘP (SUBMITTED EXERCISES)
+      //--- 3. SECTION 1: LEARNING PROGRESS (Placed at Top) ---
+      div.section-title 1. LEARNING PROGRESS
       table.data-table
         thead
           tr
-            th(style="width: 75%") Tên bài tập
-            th(style="width: 25%") Trạng thái
+            th(style="width: 75%") Lesson Name
+            th(style="width: 25%") Status
+        tbody
+          if stats.completedLessons.length > 0
+            each item in stats.completedLessons
+              tr
+                td #{item.title}
+                td
+                  span(class=item.statusClass) #{item.statusText}
+          else
+            tr
+              td(colspan="2" style="text-align: center; color: #6b7280; font-style: italic; padding: 15px;") No lessons completed today.
+
+      //--- 4. SECTION 2: SUBMITTED EXERCISES ---
+      div.section-title 2. SUBMITTED EXERCISES
+      table.data-table
+        thead
+          tr
+            th(style="width: 75%") Exercise Name
+            th(style="width: 25%") Status
         tbody
           if stats.submittedAssignments.length > 0
             each item in stats.submittedAssignments
               tr
                 td #{item.title}
                 td
-                  if item.status === 'LATE'
-                    span.status-late Trễ hạn
-                  else
-                    span.status-ontime Đúng hạn
+                  span(class=item.statusClass) #{item.statusText}
           else
             tr
-              td(colspan="2" style="text-align: center; color: #6b7280; font-style: italic; padding: 15px;") Không có bài tập nào nộp hôm nay.
+              td(colspan="2" style="text-align: center; color: #6b7280; font-style: italic; padding: 15px;") No assignments submitted today.
 
-      //--- 4. TABLE 2: GRADED ---
-      div.section-title 2. KẾT QUẢ BÀI TẬP (GRADED EXERCISES)
+      //--- 5. SECTION 3: GRADED EXERCISES ---
+      div.section-title 3. GRADED EXERCISES
       table.data-table
         thead
           tr
-            th(style="width: 75%") Tên bài tập
-            th(style="width: 25%") Điểm số
+            th(style="width: 75%") Exercise Name
+            th(style="width: 25%") Score
         tbody
           if stats.gradedAssignments.length > 0
             each item in stats.gradedAssignments
               tr
                 td #{item.title}
-                td.score-text #{item.score}/#{item.maxScore}
+                td.score-text #{item.scoreDisplay}
           else
             tr
-              td(colspan="2" style="text-align: center; color: #6b7280; font-style: italic; padding: 15px;") Không có bài tập nào được chấm hôm nay.
+              td(colspan="2" style="text-align: center; color: #6b7280; font-style: italic; padding: 15px;") No assignments graded today.
 
-      //--- 5. NOTE ---
-      div.section-title 3. GHI CHÚ (NOTE / ISSUES)
+      //--- 6. SECTION 4: NOTE ---
+      div.section-title 4. NOTE / ISSUES
       div.note-content
         if note && note.length > 0
           | #{note}
         else
           span(style="opacity: 0.6") None
 
-      //--- 6. FOOTER ---
+      //--- 7. FOOTER ---
       div.footer
         div Best regards,
         div.footer-sign #{studentName}
