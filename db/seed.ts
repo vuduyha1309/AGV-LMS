@@ -431,55 +431,55 @@ const seed = async () => {
         assignmentId: assignment1.id,
         question: "Next.js sử dụng framework nào?",
         content: {
-          type: "multiple_choice",
-          options: ["A. Angular", "B. Vue", "C. React", "D. Svelte"],
+          type: "single-choice",
+          options: ["Angular", "Vue", "React", "Svelte"],
         },
-        answer: { correct: "C" },
+        answer: { index: 2, value: "C" },
         order: 1,
       },
       {
         assignmentId: assignment1.id,
         question: "Thư mục nào chứa các route trong App Router?",
         content: {
-          type: "multiple_choice",
-          options: ["A. pages", "B. app", "C. routes", "D. src"],
+          type: "single-choice",
+          options: ["pages", "app", "routes", "src"],
         },
-        answer: { correct: "B" },
+        answer: { index: 1, value: "B" },
         order: 2,
       },
       {
         assignmentId: assignment1.id,
         question: "Server Component là gì?",
         content: {
-          type: "multiple_choice",
+          type: "single-choice",
           options: [
-            "A. Component chạy trên client",
-            "B. Component chạy trên server",
-            "C. Component hybrid",
-            "D. API endpoint",
+            "Component chạy trên client",
+            "Component chạy trên server",
+            "Component hybrid",
+            "API endpoint",
           ],
         },
-        answer: { correct: "B" },
+        answer: { index: 1, value: "B" },
         order: 3,
       },
       {
         assignmentId: assignment1.id,
         question: "File nào định nghĩa layout chung?",
         content: {
-          type: "multiple_choice",
-          options: ["A. page.tsx", "B. layout.tsx", "C. template.tsx", "D. root.tsx"],
+          type: "single-choice",
+          options: ["page.tsx", "layout.tsx", "template.tsx", "root.tsx"],
         },
-        answer: { correct: "B" },
+        answer: { index: 1, value: "B" },
         order: 4,
       },
       {
         assignmentId: assignment1.id,
         question: "Prisma là gì?",
         content: {
-          type: "multiple_choice",
-          options: ["A. CSS Framework", "B. ORM", "C. Testing Library", "D. State Management"],
+          type: "single-choice",
+          options: ["CSS Framework", "ORM", "Testing Library", "State Management"],
         },
-        answer: { correct: "B" },
+        answer: { index: 1, value: "B" },
         order: 5,
       },
     ],
@@ -504,22 +504,22 @@ const seed = async () => {
       {
         assignmentId: assignment2.id,
         question: "Hook ____ được sử dụng để quản lý state trong functional component.",
-        content: { type: "fill_blank" },
-        answer: { correct: "useState" },
+        content: { type: "fill-blank", options: ["", "", "", ""] },
+        answer: { value: "useState" },
         order: 1,
       },
       {
         assignmentId: assignment2.id,
         question: "Hook ____ được sử dụng để thực hiện side effects.",
-        content: { type: "fill_blank" },
-        answer: { correct: "useEffect" },
+        content: { type: "fill-blank", options: ["", "", "", ""] },
+        answer: { value: "useEffect" },
         order: 2,
       },
       {
         assignmentId: assignment2.id,
         question: "Hook ____ giúp tối ưu performance bằng cách memoize giá trị.",
-        content: { type: "fill_blank" },
-        answer: { correct: "useMemo" },
+        content: { type: "fill-blank", options: ["", "", "", ""] },
+        answer: { value: "useMemo" },
         order: 3,
       },
     ],
@@ -537,16 +537,6 @@ const seed = async () => {
       canSubmitLate: true,
       tags: ["Database", "Prisma", "Design"],
       createdBy: teacher.id,
-    },
-  })
-
-  await prisma.assignmentQuestion.create({
-    data: {
-      assignmentId: assignment3.id,
-      question: "Nộp file ERD và schema.prisma",
-      content: { type: "file_upload", allowedTypes: [".png", ".jpg", ".prisma", ".pdf"] },
-      shouldRequireFileUpload: true,
-      order: 1,
     },
   })
 
@@ -712,21 +702,21 @@ const seed = async () => {
         assignmentQuestionId: (await prisma.assignmentQuestion.findFirst({
           where: { assignmentId: assignment1.id, order: 1 },
         }))!.id,
-        answer: { selected: "C" },
+        answer: { index: 2, value: "C" },
       },
       {
         submissionId: submission1.id,
         assignmentQuestionId: (await prisma.assignmentQuestion.findFirst({
           where: { assignmentId: assignment1.id, order: 2 },
         }))!.id,
-        answer: { selected: "B" },
+        answer: { index: 1, value: "B" },
       },
       {
         submissionId: submission1.id,
         assignmentQuestionId: (await prisma.assignmentQuestion.findFirst({
           where: { assignmentId: assignment1.id, order: 3 },
         }))!.id,
-        answer: { selected: "A" },
+        answer: { index: 1, value: "A" },
       },
     ],
   })
