@@ -1,5 +1,6 @@
 import { AUTH_ERRORS } from "@/lib/constants"
 import { SUBMISSION_ERROR_MESSAGES } from "@/lib/constants/submission.constants"
+import { updateEnrollmentsAfterLessons } from "@/lib/hooks/services/enrollment.service"
 import { NotificationService } from "@/lib/hooks/services/notification.service"
 import { SubmissionStatus } from "@prisma/client"
 import db from "db"
@@ -15,6 +16,7 @@ async function getExpiredSubmissions() {
       submittedAt: true,
       assignmentId: true,
       studentId: true,
+      lessonId: true,
       assignment: {
         select: {
           id: true,
@@ -22,6 +24,7 @@ async function getExpiredSubmissions() {
           title: true,
           lessons: {
             select: {
+              id: true,
               module: {
                 select: {
                   course: {
@@ -49,6 +52,7 @@ async function getExpiredSubmissions() {
     id: string
     assignmentId: string
     studentId: string
+    lessonId: string | null
     studentName: string | null
     assignmentTitle: string | null
     teacherId: string
@@ -69,6 +73,7 @@ async function getExpiredSubmissions() {
           id: submission.id,
           assignmentId: submission.assignmentId,
           studentId: submission.studentId,
+          lessonId: submission.lessonId,
           studentName: submission.student.name,
           assignmentTitle: submission.assignment.title,
           teacherId: courseTeacherId,
@@ -114,6 +119,51 @@ export async function GET(request: NextRequest) {
         status: SubmissionStatus.SUBMITTED,
       },
     })
+
+    // Mark lessons as completed and update progress
+    const submissionsByStudent = new Map<string, string[]>()
+    for (const submission of expiredSubmissions) {
+      if (!submissionsByStudent.has(submission.studentId)) {
+        submissionsByStudent.set(submission.studentId, [])
+      }
+      if (submission.lessonId) {
+        const lessons = submissionsByStudent.get(submission.studentId)
+        if (lessons) {
+          lessons.push(submission.lessonId)
+        }
+      }
+    }
+
+    // Update user progress and enrollments for each student
+    const submissionEntries = Array.from(submissionsByStudent.entries())
+    for (const [studentId, lessonIds] of submissionEntries) {
+      if (lessonIds.length > 0) {
+        // Mark lessons as completed
+        for (const lessonId of lessonIds) {
+          await db.userProgress.upsert({
+            where: {
+              studentId_lessonId: {
+                studentId,
+                lessonId,
+              },
+            },
+            update: {
+              isCompleted: true,
+              completedAt: new Date(),
+            },
+            create: {
+              studentId,
+              lessonId,
+              isCompleted: true,
+              completedAt: new Date(),
+            },
+          })
+        }
+
+        // Update enrollments
+        await updateEnrollmentsAfterLessons(db, studentId, lessonIds)
+      }
+    }
 
     await NotificationService.notifyAutoSubmittedAssignments(
       expiredSubmissions.map((s) => ({
