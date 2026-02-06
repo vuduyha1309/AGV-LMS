@@ -3,6 +3,7 @@
 import { PaginationControls } from "@/app/(dashboard)/components/assignment/detail/PaginationControls"
 import { StudentQuestionItem } from "@/app/(dashboard)/components/assignment/detail/StudentQuestionItem"
 import { StudentSubmissionAnswer } from "@/app/(dashboard)/data/queries/assigment/get-student-assignment-detail.query"
+import { EmptyState } from "@/components/shared/empty-state"
 import { ANSWER_DISPLAY_COLORS, ASSIGNMENT_PAGINATION } from "@/lib/constants"
 import { useHandleAnswerQuestions } from "@/lib/hooks/assignment/useHandleAnswerQuestions"
 import { usePagination } from "@/lib/hooks/assignment/usePagination"
@@ -63,7 +64,7 @@ export const StudentAssignmentQuestionsCard = forwardRef<
   })
 
   if (!questions || questions.length === 0) {
-    return null
+    return <EmptyState variant="assignment" title="Chưa có câu hỏi nào" size="sm" />
   }
 
   return (
