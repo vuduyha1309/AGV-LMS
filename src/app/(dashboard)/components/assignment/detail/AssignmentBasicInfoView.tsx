@@ -59,7 +59,7 @@ export function AssignmentBasicInfoView({
               className="flex items-center gap-2 px-3 py-2 bg-primary hover:bg-primary/90 rounded-lg transition-colors text-white text-xs font-semibold"
               title="Chỉnh sửa"
             >
-              <Edit2 size={18} />
+              <Edit2 size={16} />
               Chỉnh sửa
             </button>
           )}

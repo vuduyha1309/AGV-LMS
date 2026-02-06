@@ -9,6 +9,7 @@ interface AnswerInputProps {
   question: string | null
   isTeacherView?: boolean
   correctAnswer?: string
+  submittedAnswer?: unknown
   onChange: (value: string) => void
   showInputField?: boolean
 }
@@ -18,6 +19,7 @@ export function AnswerInput({
   question,
   isTeacherView,
   correctAnswer,
+  submittedAnswer,
   onChange,
 }: AnswerInputProps) {
   const isCorrect = !isTeacherView && value === correctAnswer
@@ -61,7 +63,7 @@ export function AnswerInput({
             )}
           </div>
         )}
-        {isTeacherView && value && (
+        {isTeacherView && value && !!submittedAnswer && (
           <div
             className={`p-3 ${ANSWER_DISPLAY_COLORS.SUBMITTED_ANSWER.bg} border ${ANSWER_DISPLAY_COLORS.SUBMITTED_ANSWER.border} rounded-lg`}
           >

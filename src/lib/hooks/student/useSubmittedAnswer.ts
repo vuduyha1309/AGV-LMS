@@ -52,7 +52,11 @@ export function useSubmittedAnswer({
     // Show submitted answer in student view
     if (!isTeacherView && submittedAnswerValue && typeof submittedAnswerValue === "string") {
       setAnswerValue(submittedAnswerValue)
+    } else if (isTeacherView && submittedAnswerValue && typeof submittedAnswerValue === "string") {
+      // Grading view: show submitted answer
+      setAnswerValue(submittedAnswerValue)
     } else if (isTeacherView && correctAnswerValue && typeof correctAnswerValue === "string") {
+      // Detail view: show correct answer (gợi ý chấm bài)
       setAnswerValue(correctAnswerValue)
     }
 
