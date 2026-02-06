@@ -13,6 +13,8 @@ interface AssignmentDetailHeaderProps {
   duration?: number
   submissionStartTime?: Date
   onTimeUp?: () => void
+  onSubmit?: () => Promise<void>
+  isSubmitting?: boolean
 }
 
 export function AssignmentDetailHeader({
@@ -22,6 +24,8 @@ export function AssignmentDetailHeader({
   duration,
   submissionStartTime,
   onTimeUp,
+  onSubmit,
+  isSubmitting = false,
 }: AssignmentDetailHeaderProps) {
   const router = useRouter()
   const ArrowIcon = FORM_HEADER_ICONS.ARROW_LEFT
@@ -52,13 +56,26 @@ export function AssignmentDetailHeader({
             </div>
 
             {duration && (
-              <div className="flex flex-col items-end gap-1 flex-shrink-0">
-                <span className="text-xs text-muted-foreground font-medium">Thời gian còn lại</span>
-                <AssignmentCountdownTimer
-                  duration={duration}
-                  startTime={submissionStartTime}
-                  onTimeUp={onTimeUp}
-                />
+              <div className="flex items-end gap-4 flex-shrink-0">
+                <div className="flex flex-col items-end gap-1">
+                  <span className="text-xs text-muted-foreground font-medium">
+                    Thời gian còn lại
+                  </span>
+                  <AssignmentCountdownTimer
+                    duration={duration}
+                    startTime={submissionStartTime}
+                    onTimeUp={onTimeUp}
+                  />
+                </div>
+                {onSubmit && (
+                  <button
+                    onClick={onSubmit}
+                    disabled={isSubmitting}
+                    className="px-6 py-2 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex-shrink-0"
+                  >
+                    {isSubmitting ? "Đang nộp..." : "Nộp bài"}
+                  </button>
+                )}
               </div>
             )}
           </div>

@@ -9,7 +9,7 @@ import { useBackgroundSubmitTimer } from "@/lib/hooks/assignment/useBackgroundSu
 import { useBreadcrumbLabel } from "@/lib/hooks/common"
 import { useStudentAssignment } from "@/lib/hooks/student/useStudentAssignment"
 import { SubmissionStatus } from "@prisma/client"
-import { use } from "react"
+import { use, useState } from "react"
 
 interface StudentAssignmentDetailPageProps {
   params: Promise<{
@@ -26,6 +26,8 @@ export default function StudentAssignmentDetailPage({
 }: StudentAssignmentDetailPageProps) {
   const { id: assignmentId } = use(params)
   const { lessonId } = use(searchParams || Promise.resolve({ lessonId: undefined }))
+
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const {
     assignmentData,
@@ -58,6 +60,15 @@ export default function StudentAssignmentDetailPage({
         : undefined,
   })
 
+  const handleSubmit = async () => {
+    setIsSubmitting(true)
+    try {
+      await onSubmit("", false)
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
   if (isLoading || !assignmentData) {
     return <DashboardLoading />
   }
@@ -77,6 +88,8 @@ export default function StudentAssignmentDetailPage({
         duration={assignmentData.duration || 0}
         submissionStartTime={assignmentData.submission?.submittedAt}
         onTimeUp={() => onSubmit("", true)}
+        onSubmit={canDoAssignment ? handleSubmit : undefined}
+        isSubmitting={isSubmitting}
       />
 
       <AssignmentContentLayout
@@ -84,7 +97,6 @@ export default function StudentAssignmentDetailPage({
         assignmentData={assignmentData}
         answers={answers}
         onAnswersChange={setAnswers}
-        onSubmit={onSubmit}
         isLoading={isLoading}
         questionsCardRef={questionsCardRef}
         submissionId={submissionId}
