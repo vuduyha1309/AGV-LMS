@@ -18,7 +18,6 @@ export function EditCourseHeader() {
     <PageHeader
       title={COURSE_EDIT_LABELS.PAGE_TITLE}
       description={`${COURSE_EDIT_LABELS.ACTIVE_PROJECT} ${courseName}`}
-      showBackButton
       rightContent={<AutoSaveIndicator status={saveStatus} lastSavedAt={lastSavedAt} />}
       primaryAction={{
         label: isSubmitting ? COURSE_EDIT_LABELS.SAVING_BUTTON : COURSE_EDIT_LABELS.PUBLISH_BUTTON,
