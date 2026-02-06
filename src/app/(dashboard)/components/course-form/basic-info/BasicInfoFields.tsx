@@ -22,9 +22,9 @@ export function BasicInfoFields() {
   const isEditMode = mode === FORM_MODE.EDIT
 
   return (
-    <CardContent className="p-6 md:p-8 space-y-8">
+    <CardContent className="space-y-5">
       {/* Row 1: Title and Category/Status */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
         {/* Title */}
         <FormField
           control={form.control}
@@ -87,7 +87,7 @@ export function BasicInfoFields() {
 
       {/* Row 2: Level and Status (Create Mode Only) */}
       {!isEditMode && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
           <FormField
             control={form.control}
             name="level"

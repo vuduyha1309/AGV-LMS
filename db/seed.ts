@@ -52,7 +52,7 @@ const seed = async () => {
   // 2. Create Users (Teacher & Students)
   const teacher = await prisma.user.create({
     data: {
-      email: "teacher@gmail.com",
+      email: "teacher@agest.vn",
       name: "Thầy Giáo Demo",
       role: UserRole.TEACHER,
       hashedPassword,
@@ -64,7 +64,7 @@ const seed = async () => {
 
   const studentA = await prisma.user.create({
     data: {
-      email: "nguyenvana@example.com",
+      email: "student01@agest.vn",
       hashedPassword,
       role: UserRole.STUDENT,
       name: "Nguyễn Văn A",
@@ -75,7 +75,7 @@ const seed = async () => {
 
   await prisma.user.create({
     data: {
-      email: "student@example.com",
+      email: "student02@agest.vn",
       hashedPassword,
       role: UserRole.STUDENT,
       name: "Sinh Viên Demo",

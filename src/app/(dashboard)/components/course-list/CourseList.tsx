@@ -71,11 +71,11 @@ function CourseListSearch({ placeholder = "Search..." }: { placeholder?: string 
 
   return (
     <div className="relative flex-1 max-w-sm">
-      <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+      <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
       <Input
         value={search}
         placeholder={placeholder}
-        className="pl-9 h-10 bg-input/30 rounded-3xl"
+        className="pl-9 h-8 bg-input/30 rounded-3xl"
         onChange={(e) => setSearch(e.target.value)}
       />
     </div>
@@ -101,8 +101,10 @@ function CourseListFilter<TStatus>({
           key={key}
           variant="outline"
           className={cn(
-            "h-8 cursor-pointer hover:bg-muted bg-input/30 transition-colors",
-            status === key ? "text-foreground border-primary" : "text-muted-foreground"
+            "h-8 cursor-pointer transition-colors",
+            status === key
+              ? "bg-primary text-background border-primary hover:bg-primary/80"
+              : "bg-input/30 text-muted-foreground hover:bg-muted"
           )}
           onClick={() => setStatus(key as TStatus)}
         >
