@@ -14,7 +14,7 @@ export default function LoginPage() {
         <AuthHeader />
       </div>
 
-      <div className="w-full max-w-[448px] bg-card rounded-2xl shadow-xs border border-border/50 p-8 md:p-10">
+      <div className="w-full max-w-[385px] bg-card rounded-2xl shadow-xs border border-border/50 p-8 md:p-5">
         <LoginForm />
       </div>
 

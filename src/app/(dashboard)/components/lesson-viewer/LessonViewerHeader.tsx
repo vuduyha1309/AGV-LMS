@@ -60,7 +60,7 @@ export function LessonViewerHeader() {
           size="icon"
           className={`p-2 rounded-lg transition-colors ${
             isSidebarOpen
-              ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
+              ? "bg-primary text-primary-foreground shadow-lg border"
               : "bg-background/10 text-background hover:bg-background/20"
           }`}
           onClick={toggleSidebar}

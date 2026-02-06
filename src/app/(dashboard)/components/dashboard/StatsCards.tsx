@@ -107,7 +107,7 @@ function StatItem({
       {/* Content */}
       <div>
         {/* Value */}
-        <div className="text-3xl font-bold tracking-tight text-foreground mb-1">
+        <div className="text-2xl font-bold tracking-tight text-foreground mb-1">
           {typeof value === "number" ? value.toLocaleString() : value}
         </div>
 

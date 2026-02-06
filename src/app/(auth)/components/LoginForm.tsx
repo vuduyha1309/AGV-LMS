@@ -110,7 +110,7 @@ export const LoginForm = () => {
         </div>
 
         <div className="pt-2">
-          <Button type="submit" disabled={isLoading} className="w-full" size="lg">
+          <Button type="submit" disabled={isLoading} className="w-full rounded-full" size="lg">
             {isLoading ? LOGIN_UI.FORM.BTN_LOADING : "Đăng nhập"}
           </Button>
         </div>

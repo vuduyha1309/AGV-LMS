@@ -10,16 +10,16 @@ interface RoleSwitcherProps {
 }
 
 export const RoleSwitcher: React.FC<RoleSwitcherProps> = ({ currentRole, onChange }) => {
-  const activeClass = "bg-background text-foreground shadow-sm font-semibold ring-1 ring-border"
+  const activeClass = "bg-primary text-white shadow-sm"
   const inactiveClass =
-    "text-muted-foreground hover:text-foreground font-medium hover:bg-background/50"
+    "bg-gray-100 text-muted-foreground hover:text-foreground font-medium hover:bg-gray-200"
 
   return (
-    <div className="flex bg-muted p-1 rounded-xl mb-6">
+    <div className="flex  border border-gray-200 rounded-full mb-6">
       <button
         type="button"
         onClick={() => onChange("STUDENT")}
-        className={`flex-1 py-2 text-sm rounded-lg transition-colors duration-200 ${
+        className={`flex-1 py-1 text-sm rounded-full transition-colors duration-200 ${
           currentRole === "STUDENT" ? activeClass : inactiveClass
         }`}
       >
@@ -28,7 +28,7 @@ export const RoleSwitcher: React.FC<RoleSwitcherProps> = ({ currentRole, onChang
       <button
         type="button"
         onClick={() => onChange("TEACHER")}
-        className={`flex-1 py-2 text-sm rounded-lg transition-colors duration-200 ${
+        className={`flex-1 py-1 text-sm rounded-full transition-colors duration-200 ${
           currentRole === "TEACHER" ? activeClass : inactiveClass
         }`}
       >
