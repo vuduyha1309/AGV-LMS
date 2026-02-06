@@ -18,6 +18,7 @@ interface AssignmentContentLayoutProps {
   onSubmit: (notes: string) => Promise<void>
   isLoading: boolean
   questionsCardRef: React.Ref<HTMLDivElement>
+  submissionId?: string
 }
 
 function getAssignmentInfoCardProps(
@@ -26,6 +27,7 @@ function getAssignmentInfoCardProps(
   onAnswersChange: (answers: AnswerType[]) => void,
   canDoAssignment: boolean,
   questionsCardRef: React.Ref<HTMLDivElement>,
+  submissionId?: string,
   onFilesChange?: (files: { questionId: string; files: File[] }[]) => void
 ) {
   return {
@@ -54,6 +56,8 @@ function getAssignmentInfoCardProps(
     onFilesChange,
     submittedAnswers: (assignmentData.submission?.answers || []) as StudentSubmissionAnswer[],
     questionsCardRef,
+    submissionId: submissionId || assignmentData.submission?.id,
+    assignmentId: assignmentData.id,
   }
 }
 
@@ -65,6 +69,7 @@ export function AssignmentContentLayout({
   onSubmit,
   isLoading,
   questionsCardRef,
+  submissionId,
 }: AssignmentContentLayoutProps) {
   if (canDoAssignment) {
     const infoCardProps = getAssignmentInfoCardProps(
@@ -72,7 +77,8 @@ export function AssignmentContentLayout({
       answers,
       onAnswersChange,
       canDoAssignment,
-      questionsCardRef
+      questionsCardRef,
+      submissionId
     )
 
     return (
@@ -105,7 +111,8 @@ export function AssignmentContentLayout({
     answers,
     onAnswersChange,
     canDoAssignment,
-    questionsCardRef
+    questionsCardRef,
+    submissionId
   )
 
   return (

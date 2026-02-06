@@ -22,6 +22,7 @@ export interface StudentSubmissionAnswer {
   questionId: string
   answer: unknown
   files?: {
+    id: string
     fileName: string
     objectKey: string
     fileSize?: number | null
@@ -46,6 +47,7 @@ type SubmissionWithAttachments = {
   submittedAt: Date
   answers: { assignmentQuestionId: string; answer: unknown }[]
   attachments: {
+    id: string
     fileName: string
     objectKey: string
     fileSize: number | null
@@ -134,10 +136,12 @@ async function fetchAssignmentWithSubmission(
         where: lessonId
           ? {
               studentId: userId,
+              assignmentId: assignmentId,
               lessonId,
             }
           : {
               studentId: userId,
+              assignmentId: assignmentId,
             },
         select: {
           id: true,
@@ -153,6 +157,7 @@ async function fetchAssignmentWithSubmission(
           },
           attachments: {
             select: {
+              id: true,
               fileName: true,
               objectKey: true,
               fileSize: true,
@@ -187,6 +192,7 @@ function buildSubmissionData(submission: SubmissionWithAttachments): StudentSubm
       const questionFiles = submission.attachments
         .filter((file) => file.assignmentQuestionId === questionId)
         .map((file) => ({
+          id: file.id,
           fileName: file.fileName,
           objectKey: file.objectKey,
           fileSize: file.fileSize,

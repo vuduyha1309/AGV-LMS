@@ -51,7 +51,10 @@ export default resolver.pipe(
       if (lessonId) existingWhere.lessonId = lessonId
 
       const existingSubmission = await db.submission.findFirst({
-        where: existingWhere,
+        where: {
+          ...existingWhere,
+          status: SubmissionStatus.NOT_SUBMITTED,
+        },
       })
 
       if (existingSubmission) {

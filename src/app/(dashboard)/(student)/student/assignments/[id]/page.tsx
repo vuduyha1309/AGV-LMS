@@ -41,12 +41,13 @@ export default function StudentAssignmentDetailPage({
     showSuccessDialog,
     setShowSuccessDialog,
     successMessage,
+    submissionId,
   } = useStudentAssignment(assignmentId, lessonId)
 
   useBreadcrumbLabel(assignmentId, assignmentData?.title)
 
   useBackgroundSubmitTimer({
-    submissionId: assignmentData?.submission?.id || "",
+    submissionId: submissionId || assignmentData?.submission?.id || "",
     duration: assignmentData?.duration || 0,
     startTime: assignmentData?.submission?.submittedAt,
     onTimeUp:
@@ -86,6 +87,7 @@ export default function StudentAssignmentDetailPage({
         onSubmit={onSubmit}
         isLoading={isLoading}
         questionsCardRef={questionsCardRef}
+        submissionId={submissionId}
       />
 
       <ErrorDialog
